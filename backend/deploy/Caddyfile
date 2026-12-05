@@ -1,10 +1,10 @@
-# Caddy: automatische TLS (Let's Encrypt), alleen HTTPS, HSTS. Vervang api.example.nl door het echte domein.
+# Caddy: automatische TLS (Let's Encrypt), alleen HTTPS, HSTS. Domein komt uit API_DOMAIN in .env.
 {
 	email {$ACME_EMAIL}
 }
 
-api.example.nl {
-	# Geen access logs (zouden IP-adressen en tokens in de query van mail-links bevatten).
+{$API_DOMAIN} {
+	# Geen access logs (zouden IP-adressen en tokens uit mail-links bevatten).
 	log {
 		output discard
 	}

@@ -1,0 +1,7 @@
+[Unit]
+Description=Meld aan healthchecks.io dat de API gezond is (alarm als de pings stoppen)
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/focusblok/backup.env
+ExecStart=/bin/sh -c 'curl -fsS -m 10 "https://$(grep ^API_DOMAIN= /opt/focusblok/backend/.env | cut -d= -f2)/healthz" >/dev/null && curl -fsS -m 10 --retry 3 "$HEALTHCHECK_ALIVE_URL" >/dev/null'

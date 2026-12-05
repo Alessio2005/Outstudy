@@ -88,19 +88,23 @@ uv run alembic upgrade head                                     # toepassen (in 
 | Bewaartermijnen | service `jobs` draait elk uur `focusblok_api.jobs`; handmatig: `admin purge` |
 | Sleutels genereren | `python -c "import secrets; print(secrets.token_urlsafe(48))"` voor `FOCUSBLOK_AUDIT_KEY` en (optioneel) `FOCUSBLOK_PASSWORD_PEPPER` |
 
-## Hosting (nog te kiezen, kost geld)
+## Hosting: Hetzner (gekozen)
 
-Voorstel: **Hetzner Cloud CX22 in Falkenstein of Helsinki** (ca. € 4-5 p/m) met deze compose-setup, plus een
-EU-mailprovider voor verificatie- en resetmails (bijv. **Scaleway Transactional Email** of **Brevo**, beide met
-verwerkersovereenkomst), en een domein. Vóór livegang:
+Alessio koos Hetzner (Duitsland/Finland). Stappenplan voor de console, DNS, mail, monitoring en de
+serverinrichting: **[deploy/HETZNER.md](deploy/HETZNER.md)**. Nog niet live.
 
-1. Verwerkersovereenkomst (DPA) met host en mailprovider afsluiten (bij Hetzner in de console).
-2. Geheimen alleen in `.env` op de server (rechten 600) of een secret manager, nooit in git.
-3. Firewall: alleen 22 (SSH met sleutel), 80 en 443.
-4. Privacyverklaring en App Store-privacylabels bijwerken (zie docs/privacy-backend.md).
-5. Contactadres voor privacy (`FOCUSBLOK_CONTACT_EMAIL`) en moderatiemailbox (`FOCUSBLOK_MODERATION_EMAIL`) invullen;
-   de app start in productie niet zonder moderatiemailbox.
-6. `admin seed-demo` draaien en het demo-account in App Store Connect zetten.
+| Bestand | Wat |
+|---|---|
+| `deploy/cloud-init.yaml` | serverbasis: gebruiker `deploy`, SSH alleen met sleutel, ufw, fail2ban, auto-updates, Docker |
+| `deploy/docker-compose.prod.yml` | productie-overlay: Caddy (TLS), restart-policies, healthcheck, loglimieten, API niet direct bereikbaar |
+| `deploy/Caddyfile` | HTTPS met Let's Encrypt, HSTS, geen access logs, body-limiet |
+| `deploy/env.production.example` | alle instellingen; kopie als `.env` (chmod 600) op de server |
+| `deploy/deploy.sh` | nieuwe versie uitrollen (`deploy.sh main`) |
+| `deploy/backup.sh`, `restore.sh` | dagelijkse versleutelde back-up met restic naar Hetzner Storage Box, 14 dagen; herstel |
+| `deploy/focusblok-*.timer` | systemd: back-up 03:30, health-ping elke 5 minuten naar healthchecks.io |
+
+Let op: `POSTGRES_PASSWORD` geldt alleen bij de eerste start van de database. Later wijzigen kan alleen met
+`ALTER USER` in Postgres én in `.env`.
 
 ## Projectindeling
 

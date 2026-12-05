@@ -1,0 +1,8 @@
+[Unit]
+Description=FocusBlok database-back-up naar Storage Box
+After=docker.service
+
+[Service]
+Type=oneshot
+User=deploy
+ExecStart=/opt/focusblok/backend/deploy/backup.sh
