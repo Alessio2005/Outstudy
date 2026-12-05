@@ -16,7 +16,8 @@ Gebouwd met Swift en SwiftUI op Windows, gecompileerd door GitHub Actions op mac
 - **Inzicht**: minuten per dag (grafiek), per vak, pogingen en geschiedenis
 - **Vaste studietijden** die vanzelf starten (ook als de app dicht is) en **dagelijkse limieten**
 - Onboarding, meldingen bij pauze en einde, licht/donker, naam, export (JSON) en alles wissen
-- Alles lokaal: geen account, geen internet
+- Alles lokaal: geen account, geen internet. Taaknamen staan standaard niet in meldingen en op het blokkeerscherm
+- Een studieblok start alleen als iOS echt kan blokkeren (Schermtijd-toestemming en een gevulde blokkeerlijst)
 
 ## Structuur
 
@@ -26,8 +27,11 @@ Sources/FocusApp/                  De app: Domain (regels), Store (opslag, Scher
 Sources/ActivityMonitor/           DeviceActivityMonitor: blokkeert en geeft vrij op de achtergrond
 Sources/ShieldConfiguration/       Uiterlijk van het blokkeerscherm
 Sources/ShieldAction/              Telt pogingen op het blokkeerscherm
-Sources/Shared/                    Code die app en extensies delen
-.github/workflows/ios-build.yml    Build op GitHub Actions
+Sources/Shared/                    Code die app en extensies delen (incl. PrivacyInfo.xcprivacy voor alle vier de targets)
+Tests/FocusTests/                  Unit-tests (invoerlimieten, tijdvakken, privacyteksten, wissen, beloningen)
+docs/privacy.md                    Privacyverklaring (Nederlands en Engels)
+docs/app-store-privacy.md          Wat je invult bij App Privacy in App Store Connect
+.github/workflows/ios-build.yml    Simulator-build, controle privacy manifests en unit-tests op GitHub Actions
 ```
 
 App en extensies delen gegevens via App Group `group.nl.focusapp.focus`.
@@ -39,8 +43,14 @@ Zie [IPHONE.md](IPHONE.md): ondertekende build via GitHub Actions, installeren v
 ## Bouwen
 
 Push naar `main` of start de workflow handmatig onder **Actions > Build iOS App > Run workflow**. De workflow
-genereert het Xcode-project met XcodeGen, bouwt een simulator-build zonder signing en zet `Focus.app`
+genereert het Xcode-project met XcodeGen, bouwt een simulator-build zonder signing, controleert dat de app en alle
+extensies een geldige privacy manifest bevatten, draait de unit-tests in een iPhone-simulator en zet `Focus.app`
 klaar als artifact **Focus-iOS-Build**.
+
+## Privacy
+
+Alles blijft op de telefoon: geen account, geen server, geen analytics. Zie [docs/privacy.md](docs/privacy.md) en de
+uitleg in de app onder *Meer > Privacy en je gegevens*.
 
 ## Wat (nog) niet kan
 
