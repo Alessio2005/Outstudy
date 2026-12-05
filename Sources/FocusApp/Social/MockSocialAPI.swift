@@ -114,6 +114,7 @@ final class MockSocialAPI: SocialAPI {
         if let email, let problem = SocialValidation.emailProblem(email) { throw SocialError.validation(field: "email", message: problem) }
         if let problem = SocialValidation.passwordProblem(password) { throw SocialError.validation(field: "password", message: problem) }
         if let problem = SocialValidation.usernameProblem(username) { throw SocialError.validation(field: "username", message: problem) }
+        if UsernameFilter.problem(username) != nil { throw SocialError.usernameNotAllowed }
         let name = SocialValidation.normalizedUsername(username)
         if accounts.values.contains(where: { $0.me.username == name }) { throw SocialError.usernameTaken }
         let id = addUser(username: name, email: nil, password: password)
@@ -180,6 +181,7 @@ final class MockSocialAPI: SocialAPI {
         let id = try requireUser()
         if let username {
             if let problem = SocialValidation.usernameProblem(username) { throw SocialError.validation(field: "username", message: problem) }
+            if UsernameFilter.problem(username) != nil { throw SocialError.usernameNotAllowed }
             let name = SocialValidation.normalizedUsername(username)
             if accounts.contains(where: { $0.key != id && $0.value.me.username == name }) { throw SocialError.usernameTaken }
             accounts[id]!.me.username = name

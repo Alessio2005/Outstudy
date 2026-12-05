@@ -90,6 +90,37 @@ jobs:
             CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
             archive
 
+      - name: Check Family Controls entitlements (archive)
+        run: scripts/check_entitlements.sh build/Focus.xcarchive/Products/Applications/Focus.app
+
+      - name: Check distribution signing before upload
+        if: inputs.method == 'testflight'
+        run: |
+          set -o pipefail
+          cat > build/VerifyOptions.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>export</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild -exportArchive \
+            -archivePath build/Focus.xcarchive \
+            -exportPath build/verify \
+            -exportOptionsPlist build/VerifyOptions.plist \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          mkdir -p build/verify/ipa && unzip -q build/verify/*.ipa -d build/verify/ipa
+          scripts/check_entitlements.sh build/verify/ipa/Payload/Focus.app distribution
+
       - name: Export
         run: |
           set -o pipefail

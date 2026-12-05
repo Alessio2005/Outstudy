@@ -13,7 +13,9 @@ server: Supabase (Postgres, Auth, Edge Functions) in de EU-regio Frankfurt. Cont
 | `supabase/functions/_shared/` | Gedeelde code en de lijst met ~9.000 veelgebruikte wachtwoorden |
 | `supabase/tests/database/rls.test.sql` | 48 pgTAP-tests: RLS, rechten, cascade bij verwijderen |
 | `supabase/tests/e2e_api.py` | 55 controles van begin tot eind tegen de lokale stack (Auth + REST + Edge Functions) |
-| `supabase/scripts/seed_demo.sql` | Demo-accounts voor App Review |
+| `supabase/scripts/seed_demo.sql` | Demo-accounts voor App Review (elke nacht ververst door `private.refresh_review_demo`) |
+| `supabase/filters/` | Bron en testset van het gebruikersnaamfilter; `scripts/username_filter.py` genereert migratie, Swift-lijsten en tests |
+| `supabase/tests/database/block_report.test.sql` | Blokkeren en melden van begin tot eind (34 pgTAP-tests) |
 | `supabase/config.jsonc` | Lokale instellingen; spiegelt wat in het dashboard moet staan |
 
 ## Ontwerpkeuzes

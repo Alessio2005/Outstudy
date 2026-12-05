@@ -18,10 +18,10 @@ Bouwt voort op PR 5 (privacy manifest, wissen, export, privacyverklaring). Dat w
 | A-2 | Account verwijderen in de app | 5.1.1(v) | ⏳ |
 | A-3 | Sign in with Apple alleen nodig bij social login | 4.8 | ✅ besluit |
 | A-4 | Wachtwoorden veilig (hashing, autofill) | 5.1.1, AVG art. 32 | ⏳ |
-| U-1 | Gebruikersnamen filteren | 1.2 | ⏳ |
-| U-2 | Melden van gebruikers | 1.2 | ⏳ |
-| U-3 | Blokkeren van gebruikers | 1.2 | ⏳ |
-| U-4 | Gepubliceerd contactadres + snelle afhandeling | 1.2, 1.5 | 🟡 👤 |
+| U-1 | Gebruikersnamen filteren | 1.2 | ✅ code + tests (fase 4, docs/moderatie.md) |
+| U-2 | Melden van gebruikers | 1.2 | ✅ getest (block_report.test.sql) |
+| U-3 | Blokkeren van gebruikers | 1.2 | ✅ getest (block_report.test.sql) |
+| U-4 | Gepubliceerd contactadres + snelle afhandeling | 1.2, 1.5 | 🟡 👤 proces in docs/moderatie.md, namen invullen |
 | U-5 | Gebruiksvoorwaarden met nultolerantie | 1.2 | 🟡 👤 |
 | C-1 | Geen Schermtijd-gegevens van het toestel af | DPLA Family Controls, 5.1.2 | ✅ code |
 | C-2 | Schermtijd-functies niet achter betaalmuur | 4.10 | ✅ |
@@ -34,14 +34,14 @@ Bouwt voort op PR 5 (privacy manifest, wissen, export, privacyverklaring). Dat w
 | G-3 | Verwerkersovereenkomst hostingpartij, EU-opslag | AVG art. 28, 44 | 👤 |
 | G-4 | Rechten van betrokkenen (inzage, export, wissen) | AVG art. 15-20 | 🟡 |
 | G-5 | Datalekprocedure en verwerkingsregister | AVG art. 30, 33 | 👤 |
-| L-1 | Leeftijdsclassificatie (nieuwe vragenlijst) | Age ratings | 👤 |
+| L-1 | Leeftijdsclassificatie (nieuwe vragenlijst) | Age ratings | ✅ 4+ gecontroleerd (docs/app-store-metadata.md) |
 | E-1 | Exportnaleving (encryptie) | Export compliance | ✅ |
-| M-1 | Metadata: naam, ondertitel, beschrijving, trefwoorden | 2.3 | 👤 |
+| M-1 | Metadata: naam, ondertitel, beschrijving, trefwoorden | 2.3 | 🟡 👤 voorstel NL/EN in docs/app-store-metadata.md |
 | M-2 | Ondersteunings-URL | App Store Connect | 🟡 👤 |
 | M-3 | Privacybeleid-URL | 5.1.1(i) | 🟡 👤 |
 | M-4 | Screenshots | 2.3.3, 2.3.14 | 👤 |
 | M-5 | Geen verborgen functies | 2.5.19, 2.3.1 | ✅ |
-| R-1 | Review-notities + demo-account | 2.1(a) | 🟡 👤 |
+| R-1 | Review-notities + demo-account | 2.1(a) | 🟡 👤 notities klaar, demo seeden (docs/review-notes.md) |
 | T-1 | Toegankelijkheid (VoiceOver, Dynamic Type, contrast) | EAA (vrijwillig), Accessibility Nutrition Labels | ⏳ design |
 
 ---

@@ -32,7 +32,7 @@ struct AuthView: View {
         var list: [String] = []
         switch mode {
         case .register:
-            if let p = SocialValidation.usernameProblem(username) { list.append(p) }
+            if let p = SocialValidation.newUsernameProblem(username) { list.append(p) }
             if let p = SocialValidation.passwordProblem(password) { list.append(p) }
             if !trimmedEmail.isEmpty, let p = SocialValidation.emailProblem(trimmedEmail) { list.append(p) }
         case .login:

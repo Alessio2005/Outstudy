@@ -4,6 +4,8 @@
 -- Inloggen in de app: gebruikersnaam review_demo + dat wachtwoord. Idempotent.
 -- Wachtwoorden worden gehasht met bcrypt van pgcrypto, hetzelfde formaat dat Supabase Auth zelf gebruikt.
 begin;
+-- Demo-namen (demo_…, review_…) zijn voor gewone registraties geblokkeerd; alleen dit script mag ze aanmaken.
+set local focusblok.seeding = 'on';
 
 create temporary table demo_users (id uuid, username text) on commit drop;
 insert into demo_users values

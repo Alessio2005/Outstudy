@@ -217,6 +217,14 @@ enum SocialValidation {
         return nil
     }
 
+    /// Voor een nieuwe of gewijzigde eigen naam: vorm + woordfilter (zelfde regels als de server).
+    /// Niet gebruiken bij vrienden zoeken: bestaande namen (zoals demo_lisa) moeten vindbaar blijven.
+    static func newUsernameProblem(_ text: String) -> String? {
+        if let problem = usernameProblem(text) { return problem }
+        if UsernameFilter.problem(text) != nil { return "Deze gebruikersnaam is niet toegestaan. Kies een andere." }
+        return nil
+    }
+
     static func passwordProblem(_ text: String) -> String? {
         if text.count < passwordRange.lowerBound { return "Je wachtwoord moet minstens \(passwordRange.lowerBound) tekens hebben." }
         if text.count > passwordRange.upperBound { return "Je wachtwoord mag hooguit \(passwordRange.upperBound) tekens hebben." }
