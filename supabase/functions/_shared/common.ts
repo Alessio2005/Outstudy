@@ -117,7 +117,9 @@ export async function hitRateLimit(admin: SupabaseClient, key: string, max: numb
 }
 
 export function clientIp(req: Request): string {
-  const fwd = req.headers.get("x-forwarded-for") ?? req.headers.get("cf-connecting-ip") ?? "";
+  // cf-connecting-ip zet Cloudflare (voor Supabase) zelf en overschrijft wat de client stuurt; de eerste waarde in
+  // X-Forwarded-For kan de client wél zelf kiezen. Daarom cf-connecting-ip eerst (security-test S-5).
+  const fwd = req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for") ?? "";
   return fwd.split(",")[0].trim() || "onbekend";
 }
 
