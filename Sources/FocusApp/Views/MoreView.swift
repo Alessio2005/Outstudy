@@ -5,6 +5,7 @@ struct MoreView: View {
     var body: some View {
         NavigationStack {
             List {
+                FriendsMoreSection()
                 Section {
                     NavigationLink { NotesView() } label: { Label("Parkeerlijst", systemImage: "tray") }
                     NavigationLink { SettingsView() } label: { Label("Instellingen", systemImage: "gearshape") }
@@ -76,6 +77,7 @@ struct NotesView: View {
 struct SettingsView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
+    @EnvironmentObject private var social: SocialStore
     @State private var nickname = ""
     @State private var confirmWipe = false
     @State private var confirmStop = false
@@ -151,7 +153,7 @@ struct SettingsView: View {
             } header: {
                 Text("Gegevens")
             } footer: {
-                Text("Alles staat alleen op deze telefoon; FocusBlok stuurt niets naar internet. De export bevat je profiel, blokken, taken en parkeerlijst en wordt verwijderd zodra je dit scherm verlaat.")
+                Text("Alles staat alleen op deze telefoon. Alleen met een vriendenaccount gaan de totalen die jij kiest naar de vriendenserver. De export bevat je profiel, blokken, taken en parkeerlijst en wordt verwijderd zodra je dit scherm verlaat.")
             }
         }
         .navigationTitle("Instellingen")
@@ -170,7 +172,7 @@ struct SettingsView: View {
         .confirmationDialog("Alles wissen?", isPresented: $confirmWipe, titleVisibility: .visible) {
             Button("Wissen", role: .destructive) { wipe() }
         } message: {
-            Text("Je blokken, taken, XP, munten, streak, lijsten, vaste studietijden, parkeerlijst, meldingen en exports worden verwijderd. Dit kan niet ongedaan worden.")
+            Text("Je blokken, taken, XP, munten, streak, lijsten, vaste studietijden, parkeerlijst, meldingen en exports worden verwijderd en je wordt uitgelogd bij Vrienden. Dit kan niet ongedaan worden. Je vriendenaccount verwijder je bij Vrienden > Account.")
         }
         .alert(wipeMessage ?? "", isPresented: Binding(
             get: { wipeMessage != nil },
@@ -199,6 +201,8 @@ struct SettingsView: View {
         nickname = ""
         showTaskName = FocusShared.showTaskName
         screenTime.reload()
+        // Inloggegevens uit de Keychain halen. Het account op de server blijft bestaan.
+        Task { await social.logout() }
     }
 }
 
@@ -254,8 +258,10 @@ struct CreditsView: View {
 
             Section {
                 NavigationLink("Privacy en je gegevens") { PrivacyView() }
+                Link("Privacyverklaring (website)", destination: AppLinks.privacyPolicy)
+                Link("Hulp en contact", destination: AppLinks.support)
             } footer: {
-                Text("FocusBlok heeft geen account en geen internetverbinding nodig. Je blokken, notities en beloningen staan alleen op deze telefoon.")
+                Text("FocusBlok heeft geen account en geen internetverbinding nodig. Je blokken, notities en beloningen staan alleen op deze telefoon. Een vriendenaccount is optioneel.")
             }
         }
         .navigationTitle("Over")
