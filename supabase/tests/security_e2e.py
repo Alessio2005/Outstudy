@@ -74,11 +74,19 @@ check('inloggen', s == 200, (s, d))
 rt1 = d['refresh_token']
 s, d = refresh(rt1)
 check('refresh geeft een nieuw refresh token', s == 200 and d['refresh_token'] != rt1, (s, d))
-rt2, at2 = d['refresh_token'], d['access_token']
+rt2 = d['refresh_token']
+s, d = refresh(rt1)
+# Supabase Auth geeft bij het direct-vorige token bewust het al uitgegeven actieve token terug (antwoord kwijt
+# geraakt bij een slechte verbinding). Dat is geen nieuw token, dus geen extra sessie.
+check('direct-vorige token geeft hetzelfde actieve token terug (geen nieuwe tak)',
+      s == 200 and d['refresh_token'] == rt2, (s, d))
+s, d = refresh(rt2)
+check('tweede refresh', s == 200, (s, d))
+rt3 = d['refresh_token']
 time.sleep(12)  # na refresh_token_reuse_interval (10 s)
 s, d = refresh(rt1)
-check('oud refresh token hergebruiken na de reuse-interval: geweigerd', s >= 400, (s, d))
-s, d = refresh(rt2)
+check('ouder (al vervangen) token hergebruiken na de reuse-interval: geweigerd', s >= 400, (s, d))
+s, d = refresh(rt3)
 check('hergebruik trekt de hele tokenfamilie in (ook het nieuwste token)', s >= 400, (s, d))
 
 # --- Wachtwoord wijzigen -------------------------------------------------------------------
