@@ -1,0 +1,78 @@
+import Foundation
+
+/// Bestandsopslag van FocusBlok: JSON-bestanden in de App Group en tijdelijke exports.
+///
+/// Bescherming: de JSON-bestanden krijgen expliciet de klasse
+/// `completeUntilFirstUserAuthentication`. Ze zijn versleuteld zolang de iPhone na een herstart
+/// nog niet ontgrendeld is. De strengere klasse `complete` gebruiken we bewust niet: iOS kan de app
+/// op de achtergrond voorstarten terwijl het toestel vergrendeld is, en dan zou de app de bestanden
+/// niet kunnen lezen en ze met lege gegevens overschrijven.
+/// Een export is alleen bedoeld om meteen te delen en krijgt wél klasse `complete`.
+///
+/// Back-up: de App Group-map gaat mee in de iPhone-back-up van de gebruiker (iCloud of computer),
+/// zodat voortgang meegaat naar een nieuwe telefoon. De exportmap staat in de tijdelijke map en
+/// gaat niet mee in een back-up.
+enum LocalFiles {
+    static let exportFileName = "focusblok-export.json"
+
+    static var exportFolder: URL {
+        FileManager.default.temporaryDirectory.appendingPathComponent("FocusBlokExport", isDirectory: true)
+    }
+
+    /// Maakt de opslagmap aan en zet de bescherming op de map en alle bestaande bestanden.
+    static func prepareFolder(_ folder: URL) throws {
+        let fm = FileManager.default
+        let protection = [FileAttributeKey.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication]
+        try fm.createDirectory(at: folder, withIntermediateDirectories: true, attributes: protection)
+        try fm.setAttributes(protection, ofItemAtPath: folder.path)
+        for file in try fm.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil) {
+            try fm.setAttributes(protection, ofItemAtPath: file.path)
+        }
+    }
+
+    static func write(_ data: Data, to url: URL) throws {
+        try data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+    }
+
+    /// Schrijft een nieuwe export. Een eerdere export wordt eerst verwijderd.
+    static func writeExport(_ data: Data) throws -> URL {
+        try removeExports()
+        let fm = FileManager.default
+        try fm.createDirectory(at: exportFolder, withIntermediateDirectories: true)
+        let url = exportFolder.appendingPathComponent(exportFileName)
+        try data.write(to: url, options: [.atomic, .completeFileProtection])
+        return url
+    }
+
+    /// Verwijdert alle exports, ook die van oudere versies (die stonden los in de tijdelijke map).
+    static func removeExports() throws {
+        let fm = FileManager.default
+        let legacy = fm.temporaryDirectory.appendingPathComponent(exportFileName)
+        for url in [exportFolder, legacy] where fm.fileExists(atPath: url.path) {
+            try fm.removeItem(at: url)
+        }
+        if fm.fileExists(atPath: exportFolder.path) || fm.fileExists(atPath: legacy.path) {
+            throw CocoaError(.fileWriteUnknown)
+        }
+    }
+
+    /// Verwijdert alle bestanden in de map en controleert daarna dat de map echt leeg is.
+    /// Geeft de namen terug van bestanden die niet weg konden.
+    static func removeAllFiles(in folder: URL) -> [String] {
+        let fm = FileManager.default
+        guard fm.fileExists(atPath: folder.path) else { return [] }
+        guard let files = try? fm.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil) else {
+            return [folder.lastPathComponent]
+        }
+        var failed: [String] = []
+        for file in files {
+            do {
+                try fm.removeItem(at: file)
+            } catch {
+                failed.append(file.lastPathComponent)
+            }
+        }
+        let left = (try? fm.contentsOfDirectory(atPath: folder.path)) ?? []
+        return Array(Set(failed + left)).sorted()
+    }
+}

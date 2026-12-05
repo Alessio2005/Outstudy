@@ -25,6 +25,7 @@ struct BlockingView: View {
                                 Text(list.summary).font(.caption).foregroundStyle(.secondary)
                             }
                         }
+                        .tint(.primary)
                     }
                     .onDelete { offsets in
                         let items = store.lists
@@ -48,7 +49,7 @@ struct BlockingView: View {
                             newRule: FocusRule(name: "Nieuwe limiet", kind: .dailyLimit))
 
                 if let error = screenTime.lastError {
-                    Section { Text(error).font(.footnote).foregroundStyle(.red) }
+                    Section { Text(error).font(.footnote).foregroundStyle(Theme.Colors.critical) }
                 }
             }
             .navigationTitle("Blokkeren")
@@ -97,6 +98,7 @@ struct BlockListEditor: View {
             Form {
                 Section("Naam") {
                     TextField("Bijv. Social media", text: $list.name)
+                        .limitText($list.name, to: InputLimits.listName)
                 }
                 Section {
                     Button { showPicker = true } label: {
@@ -114,6 +116,8 @@ struct BlockListEditor: View {
                 } footer: {
                     if !screenTime.isAuthorized {
                         Text("Geef eerst Schermtijd-toestemming, anders blijft de appkiezer leeg.")
+                    } else {
+                        Text("Let op: iOS deelt apps in op App Store-categorie. Instagram, YouTube en TikTok vallen onder Foto en video of Entertainment, niet onder Sociale netwerken. Vink ze daarom los aan of kies ook die categorieën.")
                     }
                 }
             }
@@ -147,6 +151,7 @@ struct AuthorizationBanner: View {
                 Task { await screenTime.requestAuthorization() }
             }
             .buttonStyle(.borderedProminent)
+            .buttonBorderShape(.capsule)
         }
         .padding(.vertical, 4)
     }
@@ -166,9 +171,11 @@ struct RuleRow: View {
             }
             Spacer()
             if screenTime.isBlocked(rule) {
-                Image(systemName: "lock.fill").foregroundStyle(.red)
+                Image(systemName: "lock.fill")
+                    .foregroundStyle(.secondary)
+                    .accessibilityLabel("Nu geblokkeerd")
             }
-            Toggle("", isOn: Binding(
+            Toggle(rule.name, isOn: Binding(
                 get: { rule.isEnabled },
                 set: { screenTime.setEnabled($0, for: rule) }
             ))

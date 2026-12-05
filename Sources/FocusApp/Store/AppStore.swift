@@ -24,7 +24,6 @@ final class AppStore: ObservableObject {
         let base = fm.containerURL(forSecurityApplicationGroupIdentifier: FocusShared.appGroup)
             ?? fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
         let dir = base.appendingPathComponent("FocusBlok", isDirectory: true)
-        try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
         folder = dir
 
         profile = Self.read(Profile.self, "profile.json", in: dir) ?? Profile()
@@ -32,6 +31,14 @@ final class AppStore: ObservableObject {
         notes = Self.read([ParkedNote].self, "notes.json", in: dir) ?? []
         lists = Self.read([BlockList].self, "lists.json", in: dir) ?? [BlockList(name: "Social media")]
         active = FocusShared.activeSession()
+
+        do {
+            try LocalFiles.prepareFolder(dir)
+        } catch {
+            lastError = "De opslagmap kon niet worden beveiligd (\(error.localizedDescription))."
+        }
+        // Een export is alleen bedoeld om direct te delen; restanten van een vorige keer gaan weg.
+        try? LocalFiles.removeExports()
     }
 
     // MARK: Opslag
@@ -42,8 +49,12 @@ final class AppStore: ObservableObject {
     }
 
     private func write<T: Encodable>(_ value: T, _ name: String) {
-        guard let data = try? JSONEncoder().encode(value) else { return }
-        try? data.write(to: folder.appendingPathComponent(name), options: .atomic)
+        do {
+            let data = try JSONEncoder().encode(value)
+            try LocalFiles.write(data, to: folder.appendingPathComponent(name))
+        } catch {
+            lastError = "Opslaan is mislukt (\(name)): \(error.localizedDescription)"
+        }
     }
 
     private func saveProfile() { write(profile, "profile.json") }
@@ -92,6 +103,8 @@ final class AppStore: ObservableObject {
     // MARK: Blokkeerlijsten
 
     func save(_ list: BlockList) {
+        var list = list
+        list.name = InputLimits.clean(list.name, to: InputLimits.listName)
         if let i = lists.firstIndex(where: { $0.id == list.id }) { lists[i] = list } else { lists.append(list) }
         saveLists()
     }
@@ -104,7 +117,7 @@ final class AppStore: ObservableObject {
     // MARK: Parkeerlijst
 
     func park(_ text: String) {
-        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmed = InputLimits.clean(text, to: InputLimits.note)
         guard !trimmed.isEmpty else { return }
         notes.insert(ParkedNote(sessionStart: active?.startedAt, text: trimmed), at: 0)
         saveNotes()
@@ -123,11 +136,20 @@ final class AppStore: ObservableObject {
 
     // MARK: Studieblok starten
 
+    /// Kan iOS op dit moment echt blokkeren?
+    static var canBlock: Bool { AuthorizationCenter.shared.authorizationStatus == .approved }
+
     func start(task: String, subject: String, plan: SessionPlan, list: BlockList, strict: Bool) {
+        // Een studieblok belooft echte blokkade (en beloningen). Zonder toestemming of zonder
+        // gekozen apps start het daarom niet; het startscherm legt uit wat er nog nodig is.
+        guard Self.canBlock, list.hasSelection else {
+            lastError = "Studieblok niet gestart: geef Schermtijd-toestemming en kies apps in je blokkeerlijst."
+            return
+        }
         let session = ActiveSession(
             startedAt: Date(), plan: plan,
-            task: task.trimmingCharacters(in: .whitespacesAndNewlines),
-            subject: subject.trimmingCharacters(in: .whitespacesAndNewlines),
+            task: InputLimits.clean(task, to: InputLimits.task),
+            subject: InputLimits.clean(subject, to: InputLimits.subject),
             listName: list.name, selection: list.selection, strict: strict
         )
         lastResult = nil
@@ -184,7 +206,9 @@ final class AppStore: ObservableObject {
         for window in windows where window.round < session.plan.rounds {
             add("break.\(window.round)", "Pauze!", "Ronde \(window.round) zit erop. Even \(session.plan.breakMinutes) minuten pauze.", at: window.end)
             if let next = windows.first(where: { $0.round == window.round + 1 }) {
-                add("focus.\(next.round)", "Weer focussen", "Ronde \(next.round) begint: \(session.task)", at: next.start)
+                add("focus.\(next.round)", "Weer focussen",
+                    PrivacyText.focusRoundBody(round: next.round, task: session.task, showTask: FocusShared.showTaskName),
+                    at: next.start)
             }
         }
         add("done", "Studieblok klaar", "Goed gedaan! Open FocusBlok voor je beloning.", at: session.endsAt)
@@ -251,6 +275,13 @@ final class AppStore: ObservableObject {
 
     func finish(completed: Bool) {
         guard let session = active else { return }
+        // Is de Schermtijd-toestemming tijdens het blok ingetrokken, dan waren de apps niet
+        // (meer) geblokkeerd. Zo'n blok telt niet als afgerond en levert geen beloning op.
+        var completed = completed
+        if completed && !Self.canBlock {
+            completed = false
+            lastError = "Schermtijd-toestemming is tijdens je blok uitgezet. Dit blok telt daarom niet voor beloningen."
+        }
         let attempts = FocusShared.sessionAttempts
         FocusShared.setActiveSession(nil)
         active = nil
@@ -347,32 +378,119 @@ final class AppStore: ObservableObject {
         var exportedAt = Date()
     }
 
-    func exportFile() -> URL? {
+    /// Maakt een verse export in de tijdelijke map. Een eerdere export wordt eerst verwijderd.
+    func makeExport() throws -> URL {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         encoder.dateEncodingStrategy = .iso8601
         let export = Export(profile: profile, sessions: sessions, notes: notes, blockLists: lists.map(\.name))
-        guard let data = try? encoder.encode(export) else { return nil }
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("focusblok-export.json")
+        return try LocalFiles.writeExport(try encoder.encode(export))
+    }
+
+    /// Ruimt de tijdelijke export op zodra die niet meer nodig is.
+    func removeExport() {
         do {
-            try data.write(to: url, options: .atomic)
-            return url
+            try LocalFiles.removeExports()
         } catch {
-            return nil
+            lastError = "De tijdelijke export kon niet worden verwijderd: \(error.localizedDescription)"
         }
     }
 
-    func wipeAll() {
+    struct WipeError: LocalizedError {
+        var leftovers: [String]
+        var errorDescription: String? {
+            "Niet alles kon worden gewist: \(leftovers.joined(separator: ", ")). Probeer het opnieuw of verwijder de app."
+        }
+    }
+
+    /// Wist alle gegevens: bestanden, gedeelde instellingen, blokkades, meldingen en exports.
+    /// Gooit een fout met wat er is blijven staan, zodat de gebruiker dat te zien krijgt.
+    func wipeAll() throws {
         center.stopMonitoring()
         Blocker.clearEverything()
-        FocusShared.wipe()
-        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+
+        let notifications = UNUserNotificationCenter.current()
+        notifications.removeAllPendingNotificationRequests()
+        notifications.removeAllDeliveredNotifications()
+
+        var leftovers: [String] = []
+        do {
+            try LocalFiles.removeExports()
+        } catch {
+            leftovers.append("export")
+        }
+        leftovers += LocalFiles.removeAllFiles(in: folder)
+        leftovers += FocusShared.wipe()
+
         profile = Profile()
         sessions = []
         notes = []
         lists = [BlockList(name: "Social media")]
         active = nil
         lastResult = nil
-        saveProfile(); saveSessions(); saveNotes(); saveLists()
+        lastError = nil
+
+        if !leftovers.isEmpty {
+            let error = WipeError(leftovers: leftovers)
+            lastError = error.errorDescription
+            throw error
+        }
     }
 }
+
+#if DEBUG
+// MARK: - Voorbeeldgegevens voor screenshots (alleen Debug, wordt nooit opgeslagen)
+
+extension AppStore {
+    func loadScreenshotDemo(screen: String) {
+        let now = Date()
+        let cal = Calendar.current
+        func session(daysAgo: Int, minutes: Int, task: String, subject: String, completed: Bool = true) -> StudySession {
+            let start = cal.date(byAdding: .day, value: -daysAgo, to: now)!.addingTimeInterval(-Double(minutes * 60) - 3600)
+            return StudySession(startedAt: start, endedAt: start.addingTimeInterval(Double(minutes * 60)),
+                                plannedFocusMinutes: minutes, focusedMinutes: completed ? minutes : minutes / 3,
+                                task: task, subject: subject, listName: "Social media", strict: false,
+                                attempts: completed ? 0 : 2, completed: completed,
+                                reward: completed ? SessionReward(xp: minutes, coins: minutes / 10, freeMinutes: minutes >= 50 ? 10 : 0) : .none)
+        }
+        sessions = [
+            session(daysAgo: 0, minutes: 50, task: "Hoofdstuk 3 samenvatten", subject: "Statistiek"),
+            session(daysAgo: 0, minutes: 25, task: "Oefentoets maken", subject: "Statistiek"),
+            session(daysAgo: 1, minutes: 45, task: "Literatuur zoeken", subject: "Onderzoek"),
+            session(daysAgo: 2, minutes: 60, task: "Verslag schrijven", subject: "Design Challenge"),
+            session(daysAgo: 3, minutes: 30, task: "Flashcards herhalen", subject: "Psychologie", completed: false),
+            session(daysAgo: 4, minutes: 90, task: "Persona uitwerken", subject: "Design Challenge"),
+            session(daysAgo: 6, minutes: 40, task: "College terugkijken", subject: "Onderzoek"),
+        ]
+        var p = Profile()
+        p.xp = 620
+        p.coins = 48
+        p.pauseBank = 15
+        p.streak = 5
+        p.lastStreakDay = Day.number(now)
+        p.freezes = 1
+        p.onboardingDone = screen != "onboarding"
+        p.achievements = ["first", "five", "streak3", "clean", "hours10"]
+        p.nickname = "Sam"
+        profile = p
+        notes = [ParkedNote(sessionStart: nil, text: "Mail docent over deadline"),
+                 ParkedNote(sessionStart: nil, text: "Boodschappen bestellen", done: true)]
+
+        let list = lists.first ?? BlockList(name: "Social media")
+        switch screen {
+        case "active":
+            active = ActiveSession(startedAt: now.addingTimeInterval(-11 * 60 - 23), plan: SessionPlan(focusMinutes: 25, breakMinutes: 5, rounds: 4),
+                                   task: "Hoofdstuk 3 samenvatten", subject: "Statistiek", listName: list.name,
+                                   selection: list.selection, strict: false)
+            notes.append(ParkedNote(sessionStart: active?.startedAt, text: "Mail docent over deadline"))
+        case "result":
+            lastResult = SessionResult(completed: true, task: "Hoofdstuk 3 samenvatten", focusedMinutes: 50, attempts: 0,
+                                       reward: SessionReward(xp: 60, coins: 5, freeMinutes: 10), streak: 5,
+                                       usedFreeze: false, earnedFreeze: false, newAchievements: [.five],
+                                       levelBefore: 3, levelAfter: 3)
+        default:
+            break
+        }
+    }
+}
+#endif

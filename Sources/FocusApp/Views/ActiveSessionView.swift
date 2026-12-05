@@ -5,13 +5,17 @@ struct ActiveSessionView: View {
     @State private var noteText = ""
     @State private var confirmStop = false
     @State private var showStrictStop = false
+    @ScaledMetric(relativeTo: .largeTitle) private var timerSize: CGFloat = 64
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
             if let session = store.active {
                 content(session, now: context.date)
                     .onChange(of: session.phase(at: context.date).finished) { finished in
-                        if finished { store.finish(completed: true) }
+                        if finished {
+                            Haptics.success()
+                            store.finish(completed: true)
+                        }
                     }
             }
         }
@@ -34,57 +38,72 @@ struct ActiveSessionView: View {
         let phaseLength = TimeInterval((phase.isFocus ? session.plan.focusMinutes : session.plan.breakMinutes) * 60)
 
         ScrollView {
-            VStack(spacing: 18) {
-                VStack(spacing: 4) {
+            VStack(spacing: Theme.Spacing.l) {
+                VStack(spacing: Theme.Spacing.xs) {
                     Text(phase.isFocus ? "Focus" : "Pauze")
-                        .font(.headline)
-                        .foregroundStyle(phase.isFocus ? Color.accentColor : .orange)
+                        .font(.title3.weight(.semibold))
                     if session.plan.isPomodoro {
-                        Text("Ronde \(phase.round) van \(session.plan.rounds)").font(.subheadline).foregroundStyle(.secondary)
+                        Text("Ronde \(phase.round) van \(session.plan.rounds)")
+                            .font(.subheadline).foregroundStyle(.secondary)
                     }
                 }
-                .padding(.top, 24)
+                .accessibilityElement(children: .combine)
+                .padding(.top, Theme.Spacing.xl)
 
                 ZStack {
-                    ProgressRing(progress: phaseLength > 0 ? 1 - phase.remaining / phaseLength : 1, lineWidth: 16)
-                    VStack(spacing: 6) {
+                    ProgressRing(progress: phaseLength > 0 ? 1 - phase.remaining / phaseLength : 1, lineWidth: 8)
+                    VStack(spacing: Theme.Spacing.xs) {
                         Text(formatClock(phase.remaining))
-                            .font(.system(size: 52, weight: .bold, design: .rounded))
+                            .font(.system(size: timerSize, weight: .light))
                             .monospacedDigit()
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.5)
                         Text("Klaar om \(session.endsAt.formatted(date: .omitted, time: .shortened))")
-                            .font(.footnote).foregroundStyle(.secondary)
+                            .font(.subheadline).foregroundStyle(.secondary)
                     }
+                    .padding(Theme.Spacing.xl)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("Nog \(formatClock(phase.remaining)), klaar om \(session.endsAt.formatted(date: .omitted, time: .shortened))")
                 }
-                .frame(width: 260, height: 260)
+                .frame(width: 280, height: 280)
+                .padding(.bottom, Theme.Spacing.s)
 
                 Card {
-                    Label(session.task, systemImage: "target").font(.headline)
+                    infoRow(session.task, systemImage: "checklist", primary: true)
                     if !session.subject.isEmpty {
-                        Label(session.subject, systemImage: "book.closed").font(.subheadline).foregroundStyle(.secondary)
+                        infoRow(session.subject, systemImage: "book.closed")
                     }
-                    Label("Op slot: \(session.listName)", systemImage: "lock.fill").font(.subheadline).foregroundStyle(.secondary)
+                    infoRow("Op slot: \(session.listName)", systemImage: "lock")
                     if session.strict {
-                        Label("Strikte modus", systemImage: "exclamationmark.shield.fill").font(.subheadline).foregroundStyle(.red)
+                        infoRow("Strikte modus", systemImage: "lock.shield")
                     }
                     let attempts = store.attempts
                     if attempts > 0 {
-                        Label("\(attempts) keer een geblokkeerde app geprobeerd", systemImage: "hand.raised.fill")
-                            .font(.subheadline).foregroundStyle(.orange)
+                        Label(attempts == 1 ? "1 keer een geblokkeerde app geprobeerd" : "\(attempts) keer een geblokkeerde app geprobeerd",
+                              systemImage: "hand.raised")
+                            .font(.subheadline).foregroundStyle(Theme.Colors.warning)
                     }
                 }
 
                 if unlocked {
                     Card {
-                        Label("Pauze: apps vrij tot \(session.unlockedUntil.formatted(date: .omitted, time: .shortened))",
-                              systemImage: "cup.and.saucer.fill")
+                        Label("Apps vrij tot \(session.unlockedUntil.formatted(date: .omitted, time: .shortened))",
+                              systemImage: "cup.and.saucer")
+                            .font(.subheadline)
                     }
                 } else if phase.isFocus && !session.strict && store.profile.pauseBank >= 5 {
-                    Card(title: "Pauzetegoed: \(store.profile.pauseBank) min") {
-                        HStack {
+                    Card(title: "Pauzetegoed") {
+                        Text("Je hebt \(store.profile.pauseBank) minuten. Gebruik het om je apps even vrij te geven.")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                        HStack(spacing: Theme.Spacing.s) {
                             ForEach([5, 10], id: \.self) { minutes in
                                 if store.profile.pauseBank >= minutes {
-                                    Button("\(minutes) min pauze") { store.usePause(minutes: minutes) }
-                                        .buttonStyle(.bordered)
+                                    Button("\(minutes) min") {
+                                        Haptics.tap()
+                                        store.usePause(minutes: minutes)
+                                    }
+                                    .buttonStyle(.bordered)
+                                    .buttonBorderShape(.capsule)
                                 }
                             }
                         }
@@ -93,29 +112,56 @@ struct ActiveSessionView: View {
 
                 Card(title: "Parkeerlijst") {
                     Text("Schiet je iets te binnen? Parkeer het hier en ga door.")
-                        .font(.footnote).foregroundStyle(.secondary)
-                    HStack {
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    HStack(spacing: Theme.Spacing.s) {
                         TextField("Bijv. mail docent over deadline", text: $noteText)
-                            .textFieldStyle(.roundedBorder)
+                            .textFieldStyle(.plain)
+                            .padding(.horizontal, Theme.Spacing.m)
+                            .frame(minHeight: Theme.Size.minTapTarget)
+                            .background(Theme.Colors.fill, in: RoundedRectangle(cornerRadius: Theme.Radius.control, style: .continuous))
+                            .limitText($noteText, to: InputLimits.note)
+                            .submitLabel(.done)
                             .onSubmit(park)
-                        Button(action: park) { Image(systemName: "plus.circle.fill").font(.title2) }
-                            .disabled(noteText.trimmingCharacters(in: .whitespaces).isEmpty)
+                        Button(action: park) {
+                            Image(systemName: "plus")
+                                .font(.body.weight(.semibold))
+                                .frame(width: Theme.Size.minTapTarget, height: Theme.Size.minTapTarget)
+                        }
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel("Parkeer")
+                        .disabled(noteText.trimmingCharacters(in: .whitespaces).isEmpty)
                     }
                     ForEach(store.notes(for: session)) { note in
-                        Label(note.text, systemImage: "note.text").font(.subheadline)
+                        Label(note.text, systemImage: "tray.and.arrow.down")
+                            .font(.subheadline)
+                            .padding(.top, Theme.Spacing.xxs)
                     }
                 }
 
                 Button(role: .destructive) {
+                    Haptics.warning()
                     if session.strict { showStrictStop = true } else { confirmStop = true }
                 } label: {
-                    Text("Stoppen").frame(maxWidth: .infinity)
+                    Text("Stop blok").frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.bordered)
-                .padding(.bottom, 24)
+                .secondaryButtonStyle()
+                .padding(.top, Theme.Spacing.s)
+                .padding(.bottom, Theme.Spacing.xl)
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Theme.Spacing.screen)
+            .frame(maxWidth: 600)
+            .frame(maxWidth: .infinity)
         }
+    }
+
+    private func infoRow(_ text: String, systemImage: String, primary: Bool = false) -> some View {
+        Label {
+            Text(text)
+        } icon: {
+            Image(systemName: systemImage).foregroundStyle(.secondary)
+        }
+        .font(primary ? .headline : .subheadline)
+        .foregroundStyle(primary ? .primary : .secondary)
     }
 
     private func park() {
@@ -175,69 +221,95 @@ struct ResultView: View {
     var body: some View {
         NavigationStack {
             ScrollScreen {
-                VStack(spacing: 8) {
-                    Image(systemName: result.completed ? "checkmark.seal.fill" : "xmark.octagon.fill")
-                        .font(.system(size: 64))
-                        .foregroundStyle(result.completed ? Color.accentColor : .orange)
-                    Text(result.completed ? "Blok afgerond!" : "Blok gestopt")
+                VStack(spacing: Theme.Spacing.s) {
+                    Image(systemName: result.completed ? "checkmark.circle" : "stop.circle")
+                        .font(.system(size: 56, weight: .light))
+                        .foregroundStyle(result.completed ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+                        .accessibilityHidden(true)
+                    Text(result.completed ? "Blok afgerond" : "Blok gestopt")
                         .font(.title.bold())
-                    Text(result.task).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(result.task).font(.body).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.top, 20)
+                .padding(.vertical, Theme.Spacing.xl)
 
-                HStack(spacing: 10) {
-                    StatTile(value: "\(result.focusedMinutes)", label: "min gefocust", systemImage: "clock.fill")
-                    StatTile(value: "\(result.attempts)", label: "pogingen", systemImage: "hand.raised.fill")
-                    StatTile(value: "\(result.streak)", label: "dagen streak", systemImage: "flame.fill")
-                }
+                MetricRow(metrics: [
+                    Metric(value: "\(result.focusedMinutes)", label: "min gefocust"),
+                    Metric(value: "\(result.attempts)", label: result.attempts == 1 ? "poging" : "pogingen"),
+                    Metric(value: "\(result.streak)", label: result.streak == 1 ? "dag streak" : "dagen streak"),
+                ])
 
                 if result.completed {
                     Card(title: "Je beloning") {
-                        Label("+\(result.reward.xp) XP\(result.attempts == 0 ? " (incl. 20% bonus voor geen pogingen)" : "")",
-                              systemImage: "star.fill")
-                        Label("+\(result.reward.coins) munten", systemImage: "circle.hexagongrid.fill")
+                        rewardRow("XP", value: "+\(result.reward.xp)",
+                                  note: result.attempts == 0 ? "Inclusief 20% bonus: geen pogingen" : nil)
+                        Divider()
+                        rewardRow("Munten", value: "+\(result.reward.coins)")
                         if result.reward.freeMinutes > 0 {
-                            Label("+\(result.reward.freeMinutes) min pauzetegoed", systemImage: "cup.and.saucer.fill")
+                            Divider()
+                            rewardRow("Pauzetegoed", value: "+\(result.reward.freeMinutes) min")
                         }
                         if result.levelAfter > result.levelBefore {
-                            Label("Level omhoog! Je bent nu level \(result.levelAfter): \(Rewards.levelName(result.levelAfter))",
-                                  systemImage: "arrow.up.circle.fill").bold()
+                            Divider()
+                            Label("Level \(result.levelAfter): \(Rewards.levelName(result.levelAfter))", systemImage: "arrow.up.circle")
+                                .font(.subheadline.weight(.semibold))
                         }
-                        if result.usedFreeze { Label("Een streak-freeze heeft je streak gered", systemImage: "snowflake") }
-                        if result.earnedFreeze { Label("Je verdiende een streak-freeze", systemImage: "snowflake") }
+                        if result.usedFreeze {
+                            Divider()
+                            Label("Een streak-freeze heeft je streak gered", systemImage: "snowflake").font(.subheadline)
+                        }
+                        if result.earnedFreeze {
+                            Divider()
+                            Label("Je verdiende een streak-freeze", systemImage: "snowflake").font(.subheadline)
+                        }
                     }
                 } else {
                     Card {
-                        Text("Je bent vroeg gestopt, dus dit blok levert geen beloning op. Volgende keer beter: kies gerust een korter blok.")
-                            .font(.subheadline)
+                        Text("Je bent vroeg gestopt, dus dit blok levert geen beloning op. Kies volgende keer gerust een korter blok.")
+                            .font(.subheadline).foregroundStyle(.secondary)
                     }
                 }
 
                 if !result.newAchievements.isEmpty {
-                    Card(title: "Nieuwe prestaties (+\(Rewards.achievementCoins) munten per stuk)") {
+                    Card(title: "Nieuwe prestaties") {
                         ForEach(result.newAchievements) { a in
                             Label {
-                                VStack(alignment: .leading) {
-                                    Text(a.title).bold()
-                                    Text(a.detail).font(.caption).foregroundStyle(.secondary)
+                                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                                    Text(a.title).font(.subheadline.weight(.semibold))
+                                    Text(a.detail).font(.footnote).foregroundStyle(.secondary)
                                 }
                             } icon: {
-                                Image(systemName: a.symbol).foregroundStyle(.yellow)
+                                Image(systemName: a.symbol).foregroundStyle(.tint)
                             }
                         }
+                        Text("+\(Rewards.achievementCoins) munten per prestatie")
+                            .font(.footnote).foregroundStyle(.secondary)
                     }
                 }
 
                 Button {
                     store.lastResult = nil
                 } label: {
-                    Text("Klaar").bold().frame(maxWidth: .infinity, minHeight: 48)
+                    PrimaryButtonLabel("Klaar")
                 }
-                .buttonStyle(.borderedProminent)
+                .primaryButtonStyle()
+                .padding(.top, Theme.Spacing.s)
             }
             .navigationTitle("Resultaat")
             .navigationBarTitleDisplayMode(.inline)
         }
+    }
+
+    private func rewardRow(_ title: String, value: String, note: String? = nil) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                Text(title).font(.body)
+                if let note { Text(note).font(.footnote).foregroundStyle(.secondary) }
+            }
+            Spacer()
+            Text(value).font(.body.weight(.semibold)).monospacedDigit()
+        }
+        .accessibilityElement(children: .combine)
     }
 }

@@ -64,6 +64,29 @@ struct FocusRule: Identifiable, Codable, Equatable {
         (endHour * 60 + endMinute) <= (startHour * 60 + startMinute)
     }
 
+    /// iOS (DeviceActivity) accepteert alleen tijdvakken van minstens 15 minuten.
+    static let minimumScheduleMinutes = 15
+
+    /// Lengte van het tijdvak in minuten. Over middernacht telt door tot de volgende dag.
+    /// Gelijke begin- en eindtijd geeft 0: dat is geen geldig tijdvak.
+    var scheduleDurationMinutes: Int {
+        let start = startHour * 60 + startMinute
+        let end = endHour * 60 + endMinute
+        if end == start { return 0 }
+        return end > start ? end - start : end + 24 * 60 - start
+    }
+
+    /// Foutmelding voor het tijdvak, of nil als het tijdvak geldig is.
+    var scheduleProblem: String? {
+        guard kind == .schedule else { return nil }
+        if scheduleDurationMinutes == 0 { return "Begin- en eindtijd zijn gelijk. Kies een tijdvak van minstens 15 minuten." }
+        if scheduleDurationMinutes < Self.minimumScheduleMinutes {
+            return "Een vaste studietijd duurt minstens \(Self.minimumScheduleMinutes) minuten (nu \(scheduleDurationMinutes))."
+        }
+        if weekdays.isEmpty { return "Kies minstens één dag." }
+        return nil
+    }
+
     var detailText: String {
         switch kind {
         case .dailyLimit: return "\(dailyLimitMinutes) min per dag"

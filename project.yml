@@ -1,5 +1,6 @@
 name: Focus
 options:
+  developmentLanguage: nl
   bundleIdPrefix: nl.focusapp
   deploymentTarget:
     iOS: "16.0"
@@ -20,9 +21,22 @@ targets:
     info:
       path: Sources/FocusApp/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: FocusBlok
+        CFBundleDevelopmentRegion: nl
+        CFBundleLocalizations: [nl]
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
+        ITSAppUsesNonExemptEncryption: false
+        # Vriendenserver (alleen https). Leeg = geen server; zie SocialConfig.swift.
+        FocusBlokAPIBaseURL: $(FOCUSBLOK_API_BASE_URL)
+        FocusBlokSocialDemo: $(FOCUSBLOK_SOCIAL_DEMO)
+        # Uitnodigingslinks: focusblok://invite/CODE
+        CFBundleURLTypes:
+          - CFBundleURLName: nl.focusapp.focus.invite
+            CFBundleURLSchemes: [focusblok]
     entitlements:
       path: Sources/FocusApp/Focus.entitlements
       properties:
@@ -33,6 +47,14 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: nl.focusapp.focus
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        FOCUSBLOK_API_BASE_URL: ""
+      configs:
+        # Debug-builds tonen een demo met nepvrienden zolang er geen server is.
+        # Release (TestFlight/App Store) toont Vrienden pas als FOCUSBLOK_API_BASE_URL is ingevuld.
+        Debug:
+          FOCUSBLOK_SOCIAL_DEMO: "YES"
+        Release:
+          FOCUSBLOK_SOCIAL_DEMO: "NO"
     dependencies:
       - target: ActivityMonitor
         embed: true
@@ -49,6 +71,8 @@ targets:
     info:
       path: Sources/ActivityMonitor/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: FocusBlok Monitor
         NSExtension:
           NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
@@ -70,6 +94,8 @@ targets:
     info:
       path: Sources/ShieldConfiguration/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: FocusBlok Blokkeerscherm
         NSExtension:
           NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-configuration-service
@@ -91,6 +117,8 @@ targets:
     info:
       path: Sources/ShieldAction/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: FocusBlok Blokkeeractie
         NSExtension:
           NSExtensionPointIdentifier: com.apple.ManagedSettings.shield-action-service
@@ -103,8 +131,23 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: nl.focusapp.focus.ShieldAction
+  FocusTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests/FocusTests
+    dependencies:
+      - target: Focus
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: nl.focusapp.focus.tests
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   Focus:
     build:
       targets:
         Focus: all
+        FocusTests: [test]
+    test:
+      targets:
+        - FocusTests

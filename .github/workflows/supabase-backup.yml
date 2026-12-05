@@ -1,0 +1,86 @@
+name: Supabase-back-up
+
+# Dagelijkse back-up van de gebruikersdata in Supabase (het Free-plan maakt zelf geen back-ups).
+# 1. dump van de tabellen in scripts/backup/tabellen.txt via de Session pooler
+# 2. hersteltest: dezelfde dump terugzetten in een lege lokale Supabase-stack met de migraties uit
+#    deze repository en de aantallen per tabel vergelijken
+# 3. versleutelen met de publieke age-sleutel en als artifact bewaren (14 dagen)
+# De privésleutel staat NIET op GitHub; alleen Alessio kan een back-up openen.
+#
+# Nodig: repository-secret SUPABASE_DB_URL (Session pooler-URL met wachtwoord) en een publieke
+# sleutel in scripts/backup/age-ontvangers.txt. Zonder secret slaat de job alles over.
+# De dagelijkse run houdt het Free-project bovendien actief (pauzeert na 7 dagen zonder verkeer).
+
+on:
+  schedule:
+    - cron: "40 2 * * *"   # elke nacht 02:40 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+    steps:
+      - name: Controleren of de secret er is
+        id: check
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "SUPABASE_DB_URL is niet ingesteld; back-up overgeslagen." >> "$GITHUB_STEP_SUMMARY"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download source code
+        if: steps.check.outputs.skip != 'true'
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - name: age installeren
+        if: steps.check.outputs.skip != 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq age
+
+      - name: Back-up maken
+        if: steps.check.outputs.skip != 'true'
+        env:
+          BACKUP_DIR: ${{ runner.temp }}/backup
+          KEEP_PLAINTEXT: "1"
+        run: |
+          echo "::add-mask::$SUPABASE_DB_URL"
+          scripts/backup/supabase-backup.sh
+
+      - name: Supabase CLI installeren
+        if: steps.check.outputs.skip != 'true'
+        uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          version: 2.122.1
+
+      - name: Hersteltest in lege lokale stack
+        if: steps.check.outputs.skip != 'true'
+        env:
+          SUPABASE_DB_URL: ""
+        run: |
+          supabase start -x studio,imgproxy,storage-api,realtime,edge-runtime,logflare,vector,supavisor
+          dir="$(find "$RUNNER_TEMP/backup" -mindepth 1 -maxdepth 1 -type d | head -n1)"
+          scripts/backup/hersteltest.sh "$dir"
+          rm -rf "$dir"
+          supabase stop --no-backup
+
+      - name: Versleutelde back-up bewaren
+        if: steps.check.outputs.skip != 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: focusblok-backup-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/backup/*.tar.age
+            ${{ runner.temp }}/backup/*.sha256
+          retention-days: 14
+          if-no-files-found: error

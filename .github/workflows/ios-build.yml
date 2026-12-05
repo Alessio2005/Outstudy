@@ -6,13 +6,19 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Deze workflow leest alleen de code; het GITHUB_TOKEN krijgt geen schrijfrechten.
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: macos-latest
 
     steps:
       - name: Download source code
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
 
       - name: Check Xcode
         run: xcodebuild -version
@@ -36,8 +42,129 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
+      - name: Check privacy manifests
+        run: |
+          set -e
+          APP=build/Build/Products/Debug-iphonesimulator/Focus.app
+          status=0
+          for bundle in "$APP" "$APP"/PlugIns/*.appex; do
+            manifest="$bundle/PrivacyInfo.xcprivacy"
+            if [ ! -f "$manifest" ]; then
+              echo "::error::Geen PrivacyInfo.xcprivacy in $(basename "$bundle")"
+              status=1
+              continue
+            fi
+            plutil -lint "$manifest"
+            if ! plutil -p "$manifest" | grep -q '1C8F.1'; then
+              echo "::error::Reden 1C8F.1 (UserDefaults, App Group) ontbreekt in $(basename "$bundle")"
+              status=1
+            fi
+            echo "OK: $(basename "$bundle")"
+          done
+          exit $status
+
+      - name: Run unit tests
+        run: |
+          set -o pipefail
+          SIM_ID=$(xcrun simctl list devices available -j | ruby -rjson -e '
+            devices = JSON.parse(STDIN.read)["devices"].select { |runtime, _| runtime.include?("iOS") }.values.flatten
+            phone = devices.find { |d| d["name"].start_with?("iPhone") }
+            abort("Geen iPhone-simulator gevonden") unless phone
+            puts phone["udid"]')
+          echo "Simulator: $SIM_ID"
+          xcodebuild \
+            -project Focus.xcodeproj \
+            -scheme Focus \
+            -destination "id=$SIM_ID" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            test
+
       - name: Upload build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: Focus-iOS-Build
           path: build/Build/Products/Debug-iphonesimulator/*.app
+
+  # Alleen bij een handmatige start: maakt screenshots van alle schermen (licht en donker) met
+  # voorbeeldgegevens en zet ze op de aparte branch `design-screenshots`. Die job mag daarom
+  # (en alleen daarom) naar de repository schrijven.
+  screenshots:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download source code
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Boot iPhone simulator
+        run: |
+          SIM_ID=$(xcrun simctl list devices available -j | ruby -rjson -e '
+            devices = JSON.parse(STDIN.read)["devices"].select { |runtime, _| runtime.include?("iOS") }.values.flatten
+            phones = devices.select { |d| d["name"].start_with?("iPhone") }
+            phone = phones.find { |d| d["name"] =~ /Pro$/ } || phones.find { |d| d["name"] !~ /(Max|Plus|SE|mini)/ } || phones.first
+            abort("Geen iPhone-simulator gevonden") unless phone
+            puts phone["udid"]')
+          echo "SIM_ID=$SIM_ID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$SIM_ID"
+          xcrun simctl bootstatus "$SIM_ID" -b
+          xcrun simctl status_bar "$SIM_ID" override --time "9:41" --batteryState charged --batteryLevel 100 \
+            --cellularMode active --cellularBars 4 --wifiBars 3 --dataNetwork wifi
+
+      - name: Build app for simulator
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Focus.xcodeproj \
+            -scheme Focus \
+            -destination "id=$SIM_ID" \
+            -configuration Debug \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Take screenshots
+        run: |
+          set -e
+          APP=build/Build/Products/Debug-iphonesimulator/Focus.app
+          xcrun simctl install "$SIM_ID" "$APP"
+          mkdir -p shots
+          for look in light dark; do
+            xcrun simctl ui "$SIM_ID" appearance "$look"
+            n=1
+            for screen in onboarding home start active result insights rewards blocking more; do
+              xcrun simctl terminate "$SIM_ID" nl.focusapp.focus 2>/dev/null || true
+              xcrun simctl launch "$SIM_ID" nl.focusapp.focus -demoScreen "$screen" \
+                -AppleLanguages "(nl)" -AppleLocale nl_NL
+              sleep 6
+              xcrun simctl io "$SIM_ID" screenshot "shots/$(printf %02d $n)_${screen}_${look}.png"
+              n=$((n + 1))
+            done
+          done
+          ls -la shots
+
+      - name: Publish screenshots to branch design-screenshots
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_REF: ${{ github.ref_name }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -e
+          cd shots
+          git init -q
+          git checkout -q -b design-screenshots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -qm "Screenshots van $SOURCE_REF ($SOURCE_SHA)"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" design-screenshots

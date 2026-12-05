@@ -5,7 +5,12 @@ import UIKit
 
 /// Het blokkeerscherm dat iOS toont als je een geblokkeerde app opent.
 class ShieldConfigurationExtension: ShieldConfigurationDataSource {
-    private let teal = UIColor(red: 0x0F / 255, green: 0x76 / 255, blue: 0x6E / 255, alpha: 1)
+    /// Zelfde accentkleur als de app (AccentColor), met een lichtere variant in dark mode.
+    private let accent = UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0x18 / 255, green: 0xA0 / 255, blue: 0x90 / 255, alpha: 1)
+            : UIColor(red: 0x0D / 255, green: 0x7C / 255, blue: 0x70 / 255, alpha: 1)
+    }
 
     override func configuration(shielding application: Application) -> ShieldConfiguration {
         makeConfiguration()
@@ -30,9 +35,10 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
         if let session = FocusShared.activeSession(), session.shouldBlock() {
             let minutes = max(1, Int((session.phase().remaining / 60).rounded(.up)))
             title = "Je zit in een studieblok"
-            var lines = ["Taak: \(session.task)", "Nog \(minutes) min tot \(session.plan.isPomodoro ? "je pauze" : "het einde")."]
-            if !session.strict { lines.append("Pauzetegoed gebruiken kan in FocusBlok.") }
-            subtitle = lines.joined(separator: "\n")
+            subtitle = PrivacyText.shieldLines(
+                task: session.task, minutesLeft: minutes, isPomodoro: session.plan.isPomodoro,
+                strict: session.strict, showTask: FocusShared.showTaskName
+            ).joined(separator: "\n")
         } else {
             title = "Even niet"
             subtitle = "Deze app is nu geblokkeerd door FocusBlok."
@@ -40,12 +46,12 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
 
         return ShieldConfiguration(
             backgroundBlurStyle: .systemThickMaterial,
-            backgroundColor: teal.withAlphaComponent(0.15),
-            icon: UIImage(systemName: "leaf.fill"),
+            backgroundColor: nil,
+            icon: UIImage(systemName: "hourglass")?.withTintColor(accent, renderingMode: .alwaysOriginal),
             title: ShieldConfiguration.Label(text: title, color: .label),
             subtitle: ShieldConfiguration.Label(text: subtitle, color: .secondaryLabel),
             primaryButtonLabel: ShieldConfiguration.Label(text: "Terug naar studeren", color: .white),
-            primaryButtonBackgroundColor: teal,
+            primaryButtonBackgroundColor: accent,
             secondaryButtonLabel: nil
         )
     }

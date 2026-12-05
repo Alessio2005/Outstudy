@@ -15,8 +15,7 @@ struct RuleEditorView: View {
 
     private var isValid: Bool {
         guard rule.hasSelection, !rule.name.trimmingCharacters(in: .whitespaces).isEmpty else { return false }
-        if rule.kind == .schedule { return !rule.weekdays.isEmpty }
-        return true
+        return rule.scheduleProblem == nil
     }
 
     var body: some View {
@@ -24,11 +23,13 @@ struct RuleEditorView: View {
             Form {
                 Section("Naam") {
                     TextField("Bijvoorbeeld: Social media", text: $rule.name)
+                        .limitText($rule.name, to: InputLimits.listName)
                 }
 
                 if rule.kind == .schedule {
                     Section {
                         TextField("Bijv. weekplanning maken", text: $rule.task)
+                            .limitText($rule.task, to: InputLimits.task)
                     } header: {
                         Text("Taak (optioneel)")
                     } footer: {
@@ -67,7 +68,9 @@ struct RuleEditorView: View {
                                    displayedComponents: .hourAndMinute)
                         DatePicker("Tot", selection: timeBinding(hour: $rule.endHour, minute: $rule.endMinute),
                                    displayedComponents: .hourAndMinute)
-                        if rule.crossesMidnight {
+                        if let problem = rule.scheduleProblem {
+                            Text(problem).font(.footnote).foregroundStyle(Theme.Colors.critical)
+                        } else if rule.crossesMidnight {
                             Text("Loopt door tot de volgende dag.").font(.footnote).foregroundStyle(.secondary)
                         }
                     }
@@ -89,7 +92,10 @@ struct RuleEditorView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Bewaar") {
-                        manager.save(rule)
+                        var cleaned = rule
+                        cleaned.name = InputLimits.clean(rule.name, to: InputLimits.listName)
+                        cleaned.task = InputLimits.clean(rule.task, to: InputLimits.task)
+                        manager.save(cleaned)
                         dismiss()
                     }
                     .disabled(!isValid)
@@ -124,12 +130,13 @@ private struct WeekdayPicker: View {
                 } label: {
                     Text(day.shortName)
                         .font(.subheadline.weight(.semibold))
-                        .frame(maxWidth: .infinity, minHeight: 36)
-                        .background(isOn ? Color.accentColor : Color.secondary.opacity(0.15),
-                                    in: RoundedRectangle(cornerRadius: 8))
+                        .frame(maxWidth: .infinity, minHeight: Theme.Size.minTapTarget)
+                        .background(isOn ? AnyShapeStyle(.tint) : AnyShapeStyle(Theme.Colors.fill), in: Circle())
                         .foregroundStyle(isOn ? .white : .primary)
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(day.shortName)
+                .accessibilityAddTraits(isOn ? .isSelected : [])
             }
         }
     }
