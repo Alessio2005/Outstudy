@@ -136,6 +136,7 @@ struct AccountView: View {
     private func summary(_ sharing: SharingSettings) -> String {
         var parts: [String] = []
         if sharing.focusMinutes { parts.append("focustijd") }
+        if sharing.xp { parts.append("focus-XP") }
         if sharing.streak { parts.append("streak") }
         return parts.isEmpty ? "Niets" : parts.joined(separator: ", ")
     }

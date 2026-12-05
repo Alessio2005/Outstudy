@@ -79,18 +79,23 @@ final class MockSocialAPI: SocialAPI {
     private func seedDemo(for me: UUID) {
         guard seedDemoFriends else { return }
         seedDemoFriends = false
-        let all = SharingSettings(focusMinutes: true, xp: false, streak: true)
-        func stats(_ minutes: [Int], xp: Int, streak: Int) -> StatsUpload {
-            let cal = Calendar.current
-            let sessions: [(start: Date, minutes: Int)] = minutes.enumerated().map { pair in
-                (start: cal.date(byAdding: .day, value: -pair.offset, to: Date()) ?? Date(), minutes: pair.element)
+        let all = SharingSettings(focusMinutes: true, xp: true, streak: true)
+        /// Minuten per dag, vandaag eerst. Totaal = focus-XP = de opgetelde minuten plus wat ouder is.
+        func stats(_ minutes: [Int], older: Int, streak: Int) -> StatsUpload {
+            let formatter = DateFormatter()
+            formatter.locale = Locale(identifier: "en_US_POSIX")
+            formatter.dateFormat = "yyyy-MM-dd"
+            let days = minutes.enumerated().compactMap { pair -> StatsUpload.Day? in
+                guard pair.element > 0, let day = Calendar.current.date(byAdding: .day, value: -pair.offset, to: Date()) else { return nil }
+                return StatsUpload.Day(date: formatter.string(from: day), focusMinutes: pair.element)
             }
-            return StatsUpload.make(sessions: sessions, streak: streak, sharing: all)
+            let total = minutes.reduce(0, +) + older
+            return StatsUpload(timeZone: TimeZone.current.identifier, days: days, totalFocusMinutes: total, xp: total, streak: streak)
         }
-        let noor = addUser(username: "noor", sharing: all, stats: stats([90, 120, 45, 0, 60, 150, 30, 75], xp: 2450, streak: 9))
+        let noor = addUser(username: "noor", sharing: all, stats: stats([90, 120, 45, 0, 60, 150, 30, 75], older: 1880, streak: 9))
         let daan = addUser(username: "daan.studeert", sharing: SharingSettings(focusMinutes: true, xp: false, streak: true),
-                           stats: stats([30, 0, 50, 25, 0, 40], xp: 0, streak: 2))
-        let lisa = addUser(username: "lisa_w", sharing: all, stats: stats([0, 200, 100, 90, 120], xp: 3900, streak: 0))
+                           stats: stats([30, 0, 50, 25, 0, 40], older: 300, streak: 2))
+        let lisa = addUser(username: "lisa_w", sharing: all, stats: stats([0, 200, 100, 90, 120], older: 3390, streak: 0))
         makeFriends(me, noor)
         makeFriends(me, daan)
         let request = FriendRequest(id: UUID(), from: publicUser(lisa)!, to: publicUser(me)!, createdAt: Date())

@@ -6,15 +6,15 @@ import Foundation
 
 /// Wat de gebruiker met vrienden deelt. Standaard staat alles uit.
 ///
-/// XP deelt de app nooit (de server kent het veld wel): XP bevat een bonus die afhangt van het aantal pogingen
-/// om een geblokkeerde app te openen, en die pogingen komen uit Family Controls. Het Apple Developer Program
-/// License Agreement verbiedt het delen van zulke gegevens (zie docs/app-store-compliance.md, eis C-1).
+/// `xp` is hier **focus-XP**: 1 per gefocuste minuut van afgeronde blokken. Niet de XP uit het profiel: die bevat
+/// een bonus die afhangt van pogingen om een geblokkeerde app te openen, en die komen uit Family Controls.
+/// Het Apple Developer Program License Agreement verbiedt het delen daarvan (docs/app-store-compliance.md, C-1).
 struct SharingSettings: Codable, Equatable {
     var focusMinutes = false
     var xp = false
     var streak = false
 
-    var sharesAnything: Bool { focusMinutes || streak }
+    var sharesAnything: Bool { focusMinutes || xp || streak }
 
     func shares(_ metric: LeaderboardMetric) -> Bool {
         switch metric {
@@ -88,18 +88,18 @@ enum LeaderboardMetric: String, Codable, CaseIterable, Identifiable {
     case focusMinutes, xp, streak
     var id: String { rawValue }
 
-    /// Wat de app laat zien. Geen XP: zie `SharingSettings`.
-    static let shown: [LeaderboardMetric] = [.focusMinutes, .streak]
+    /// Volgorde in de app.
+    static let shown: [LeaderboardMetric] = [.focusMinutes, .xp, .streak]
 
     var title: String {
         switch self {
         case .focusMinutes: return "Focustijd"
-        case .xp: return "XP"
+        case .xp: return "Focus-XP"
         case .streak: return "Streak"
         }
     }
 
-    /// XP en streak zijn een stand van nu, geen optelling over een periode.
+    /// Focus-XP en streak zijn een stand van nu, geen optelling over een periode.
     var usesPeriod: Bool { self == .focusMinutes }
 
     func format(_ value: Int) -> String {
@@ -108,7 +108,7 @@ enum LeaderboardMetric: String, Codable, CaseIterable, Identifiable {
             let hours = value / 60, minutes = value % 60
             if hours == 0 { return "\(minutes) min" }
             return minutes == 0 ? "\(hours) u" : "\(hours) u \(minutes) min"
-        case .xp: return "\(value) XP"
+        case .xp: return "\(value) focus-XP"
         case .streak: return value == 1 ? "1 dag" : "\(value) dagen"
         }
     }
@@ -165,9 +165,6 @@ struct StatsUpload: Encodable, Equatable {
     var xp: Int?
     var streak: Int?
 
-    /// Zoveel dagen terug sturen we (genoeg voor een week- en een maandranglijst).
-    static let dayWindow = 62
-
     enum CodingKeys: String, CodingKey { case timeZone, days, totalFocusMinutes, xp, streak }
 
     func encode(to encoder: Encoder) throws {
@@ -180,37 +177,17 @@ struct StatsUpload: Encodable, Equatable {
         if let streak { try c.encode(streak, forKey: .streak) } else { try c.encodeNil(forKey: .streak) }
     }
 
-    /// Bouwt de upload uit lokale blokken. Alleen datum en minuten per dag gaan mee; taak, vak, tijdstip,
-    /// blokkeerlijst en pogingen blijven op de telefoon. XP gaat nooit mee (zie `SharingSettings`).
-    /// Geef alleen afgeronde blokken mee, met minuten van FocusBloks eigen timer.
-    static func make(
-        sessions: [(start: Date, minutes: Int)],
-        streak: Int,
-        sharing: SharingSettings,
-        now: Date = Date(),
-        calendar: Calendar = .current
-    ) -> StatsUpload {
-        var upload = StatsUpload(timeZone: calendar.timeZone.identifier)
+    /// Neemt de toegestane cijfers (`LeaderboardStats`, zie compliance-eis C-1) en laat weg wat de gebruiker
+    /// niet deelt. Andere gegevens kunnen hier niet in terechtkomen: alles komt uit `LeaderboardStats`.
+    static func make(from stats: LeaderboardStats, sharing: SharingSettings) -> StatsUpload {
+        var upload = StatsUpload(timeZone: stats.timeZone)
         if sharing.focusMinutes {
-            let today = calendar.startOfDay(for: now)
-            let first = calendar.date(byAdding: .day, value: -(dayWindow - 1), to: today) ?? today
-            var perDay: [Date: Int] = [:]
-            var total = 0
-            for session in sessions where session.minutes > 0 {
-                total += session.minutes
-                let day = calendar.startOfDay(for: session.start)
-                guard day >= first, day <= today else { continue }
-                perDay[day, default: 0] += session.minutes
-            }
-            let formatter = DateFormatter()
-            formatter.calendar = calendar
-            formatter.timeZone = calendar.timeZone
-            formatter.locale = Locale(identifier: "en_US_POSIX")
-            formatter.dateFormat = "yyyy-MM-dd"
-            upload.days = perDay.keys.sorted().map { Day(date: formatter.string(from: $0), focusMinutes: min(perDay[$0] ?? 0, 1440)) }
-            upload.totalFocusMinutes = max(total, upload.days?.reduce(0) { $0 + $1.focusMinutes } ?? 0)
+            upload.days = stats.days.map { Day(date: $0.date, focusMinutes: $0.focusMinutes) }
+            upload.totalFocusMinutes = stats.totalFocusMinutes
         }
-        if sharing.streak { upload.streak = max(streak, 0) }
+        // Focus-XP: 1 per gefocuste minuut van afgeronde blokken, zonder bonus uit Schermtijd-pogingen.
+        if sharing.xp { upload.xp = stats.xp }
+        if sharing.streak { upload.streak = stats.streak }
         return upload
     }
 }

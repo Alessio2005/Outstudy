@@ -178,7 +178,7 @@ struct AuthView: View {
                     try await social.login(identifier: identifier, password: password)
                     password = ""
                     Haptics.success()
-                    await social.syncStats(sessions: store.focusMinutesPerSession, streak: store.currentStreak, force: true)
+                    await social.syncStats(store.leaderboardStats, force: true)
                     dismiss()
                 }
             } catch {
@@ -227,6 +227,12 @@ struct SharingSettingsView: View {
                         Text("Minuten per dag van afgeronde blokken, en je totaal").font(.footnote).foregroundStyle(.secondary)
                     }
                 }
+                Toggle(isOn: $sharing.xp) {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                        Text("Focus-XP")
+                        Text("1 punt per gefocuste minuut van afgeronde blokken").font(.footnote).foregroundStyle(.secondary)
+                    }
+                }
                 Toggle(isOn: $sharing.streak) {
                     VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                         Text("Streak")
@@ -242,7 +248,7 @@ struct SharingSettingsView: View {
             Section("Nooit gedeeld") {
                 Label("Welke apps en websites je blokkeert", systemImage: "lock")
                 Label("Je schermtijd en hoe vaak je een app probeerde te openen", systemImage: "hourglass")
-                Label("XP en level (die hangen deels af van Schermtijd-gegevens)", systemImage: "star")
+                Label("Je level en je XP-bonus (die hangen af van Schermtijd-gegevens)", systemImage: "star")
                 Label("Taken, vakken en je parkeerlijst", systemImage: "note.text")
                 Label("Wanneer je precies studeert", systemImage: "clock")
             }
@@ -279,7 +285,7 @@ struct SharingSettingsView: View {
         Task {
             defer { busy = false }
             do {
-                try await social.updateSharing(sharing, sessions: store.focusMinutesPerSession, streak: store.currentStreak)
+                try await social.updateSharing(sharing, stats: store.leaderboardStats)
                 Haptics.success()
                 onDone?()
             } catch {

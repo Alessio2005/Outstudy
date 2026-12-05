@@ -162,21 +162,19 @@ final class SocialStore: ObservableObject {
     }
 
     /// Past aan wat je deelt. Wat je uitzet, wordt op de server gewist.
-    func updateSharing(_ sharing: SharingSettings, sessions: [(start: Date, minutes: Int)], streak: Int) async throws {
-        var sharing = sharing
-        sharing.xp = false // XP wordt nooit gedeeld (Family Controls, zie SharingSettings).
+    func updateSharing(_ sharing: SharingSettings, stats: LeaderboardStats) async throws {
         me = try await api.updateMe(username: nil, email: nil, sharing: sharing)
-        await syncStats(sessions: sessions, streak: streak, force: true)
+        await syncStats(stats, force: true)
         await loadLeaderboard()
     }
 
     // MARK: Cijfers delen
 
     /// Stuurt de gedeelde cijfers naar de server. Doet niets zonder account of als je niets deelt.
-    func syncStats(sessions: [(start: Date, minutes: Int)], streak: Int, force: Bool = false, now: Date = Date()) async {
+    func syncStats(_ stats: LeaderboardStats, force: Bool = false, now: Date = Date()) async {
         guard let me else { return }
         if !force, let lastSync, now.timeIntervalSince(lastSync) < Self.syncInterval { return }
-        let upload = StatsUpload.make(sessions: sessions, streak: streak, sharing: me.sharing, now: now)
+        let upload = StatsUpload.make(from: stats, sharing: me.sharing)
         // Niets gedeeld en niets te wissen: niet versturen.
         if !me.sharing.sharesAnything && !force { return }
         do {
@@ -303,9 +301,9 @@ final class SocialStore: ObservableObject {
 }
 
 extension AppStore {
-    /// Alleen startdatum en minuten van afgeronde blokken (FocusBloks eigen timer): precies wat nodig is
-    /// voor de gedeelde cijfers. Pogingen en andere Schermtijd-gegevens zitten er niet in.
-    var focusMinutesPerSession: [(start: Date, minutes: Int)] {
-        sessions.filter(\.completed).map { (start: $0.startedAt, minutes: $0.focusedMinutes) }
+    /// Het enige wat naar de vriendenserver mag (compliance-eis C-1): alleen eigen timergegevens van afgeronde
+    /// blokken en de streak. Geen pogingen, geen profiel-XP, geen taken.
+    var leaderboardStats: LeaderboardStats {
+        LeaderboardStats.make(from: sessions, streak: currentStreak)
     }
 }

@@ -229,13 +229,13 @@ private struct FriendsListView: View {
     private var header: String {
         switch social.metric {
         case .focusMinutes: return "Focustijd · \(social.period.title.lowercased())"
-        case .xp: return "XP"
+        case .xp: return "Focus-XP"
         case .streak: return "Streak"
         }
     }
 
     private func reloadAll() async {
-        await social.syncStats(sessions: store.focusMinutesPerSession, streak: store.currentStreak)
+        await social.syncStats(store.leaderboardStats)
         await social.reload()
     }
 }

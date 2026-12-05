@@ -56,21 +56,19 @@ final class SocialConfigTests: XCTestCase {
     }
 }
 
+/// Wat er naar de server gaat. De cijfers zelf komen uit `LeaderboardStats` (getest in de compliance-tests);
+/// hier wordt getest dat alleen het gedeelde meegaat.
 final class StatsUploadTests: XCTestCase {
-    private var calendar: Calendar {
-        var cal = Calendar(identifier: .gregorian)
-        cal.timeZone = TimeZone(identifier: "Europe/Amsterdam")!
-        return cal
-    }
-
-    private func date(_ text: String) -> Date {
-        let f = ISO8601DateFormatter()
-        return f.date(from: text)!
-    }
+    private let stats = LeaderboardStats(
+        timeZone: "Europe/Amsterdam",
+        days: [.init(date: "2026-12-05", focusMinutes: 115)],
+        totalFocusMinutes: 175,
+        xp: 175,
+        streak: 4
+    )
 
     func testNothingSharedSendsOnlyNulls() throws {
-        let upload = StatsUpload.make(sessions: [(date("2026-12-05T10:00:00Z"), 50)], streak: 4,
-                                      sharing: SharingSettings(), now: date("2026-12-05T12:00:00Z"), calendar: calendar)
+        let upload = StatsUpload.make(from: stats, sharing: SharingSettings())
         XCTAssertNil(upload.days)
         XCTAssertNil(upload.totalFocusMinutes)
         XCTAssertNil(upload.xp)
@@ -79,43 +77,36 @@ final class StatsUploadTests: XCTestCase {
 
         let json = try JSONSerialization.jsonObject(with: JSONEncoder().encode(upload)) as! [String: Any]
         XCTAssertEqual(Set(json.keys), ["timeZone", "days", "totalFocusMinutes", "xp", "streak"])
-        XCTAssertTrue(json["xp"] is NSNull, "niet gedeeld moet als null meegaan, zodat de server het wist")
+        XCTAssertTrue(json["xp"] is NSNull)
         XCTAssertTrue(json["days"] is NSNull)
     }
 
-    func testOnlyChosenFieldsAreSharedAndNeverXP() {
-        let upload = StatsUpload.make(sessions: [(date("2026-12-05T10:00:00Z"), 50)], streak: 4,
-                                      sharing: SharingSettings(focusMinutes: false, xp: true, streak: true),
-                                      now: date("2026-12-05T12:00:00Z"), calendar: calendar)
-        XCTAssertNil(upload.xp, "XP mag nooit mee (Family Controls, DPLA)")
+    func testOnlyChosenFieldsAreShared() {
+        let upload = StatsUpload.make(from: stats, sharing: SharingSettings(focusMinutes: false, xp: true, streak: true))
+        XCTAssertEqual(upload.xp, 175)
         XCTAssertEqual(upload.streak, 4)
         XCTAssertNil(upload.days)
-        XCTAssertFalse(SharingSettings(focusMinutes: false, xp: true, streak: false).sharesAnything)
+        XCTAssertNil(upload.totalFocusMinutes)
+
+        let minutesOnly = StatsUpload.make(from: stats, sharing: SharingSettings(focusMinutes: true))
+        XCTAssertEqual(minutesOnly.days, [StatsUpload.Day(date: "2026-12-05", focusMinutes: 115)])
+        XCTAssertEqual(minutesOnly.totalFocusMinutes, 175)
+        XCTAssertEqual(minutesOnly.timeZone, "Europe/Amsterdam")
+        XCTAssertNil(minutesOnly.xp)
     }
 
-    func testMinutesAreSummedPerLocalDay() {
-        let sessions: [(start: Date, minutes: Int)] = [
-            (date("2026-12-05T08:00:00Z"), 25),
-            (date("2026-12-05T13:00:00Z"), 50),
-            (date("2026-12-04T23:30:00Z"), 40), // 00:30 op 5 december in Amsterdam
-            (date("2026-12-03T10:00:00Z"), 0),
-            (date("2026-09-01T10:00:00Z"), 60), // buiten het venster van 62 dagen, wel in het totaal
-        ]
-        let upload = StatsUpload.make(sessions: sessions, streak: 0,
-                                      sharing: SharingSettings(focusMinutes: true),
-                                      now: date("2026-12-05T20:00:00Z"), calendar: calendar)
-        XCTAssertEqual(upload.timeZone, "Europe/Amsterdam")
-        XCTAssertEqual(upload.days, [StatsUpload.Day(date: "2026-12-05", focusMinutes: 115)])
-        XCTAssertEqual(upload.totalFocusMinutes, 175)
-    }
-
-    func testUploadContainsNoPrivateFields() throws {
-        let upload = StatsUpload.make(sessions: [(Date(), 30)], streak: 1,
+    func testFocusXPIgnoresProfileBonus() {
+        // Profiel-XP bevat een bonus uit Schermtijd-pogingen; focus-XP is alleen gefocuste minuten.
+        let session = StudySession(startedAt: Date(), endedAt: Date(), plannedFocusMinutes: 50, focusedMinutes: 50,
+                                   task: "Geheime taak", subject: "Vak", listName: "Lijst", strict: false, attempts: 0,
+                                   completed: true, reward: SessionReward(xp: 60, coins: 5, freeMinutes: 10))
+        let upload = StatsUpload.make(from: LeaderboardStats.make(from: [session], streak: 1),
                                       sharing: SharingSettings(focusMinutes: true, xp: true, streak: true))
-        let text = String(data: try JSONEncoder().encode(upload), encoding: .utf8)!
-        for forbidden in ["task", "subject", "note", "list", "attempt", "app", "token"] {
-            XCTAssertFalse(text.lowercased().contains("\"\(forbidden)"), "\(forbidden) hoort niet in de upload")
-        }
+        XCTAssertEqual(upload.xp, 50)
+        let text = String(data: try! JSONEncoder().encode(upload), encoding: .utf8)!
+        XCTAssertFalse(text.contains("Geheime taak"))
+        XCTAssertFalse(text.contains("Lijst"))
+        XCTAssertFalse(text.contains("attempt"))
     }
 }
 
@@ -133,7 +124,7 @@ final class LeaderboardRankTests: XCTestCase {
         XCTAssertEqual(LeaderboardMetric.focusMinutes.format(120), "2 u")
         XCTAssertEqual(LeaderboardMetric.focusMinutes.format(135), "2 u 15 min")
         XCTAssertEqual(LeaderboardMetric.streak.format(1), "1 dag")
-        XCTAssertFalse(LeaderboardMetric.shown.contains(.xp))
+        XCTAssertEqual(LeaderboardMetric.xp.format(300), "300 focus-XP")
     }
 }
 
@@ -142,6 +133,10 @@ final class SocialStoreTests: XCTestCase {
     // Elke test maakt een nieuwe XCTestCase-instantie, dus dit begint steeds leeg.
     private lazy var api = MockSocialAPI()
     private lazy var social = SocialStore(api: api, mode: .demo)
+
+    private func stats(_ minutes: Int, streak: Int = 0) -> LeaderboardStats {
+        LeaderboardStats(timeZone: "Europe/Amsterdam", days: [], totalFocusMinutes: minutes, xp: minutes, streak: streak)
+    }
 
     private func registerSam() async throws {
         try await social.register(username: "Sam_Test", password: "lang-genoeg-wachtwoord", email: "sam@example.com", isAtLeast16: true)
@@ -186,17 +181,16 @@ final class SocialStoreTests: XCTestCase {
 
     func testSyncDoesNothingWhenNothingShared() async throws {
         try await registerSam()
-        await social.syncStats(sessions: [(Date(), 30)], streak: 2)
+        await social.syncStats(stats(30, streak: 2))
         XCTAssertNil(api.lastUpload)
     }
 
     func testSharingSendsOnlyChosenStatsAndAppearsOnLeaderboard() async throws {
         try await registerSam()
-        try await social.updateSharing(SharingSettings(focusMinutes: true, xp: true, streak: false),
-                                       sessions: [(Date(), 30)], streak: 2)
+        try await social.updateSharing(SharingSettings(focusMinutes: true, xp: false, streak: false), stats: stats(30, streak: 2))
         XCTAssertEqual(api.lastUpload?.totalFocusMinutes, 30)
         XCTAssertNil(api.lastUpload?.xp)
-        XCTAssertEqual(social.sharing.xp, false, "XP-delen wordt altijd uitgezet")
+        XCTAssertNil(api.lastUpload?.streak)
 
         social.metric = .focusMinutes
         social.period = .all
@@ -211,10 +205,10 @@ final class SocialStoreTests: XCTestCase {
 
     func testSyncIsThrottledUnlessForced() async throws {
         try await registerSam()
-        try await social.updateSharing(SharingSettings(focusMinutes: true), sessions: [(Date(), 30)], streak: 0)
-        await social.syncStats(sessions: [(Date(), 60)], streak: 0)
+        try await social.updateSharing(SharingSettings(focusMinutes: true), stats: stats(30))
+        await social.syncStats(stats(60))
         XCTAssertEqual(api.lastUpload?.totalFocusMinutes, 30, "binnen 5 minuten niet opnieuw")
-        await social.syncStats(sessions: [(Date(), 60)], streak: 0, force: true)
+        await social.syncStats(stats(60), force: true)
         XCTAssertEqual(api.lastUpload?.totalFocusMinutes, 60)
     }
 
@@ -559,7 +553,8 @@ final class HTTPSocialAPITests: XCTestCase {
             XCTAssertEqual(body?["totalFocusMinutes"] as? Int, 30)
             return (204, [:], Data())
         }
-        let upload = StatsUpload.make(sessions: [(Date(), 30)], streak: 3, sharing: SharingSettings(focusMinutes: true))
+        let upload = StatsUpload.make(from: LeaderboardStats(timeZone: "Europe/Amsterdam", days: [], totalFocusMinutes: 30, xp: 30, streak: 3),
+                                      sharing: SharingSettings(focusMinutes: true))
         try await api.uploadStats(upload)
     }
 
