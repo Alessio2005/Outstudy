@@ -7,11 +7,11 @@ import {
   errorResponse,
   hitRateLimit,
   json,
-  passwordProblem,
   readBody,
   requireUser,
   verifyPassword,
 } from "../_shared/common.ts";
+import { passwordProblem } from "../_shared/passwords.ts";
 
 Deno.serve(async (req) => {
   try {

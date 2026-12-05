@@ -13,10 +13,10 @@ import {
   hitRateLimit,
   json,
   loginEmail,
-  passwordProblem,
   readBody,
   sha256Hex,
 } from "../_shared/common.ts";
+import { passwordProblem } from "../_shared/passwords.ts";
 
 const USERNAME_MESSAGES: Record<string, [number, string]> = {
   validation_failed: [400, "Gebruik 3 tot 20 tekens: kleine letters, cijfers, _ en punt (niet aan het begin of eind)."],
