@@ -23,6 +23,7 @@ targets:
         CFBundleDisplayName: FocusBlok
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
     entitlements:
       path: Sources/FocusApp/Focus.entitlements
       properties:
