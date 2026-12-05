@@ -26,7 +26,10 @@ final class ScreenTimeManager: ObservableObject {
             .store(in: &cancellables)
     }
 
-    var isAuthorized: Bool { authorizationStatus == .approved }
+    var isAuthorized: Bool {
+        // In Debug-screenshots doen we alsof toestemming is gegeven (de simulator kan dit niet).
+        authorizationStatus == .approved || ScreenshotMode.isOn
+    }
 
     func rules(of kind: RuleKind) -> [FocusRule] {
         rules.filter { $0.kind == kind }

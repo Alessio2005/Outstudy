@@ -6,7 +6,7 @@ struct MoreView: View {
         NavigationStack {
             List {
                 Section {
-                    NavigationLink { NotesView() } label: { Label("Parkeerlijst", systemImage: "note.text") }
+                    NavigationLink { NotesView() } label: { Label("Parkeerlijst", systemImage: "tray") }
                     NavigationLink { SettingsView() } label: { Label("Instellingen", systemImage: "gearshape") }
                     NavigationLink { PrivacyView() } label: { Label("Privacy en je gegevens", systemImage: "hand.raised") }
                     NavigationLink { CreditsView() } label: { Label("Over FocusBlok", systemImage: "info.circle") }
@@ -28,15 +28,23 @@ struct NotesView: View {
                     TextField("Nieuwe gedachte", text: $text)
                         .limitText($text, to: InputLimits.note)
                         .onSubmit(add)
-                    Button(action: add) { Image(systemName: "plus.circle.fill") }
-                        .disabled(text.trimmingCharacters(in: .whitespaces).isEmpty)
+                    Button(action: add) {
+                        Image(systemName: "plus.circle.fill")
+                            .font(.title3)
+                            .frame(minWidth: Theme.Size.minTapTarget, minHeight: Theme.Size.minTapTarget)
+                    }
+                    .buttonStyle(.borderless)
+                    .accessibilityLabel("Toevoegen")
+                    .disabled(text.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             } footer: {
-                Text("Gedachten die je tijdens een blok parkeert, komen hier terecht. Pak ze op na je blok.")
+                Text("Pak je geparkeerde gedachten op na je blok.")
             }
             Section {
                 if store.notes.isEmpty {
-                    Text("Je parkeerlijst is leeg.").foregroundStyle(.secondary)
+                    EmptyStateView(systemImage: "tray", title: "Niets geparkeerd",
+                                   message: "Gedachten die je tijdens een blok parkeert, verschijnen hier.")
+                        .listRowBackground(Color.clear)
                 }
                 ForEach(store.notes.sorted { !$0.done && $1.done }) { note in
                     Button { store.toggle(note) } label: {
@@ -200,50 +208,56 @@ struct CreditsView: View {
     }
 
     var body: some View {
-        ScrollScreen {
-            VStack(spacing: 8) {
-                Image("Logo")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 120, height: 120)
-                    .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-                Text("FocusBlok").font(.title.bold())
-                Text("Versie \(version)").foregroundStyle(.secondary)
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.top, 8)
-
-            Card(title: "Gemaakt door") {
-                Text("Alessio").font(.headline)
-                Text("Isabelle").font(.headline)
-                Text("Ties").font(.headline)
-                Text("Saxion Deventer, Design Challenge").font(.footnote).foregroundStyle(.secondary)
+        List {
+            Section {
+                VStack(spacing: Theme.Spacing.xs) {
+                    Text("FocusBlok").font(.title2.bold())
+                    Text("Versie \(version)").font(.subheadline).foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, Theme.Spacing.s)
+                .listRowBackground(Color.clear)
+                .accessibilityElement(children: .combine)
             }
 
-            Card(title: "Onze ontwerpvraag") {
-                Text("Hoe kunnen we studenten helpen om tijdens het zelfstandig studeren praktische strategieën toe te passen, zodat hun telefoon hen minder afleidt?")
-                Text("FocusBlok is ontworpen voor studenten zoals onze persona Sam: wie de strategieën wel kent, maar ze niet altijd toepast. Telefoonvrije blokken met één duidelijke taak, een parkeerlijst voor lastige vragen en een beloning na afloop.")
-                    .font(.subheadline).foregroundStyle(.secondary)
-                Text("Met dank aan iedereen die meedeed aan onze interviews en brainstormsessie.")
-                    .font(.footnote).foregroundStyle(.secondary)
+            Section {
+                Text("Alessio")
+                Text("Isabelle")
+                Text("Ties")
+            } header: {
+                Text("Gemaakt door")
+            } footer: {
+                Text("Saxion Deventer, Design Challenge")
             }
 
-            Card(title: "Techniek") {
-                Text("Gebouwd met Swift, SwiftUI en Apple's Screen Time API (FamilyControls, ManagedSettings en DeviceActivity).")
-                Text("Ideeën opgedaan bij de open-source apps Rewire en Reef. Er is geen code uit deze apps overgenomen.")
-                Text("Code geschreven met hulp van Claude (Anthropic).")
+            Section("Onze ontwerpvraag") {
+                VStack(alignment: .leading, spacing: Theme.Spacing.s) {
+                    Text("Hoe kunnen we studenten helpen om tijdens het zelfstandig studeren praktische strategieën toe te passen, zodat hun telefoon hen minder afleidt?")
+                    Text("FocusBlok is ontworpen voor studenten zoals onze persona Sam: wie de strategieën wel kent, maar ze niet altijd toepast. Telefoonvrije blokken met één duidelijke taak, een parkeerlijst voor lastige vragen en een beloning na afloop.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    Text("Met dank aan iedereen die meedeed aan onze interviews en brainstormsessie.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+                .padding(.vertical, Theme.Spacing.xs)
             }
-            .font(.footnote)
 
-            Card(title: "Privacy") {
-                Text("FocusBlok heeft geen account en geen internetverbinding nodig. Je blokken, notities en beloningen staan alleen op deze telefoon.")
-                    .font(.footnote)
-                NavigationLink("Lees hoe FocusBlok met je gegevens omgaat") { PrivacyView() }
-                    .font(.footnote)
+            Section("Techniek") {
+                VStack(alignment: .leading, spacing: Theme.Spacing.s) {
+                    Text("Gebouwd met Swift, SwiftUI en Apple's Screen Time API (FamilyControls, ManagedSettings en DeviceActivity).")
+                    Text("Ideeën opgedaan bij de open-source apps Rewire en Reef. Er is geen code uit deze apps overgenomen.")
+                    Text("Code geschreven met hulp van Claude (Anthropic).")
+                }
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .padding(.vertical, Theme.Spacing.xs)
+            }
+
+            Section {
+                NavigationLink("Privacy en je gegevens") { PrivacyView() }
                 Link("Privacyverklaring (website)", destination: AppLinks.privacyPolicy)
-                    .font(.footnote)
                 Link("Hulp en contact", destination: AppLinks.support)
-                    .font(.footnote)
+            } footer: {
+                Text("FocusBlok heeft geen account en geen internetverbinding nodig. Je blokken, notities en beloningen staan alleen op deze telefoon.")
             }
         }
         .navigationTitle("Over")

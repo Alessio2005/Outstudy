@@ -39,11 +39,11 @@ struct InsightsView: View {
     var body: some View {
         NavigationStack {
             ScrollScreen {
-                HStack(spacing: 10) {
-                    StatTile(value: formatMinutes(weekMinutes), label: "deze week")
-                    StatTile(value: "\(store.completedCount)", label: "blokken af")
-                    StatTile(value: "\(totalAttempts)", label: "pogingen")
-                }
+                MetricRow(metrics: [
+                    Metric(value: formatMinutes(weekMinutes), label: "deze week"),
+                    Metric(value: "\(store.completedCount)", label: "blokken af"),
+                    Metric(value: "\(totalAttempts)", label: "pogingen"),
+                ])
 
                 Card(title: "Minuten per dag") {
                     Chart(lastSevenDays) { day in
@@ -51,63 +51,78 @@ struct InsightsView: View {
                             x: .value("Dag", day.date, unit: .day),
                             y: .value("Minuten", day.minutes)
                         )
-                        .foregroundStyle(Color.accentColor.gradient)
-                        .cornerRadius(4)
+                        .foregroundStyle(Color.accentColor)
+                        .cornerRadius(Theme.Radius.small / 2)
                         RuleMark(y: .value("Streakdoel", Streaks.dailyMinutes))
-                            .foregroundStyle(.secondary)
-                            .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
+                            .foregroundStyle(Color.secondary.opacity(0.6))
+                            .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
                     }
                     .chartXAxis {
                         AxisMarks(values: .stride(by: .day)) { _ in
-                            AxisValueLabel(format: .dateTime.weekday(.abbreviated))
+                            AxisValueLabel(format: .dateTime.weekday(.narrow))
+                        }
+                    }
+                    .chartYAxis {
+                        AxisMarks(position: .trailing) { _ in
+                            AxisGridLine()
+                            AxisValueLabel()
                         }
                     }
                     .frame(height: 180)
-                    Text("Streak telt vanaf \(Streaks.dailyMinutes) minuten per dag.")
-                        .font(.caption).foregroundStyle(.secondary)
+                    .padding(.top, Theme.Spacing.xs)
+                    Text("Stippellijn: streakdoel van \(Streaks.dailyMinutes) minuten per dag.")
+                        .font(.footnote).foregroundStyle(.secondary)
                 }
 
                 if !perSubject.isEmpty {
                     Card(title: "Per vak") {
-                        ForEach(perSubject) { item in
-                            HStack {
-                                Text(item.subject)
-                                Spacer()
-                                Text(formatMinutes(item.minutes)).foregroundStyle(.secondary).monospacedDigit()
+                        ForEach(Array(perSubject.enumerated()), id: \.element.id) { index, item in
+                            if index > 0 { Divider() }
+                            LabeledContent(item.subject) {
+                                Text(formatMinutes(item.minutes)).monospacedDigit()
                             }
+                            .padding(.vertical, Theme.Spacing.xxs)
                         }
                     }
                 }
 
                 Card(title: "Geschiedenis") {
                     if store.sessions.isEmpty {
-                        Text("Nog geen blokken. Start je eerste!").foregroundStyle(.secondary)
+                        EmptyStateView(systemImage: "clock",
+                                       title: "Nog geen blokken",
+                                       message: "Je afgeronde studieblokken verschijnen hier.")
                     } else {
-                        ForEach(store.sessions.prefix(30)) { s in
-                            HStack(alignment: .top) {
-                                Image(systemName: s.completed ? "checkmark.circle.fill" : "xmark.circle")
-                                    .foregroundStyle(s.completed ? Color.accentColor : .orange)
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(s.task).font(.subheadline.weight(.medium))
-                                    Text("\(s.startedAt.formatted(date: .abbreviated, time: .shortened)) · \(s.focusedMinutes) min\(s.subject.isEmpty ? "" : " · \(s.subject)")\(s.scheduled ? " · vaste tijd" : "")")
-                                        .font(.caption).foregroundStyle(.secondary)
-                                }
-                                Spacer()
-                                if s.reward.xp > 0 {
-                                    Text("+\(s.reward.xp) XP").font(.caption.bold()).foregroundStyle(.tint)
-                                }
-                            }
-                            .padding(.vertical, 2)
+                        ForEach(Array(store.sessions.prefix(30).enumerated()), id: \.element.id) { index, s in
+                            if index > 0 { Divider() }
+                            historyRow(s)
                         }
                     }
                 }
 
-                Card {
-                    Text("Schermtijd van je geblokkeerde apps zie je op iOS in Instellingen > Schermtijd. Apple geeft die cijfers alleen via een apart rapport en niet direct aan apps.")
-                        .font(.footnote).foregroundStyle(.secondary)
-                }
+                Text("Schermtijd per app zie je in iOS-instellingen > Schermtijd. Apple geeft die cijfers niet direct aan apps.")
+                    .font(.footnote).foregroundStyle(.secondary)
+                    .padding(.horizontal, Theme.Spacing.xs)
             }
             .navigationTitle("Inzicht")
         }
+    }
+
+    private func historyRow(_ s: StudySession) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.m) {
+            Image(systemName: s.completed ? "checkmark.circle.fill" : "minus.circle")
+                .foregroundStyle(s.completed ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+                .accessibilityLabel(s.completed ? "Afgerond" : "Gestopt")
+            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                Text(s.task).font(.subheadline.weight(.medium))
+                Text("\(s.startedAt.formatted(date: .abbreviated, time: .shortened)) · \(s.focusedMinutes) min\(s.subject.isEmpty ? "" : " · \(s.subject)")\(s.scheduled ? " · vaste tijd" : "")")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: Theme.Spacing.s)
+            if s.reward.xp > 0 {
+                Text("+\(s.reward.xp) XP").font(.footnote.weight(.medium)).foregroundStyle(.secondary).monospacedDigit()
+            }
+        }
+        .padding(.vertical, Theme.Spacing.xs)
+        .accessibilityElement(children: .combine)
     }
 }

@@ -1,89 +1,105 @@
 import SwiftUI
 
+/// Welkomstscherm in de stijl van Apple's eigen apps: een titel, een korte lijst functies met
+/// SF Symbols en één knop onderaan. Daarna één stap voor Schermtijd-toestemming.
 struct OnboardingView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
-    @State private var page = 0
-
-    private struct Page {
-        let symbol: String
-        let title: String
-        let text: String
-    }
-
-    private let pages = [
-        Page(symbol: "target", title: "Eén blok, één taak",
-             text: "Plan een telefoonvrij studieblok met één concrete taak. Vrij of met Pomodoro-rondes."),
-        Page(symbol: "lock.shield.fill", title: "Afleiding op slot",
-             text: "Tijdens je blok zet FocusBlok de apps die jou afleiden op slot. Bellen en berichten blijven werken."),
-        Page(symbol: "note.text", title: "Parkeer je gedachten",
-             text: "Schiet je iets te binnen? Zet het op je parkeerlijst en ga door. Na je blok pak je het op."),
-        Page(symbol: "star.fill", title: "Verdien je beloning",
-             text: "Verdien XP, munten, pauzetegoed en prestaties. Laat je plant groeien en houd je streak vast."),
-    ]
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var step = 0
 
     var body: some View {
         VStack(spacing: 0) {
-            TabView(selection: $page) {
-                ForEach(pages.indices, id: \.self) { i in
-                    VStack(spacing: 18) {
-                        if i == 0 {
-                            Image("Logo")
-                                .resizable().scaledToFit()
-                                .frame(width: 120, height: 120)
-                                .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-                        } else {
-                            Image(systemName: pages[i].symbol)
-                                .font(.system(size: 72))
-                                .foregroundStyle(.tint)
-                        }
-                        Text(pages[i].title).font(.title.bold()).multilineTextAlignment(.center)
-                        Text(pages[i].text).font(.body).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                    }
-                    .padding(32)
-                    .tag(i)
+            ScrollView {
+                Group {
+                    if step == 0 { welcome } else { permission }
                 }
-                permissionPage.tag(pages.count)
+                .padding(.horizontal, Theme.Spacing.xxl)
+                .padding(.top, Theme.Spacing.xxl * 2)
+                .padding(.bottom, Theme.Spacing.xl)
+                .frame(maxWidth: 540)
+                .frame(maxWidth: .infinity)
             }
-            .tabViewStyle(.page(indexDisplayMode: .always))
-            .indexViewStyle(.page(backgroundDisplayMode: .always))
 
-            Button {
-                if page < pages.count {
-                    withAnimation { page += 1 }
-                } else {
-                    AppStore.requestNotificationPermission()
-                    store.updateProfile { $0.onboardingDone = true }
+            VStack(spacing: Theme.Spacing.m) {
+                Button {
+                    if step == 0 {
+                        withAnimation(Theme.Motion.animation(reduceMotion: reduceMotion)) { step = 1 }
+                    } else {
+                        AppStore.requestNotificationPermission()
+                        store.updateProfile { $0.onboardingDone = true }
+                    }
+                } label: {
+                    PrimaryButtonLabel(step == 0 ? "Ga door" : "Aan de slag")
                 }
-            } label: {
-                Text(page < pages.count ? "Volgende" : "Aan de slag")
-                    .bold().frame(maxWidth: .infinity, minHeight: 50)
+                .primaryButtonStyle()
+
+                if step == 1 && !screenTime.isAuthorized {
+                    Text("Je kunt dit ook later doen in Instellingen.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
             }
-            .buttonStyle(.borderedProminent)
-            .padding(24)
+            .padding(.horizontal, Theme.Spacing.xl)
+            .padding(.bottom, Theme.Spacing.l)
+            .frame(maxWidth: 540)
         }
-        .background(Color(.systemGroupedBackground).ignoresSafeArea())
+        .background(Color(uiColor: .systemBackground).ignoresSafeArea())
     }
 
-    private var permissionPage: some View {
-        VStack(spacing: 18) {
-            Image(systemName: "hand.raised.fill").font(.system(size: 64)).foregroundStyle(.tint)
-            Text("Toestemming").font(.title.bold())
-            Text("FocusBlok gebruikt Apple's Schermtijd om apps te blokkeren. Je kiest zelf welke apps. Alles blijft op je telefoon.")
-                .foregroundStyle(.secondary).multilineTextAlignment(.center)
-            if screenTime.isAuthorized {
-                Label("Toestemming gegeven", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
-            } else {
-                Button("Schermtijd-toegang geven") {
-                    Task { await screenTime.requestAuthorization() }
-                }
-                .buttonStyle(.bordered)
-                if let error = screenTime.lastError {
-                    Text(error).font(.footnote).foregroundStyle(.red).multilineTextAlignment(.center)
-                }
-                Text("Dit kan ook later via Instellingen.").font(.footnote).foregroundStyle(.secondary)
+    private var welcome: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xxl) {
+            Text("Welkom bij\nFocusBlok")
+                .font(.largeTitle.bold())
+                .frame(maxWidth: .infinity, alignment: .center)
+                .multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
+
+            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                FeatureRow(systemImage: "checklist", title: "Eén blok, één taak",
+                           text: "Plan een telefoonvrij studieblok met één concrete taak. Vrij of met Pomodoro-rondes.")
+                FeatureRow(systemImage: "lock", title: "Afleiding op slot",
+                           text: "De apps die jou afleiden gaan op slot. Bellen en berichten blijven werken.")
+                FeatureRow(systemImage: "tray", title: "Parkeer je gedachten",
+                           text: "Schiet je iets te binnen? Zet het op je parkeerlijst en ga door.")
+                FeatureRow(systemImage: "rosette", title: "Houd het vol",
+                           text: "Verdien XP en pauzetegoed, laat je plant groeien en houd je streak vast.")
             }
         }
-        .padding(32)
+    }
+
+    private var permission: some View {
+        VStack(spacing: Theme.Spacing.l) {
+            Image(systemName: "hourglass")
+                .font(.system(size: 56, weight: .regular))
+                .foregroundStyle(.tint)
+                .padding(.bottom, Theme.Spacing.s)
+                .accessibilityHidden(true)
+            Text("Schermtijd")
+                .font(.largeTitle.bold())
+                .accessibilityAddTraits(.isHeader)
+            Text("FocusBlok gebruikt Schermtijd van iOS om apps te blokkeren. Je kiest zelf welke apps. Alles blijft op je iPhone.")
+                .font(.body)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+
+            Group {
+                if screenTime.isAuthorized {
+                    Label("Toestemming gegeven", systemImage: "checkmark.circle.fill")
+                        .foregroundStyle(Theme.Colors.positive)
+                        .font(.headline)
+                } else {
+                    Button("Geef toegang") {
+                        Task { await screenTime.requestAuthorization() }
+                    }
+                    .secondaryButtonStyle()
+                }
+            }
+            .padding(.top, Theme.Spacing.s)
+
+            if let error = screenTime.lastError {
+                Text(error).font(.footnote).foregroundStyle(Theme.Colors.critical).multilineTextAlignment(.center)
+            }
+        }
+        .frame(maxWidth: .infinity)
     }
 }

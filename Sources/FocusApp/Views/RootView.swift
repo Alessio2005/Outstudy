@@ -16,9 +16,17 @@ struct RootView: View {
         .tint(store.theme.color)
         .accentColor(store.theme.color)
         .preferredColorScheme(store.colorScheme)
-        .onAppear { refresh() }
+        .onAppear {
+            #if DEBUG
+            if let screen = ScreenshotMode.screen {
+                store.loadScreenshotDemo(screen: screen)
+                return
+            }
+            #endif
+            refresh()
+        }
         .onChange(of: scenePhase) { phase in
-            if phase == .active { refresh() }
+            if phase == .active && !ScreenshotMode.isOn { refresh() }
         }
     }
 
@@ -30,19 +38,25 @@ struct RootView: View {
 
 struct MainTabs: View {
     @EnvironmentObject private var store: AppStore
+    @State private var tab = ScreenshotMode.initialTab
 
     var body: some View {
-        TabView {
+        TabView(selection: $tab) {
             HomeView()
-                .tabItem { Label("Start", systemImage: "leaf.fill") }
+                .tabItem { Label("Vandaag", systemImage: "timer") }
+                .tag(0)
             InsightsView()
-                .tabItem { Label("Inzicht", systemImage: "chart.bar.fill") }
+                .tabItem { Label("Inzicht", systemImage: "chart.bar") }
+                .tag(1)
             RewardsView()
-                .tabItem { Label("Beloningen", systemImage: "star.fill") }
+                .tabItem { Label("Beloningen", systemImage: "rosette") }
+                .tag(2)
             BlockingView()
-                .tabItem { Label("Blokkeren", systemImage: "lock.shield.fill") }
+                .tabItem { Label("Blokkeren", systemImage: "lock") }
+                .tag(3)
             MoreView()
-                .tabItem { Label("Meer", systemImage: "ellipsis.circle.fill") }
+                .tabItem { Label("Meer", systemImage: "ellipsis.circle") }
+                .tag(4)
         }
         .fullScreenCover(isPresented: Binding(
             get: { store.active != nil || store.lastResult != nil },

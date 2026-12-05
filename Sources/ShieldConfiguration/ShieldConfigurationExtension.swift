@@ -5,7 +5,12 @@ import UIKit
 
 /// Het blokkeerscherm dat iOS toont als je een geblokkeerde app opent.
 class ShieldConfigurationExtension: ShieldConfigurationDataSource {
-    private let teal = UIColor(red: 0x0F / 255, green: 0x76 / 255, blue: 0x6E / 255, alpha: 1)
+    /// Zelfde accentkleur als de app (AccentColor), met een lichtere variant in dark mode.
+    private let accent = UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0x18 / 255, green: 0xA0 / 255, blue: 0x90 / 255, alpha: 1)
+            : UIColor(red: 0x0D / 255, green: 0x7C / 255, blue: 0x70 / 255, alpha: 1)
+    }
 
     override func configuration(shielding application: Application) -> ShieldConfiguration {
         makeConfiguration()
@@ -41,12 +46,12 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
 
         return ShieldConfiguration(
             backgroundBlurStyle: .systemThickMaterial,
-            backgroundColor: teal.withAlphaComponent(0.15),
-            icon: UIImage(systemName: "leaf.fill"),
+            backgroundColor: nil,
+            icon: UIImage(systemName: "hourglass")?.withTintColor(accent, renderingMode: .alwaysOriginal),
             title: ShieldConfiguration.Label(text: title, color: .label),
             subtitle: ShieldConfiguration.Label(text: subtitle, color: .secondaryLabel),
             primaryButtonLabel: ShieldConfiguration.Label(text: "Terug naar studeren", color: .white),
-            primaryButtonBackgroundColor: teal,
+            primaryButtonBackgroundColor: accent,
             secondaryButtonLabel: nil
         )
     }
