@@ -35,8 +35,9 @@ jobs:
           supabase functions serve > /tmp/functions.log 2>&1 &
           # Wacht tot register echt antwoordt: {} geeft dan 400 (leeftijd ontbreekt).
           for i in $(seq 1 90); do
-            code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:54321/functions/v1/register \
+            code=$(curl -s -o /tmp/body.txt -w '%{http_code}' -X POST http://127.0.0.1:54321/functions/v1/register \
                    -H 'Content-Type: application/json' -d '{}' || true)
+            echo "poging $i: $code $(head -c 200 /tmp/body.txt)"
             [ "$code" = "400" ] && echo "functies klaar na $i pogingen" && break
             sleep 2
           done
