@@ -3,78 +3,116 @@ import SwiftUI
 struct RewardsView: View {
     @EnvironmentObject private var store: AppStore
 
+    private var xpToNext: Int { max(Rewards.xpForLevel(store.level + 1) - store.profile.xp, 0) }
+
     var body: some View {
         NavigationStack {
             ScrollScreen {
                 Card {
-                    HStack(spacing: 16) {
-                        PlantView(stage: Rewards.plantStage(store.level)).frame(width: 80, height: 100)
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text("Level \(store.level) · \(Rewards.levelName(store.level))").font(.headline)
+                    HStack(spacing: Theme.Spacing.l) {
+                        PlantView(stage: Rewards.plantStage(store.level))
+                            .frame(width: 64, height: 80)
+                        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                            Text("Level \(store.level)").font(.title3.weight(.semibold))
+                            Text(Rewards.levelName(store.level)).font(.subheadline).foregroundStyle(.secondary)
                             ProgressView(value: Rewards.levelProgress(xp: store.profile.xp))
-                            Text("Nog \(Rewards.xpForLevel(store.level + 1) - store.profile.xp) XP tot level \(store.level + 1)")
-                                .font(.caption).foregroundStyle(.secondary)
+                                .padding(.top, Theme.Spacing.xs)
+                                .accessibilityLabel("Voortgang naar level \(store.level + 1)")
+                            Text("Nog \(xpToNext) XP tot level \(store.level + 1)")
+                                .font(.footnote).foregroundStyle(.secondary)
                         }
                     }
                 }
 
-                HStack(spacing: 10) {
-                    StatTile(value: "\(store.profile.coins)", label: "munten", systemImage: "circle.hexagongrid.fill")
-                    StatTile(value: "\(store.currentStreak)", label: "streak", systemImage: "flame.fill")
-                    StatTile(value: "\(store.profile.freezes)", label: "freezes", systemImage: "snowflake")
-                }
+                MetricRow(metrics: [
+                    Metric(value: "\(store.profile.coins)", label: "munten"),
+                    Metric(value: "\(store.currentStreak)", label: "streak"),
+                    Metric(value: "\(store.profile.pauseBank)", label: "min pauze"),
+                    Metric(value: "\(store.profile.freezes)", label: "freezes"),
+                ])
 
                 Card(title: "Zo verdien je") {
-                    Text("• 1 XP per gefocuste minuut, +20% als je geen geblokkeerde app probeert")
-                    Text("• 1 munt per 10 minuten, +\(Rewards.achievementCoins) per prestatie")
-                    Text("• 10 minuten pauzetegoed per 50 minuten. Gebruik het tijdens een blok (niet in strikte modus)")
-                    Text("• Elke 7 dagen streak een streak-freeze (max \(Streaks.maxFreezes)): die redt je streak als je één dag mist")
-                    Text("Je pauzetegoed: \(store.profile.pauseBank) min").bold().padding(.top, 4)
+                    VStack(alignment: .leading, spacing: Theme.Spacing.m) {
+                        FeatureRow(systemImage: "star", title: "XP",
+                                   text: "1 XP per gefocuste minuut, 20% extra als je geen geblokkeerde app probeert.")
+                        FeatureRow(systemImage: "circle.circle", title: "Munten",
+                                   text: "1 munt per 10 minuten en \(Rewards.achievementCoins) per prestatie.")
+                        FeatureRow(systemImage: "cup.and.saucer", title: "Pauzetegoed",
+                                   text: "10 minuten per 50 minuten focus. Te gebruiken tijdens een blok, niet in strikte modus.")
+                        FeatureRow(systemImage: "snowflake", title: "Streak-freeze",
+                                   text: "Elke 7 dagen streak één freeze (max \(Streaks.maxFreezes)). Die redt je streak als je een dag mist.")
+                    }
+                    .padding(.top, Theme.Spacing.xs)
                 }
-                .font(.subheadline)
 
-                Card(title: "Prestaties (\(store.profile.achievements.count)/\(Achievement.allCases.count))") {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 10)], spacing: 10) {
+                Card(title: "Prestaties") {
+                    Text("\(store.profile.achievements.count) van \(Achievement.allCases.count) behaald")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: Theme.Spacing.s)],
+                              spacing: Theme.Spacing.s) {
                         ForEach(Achievement.allCases) { a in
-                            let unlocked = store.profile.achievements.contains(a.rawValue)
-                            VStack(spacing: 4) {
-                                Image(systemName: a.symbol)
-                                    .font(.title2)
-                                    .foregroundStyle(unlocked ? Color.yellow : Color.secondary.opacity(0.4))
-                                Text(a.title).font(.caption.bold()).multilineTextAlignment(.center)
-                                Text(a.detail).font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                            }
-                            .frame(maxWidth: .infinity, minHeight: 100)
-                            .padding(8)
-                            .background(Color.accentColor.opacity(unlocked ? 0.14 : 0.04),
-                                        in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                            .opacity(unlocked ? 1 : 0.7)
+                            achievementTile(a, unlocked: store.profile.achievements.contains(a.rawValue))
                         }
                     }
+                    .padding(.top, Theme.Spacing.xs)
                 }
 
-                Card(title: "Winkel: kleurthema's") {
+                Card(title: "Accentkleur") {
+                    Text("Koop een andere accentkleur met je munten.")
+                        .font(.subheadline).foregroundStyle(.secondary)
                     ForEach(AppTheme.all) { theme in
-                        let owned = store.profile.ownedThemes.contains(theme.id)
-                        HStack {
-                            Circle().fill(theme.color).frame(width: 28, height: 28)
-                            Text(theme.name)
-                            Spacer()
-                            if store.profile.themeID == theme.id {
-                                Text("In gebruik").font(.subheadline).foregroundStyle(.secondary)
-                            } else if owned {
-                                Button("Gebruik") { store.updateProfile { $0.themeID = theme.id } }
-                                    .buttonStyle(.bordered)
-                            } else {
-                                Button("\(theme.price) munten") { store.buy(theme) }
-                                    .buttonStyle(.borderedProminent)
-                                    .disabled(store.profile.coins < theme.price)
-                            }
-                        }
+                        Divider()
+                        themeRow(theme)
                     }
                 }
             }
             .navigationTitle("Beloningen")
         }
+    }
+
+    private func achievementTile(_ a: Achievement, unlocked: Bool) -> some View {
+        VStack(spacing: Theme.Spacing.xs) {
+            Image(systemName: unlocked ? a.symbol : "lock")
+                .font(.title2)
+                .foregroundStyle(unlocked ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
+                .frame(height: 30)
+            Text(a.title).font(.footnote.weight(.semibold)).multilineTextAlignment(.center)
+                .foregroundStyle(unlocked ? .primary : .secondary)
+            Text(a.detail).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity, minHeight: 104)
+        .padding(Theme.Spacing.s)
+        .background(Theme.Colors.fill.opacity(unlocked ? 1 : 0.5),
+                    in: RoundedRectangle(cornerRadius: Theme.Radius.control, style: .continuous))
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(unlocked ? "Behaald" : "Nog niet behaald")
+    }
+
+    private func themeRow(_ theme: AppTheme) -> some View {
+        let owned = store.profile.ownedThemes.contains(theme.id)
+        let inUse = store.profile.themeID == theme.id
+        return HStack(spacing: Theme.Spacing.m) {
+            Circle().fill(theme.color).frame(width: 22, height: 22).accessibilityHidden(true)
+            Text(theme.name)
+            Spacer()
+            if inUse {
+                Image(systemName: "checkmark").foregroundStyle(.tint).font(.body.weight(.semibold))
+                    .accessibilityLabel("In gebruik")
+            } else if owned {
+                Button("Gebruik") {
+                    Haptics.selection()
+                    store.updateProfile { $0.themeID = theme.id }
+                }
+                .buttonStyle(.bordered).buttonBorderShape(.capsule)
+            } else {
+                Button("\(theme.price) munten") {
+                    Haptics.success()
+                    store.buy(theme)
+                }
+                .buttonStyle(.bordered).buttonBorderShape(.capsule)
+                .disabled(store.profile.coins < theme.price)
+            }
+        }
+        .frame(minHeight: Theme.Size.minTapTarget)
     }
 }

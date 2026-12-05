@@ -22,7 +22,7 @@ private struct LimitText: ViewModifier {
                 Text("\(text.count)/\(limit)")
                     .font(.caption2)
                     .monospacedDigit()
-                    .foregroundStyle(text.count >= limit ? .orange : .secondary)
+                    .foregroundStyle(text.count >= limit ? Theme.Colors.warning : .secondary)
                     .accessibilityLabel("\(text.count) van maximaal \(limit) tekens")
             }
         }

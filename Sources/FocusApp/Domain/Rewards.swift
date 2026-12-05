@@ -176,13 +176,13 @@ enum Achievement: String, CaseIterable, Identifiable, Codable {
 
     var symbol: String {
         switch self {
-        case .first, .five, .twentyFive, .hundred: return "checkmark.seal.fill"
-        case .streak3, .streak7, .streak30: return "flame.fill"
-        case .hours10, .hours50: return "clock.fill"
-        case .strict: return "lock.fill"
+        case .first, .five, .twentyFive, .hundred: return "checkmark.seal"
+        case .streak3, .streak7, .streak30: return "flame"
+        case .hours10, .hours50: return "clock"
+        case .strict: return "lock"
         case .clean, .clean10: return "sparkles"
         case .parker: return "note.text"
-        case .level5: return "star.fill"
+        case .level5: return "star"
         }
     }
 
