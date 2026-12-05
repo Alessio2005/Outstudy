@@ -1,0 +1,16 @@
+# Tabellen met gebruikersdata die de back-up meeneemt (één per regel, schema.tabel).
+# Het schema zelf (tabellen, RLS, functies, cron-jobs, woordfilter) staat in supabase/migrations/
+# en komt bij herstel uit git. Niet opnemen: tellers en lijsten die de migraties zelf vullen
+# (private.rate_limits, private.blocked_words, private.reserved_usernames, private.protected_usernames)
+# en sessies/logs van Supabase Auth (gebruikers loggen na herstel opnieuw in).
+auth.users
+auth.identities
+public.profiles
+public.account_settings
+public.user_stats
+public.daily_focus
+public.friendships
+public.friend_requests
+public.blocks
+private.invites
+private.reports

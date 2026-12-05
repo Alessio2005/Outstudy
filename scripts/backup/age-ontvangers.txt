@@ -1,0 +1,4 @@
+# Publieke age-sleutel(s) voor de versleutelde Supabase-back-ups, één per regel (begint met age1…).
+# Maak het sleutelpaar op je eigen computer: age-keygen -o focusblok-backup.key
+# Zet hieronder alleen de regel "age1…" uit de uitvoer. De privésleutel (focusblok-backup.key)
+# NOOIT committen of in GitHub zetten: bewaar hem in je wachtwoordmanager én op een USB-stick.
