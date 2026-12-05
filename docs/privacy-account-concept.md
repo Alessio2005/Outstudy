@@ -13,9 +13,10 @@ studieproject (Saxion Deventer). Zij zijn samen verantwoordelijk voor de verwerk
 ## In het kort
 - **Zonder account** blijft alles op je iPhone, zoals altijd. FocusBlok stuurt dan niets naar internet.
 - **Met een account** (optioneel, vanaf 16 jaar) bewaren we op onze server alleen wat nodig is voor het vriendenleaderboard:
-  je e-mailadres, gebruikersnaam, vrienden en per week je gefocuste minuten en aantal afgeronde blokken.
+  je gebruikersnaam, wachtwoord-hash, vrienden, je e-mailadres als je dat opgeeft, en alleen de cijfers die jij kiest te
+  delen: gefocuste minuten per dag, je totaal, je focus-XP en je streak.
 - **Nooit** naar de server: welke apps je blokkeert, je schermtijd, hoe vaak je een geblokkeerde app probeerde te openen,
-  je taken, vakken, parkeerlijst of XP. Die gegevens komen van Apple's Schermtijd en blijven op je telefoon.
+  je taken, vakken, parkeerlijst of je XP-bonus voor blokken zonder pogingen. Die gegevens komen van Apple's Schermtijd en blijven op je telefoon.
 - Geen advertenties, geen tracking, geen analytics, geen verkoop van gegevens.
 - Je kunt je account en alle servergegevens zelf verwijderen in de app.
 
@@ -23,16 +24,19 @@ studieproject (Saxion Deventer). Zij zijn samen verantwoordelijk voor de verwerk
 
 | Gegeven | Doel | Grondslag (AVG art. 6) | Bewaartermijn |
 |---|---|---|---|
-| E-mailadres | inloggen, wachtwoord herstellen, belangrijke berichten over je account | uitvoering overeenkomst (1b) | tot je je account verwijdert, of na 24 maanden inactiviteit (je krijgt 30 dagen vooraf een e-mail) |
+| E-mailadres (optioneel; pas gekoppeld nadat je de verificatielink aanklikt) | wachtwoord herstellen, inloggen, belangrijke berichten over je account | uitvoering overeenkomst (1b) | tot je het verwijdert of je account verwijdert, of na 24 maanden inactiviteit (met e-mail: 30 dagen vooraf een waarschuwing) |
 | Wachtwoord | inloggen; we bewaren alleen een onomkeerbare hash (Argon2id), nooit het wachtwoord zelf | uitvoering overeenkomst (1b) | idem |
 | Gebruikersnaam en account-ID | herkenbaar zijn voor je vrienden | uitvoering overeenkomst (1b) | idem |
 | Vrienden, vriendverzoeken, geblokkeerde gebruikers | het leaderboard tonen aan wie jij kiest | uitvoering overeenkomst (1b) | tot je ze verwijdert of je account verwijdert; open verzoeken 30 dagen |
-| Weekscore: gefocuste minuten en afgeronde blokken | het leaderboard | uitvoering overeenkomst (1b) | 12 weken |
+| Gefocuste minuten per dag (alleen als je ze deelt) | het leaderboard (week/maand) | uitvoering overeenkomst (1b) | 62 dagen, daarna automatisch gewist |
+| Totaal aantal minuten, focus-XP (1 punt per gefocuste minuut), streak (alleen als je ze deelt) | het leaderboard | uitvoering overeenkomst (1b) | tot je delen uitzet (dan direct gewist) of je account verwijdert |
+| Uitnodigingscode | vrienden toevoegen via een link | uitvoering overeenkomst (1b) | 7 dagen |
+| Akkoord met de privacyverklaring (versie en datum) | aantonen wat je hebt gezien | wettelijke plicht (1c) | zolang je account bestaat |
 | Meldingen die je doet of die over jou gaan | misbruik tegengaan | gerechtvaardigd belang (1f): een veilige dienst | 6 maanden na afhandeling |
 | IP-adres en tijdstip in serverlogs | beveiliging en storingen | gerechtvaardigd belang (1f) | maximaal 14 dagen |
 
-Je vrienden zien alleen je **gebruikersnaam** en je **weekscore**. Je e-mailadres ziet niemand behalve wij.
-Je kunt *Score delen met vrienden* uitzetten in je account.
+Je vrienden zien alleen je **gebruikersnaam** en de cijfers die jij deelt. Delen staat standaard **uit**; je zet het per
+cijfer aan of uit in je account. Zet je het uit, dan wissen we die cijfers direct. Je e-mailadres ziet niemand behalve wij.
 
 ## Minimumleeftijd
 Een account kan vanaf **16 jaar**. Ben je jonger, gebruik FocusBlok dan zonder account. We vragen geen geboortedatum.
@@ -45,14 +49,16 @@ Merken we dat een account van iemand jonger dan 16 is, dan verwijderen we het.
 - Er gaan geen gegevens naar landen buiten de Europese Economische Ruimte. [Zo niet: noem het land en de waarborg, bijv.
   het EU-VS Data Privacy Framework.]
 - Alle verbindingen zijn versleuteld (HTTPS). Je inlogtoken staat in de beveiligde iOS-sleutelhanger.
+- Inloggen met Apple (als we dat aanzetten): Apple geeft ons een ID en eventueel een (verborgen) e-mailadres. Verwijder je
+  je account, dan trekken we die koppeling bij Apple in.
 
 ## Je rechten
 - **Inzien en meenemen**: *Account > Download mijn gegevens* (servergegevens) en *Meer > Instellingen > Exporteer mijn
   gegevens* (gegevens op je telefoon).
 - **Corrigeren**: gebruikersnaam en e-mailadres wijzig je in de app.
 - **Verwijderen**: *Account > Account verwijderen* wist je account, gebruikersnaam, vriendschappen, verzoeken en scores
-  direct, en binnen 30 dagen uit onze back-ups. Je krijgt een bevestiging. Meldingen die anderen over jou deden, bewaren we
-  zonder je gegevens tot de termijn hierboven voorbij is. Gegevens op je telefoon wis je met *Alle gegevens wissen*.
+  direct, en binnen 30 dagen uit onze back-ups. Je krijgt een bevestiging. Meldingen die jij deed, blijven geanonimiseerd
+  bestaan; meldingen over jou worden gewist. Gegevens op je telefoon wis je met *Alle gegevens wissen*.
 - **Bezwaar** tegen verwerking op basis van gerechtvaardigd belang, en **beperking**: mail ons.
 - We reageren binnen een maand. Je kunt ook een klacht indienen bij de **Autoriteit Persoonsgegevens**.
 

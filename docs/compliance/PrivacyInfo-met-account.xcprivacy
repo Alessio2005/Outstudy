@@ -57,7 +57,7 @@
 			</array>
 		</dict>
 		<dict>
-			<!-- LeaderboardScore: focusminuten en afgeronde blokken per week -->
+			<!-- LeaderboardStats: focusminuten per dag, totaal, focus-XP, streak -->
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeProductInteraction</string>
 			<key>NSPrivacyCollectedDataTypeLinked</key>

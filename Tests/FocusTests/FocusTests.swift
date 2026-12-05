@@ -151,10 +151,11 @@ final class RewardsAndPlanTests: XCTestCase {
     }
 }
 
-final class LeaderboardScoreTests: XCTestCase {
+final class LeaderboardStatsTests: XCTestCase {
+    private let tz = TimeZone(identifier: "Europe/Amsterdam")!
     private var cal: Calendar {
-        var c = Calendar(identifier: .iso8601)
-        c.timeZone = TimeZone(identifier: "Europe/Amsterdam")!
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = tz
         return c
     }
 
@@ -170,43 +171,52 @@ final class LeaderboardScoreTests: XCTestCase {
                      reward: Rewards.sessionReward(focusedMinutes: minutes, blockedAttempts: attempts, completed: completed))
     }
 
-    func testOnlyCompletedSessionsOfThisIsoWeekCount() {
-        // Week van maandag 30 november 2026 t/m zondag 6 december 2026.
+    func testDaysTotalsAndXPUseOnlyCompletedSessions() {
+        let now = date(2026, 12, 5, 18)
         let sessions = [
-            session(date(2026, 11, 30), minutes: 50),
-            session(date(2026, 12, 6, 22), minutes: 25, attempts: 7),
-            session(date(2026, 12, 2), minutes: 40, completed: false),
-            session(date(2026, 11, 29), minutes: 90),   // zondag ervoor
-            session(date(2026, 12, 7), minutes: 30),    // maandag erna
+            session(date(2026, 12, 5, 9), minutes: 50),
+            session(date(2026, 12, 5, 14), minutes: 25, attempts: 7),
+            session(date(2026, 12, 4), minutes: 40, completed: false),
+            session(date(2026, 12, 3), minutes: 30),
+            session(date(2026, 9, 1), minutes: 100),   // ouder dan 62 dagen: alleen in totaal
         ]
-        let score = LeaderboardScore.make(from: sessions, weekOf: date(2026, 12, 5), calendar: cal)
-        XCTAssertEqual(score, LeaderboardScore(week: "2026-11-30", focusMinutes: 75, completedBlocks: 2))
+        let stats = LeaderboardStats.make(from: sessions, streak: 3, now: now, timeZone: tz)
+        XCTAssertEqual(stats.timeZone, "Europe/Amsterdam")
+        XCTAssertEqual(stats.days, [.init(date: "2026-12-05", focusMinutes: 75), .init(date: "2026-12-03", focusMinutes: 30)])
+        XCTAssertEqual(stats.totalFocusMinutes, 205)
+        XCTAssertEqual(stats.xp, 205)
+        XCTAssertEqual(stats.streak, 3)
     }
 
-    func testAttemptsDoNotChangeTheScore() {
-        let clean = LeaderboardScore.make(from: [session(date(2026, 12, 1), minutes: 50, attempts: 0)],
-                                          weekOf: date(2026, 12, 1), calendar: cal)
-        let tried = LeaderboardScore.make(from: [session(date(2026, 12, 1), minutes: 50, attempts: 12)],
-                                          weekOf: date(2026, 12, 1), calendar: cal)
+    func testAttemptsDoNotChangeTheStats() {
+        let now = date(2026, 12, 1, 20)
+        let clean = LeaderboardStats.make(from: [session(date(2026, 12, 1), minutes: 50, attempts: 0)], streak: 1, now: now, timeZone: tz)
+        let tried = LeaderboardStats.make(from: [session(date(2026, 12, 1), minutes: 50, attempts: 12)], streak: 1, now: now, timeZone: tz)
         XCTAssertEqual(clean, tried, "Schermtijd-pogingen (Family Controls) mogen het leaderboard niet beïnvloeden")
+        XCTAssertEqual(clean.xp, 50, "Leaderboard-XP zonder bonus voor blokken zonder pogingen")
     }
 
-    func testMinutesAreCapped() {
-        let huge = session(date(2026, 12, 1), minutes: 20_000)
-        let score = LeaderboardScore.make(from: [huge], weekOf: date(2026, 12, 1), calendar: cal)
-        XCTAssertEqual(score.focusMinutes, LeaderboardScore.maxMinutesPerWeek)
+    func testLimitsFromAPIContract() {
+        let now = date(2026, 12, 1, 23)
+        let stats = LeaderboardStats.make(from: [session(date(2026, 12, 1, 1), minutes: 2000)], streak: 99_999, now: now, timeZone: tz)
+        XCTAssertEqual(stats.days.first?.focusMinutes, LeaderboardStats.maxMinutesPerDay)
+        XCTAssertGreaterThanOrEqual(stats.totalFocusMinutes, stats.days.reduce(0) { $0 + $1.focusMinutes })
+        XCTAssertEqual(stats.streak, LeaderboardStats.maxStreak)
+        XCTAssertLessThanOrEqual(stats.days.count, LeaderboardStats.maxDays)
     }
 
     func testJSONContainsOnlyAllowedKeys() throws {
-        let score = LeaderboardScore.make(from: [session(date(2026, 12, 1), minutes: 50, attempts: 3)],
-                                          weekOf: date(2026, 12, 1), calendar: cal)
-        let data = try JSONEncoder().encode(score)
+        let stats = LeaderboardStats.make(from: [session(date(2026, 12, 1), minutes: 50, attempts: 3)],
+                                          streak: 1, now: date(2026, 12, 1, 20), timeZone: tz)
+        let data = try JSONEncoder().encode(stats)
         let object = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
-        XCTAssertEqual(Set(object.keys), ["week", "focus_minutes", "completed_blocks"])
+        XCTAssertEqual(Set(object.keys), ["timeZone", "days", "totalFocusMinutes", "xp", "streak"])
+        let day = try XCTUnwrap((object["days"] as? [[String: Any]])?.first)
+        XCTAssertEqual(Set(day.keys), ["date", "focusMinutes"])
         let text = String(decoding: data, as: UTF8.self)
-        XCTAssertFalse(text.contains("Geheime taak"))
-        XCTAssertFalse(text.contains("Statistiek"))
-        XCTAssertFalse(text.contains("Sociale media"))
+        for secret in ["Geheime taak", "Statistiek", "Sociale media", "attempts"] {
+            XCTAssertFalse(text.contains(secret))
+        }
     }
 }
 

@@ -136,14 +136,17 @@ Een leaderboard met vrienden is geen schermtijdbeheer, dus daarvoor mag niets ui
 - Alles wat van DeviceActivity afkomt (limieten bereikt, gebeurtenissen).
 - **XP**: bevat een bonus van 20% als er geen pogingen waren, is dus deels afgeleid van Family Controls-data.
 
-**Gedaan.** `Sources/FocusApp/Domain/LeaderboardScore.swift` bepaalt wat er mag worden verstuurd: alleen
-`week`, `focus_minutes` (FocusBlok's eigen timer, alleen afgeronde blokken) en `completed_blocks`. Geen XP, pogingen, taak,
-vak, lijstnaam of tijdstippen. Tests in `LeaderboardScoreTests` falen als er een veld bijkomt of pogingen de score
-beïnvloeden.
+**Gedaan.** `Sources/FocusApp/Domain/LeaderboardStats.swift` bouwt de body van `PUT /v1/me/stats` uit het
+backend-contract (`/mnt/project-files/backend/api-contract-v1.md`): `timeZone`, `days` (minuten per dag, max. 62 dagen),
+`totalFocusMinutes`, `xp` en `streak`. Alles komt uit FocusBlok's eigen timer en alleen uit afgeronde blokken.
+**`xp` is daarin bewust níet de profiel-XP**: de profiel-XP bevat de bonus van 20% voor blokken zonder pogingen, en die
+pogingen zijn Family Controls-data. Voor het leaderboard telt 1 XP per gefocuste minuut. De streak is gebaseerd op minuten
+per dag en mag mee. Tests in `LeaderboardStatsTests` falen als er een veld bijkomt of pogingen de cijfers beïnvloeden.
 
-**Eis.** Leaderboard en backend gebruiken **alleen** `LeaderboardScore`. Geen XP, levels, streaks-met-pogingen,
-"schone blokken", app-namen of schermtijd in het leaderboard. De extensies (ShieldAction, ShieldConfiguration,
-ActivityMonitor) maken nooit netwerkverbindingen.
+**Eis.** De app stuurt **alleen** `LeaderboardStats` naar `/me/stats`. Toont het leaderboard XP, dan de leaderboard-XP
+(zonder bonus), niet de profiel-XP, en noem het in de app bijvoorbeeld "focus-XP". Geen levels, "schone blokken",
+app-namen of schermtijd in het leaderboard. De extensies (ShieldAction, ShieldConfiguration, ActivityMonitor) maken nooit
+netwerkverbindingen.
 **Review-notitie.** Benoem dit expliciet (zie [review-notes.md](review-notes.md)): reviewers van Family Controls-apps letten erop.
 
 ### C-2 Geen betaalmuur op Schermtijd
@@ -165,8 +168,9 @@ hebben (Apple's lijst [commonly used SDKs](https://developer.apple.com/support/t
 Keychain en URLSession zijn geen Required Reason API's.
 
 ### P-2 App Privacy-labels · 👤
-Zie [app-store-privacy.md](app-store-privacy.md), deel 2 (met account). Kort: E-mailadres, User ID (gebruikersnaam en
-account-ID), Contacten (vriendenlijst = sociale graaf), Productinteractie (focusminuten en blokken per week). Alles
+Zie [app-store-privacy.md](app-store-privacy.md), deel 2 (met account). Kort: E-mailadres (optioneel, na verificatie),
+User ID (gebruikersnaam en account-ID), Contacten (vriendenlijst = sociale graaf), Productinteractie (focusminuten per dag,
+totaal, focus-XP, streak). Alles
 *App Functionality*, *Linked to the user*, **geen** tracking. Zolang de versie zonder account in de winkel staat: *Data Not
 Collected*. **Pas de labels aan vóór je de versie met account indient**; ze gelden voor de hele app.
 
@@ -200,7 +204,8 @@ de leeftijdsgrens maakt het toch eenvoudig en veilig. Apple's Declared Age Range
 | Gegeven | Termijn |
 |---|---|
 | Account (e-mail, gebruikersnaam, wachtwoordhash) | tot verwijdering; na **24 maanden** inactiviteit automatisch verwijderd (30 dagen vooraf een e-mail) |
-| Weekscores | **12 weken**, daarna verwijderd (leaderboard toont deze week en vorige weken) |
+| Focusminuten per dag | **62 dagen**, daarna automatisch gewist (backend doet dit al) |
+| Totaal, focus-XP, streak | tot je delen uitzet (dan direct gewist) of je account verwijdert |
 | Vriendschappen, verzoeken, blokkades | tot verwijdering door gebruiker of account; openstaande verzoeken na 30 dagen weg |
 | Meldingen (rapporten) | 6 maanden na afhandeling |
 | Serverlogs (IP-adres) | maximaal 14 dagen |
@@ -310,6 +315,9 @@ Contrast, Reduced Motion. Zie de eisen aan design.
 ## Eisen aan de andere onderdelen
 
 ### Aan de backend
+*Getoetst aan contract v1 (5 december 2026): punten 1–8, 10 en 12 zitten erin. Open: 9 (hostingkeuze + DPA), 11 (demo-account)
+en de moderatiemailbox van 10.*
+
 1. **Wachtwoorden**: Argon2id (of bcrypt cost ≥ 12) met unieke salt; nooit loggen; minimaal 8 tekens, controle tegen
    gelekte wachtwoorden (bijv. k-anonimiteit HIBP) is een plus. Of gebruik de auth van de hostingpartij (Supabase Auth,
    Firebase Auth) die dit al goed doet.
@@ -317,9 +325,8 @@ Contrast, Reduced Motion. Zie de eisen aan design.
 3. **Sessies**: kortlevende access token + refresh token, intrekbaar bij uitloggen/wachtwoordwijziging/verwijderen.
 4. **Rate limiting** op inloggen, registreren, wachtwoord-reset en vriendverzoeken; generieke foutmelding ("e-mail of
    wachtwoord onjuist") tegen account-enumeratie.
-5. **Endpoints**: `DELETE /account` (alles wissen, A-2), `GET /account/export` (G-4), `POST /reports`, `POST/DELETE /blocks`,
-   score-upload die **alleen** `LeaderboardScore` (`week`, `focus_minutes`, `completed_blocks`) accepteert en
-   `focus_minutes ≤ 10080` controleert.
+5. **Endpoints**: `DELETE /me` (alles wissen, A-2), `GET /me/export` (G-4), `POST /reports`, `POST/DELETE /blocks`,
+   `PUT /me/stats` die onbekende velden weigert (zo kan er geen Schermtijd-data meeliften). ✅ In contract v1.
 6. **Autorisatie**: scores alleen zichtbaar voor wederzijdse vrienden (bij Supabase: Row Level Security aan op álle tabellen).
 7. **Gebruikersnaamfilter** op de server (U-1); unieke namen, hoofdletterongevoelig.
 8. **Bewaartermijnen** uit G-2 als geplande opschoontaak.
@@ -329,9 +336,11 @@ Contrast, Reduced Motion. Zie de eisen aan design.
 12. **Minimumleeftijd 16**: registratie-API weigert zonder bevestiging (G-1); geen geboortedatum opslaan.
 
 ### Aan het leaderboard / de vriendenfunctie (app)
-1. Alleen `LeaderboardScore` uploaden (C-1); **geen XP, levels, pogingen of schone blokken** tonen in vergelijking met vrienden.
+1. Alleen `LeaderboardStats` uploaden (C-1); XP alleen als focus-XP zonder pogingenbonus; **geen levels, pogingen of
+   schone blokken** in vergelijking met vrienden. Delen staat per cijfer standaard **uit** (contract: `sharing`).
 2. App volledig bruikbaar zonder account; account pas bij openen van het leaderboard (A-1).
-3. Registratie: e-mail, wachtwoord, gebruikersnaam, vinkje 16+, akkoord voorwaarden (link), uitleg wat vrienden zien.
+3. Registratie: gebruikersnaam, wachtwoord (min. 12 tekens), e-mail optioneel, vinkje 16+ (`isAtLeast16`), akkoord
+   privacyverklaring/voorwaarden met link (`acceptedPrivacyVersion`), uitleg wat vrienden zien.
 4. *Account*-scherm: gebruikersnaam/e-mail wijzigen, uitloggen, *Download mijn gegevens*, **Account verwijderen** (A-2),
    schakelaar *Score delen met vrienden*, lijst *Geblokkeerde gebruikers*.
 5. Bij elke andere gebruiker: **Meld** en **Blokkeer** (U-2, U-3), ook in vriendverzoeken.
