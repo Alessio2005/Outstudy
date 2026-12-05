@@ -100,8 +100,9 @@ struct StartSessionView: View {
                     if let list = selectedList {
                         Text(list.summary).font(.footnote).foregroundStyle(.secondary)
                         if !list.hasSelection {
-                            Text("Deze lijst is nog leeg. Kies apps via het tabblad Blokkeren; zonder apps kan het blok niet starten.")
-                                .font(.footnote).foregroundStyle(.orange)
+                            Label("Deze lijst is nog leeg. Kies apps via het tabblad Blokkeren; zonder apps kan het blok niet starten.",
+                                  systemImage: "exclamationmark.triangle")
+                                .font(.footnote).foregroundStyle(Theme.Colors.warning)
                         }
                     }
                 } header: {
@@ -120,11 +121,12 @@ struct StartSessionView: View {
                     Section {
                         Label("Schermtijd-toestemming nodig", systemImage: "lock.shield")
                             .font(.headline)
+                            .foregroundStyle(.primary)
                         Text("Zonder deze toestemming kan iOS geen apps op slot zetten. Een studieblok start pas als FocusBlok echt kan blokkeren.")
                             .font(.footnote).foregroundStyle(.secondary)
                         Button("Toestemming geven") { Task { await screenTime.requestAuthorization() } }
                         if let error = screenTime.lastError {
-                            Text(error).font(.footnote).foregroundStyle(.red)
+                            Text(error).font(.footnote).foregroundStyle(Theme.Colors.critical)
                         }
                     }
                 }
@@ -139,6 +141,7 @@ struct StartSessionView: View {
                     Button("Start") {
                         guard let list = selectedList else { return }
                         AppStore.requestNotificationPermission()
+                        Haptics.success()
                         store.start(task: task, subject: subject, plan: plan, list: list, strict: strict)
                         dismiss()
                     }

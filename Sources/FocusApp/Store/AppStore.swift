@@ -437,3 +437,60 @@ final class AppStore: ObservableObject {
         }
     }
 }
+
+#if DEBUG
+// MARK: - Voorbeeldgegevens voor screenshots (alleen Debug, wordt nooit opgeslagen)
+
+extension AppStore {
+    func loadScreenshotDemo(screen: String) {
+        let now = Date()
+        let cal = Calendar.current
+        func session(daysAgo: Int, minutes: Int, task: String, subject: String, completed: Bool = true) -> StudySession {
+            let start = cal.date(byAdding: .day, value: -daysAgo, to: now)!.addingTimeInterval(-Double(minutes * 60) - 3600)
+            return StudySession(startedAt: start, endedAt: start.addingTimeInterval(Double(minutes * 60)),
+                                plannedFocusMinutes: minutes, focusedMinutes: completed ? minutes : minutes / 3,
+                                task: task, subject: subject, listName: "Social media", strict: false,
+                                attempts: completed ? 0 : 2, completed: completed,
+                                reward: completed ? SessionReward(xp: minutes, coins: minutes / 10, freeMinutes: minutes >= 50 ? 10 : 0) : .none)
+        }
+        sessions = [
+            session(daysAgo: 0, minutes: 50, task: "Hoofdstuk 3 samenvatten", subject: "Statistiek"),
+            session(daysAgo: 0, minutes: 25, task: "Oefentoets maken", subject: "Statistiek"),
+            session(daysAgo: 1, minutes: 45, task: "Literatuur zoeken", subject: "Onderzoek"),
+            session(daysAgo: 2, minutes: 60, task: "Verslag schrijven", subject: "Design Challenge"),
+            session(daysAgo: 3, minutes: 30, task: "Flashcards herhalen", subject: "Psychologie", completed: false),
+            session(daysAgo: 4, minutes: 90, task: "Persona uitwerken", subject: "Design Challenge"),
+            session(daysAgo: 6, minutes: 40, task: "College terugkijken", subject: "Onderzoek"),
+        ]
+        var p = Profile()
+        p.xp = 620
+        p.coins = 48
+        p.pauseBank = 15
+        p.streak = 5
+        p.lastStreakDay = Day.number(now)
+        p.freezes = 1
+        p.onboardingDone = screen != "onboarding"
+        p.achievements = ["first", "five", "streak3", "clean", "hours10"]
+        p.nickname = "Sam"
+        profile = p
+        notes = [ParkedNote(sessionStart: nil, text: "Mail docent over deadline"),
+                 ParkedNote(sessionStart: nil, text: "Boodschappen bestellen", done: true)]
+
+        let list = lists.first ?? BlockList(name: "Social media")
+        switch screen {
+        case "active":
+            active = ActiveSession(startedAt: now.addingTimeInterval(-11 * 60 - 23), plan: SessionPlan(focusMinutes: 25, breakMinutes: 5, rounds: 4),
+                                   task: "Hoofdstuk 3 samenvatten", subject: "Statistiek", listName: list.name,
+                                   selection: list.selection, strict: false)
+            notes.append(ParkedNote(sessionStart: active?.startedAt, text: "Mail docent over deadline"))
+        case "result":
+            lastResult = SessionResult(completed: true, task: "Hoofdstuk 3 samenvatten", focusedMinutes: 50, attempts: 0,
+                                       reward: SessionReward(xp: 60, coins: 5, freeMinutes: 10), streak: 5,
+                                       usedFreeze: false, earnedFreeze: false, newAchievements: [.five],
+                                       levelBefore: 3, levelAfter: 3)
+        default:
+            break
+        }
+    }
+}
+#endif

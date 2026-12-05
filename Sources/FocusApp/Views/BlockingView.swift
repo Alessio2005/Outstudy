@@ -48,7 +48,7 @@ struct BlockingView: View {
                             newRule: FocusRule(name: "Nieuwe limiet", kind: .dailyLimit))
 
                 if let error = screenTime.lastError {
-                    Section { Text(error).font(.footnote).foregroundStyle(.red) }
+                    Section { Text(error).font(.footnote).foregroundStyle(Theme.Colors.critical) }
                 }
             }
             .navigationTitle("Blokkeren")
@@ -150,6 +150,7 @@ struct AuthorizationBanner: View {
                 Task { await screenTime.requestAuthorization() }
             }
             .buttonStyle(.borderedProminent)
+            .buttonBorderShape(.capsule)
         }
         .padding(.vertical, 4)
     }
@@ -169,9 +170,11 @@ struct RuleRow: View {
             }
             Spacer()
             if screenTime.isBlocked(rule) {
-                Image(systemName: "lock.fill").foregroundStyle(.red)
+                Image(systemName: "lock.fill")
+                    .foregroundStyle(.secondary)
+                    .accessibilityLabel("Nu geblokkeerd")
             }
-            Toggle("", isOn: Binding(
+            Toggle(rule.name, isOn: Binding(
                 get: { rule.isEnabled },
                 set: { screenTime.setEnabled($0, for: rule) }
             ))

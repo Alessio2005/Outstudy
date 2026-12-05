@@ -3,7 +3,7 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
-    @State private var showStart = false
+    @State private var showStart = ScreenshotMode.screen == "start"
 
     private var greeting: String {
         let hour = Calendar.current.component(.hour, from: Date())

@@ -69,7 +69,7 @@ struct RuleEditorView: View {
                         DatePicker("Tot", selection: timeBinding(hour: $rule.endHour, minute: $rule.endMinute),
                                    displayedComponents: .hourAndMinute)
                         if let problem = rule.scheduleProblem {
-                            Text(problem).font(.footnote).foregroundStyle(.red)
+                            Text(problem).font(.footnote).foregroundStyle(Theme.Colors.critical)
                         } else if rule.crossesMidnight {
                             Text("Loopt door tot de volgende dag.").font(.footnote).foregroundStyle(.secondary)
                         }
@@ -130,12 +130,13 @@ private struct WeekdayPicker: View {
                 } label: {
                     Text(day.shortName)
                         .font(.subheadline.weight(.semibold))
-                        .frame(maxWidth: .infinity, minHeight: 36)
-                        .background(isOn ? Color.accentColor : Color.secondary.opacity(0.15),
-                                    in: RoundedRectangle(cornerRadius: 8))
+                        .frame(maxWidth: .infinity, minHeight: Theme.Size.minTapTarget)
+                        .background(isOn ? AnyShapeStyle(.tint) : AnyShapeStyle(Theme.Colors.fill), in: Circle())
                         .foregroundStyle(isOn ? .white : .primary)
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(day.shortName)
+                .accessibilityAddTraits(isOn ? .isSelected : [])
             }
         }
     }
