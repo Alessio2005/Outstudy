@@ -24,6 +24,7 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiresFullScreen: true
+        ITSAppUsesNonExemptEncryption: false
     entitlements:
       path: Sources/FocusApp/Focus.entitlements
       properties:
