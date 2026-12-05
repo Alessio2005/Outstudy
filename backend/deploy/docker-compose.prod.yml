@@ -1,0 +1,17 @@
+# Gebruik: docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d
+# Nog NIET in gebruik: eerst hosting kiezen (zie README, "Hosting").
+services:
+  api:
+    ports: !reset []
+  caddy:
+    image: caddy@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0 # caddy:2-alpine
+    ports: ["80:80", "443:443"]
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [api]
+    networks: [internal]
+volumes:
+  caddy_data:

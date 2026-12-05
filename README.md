@@ -17,6 +17,7 @@ Gebouwd met Swift en SwiftUI op Windows, gecompileerd door GitHub Actions op mac
 - **Vaste studietijden** die vanzelf starten (ook als de app dicht is) en **dagelijkse limieten**
 - Onboarding, meldingen bij pauze en einde, licht/donker, naam, export (JSON) en alles wissen
 - Alles lokaal: geen account, geen internet
+- Optioneel (in ontwikkeling): account met vrienden en vriendenleaderboard via de [backend](backend/README.md)
 
 ## Structuur
 

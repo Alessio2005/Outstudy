@@ -1,0 +1,52 @@
+# Lokaal: `docker compose up --build`  → http://localhost:8000/docs
+# Productie: zie deploy/ en README (Caddy doet TLS, de app is alleen intern bereikbaar).
+services:
+  db:
+    image: postgres@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73 # postgres:17-alpine
+    environment:
+      POSTGRES_USER: focusblok
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-devpassword}
+      POSTGRES_DB: focusblok
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U focusblok"]
+      interval: 3s
+      retries: 20
+    networks: [internal]
+
+  migrate:
+    build: .
+    image: backend-api
+    command: ["alembic", "upgrade", "head"]
+    env_file: [.env]
+    depends_on: { db: { condition: service_healthy } }
+    networks: [internal]
+
+  api:
+    build: .
+    image: backend-api
+    env_file: [.env]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    ports: ["127.0.0.1:8000:8000"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [internal]
+
+  jobs:
+    build: .
+    image: backend-api
+    command: ["python", "-m", "focusblok_api.jobs", "--loop"]
+    env_file: [.env]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [internal]
+
+volumes:
+  pgdata:
+
+networks:
+  internal:

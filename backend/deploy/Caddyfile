@@ -1,0 +1,23 @@
+# Caddy: automatische TLS (Let's Encrypt), alleen HTTPS, HSTS. Vervang api.example.nl door het echte domein.
+{
+	email {$ACME_EMAIL}
+}
+
+api.example.nl {
+	# Geen access logs (zouden IP-adressen en tokens in de query van mail-links bevatten).
+	log {
+		output discard
+	}
+	encode zstd gzip
+	request_body {
+		max_size 16KB
+	}
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains"
+		-Server
+	}
+	reverse_proxy api:8000 {
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-Proto https
+	}
+}

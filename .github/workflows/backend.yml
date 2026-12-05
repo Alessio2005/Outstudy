@@ -1,0 +1,63 @@
+name: backend
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", ".github/workflows/backend.yml"]
+  pull_request:
+    paths: ["backend/**", ".github/workflows/backend.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73 # postgres:17-alpine
+        env:
+          POSTGRES_USER: focusblok
+          POSTGRES_PASSWORD: devpassword
+          POSTGRES_DB: focusblok_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U focusblok" --health-interval 3s --health-retries 20
+    env:
+      FOCUSBLOK_DATABASE_URL: postgresql+psycopg://focusblok:devpassword@localhost:5432/focusblok_test
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+      - name: Afhankelijkheden (exact volgens uv.lock)
+        run: uv sync --locked
+      - name: Lockfile en requirements.txt gelijk
+        run: |
+          uv export --no-dev --format requirements-txt --no-emit-project -o /tmp/req.txt -q
+          diff -u requirements.txt /tmp/req.txt
+      - name: Lint
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Migraties compleet
+        run: |
+          uv run alembic upgrade head
+          uv run alembic check
+      - name: Tests
+        run: uv run pytest
+      - name: OpenAPI actueel
+        run: uv run python -m focusblok_api.export_openapi --check
+      - name: Bekende kwetsbaarheden in afhankelijkheden
+        run: uvx --from pip-audit==2.9.0 pip-audit --require-hashes -r requirements.txt --disable-pip
+      - name: Docker-image bouwt
+        run: docker build -q .
