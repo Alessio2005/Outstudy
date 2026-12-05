@@ -33,11 +33,14 @@ jobs:
       - name: Edge Functions lokaal starten
         run: |
           supabase functions serve > /tmp/functions.log 2>&1 &
-          for i in $(seq 1 60); do
-            code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:54321/functions/v1/register -d '{}' || true)
-            [ "$code" != "000" ] && [ "$code" != "502" ] && [ "$code" != "503" ] && break
+          # Wacht tot register echt antwoordt: {} geeft dan 400 (leeftijd ontbreekt).
+          for i in $(seq 1 90); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:54321/functions/v1/register \
+                   -H 'Content-Type: application/json' -d '{}' || true)
+            [ "$code" = "400" ] && echo "functies klaar na $i pogingen" && break
             sleep 2
           done
+          [ "$code" = "400" ] || { cat /tmp/functions.log; exit 1; }
 
       - name: End-to-end securitytest
         run: python3 supabase/tests/security_e2e.py
