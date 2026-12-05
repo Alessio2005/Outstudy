@@ -172,7 +172,8 @@ Zie [app-store-privacy.md](app-store-privacy.md), deel 2 (met account). Kort: E-
 User ID (gebruikersnaam en account-ID), Contacten (vriendenlijst = sociale graaf), Productinteractie (focusminuten per dag,
 totaal, focus-XP, streak). Alles
 *App Functionality*, *Linked to the user*, **geen** tracking. Zolang de versie zonder account in de winkel staat: *Data Not
-Collected*. **Pas de labels aan vóór je de versie met account indient**; ze gelden voor de hele app.
+Collected*. **Ingevuld op 5 december 2026 maar nog NIET gepubliceerd**: publiceer pas (App Privacy > Publish) als de versie
+met account wordt ingediend, en vul eerst de Privacy Policy URL in.
 
 ### P-3 Privacyverklaring · 🟡 👤
 `docs/privacy.md` klopt voor de huidige app. Voor de versie met account staat een concept klaar in
@@ -246,12 +247,16 @@ Advies voor FocusBlok **met** vriendenleaderboard:
 | Messaging and Chat | Nee (er is geen chat; zo houden) |
 | Social Media | Nee (geen feed, geen likes/reacties, alleen wederzijdse vrienden) |
 | Advertising | Nee |
-| Contests / loot boxes / gambling | Nee |
+| Contests | **Infrequent** (vriendenleaderboard = wedstrijd om ranglijst volgens Apple's definitie) |
+| Loot boxes / gambling / simulated gambling | Nee |
+| Health or Wellness Topics | Nee |
 
 Uitkomst naar verwachting **4+** (UGC valt in de 4+-klasse volgens Apple's tabel). Wil je het voorzichtiger, dan mag je
 handmatig een hogere klasse kiezen; dat is niet verplicht. Komt er chat of een openbare feed bij, dan opnieuw invullen
 (Social Media = 13+).
-**Alessio.** App Store Connect > App Information > Age Rating > Edit, opnieuw invullen vóór de versie met account.
+**Ingevuld op 5 december 2026** (met Alessio's akkoord, zo als in deze tabel): uitkomst **4+** in 172 landen (Brazilië A6,
+Korea ALL, Vietnam 00+); Apple meldt dat de app niet in Afghanistan en Marokko verkocht wordt. Verandert de app (chat,
+feed), dan opnieuw invullen via App Information > Age Ratings > Edit.
 
 ## E. Exportnaleving · ✅
 `ITSAppUsesNonExemptEncryption = false` (PR 4) blijft juist: HTTPS via `URLSession`, Keychain en wachtwoord-hashing op de
