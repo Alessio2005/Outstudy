@@ -3,7 +3,7 @@ name: iPhone-build (ondertekend)
 # Handmatig starten: Actions > iPhone-build (ondertekend) > Run workflow.
 # Vereist een betaald Apple Developer-account en deze repository-secrets:
 #   APPLE_TEAM_ID   Team ID (10 tekens) uit developer.apple.com > Account > Membership
-#   ASC_KEY_ID      Key ID van de App Store Connect API-sleutel (rol Admin)
+#   ASC_KEY_ID      Key ID van de App Store Connect API-sleutel (rol Admin, nodig voor cloud signing; zie IPHONE.md)
 #   ASC_ISSUER_ID   Issuer ID van die sleutel
 #   ASC_KEY_P8      Volledige inhoud van het .p8-bestand
 on:
@@ -23,6 +23,10 @@ on:
         required: false
         default: "iPhone"
 
+# Standaard alleen lezen. Een job die meer nodig heeft, vraagt dat zelf aan.
+permissions:
+  contents: read
+
 jobs:
   iphone:
     runs-on: macos-latest
@@ -35,7 +39,9 @@ jobs:
 
     steps:
       - name: Download source code
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
 
       - name: Check secrets
         run: |
@@ -121,7 +127,7 @@ jobs:
 
       - name: Upload .ipa
         if: inputs.method == 'development'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: FocusBlok-iPhone
           path: build/export/*.ipa
