@@ -35,19 +35,39 @@ final class HTTPSocialAPI: SocialAPI {
 
     func storedSession() async -> Me? { tokens.load()?.me }
 
-    func register(email: String, password: String, username: String) async throws -> Me {
-        struct Body: Encodable { var email, password, username, acceptedPrivacyVersion: String }
-        let body = Body(email: email, password: password, username: username, acceptedPrivacyVersion: SocialConfig.privacyVersion)
+    func register(username: String, password: String, email: String?, isAtLeast16: Bool) async throws -> Me {
+        struct Body: Encodable {
+            var username, password: String
+            var email: String?
+            var acceptedPrivacyVersion: String
+            var isAtLeast16: Bool
+        }
+        let body = Body(username: username, password: password, email: email,
+                        acceptedPrivacyVersion: SocialConfig.privacyVersion, isAtLeast16: isAtLeast16)
         let response: AuthResponse = try await send("POST", "auth/register", body: body, auth: false)
         try store(response)
         return response.user
     }
 
-    func login(email: String, password: String) async throws -> Me {
+    func login(identifier: String, password: String) async throws -> Me {
+        // Het veld heet "email" maar de server accepteert daarin ook een gebruikersnaam.
         struct Body: Encodable { var email, password: String }
-        let response: AuthResponse = try await send("POST", "auth/login", body: Body(email: email, password: password), auth: false)
+        let response: AuthResponse = try await send("POST", "auth/login", body: Body(email: identifier, password: password), auth: false)
         try store(response)
         return response.user
+    }
+
+    func logoutEverywhere() async throws {
+        try await sendEmpty("POST", "auth/logout-all")
+        tokens.clear()
+    }
+
+    func resendEmailVerification() async throws {
+        try await sendEmpty("POST", "auth/email/resend")
+    }
+
+    func exportData() async throws -> Data {
+        try await perform("GET", "me/export")
     }
 
     func logout() async {
@@ -68,15 +88,18 @@ final class HTTPSocialAPI: SocialAPI {
         return me
     }
 
-    func updateMe(username: String?, sharing: SharingSettings?) async throws -> Me {
-        struct Body: Encodable { var username: String?; var sharing: SharingSettings? }
-        let me: Me = try await send("PATCH", "me", body: Body(username: username, sharing: sharing))
+    func updateMe(username: String?, email: String?, sharing: SharingSettings?) async throws -> Me {
+        // Velden die nil zijn, worden weggelaten: alleen wat de gebruiker aanpaste gaat mee.
+        struct Body: Encodable { var username: String?; var email: String?; var sharing: SharingSettings? }
+        let me: Me = try await send("PATCH", "me", body: Body(username: username, email: email, sharing: sharing))
         remember(me)
         return me
     }
 
     func changePassword(current: String, new: String) async throws {
-        try await sendEmpty("POST", "me/password", body: ["currentPassword": current, "newPassword": new])
+        // Alle sessies worden ingetrokken; dit apparaat krijgt meteen nieuwe tokens.
+        let response: AuthResponse = try await send("POST", "me/password", body: ["currentPassword": current, "newPassword": new])
+        try store(response)
     }
 
     func deleteAccount(password: String) async throws {
@@ -108,8 +131,11 @@ final class HTTPSocialAPI: SocialAPI {
         try await send("GET", "friends/requests")
     }
 
-    func sendFriendRequest(username: String) async throws -> FriendRequest {
-        try await send("POST", "friends/requests", body: ["username": username])
+    func sendFriendRequest(username: String) async throws -> FriendRequestResult {
+        // 201 = open verzoek; 200 = jullie zijn meteen vrienden (de ander had jou al een verzoek gestuurd).
+        let data = try await perform("POST", "friends/requests", body: Self.encoder.encode(["username": username]))
+        if let request = try? Self.decoder.decode(FriendRequest.self, from: data) { return .requested(request) }
+        return .friends(try Self.decode(Friend.self, from: data))
     }
 
     func redeemInvite(code: String) async throws -> Friend {

@@ -17,9 +17,6 @@ enum SocialConfig {
     /// Versie van de privacyverklaring die je accepteert bij het maken van een account.
     static let privacyVersion = "2026-12"
 
-    /// Link naar de privacyverklaring. Pas aan zodra die gepubliceerd is.
-    static let privacyPolicyURL = URL(string: "https://github.com/Alessio2005/focus-ios/blob/main/docs/privacy.md")!
-
     static var mode: Mode { mode(info: Bundle.main.infoDictionary ?? [:]) }
 
     static func mode(info: [String: Any]) -> Mode {

@@ -1,6 +1,7 @@
 import Foundation
 
-/// Alles wat de app met de vriendenserver kan doen. Er zijn twee uitvoeringen:
+/// Alles wat de app met de vriendenserver kan doen. Contract: /mnt/project-files/backend/api-contract-v1.md
+/// (kopie in docs/api-contract.md). Er zijn twee uitvoeringen:
 /// `HTTPSocialAPI` (de echte server) en `MockSocialAPI` (in het geheugen, voor demo's, previews en tests).
 ///
 /// De uitvoering beheert zelf de tokens: na `register` of `login` is de gebruiker ingelogd,
@@ -9,15 +10,23 @@ protocol SocialAPI: AnyObject {
     /// Is er een opgeslagen sessie? Zegt niets over of de server bereikbaar is.
     func storedSession() async -> Me?
 
-    func register(email: String, password: String, username: String) async throws -> Me
-    func login(email: String, password: String) async throws -> Me
+    /// E-mail is optioneel; een opgegeven adres wordt pas gekoppeld na de verificatielink.
+    func register(username: String, password: String, email: String?, isAtLeast16: Bool) async throws -> Me
+    /// Inloggen met e-mailadres of gebruikersnaam.
+    func login(identifier: String, password: String) async throws -> Me
     /// Trekt het refresh token in op de server (als dat lukt) en wist de tokens op de telefoon (altijd).
     func logout() async
+    /// Uitloggen op alle apparaten, daarna ook hier.
+    func logoutEverywhere() async throws
     func requestPasswordReset(email: String) async throws
+    func resendEmailVerification() async throws
 
     func me() async throws -> Me
-    func updateMe(username: String?, sharing: SharingSettings?) async throws -> Me
+    func updateMe(username: String?, email: String?, sharing: SharingSettings?) async throws -> Me
+    /// Trekt alle sessies in; dit apparaat krijgt nieuwe tokens.
     func changePassword(current: String, new: String) async throws
+    /// Alles wat de server over je weet, als JSON (AVG art. 15 en 20).
+    func exportData() async throws -> Data
     /// Verwijdert het account en alles wat de server erover weet. Daarna is de gebruiker uitgelogd.
     func deleteAccount(password: String) async throws
 
@@ -27,7 +36,7 @@ protocol SocialAPI: AnyObject {
     func friends() async throws -> [Friend]
     func removeFriend(_ userID: UUID) async throws
     func friendRequests() async throws -> FriendRequests
-    func sendFriendRequest(username: String) async throws -> FriendRequest
+    func sendFriendRequest(username: String) async throws -> FriendRequestResult
     func redeemInvite(code: String) async throws -> Friend
     func acceptRequest(_ id: UUID) async throws -> Friend
     func declineRequest(_ id: UUID) async throws
@@ -49,10 +58,15 @@ enum SocialError: LocalizedError, Equatable {
     case unauthorized
     case validation(field: String?, message: String?)
     case usernameTaken
-    case emailTaken
     case usernameNotAllowed
+    case usernameRequired
+    case ageRequirement
     case alreadyFriends
     case requestExists
+    case friendLimit
+    case requestLimit
+    case payloadTooLarge
+    case appleUnavailable
     case notFound
     case forbidden
     case rateLimited(retryAfter: Int?)
@@ -66,10 +80,15 @@ enum SocialError: LocalizedError, Equatable {
         case .unauthorized: return "Je bent uitgelogd. Log opnieuw in om je vrienden te zien."
         case let .validation(_, message): return message ?? "Controleer wat je hebt ingevuld."
         case .usernameTaken: return "Deze gebruikersnaam is al bezet."
-        case .emailTaken: return "Er is al een account met dit e-mailadres. Probeer in te loggen."
         case .usernameNotAllowed: return "Deze gebruikersnaam is niet toegestaan. Kies een andere."
+        case .usernameRequired: return "Kies eerst een gebruikersnaam."
+        case .ageRequirement: return "Een account kan vanaf 16 jaar. Jonger? Dan gebruik je FocusBlok gewoon zonder account."
         case .alreadyFriends: return "Jullie zijn al vrienden."
         case .requestExists: return "Er staat al een vriendschapsverzoek open."
+        case .friendLimit: return "Je hebt het maximum van 200 vrienden bereikt."
+        case .requestLimit: return "Je hebt al 50 verzoeken openstaan. Wacht tot er een paar beantwoord zijn."
+        case .payloadTooLarge: return "Dat is te veel tekst in één keer."
+        case .appleUnavailable: return "Apple is even niet bereikbaar. Probeer het later opnieuw."
         case .notFound: return "Niet gevonden. Controleer de gebruikersnaam of code."
         case .forbidden: return "Dat kan niet."
         case let .rateLimited(seconds):
@@ -88,10 +107,15 @@ enum SocialError: LocalizedError, Equatable {
         case "token_expired", "unauthorized": return .unauthorized
         case "validation_failed": return .validation(field: field, message: message)
         case "username_taken": return .usernameTaken
-        case "email_taken": return .emailTaken
         case "username_not_allowed": return .usernameNotAllowed
+        case "username_required": return .usernameRequired
+        case "age_requirement": return .ageRequirement
         case "already_friends": return .alreadyFriends
         case "request_exists": return .requestExists
+        case "friend_limit": return .friendLimit
+        case "request_limit": return .requestLimit
+        case "payload_too_large": return .payloadTooLarge
+        case "apple_unavailable": return .appleUnavailable
         case "not_found": return .notFound
         case "forbidden": return .forbidden
         case "rate_limited": return .rateLimited(retryAfter: retryAfter)
@@ -102,6 +126,7 @@ enum SocialError: LocalizedError, Equatable {
         case 401: return .unauthorized
         case 403: return .forbidden
         case 404: return .notFound
+        case 413: return .payloadTooLarge
         case 429: return .rateLimited(retryAfter: retryAfter)
         case 500...599: return .server
         default: return .unexpectedResponse

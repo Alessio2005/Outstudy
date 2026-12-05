@@ -51,8 +51,7 @@ struct RootView: View {
         guard social.isEnabled else { return }
         Task {
             await social.start()
-            await social.syncStats(sessions: store.focusMinutesPerSession, xp: store.profile.xp,
-                                   streak: store.currentStreak, force: force)
+            await social.syncStats(sessions: store.focusMinutesPerSession, streak: store.currentStreak, force: force)
         }
     }
 }

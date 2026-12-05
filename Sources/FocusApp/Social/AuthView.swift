@@ -12,29 +12,38 @@ struct AuthView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State var mode: Mode
+    @State private var identifier = ""
     @State private var email = ""
     @State private var password = ""
     @State private var username = ""
-    @State private var acceptedPrivacy = false
+    @State private var isAtLeast16 = false
+    @State private var acceptedTerms = false
     @State private var busy = false
     @State private var error: String?
     @State private var info: String?
     @State private var choosingSharing = false
 
-    private enum Field { case username, email, password }
+    private enum Field { case username, identifier, email, password }
     @FocusState private var focus: Field?
+
+    private var trimmedEmail: String { email.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     private var problems: [String] {
         var list: [String] = []
-        if mode == .register, let p = SocialValidation.usernameProblem(username) { list.append(p) }
-        if let p = SocialValidation.emailProblem(email) { list.append(p) }
-        if mode == .register, let p = SocialValidation.passwordProblem(password) { list.append(p) }
-        if mode == .login, password.isEmpty { list.append("Vul je wachtwoord in.") }
+        switch mode {
+        case .register:
+            if let p = SocialValidation.usernameProblem(username) { list.append(p) }
+            if let p = SocialValidation.passwordProblem(password) { list.append(p) }
+            if !trimmedEmail.isEmpty, let p = SocialValidation.emailProblem(trimmedEmail) { list.append(p) }
+        case .login:
+            if identifier.trimmingCharacters(in: .whitespaces).isEmpty { list.append("Vul je e-mailadres of gebruikersnaam in.") }
+            if password.isEmpty { list.append("Vul je wachtwoord in.") }
+        }
         return list
     }
 
     private var canSubmit: Bool {
-        problems.isEmpty && !busy && (mode == .login || acceptedPrivacy)
+        problems.isEmpty && !busy && (mode == .login || (isAtLeast16 && acceptedTerms))
     }
 
     var body: some View {
@@ -58,43 +67,52 @@ struct AuthView: View {
                         .autocorrectionDisabled()
                         .focused($focus, equals: .username)
                         .submitLabel(.next)
-                        .onSubmit { focus = .email }
+                        .onSubmit { focus = .password }
                         .limitText($username, to: SocialValidation.usernameRange.upperBound)
+                    SecureField("Wachtwoord", text: $password)
+                        .textContentType(.newPassword)
+                        .focused($focus, equals: .password)
+                        .submitLabel(.next)
+                        .onSubmit { focus = .email }
                 } footer: {
-                    Text("Dit is de enige naam die vrienden zien. 3 tot 20 tekens: letters, cijfers, punt of liggend streepje. Gebruik liever niet je volledige naam.")
+                    Text("Je gebruikersnaam is het enige wat vrienden van je zien; gebruik liever niet je volledige naam. Wachtwoord: minstens 12 tekens.")
                 }
-            }
 
-            Section {
-                TextField("E-mailadres", text: $email)
-                    .textContentType(.emailAddress)
-                    .keyboardType(.emailAddress)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .focused($focus, equals: .email)
-                    .submitLabel(.next)
-                    .onSubmit { focus = .password }
-                SecureField("Wachtwoord", text: $password)
-                    .textContentType(mode == .register ? .newPassword : .password)
-                    .focused($focus, equals: .password)
-                    .submitLabel(.go)
-                    .onSubmit { if canSubmit { submit() } }
-            } footer: {
-                if mode == .register {
-                    Text("Minstens 10 tekens. Je e-mailadres is alleen voor inloggen en een nieuw wachtwoord; vrienden zien het nooit.")
-                }
-            }
-
-            if mode == .register {
                 Section {
-                    Toggle(isOn: $acceptedPrivacy) {
-                        Text("Ik heb de privacyverklaring gelezen en ga akkoord")
-                    }
-                    Link(destination: SocialConfig.privacyPolicyURL) {
-                        Label("Privacyverklaring lezen", systemImage: "doc.text")
-                    }
+                    TextField("E-mailadres (optioneel)", text: $email)
+                        .textContentType(.emailAddress)
+                        .keyboardType(.emailAddress)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .focused($focus, equals: .email)
+                        .submitLabel(.done)
                 } footer: {
-                    Text("FocusBlok deelt alleen de totalen die jij kiest. Welke apps je blokkeert, je schermtijd, taken, vakken en je parkeerlijst blijven altijd op deze telefoon. Je kunt je account altijd verwijderen in de app.")
+                    Text("Alleen om je wachtwoord te herstellen. Je krijgt een link om het adres te bevestigen. Vrienden zien het nooit.")
+                }
+
+                Section {
+                    Toggle("Ik ben 16 jaar of ouder", isOn: $isAtLeast16)
+                    Toggle("Ik ga akkoord met de voorwaarden en de privacyverklaring", isOn: $acceptedTerms)
+                    Link(destination: AppLinks.terms) { Label("Voorwaarden", systemImage: "doc.text") }
+                    Link(destination: AppLinks.privacyPolicy) { Label("Privacyverklaring", systemImage: "hand.raised") }
+                } footer: {
+                    Text("Jonger dan 16? Gebruik FocusBlok dan gewoon zonder account; alles behalve Vrienden werkt hetzelfde. Welke apps je blokkeert, je schermtijd, taken en je parkeerlijst gaan nooit naar de server. Je account verwijder je altijd zelf in de app.")
+                }
+            } else {
+                Section {
+                    TextField("E-mailadres of gebruikersnaam", text: $identifier)
+                        .textContentType(.username)
+                        .keyboardType(.emailAddress)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .focused($focus, equals: .identifier)
+                        .submitLabel(.next)
+                        .onSubmit { focus = .password }
+                    SecureField("Wachtwoord", text: $password)
+                        .textContentType(.password)
+                        .focused($focus, equals: .password)
+                        .submitLabel(.go)
+                        .onSubmit { if canSubmit { submit() } }
                 }
             }
 
@@ -103,7 +121,7 @@ struct AuthView: View {
                     Label(error, systemImage: "exclamationmark.triangle")
                         .foregroundStyle(Theme.Colors.critical)
                 }
-            } else if !email.isEmpty || !password.isEmpty, let first = problems.first {
+            } else if !password.isEmpty, let first = problems.first {
                 Section {
                     Text(first).font(.footnote).foregroundStyle(.secondary)
                 }
@@ -121,7 +139,7 @@ struct AuthView: View {
 
                 if mode == .login {
                     Button("Wachtwoord vergeten?") { resetPassword() }
-                        .disabled(SocialValidation.emailProblem(email) != nil || busy)
+                        .disabled(busy)
                 }
                 Button(mode == .register ? "Ik heb al een account" : "Nog geen account? Maak er een") {
                     mode = mode == .register ? .login : .register
@@ -140,7 +158,7 @@ struct AuthView: View {
         .alert(info ?? "", isPresented: Binding(get: { info != nil }, set: { if !$0 { info = nil } })) {
             Button("OK", role: .cancel) {}
         }
-        .onAppear { focus = mode == .register ? .username : .email }
+        .onAppear { focus = mode == .register ? .username : .identifier }
     }
 
     private func submit() {
@@ -152,16 +170,15 @@ struct AuthView: View {
             do {
                 switch mode {
                 case .register:
-                    try await social.register(email: email, password: password, username: username)
+                    try await social.register(username: username, password: password, email: email, isAtLeast16: isAtLeast16)
                     password = ""
                     Haptics.success()
                     choosingSharing = true
                 case .login:
-                    try await social.login(email: email, password: password)
+                    try await social.login(identifier: identifier, password: password)
                     password = ""
                     Haptics.success()
-                    await social.syncStats(sessions: store.focusMinutesPerSession, xp: store.profile.xp,
-                                           streak: store.currentStreak, force: true)
+                    await social.syncStats(sessions: store.focusMinutesPerSession, streak: store.currentStreak, force: true)
                     dismiss()
                 }
             } catch {
@@ -172,11 +189,16 @@ struct AuthView: View {
     }
 
     private func resetPassword() {
+        let address = identifier.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard SocialValidation.emailProblem(address) == nil else {
+            info = "Vul hierboven het e-mailadres in dat je bij je account hebt bevestigd. Heb je geen e-mailadres gekoppeld, dan kan je wachtwoord helaas niet worden hersteld; maak dan een nieuw account."
+            return
+        }
         busy = true
         Task {
             defer { busy = false }
             do {
-                try await social.requestPasswordReset(email: email)
+                try await social.requestPasswordReset(email: address)
                 info = "Als er een account bij dit adres hoort, krijg je een e-mail met een link om een nieuw wachtwoord te kiezen."
             } catch {
                 self.error = error.localizedDescription
@@ -202,13 +224,7 @@ struct SharingSettingsView: View {
                 Toggle(isOn: $sharing.focusMinutes) {
                     VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                         Text("Focustijd")
-                        Text("Minuten per dag en je totaal").font(.footnote).foregroundStyle(.secondary)
-                    }
-                }
-                Toggle(isOn: $sharing.xp) {
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        Text("XP en level")
-                        Text("Je totale XP").font(.footnote).foregroundStyle(.secondary)
+                        Text("Minuten per dag van afgeronde blokken, en je totaal").font(.footnote).foregroundStyle(.secondary)
                     }
                 }
                 Toggle(isOn: $sharing.streak) {
@@ -226,6 +242,7 @@ struct SharingSettingsView: View {
             Section("Nooit gedeeld") {
                 Label("Welke apps en websites je blokkeert", systemImage: "lock")
                 Label("Je schermtijd en hoe vaak je een app probeerde te openen", systemImage: "hourglass")
+                Label("XP en level (die hangen deels af van Schermtijd-gegevens)", systemImage: "star")
                 Label("Taken, vakken en je parkeerlijst", systemImage: "note.text")
                 Label("Wanneer je precies studeert", systemImage: "clock")
             }
@@ -262,8 +279,7 @@ struct SharingSettingsView: View {
         Task {
             defer { busy = false }
             do {
-                try await social.updateSharing(sharing, sessions: store.focusMinutesPerSession,
-                                               xp: store.profile.xp, streak: store.currentStreak)
+                try await social.updateSharing(sharing, sessions: store.focusMinutesPerSession, streak: store.currentStreak)
                 Haptics.success()
                 onDone?()
             } catch {

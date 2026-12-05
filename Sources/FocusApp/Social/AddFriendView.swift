@@ -112,9 +112,9 @@ struct AddFriendView: View {
         guard SocialValidation.usernameProblem(username) == nil else { return }
         let name = SocialValidation.normalizedUsername(username)
         run {
-            try await social.sendRequest(to: name)
+            let friendsNow = try await social.sendRequest(to: name)
             username = ""
-            return "Verzoek verstuurd naar \(name)."
+            return friendsNow ? "\(name) had jou al een verzoek gestuurd. Jullie zijn nu vrienden." : "Verzoek verstuurd naar \(name)."
         }
     }
 

@@ -68,7 +68,9 @@ final class MockSocialAPI: SocialAPI {
     @discardableResult
     func addUser(username: String, email: String? = nil, password: String = "geheim-wachtwoord", sharing: SharingSettings = SharingSettings(), stats: StatsUpload? = nil) -> UUID {
         let id = UUID()
-        var account = Account(me: Me(id: id, username: username, email: email ?? "\(username)@example.com", createdAt: Date(), sharing: sharing), password: password)
+        var account = Account(me: Me(id: id, username: username, email: email ?? "\(username)@example.com", pendingEmail: nil,
+                                     emailVerified: true, hasPassword: true, appleLinked: false, createdAt: Date(),
+                                     timeZone: "Europe/Amsterdam", sharing: sharing), password: password)
         if let stats { account.stats = stats }
         accounts[id] = account
         return id
@@ -77,13 +79,13 @@ final class MockSocialAPI: SocialAPI {
     private func seedDemo(for me: UUID) {
         guard seedDemoFriends else { return }
         seedDemoFriends = false
-        let all = SharingSettings(focusMinutes: true, xp: true, streak: true)
+        let all = SharingSettings(focusMinutes: true, xp: false, streak: true)
         func stats(_ minutes: [Int], xp: Int, streak: Int) -> StatsUpload {
             let cal = Calendar.current
             let sessions: [(start: Date, minutes: Int)] = minutes.enumerated().map { pair in
                 (start: cal.date(byAdding: .day, value: -pair.offset, to: Date()) ?? Date(), minutes: pair.element)
             }
-            return StatsUpload.make(sessions: sessions, xp: xp, streak: streak, sharing: all)
+            return StatsUpload.make(sessions: sessions, streak: streak, sharing: all)
         }
         let noor = addUser(username: "noor", sharing: all, stats: stats([90, 120, 45, 0, 60, 150, 30, 75], xp: 2450, streak: 9))
         let daan = addUser(username: "daan.studeert", sharing: SharingSettings(focusMinutes: true, xp: false, streak: true),
@@ -101,23 +103,30 @@ final class MockSocialAPI: SocialAPI {
         currentUserID.flatMap { accounts[$0]?.me }
     }
 
-    func register(email: String, password: String, username: String) async throws -> Me {
+    func register(username: String, password: String, email: String?, isAtLeast16: Bool) async throws -> Me {
         try await pause()
-        if let problem = SocialValidation.emailProblem(email) { throw SocialError.validation(field: "email", message: problem) }
+        guard isAtLeast16 else { throw SocialError.ageRequirement }
+        if let email, let problem = SocialValidation.emailProblem(email) { throw SocialError.validation(field: "email", message: problem) }
         if let problem = SocialValidation.passwordProblem(password) { throw SocialError.validation(field: "password", message: problem) }
         if let problem = SocialValidation.usernameProblem(username) { throw SocialError.validation(field: "username", message: problem) }
         let name = SocialValidation.normalizedUsername(username)
         if accounts.values.contains(where: { $0.me.username == name }) { throw SocialError.usernameTaken }
-        if accounts.values.contains(where: { $0.me.email.lowercased() == email.lowercased() }) { throw SocialError.emailTaken }
-        let id = addUser(username: name, email: email, password: password)
+        let id = addUser(username: name, email: nil, password: password)
+        // Net als de echte server: het adres wacht op de verificatielink.
+        accounts[id]!.me.email = nil
+        accounts[id]!.me.pendingEmail = email
+        accounts[id]!.me.emailVerified = false
         currentUserID = id
         seedDemo(for: id)
         return accounts[id]!.me
     }
 
-    func login(email: String, password: String) async throws -> Me {
+    func login(identifier: String, password: String) async throws -> Me {
         try await pause()
-        guard let account = accounts.values.first(where: { $0.me.email.lowercased() == email.lowercased() && $0.password == password }) else {
+        let key = identifier.trimmingCharacters(in: .whitespaces).lowercased()
+        guard let account = accounts.values.first(where: {
+            ($0.me.email?.lowercased() == key || $0.me.username == key) && $0.password == password
+        }) else {
             throw SocialError.invalidCredentials
         }
         currentUserID = account.me.id
@@ -128,8 +137,32 @@ final class MockSocialAPI: SocialAPI {
         currentUserID = nil
     }
 
+    func logoutEverywhere() async throws {
+        try await pause()
+        _ = try requireUser()
+        currentUserID = nil
+    }
+
     func requestPasswordReset(email: String) async throws {
         try await pause()
+    }
+
+    func resendEmailVerification() async throws {
+        try await pause()
+        _ = try requireUser()
+    }
+
+    func exportData() async throws -> Data {
+        try await pause()
+        let id = try requireUser()
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        encoder.dateEncodingStrategy = .iso8601
+        struct Export: Encodable { var me: Me; var friends: [String]; var blocked: [String] }
+        let export = Export(me: accounts[id]!.me,
+                            friends: friendships[id, default: [:]].keys.compactMap { accounts[$0]?.me.username },
+                            blocked: blocks[id, default: []].compactMap { accounts[$0]?.me.username })
+        return try encoder.encode(export)
     }
 
     func me() async throws -> Me {
@@ -137,7 +170,7 @@ final class MockSocialAPI: SocialAPI {
         return accounts[try requireUser()]!.me
     }
 
-    func updateMe(username: String?, sharing: SharingSettings?) async throws -> Me {
+    func updateMe(username: String?, email: String?, sharing: SharingSettings?) async throws -> Me {
         try await pause()
         let id = try requireUser()
         if let username {
@@ -145,6 +178,10 @@ final class MockSocialAPI: SocialAPI {
             let name = SocialValidation.normalizedUsername(username)
             if accounts.contains(where: { $0.key != id && $0.value.me.username == name }) { throw SocialError.usernameTaken }
             accounts[id]!.me.username = name
+        }
+        if let email {
+            if let problem = SocialValidation.emailProblem(email) { throw SocialError.validation(field: "email", message: problem) }
+            accounts[id]!.me.pendingEmail = email
         }
         if let sharing {
             accounts[id]!.me.sharing = sharing
@@ -222,7 +259,7 @@ final class MockSocialAPI: SocialAPI {
         return FriendRequests(incoming: requests.filter { $0.to.id == me }, outgoing: requests.filter { $0.from.id == me })
     }
 
-    func sendFriendRequest(username: String) async throws -> FriendRequest {
+    func sendFriendRequest(username: String) async throws -> FriendRequestResult {
         try await pause()
         let me = try requireUser()
         let name = SocialValidation.normalizedUsername(username)
@@ -230,12 +267,15 @@ final class MockSocialAPI: SocialAPI {
             throw SocialError.notFound
         }
         if friendships[me, default: [:]][target] != nil { throw SocialError.alreadyFriends }
-        if requests.contains(where: { ($0.from.id == me && $0.to.id == target) || ($0.from.id == target && $0.to.id == me) }) {
-            throw SocialError.requestExists
+        // Had de ander jou al een verzoek gestuurd, dan zijn jullie meteen vrienden.
+        if requests.contains(where: { $0.from.id == target && $0.to.id == me }) {
+            makeFriends(me, target)
+            return .friends(Friend(user: publicUser(target)!, since: Date()))
         }
+        if requests.contains(where: { $0.from.id == me && $0.to.id == target }) { throw SocialError.requestExists }
         let request = FriendRequest(id: UUID(), from: publicUser(me)!, to: publicUser(target)!, createdAt: Date())
         requests.append(request)
-        return request
+        return .requested(request)
     }
 
     func redeemInvite(code: String) async throws -> Friend {

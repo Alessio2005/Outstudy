@@ -15,11 +15,14 @@ final class SocialValidationTests: XCTestCase {
         XCTAssertNotNil(SocialValidation.usernameProblem(".sam"))
         XCTAssertNotNil(SocialValidation.usernameProblem("sam."))
         XCTAssertNotNil(SocialValidation.usernameProblem("séb"))
+        XCTAssertNotNil(SocialValidation.usernameProblem("sam..b"))
+        XCTAssertNotNil(SocialValidation.usernameProblem("_sam"))
     }
 
     func testPasswordLength() {
         XCTAssertNotNil(SocialValidation.passwordProblem("kort"))
-        XCTAssertNil(SocialValidation.passwordProblem("tien tekens"))
+        XCTAssertNotNil(SocialValidation.passwordProblem("elf tekens!"))
+        XCTAssertNil(SocialValidation.passwordProblem("twaalf tekens"))
         XCTAssertNotNil(SocialValidation.passwordProblem(String(repeating: "x", count: 129)))
     }
 
@@ -66,12 +69,13 @@ final class StatsUploadTests: XCTestCase {
     }
 
     func testNothingSharedSendsOnlyNulls() throws {
-        let upload = StatsUpload.make(sessions: [(date("2026-12-05T10:00:00Z"), 50)], xp: 900, streak: 4,
+        let upload = StatsUpload.make(sessions: [(date("2026-12-05T10:00:00Z"), 50)], streak: 4,
                                       sharing: SharingSettings(), now: date("2026-12-05T12:00:00Z"), calendar: calendar)
         XCTAssertNil(upload.days)
         XCTAssertNil(upload.totalFocusMinutes)
         XCTAssertNil(upload.xp)
         XCTAssertNil(upload.streak)
+        XCTAssertFalse(SharingSettings().sharesAnything)
 
         let json = try JSONSerialization.jsonObject(with: JSONEncoder().encode(upload)) as! [String: Any]
         XCTAssertEqual(Set(json.keys), ["timeZone", "days", "totalFocusMinutes", "xp", "streak"])
@@ -79,13 +83,14 @@ final class StatsUploadTests: XCTestCase {
         XCTAssertTrue(json["days"] is NSNull)
     }
 
-    func testOnlyChosenFieldsAreShared() {
-        let upload = StatsUpload.make(sessions: [(date("2026-12-05T10:00:00Z"), 50)], xp: 900, streak: 4,
-                                      sharing: SharingSettings(focusMinutes: false, xp: true, streak: false),
+    func testOnlyChosenFieldsAreSharedAndNeverXP() {
+        let upload = StatsUpload.make(sessions: [(date("2026-12-05T10:00:00Z"), 50)], streak: 4,
+                                      sharing: SharingSettings(focusMinutes: false, xp: true, streak: true),
                                       now: date("2026-12-05T12:00:00Z"), calendar: calendar)
-        XCTAssertEqual(upload.xp, 900)
-        XCTAssertNil(upload.streak)
+        XCTAssertNil(upload.xp, "XP mag nooit mee (Family Controls, DPLA)")
+        XCTAssertEqual(upload.streak, 4)
         XCTAssertNil(upload.days)
+        XCTAssertFalse(SharingSettings(focusMinutes: false, xp: true, streak: false).sharesAnything)
     }
 
     func testMinutesAreSummedPerLocalDay() {
@@ -96,7 +101,7 @@ final class StatsUploadTests: XCTestCase {
             (date("2026-12-03T10:00:00Z"), 0),
             (date("2026-09-01T10:00:00Z"), 60), // buiten het venster van 62 dagen, wel in het totaal
         ]
-        let upload = StatsUpload.make(sessions: sessions, xp: 0, streak: 0,
+        let upload = StatsUpload.make(sessions: sessions, streak: 0,
                                       sharing: SharingSettings(focusMinutes: true),
                                       now: date("2026-12-05T20:00:00Z"), calendar: calendar)
         XCTAssertEqual(upload.timeZone, "Europe/Amsterdam")
@@ -105,7 +110,7 @@ final class StatsUploadTests: XCTestCase {
     }
 
     func testUploadContainsNoPrivateFields() throws {
-        let upload = StatsUpload.make(sessions: [(Date(), 30)], xp: 10, streak: 1,
+        let upload = StatsUpload.make(sessions: [(Date(), 30)], streak: 1,
                                       sharing: SharingSettings(focusMinutes: true, xp: true, streak: true))
         let text = String(data: try JSONEncoder().encode(upload), encoding: .utf8)!
         for forbidden in ["task", "subject", "note", "list", "attempt", "app", "token"] {
@@ -128,7 +133,7 @@ final class LeaderboardRankTests: XCTestCase {
         XCTAssertEqual(LeaderboardMetric.focusMinutes.format(120), "2 u")
         XCTAssertEqual(LeaderboardMetric.focusMinutes.format(135), "2 u 15 min")
         XCTAssertEqual(LeaderboardMetric.streak.format(1), "1 dag")
-        XCTAssertEqual(LeaderboardMetric.xp.format(300), "300 XP")
+        XCTAssertFalse(LeaderboardMetric.shown.contains(.xp))
     }
 }
 
@@ -139,7 +144,7 @@ final class SocialStoreTests: XCTestCase {
     private lazy var social = SocialStore(api: api, mode: .demo)
 
     private func registerSam() async throws {
-        try await social.register(email: "sam@example.com", password: "lang-genoeg-wachtwoord", username: "Sam_Test")
+        try await social.register(username: "Sam_Test", password: "lang-genoeg-wachtwoord", email: "sam@example.com", isAtLeast16: true)
     }
 
     func testRegisterSignsInAndSharesNothingByDefault() async throws {
@@ -148,6 +153,24 @@ final class SocialStoreTests: XCTestCase {
         XCTAssertTrue(social.isSignedIn)
         XCTAssertEqual(social.me?.username, "sam_test")
         XCTAssertFalse(social.sharing.sharesAnything)
+        XCTAssertNil(social.me?.email, "e-mail pas na verificatie")
+        XCTAssertEqual(social.me?.pendingEmail, "sam@example.com")
+    }
+
+    func testRegisterRequiresSixteen() async throws {
+        do {
+            try await social.register(username: "jong", password: "lang-genoeg-wachtwoord", email: "", isAtLeast16: false)
+            XCTFail("verwacht ageRequirement")
+        } catch {
+            XCTAssertEqual(error as? SocialError, .ageRequirement)
+        }
+        XCTAssertFalse(social.isSignedIn)
+    }
+
+    func testLoginWithUsername() async throws {
+        api.addUser(username: "noor", password: "noor-wachtwoord-123")
+        try await social.login(identifier: "Noor", password: "noor-wachtwoord-123")
+        XCTAssertEqual(social.me?.username, "noor")
     }
 
     func testDuplicateUsernameIsRejected() async throws {
@@ -163,16 +186,17 @@ final class SocialStoreTests: XCTestCase {
 
     func testSyncDoesNothingWhenNothingShared() async throws {
         try await registerSam()
-        await social.syncStats(sessions: [(Date(), 30)], xp: 100, streak: 2)
+        await social.syncStats(sessions: [(Date(), 30)], streak: 2)
         XCTAssertNil(api.lastUpload)
     }
 
     func testSharingSendsOnlyChosenStatsAndAppearsOnLeaderboard() async throws {
         try await registerSam()
-        try await social.updateSharing(SharingSettings(focusMinutes: true, xp: false, streak: false),
-                                       sessions: [(Date(), 30)], xp: 100, streak: 2)
+        try await social.updateSharing(SharingSettings(focusMinutes: true, xp: true, streak: false),
+                                       sessions: [(Date(), 30)], streak: 2)
         XCTAssertEqual(api.lastUpload?.totalFocusMinutes, 30)
         XCTAssertNil(api.lastUpload?.xp)
+        XCTAssertEqual(social.sharing.xp, false, "XP-delen wordt altijd uitgezet")
 
         social.metric = .focusMinutes
         social.period = .all
@@ -180,17 +204,17 @@ final class SocialStoreTests: XCTestCase {
         XCTAssertEqual(social.leaderboard?.entries.first?.isMe, true)
         XCTAssertEqual(social.leaderboard?.entries.first?.value, 30)
 
-        social.metric = .xp
+        social.metric = .streak
         await social.loadLeaderboard()
-        XCTAssertEqual(social.leaderboard?.entries.count, 0, "wie XP niet deelt, staat niet in de XP-ranglijst")
+        XCTAssertEqual(social.leaderboard?.entries.count, 0, "wie streak niet deelt, staat niet in die ranglijst")
     }
 
     func testSyncIsThrottledUnlessForced() async throws {
         try await registerSam()
-        try await social.updateSharing(SharingSettings(focusMinutes: true), sessions: [(Date(), 30)], xp: 0, streak: 0)
-        await social.syncStats(sessions: [(Date(), 60)], xp: 0, streak: 0)
+        try await social.updateSharing(SharingSettings(focusMinutes: true), sessions: [(Date(), 30)], streak: 0)
+        await social.syncStats(sessions: [(Date(), 60)], streak: 0)
         XCTAssertEqual(api.lastUpload?.totalFocusMinutes, 30, "binnen 5 minuten niet opnieuw")
-        await social.syncStats(sessions: [(Date(), 60)], xp: 0, streak: 0, force: true)
+        await social.syncStats(sessions: [(Date(), 60)], streak: 0, force: true)
         XCTAssertEqual(api.lastUpload?.totalFocusMinutes, 60)
     }
 
@@ -216,16 +240,30 @@ final class SocialStoreTests: XCTestCase {
         _ = noor
     }
 
+    func testRequestToSomeoneWhoAlreadyAskedMakesFriends() async throws {
+        let noor = api.addUser(username: "noor", password: "noor-wachtwoord-123")
+        try await registerSam()
+        await api.logout()
+        _ = try await api.login(identifier: "noor", password: "noor-wachtwoord-123")
+        _ = try await api.sendFriendRequest(username: "sam_test")
+        await api.logout()
+        _ = try await api.login(identifier: "sam_test", password: "lang-genoeg-wachtwoord")
+
+        let friendsNow = try await social.sendRequest(to: "noor")
+        XCTAssertTrue(friendsNow)
+        XCTAssertEqual(social.friends.map(\.id), [noor])
+    }
+
     func testAcceptIncomingRequestAddsFriend() async throws {
         try await registerSam()
         let samID = social.me!.id
         let lisa = api.addUser(username: "lisa", email: "lisa@example.com", password: "lisa-wachtwoord")
         // Lisa stuurt Sam een verzoek.
         await api.logout()
-        _ = try await api.login(email: "lisa@example.com", password: "lisa-wachtwoord")
+        _ = try await api.login(identifier: "lisa@example.com", password: "lisa-wachtwoord")
         _ = try await api.sendFriendRequest(username: "sam_test")
         await api.logout()
-        _ = try await api.login(email: "sam@example.com", password: "lang-genoeg-wachtwoord")
+        _ = try await api.login(identifier: "sam_test", password: "lang-genoeg-wachtwoord")
 
         await social.reload()
         XCTAssertEqual(social.incomingCount, 1)
@@ -242,10 +280,10 @@ final class SocialStoreTests: XCTestCase {
         let invite = try await social.createInvite()
         // Daan gebruikt Sams code.
         await api.logout()
-        _ = try await api.login(email: "daan@example.com", password: "geheim-wachtwoord")
+        _ = try await api.login(identifier: "daan@example.com", password: "geheim-wachtwoord")
         _ = try await api.redeemInvite(code: invite.code)
         await api.logout()
-        _ = try await api.login(email: "sam@example.com", password: "lang-genoeg-wachtwoord")
+        _ = try await api.login(identifier: "sam_test", password: "lang-genoeg-wachtwoord")
         await social.reload()
         XCTAssertEqual(social.friends.map(\.id), [daan])
 
@@ -369,8 +407,9 @@ final class HTTPSocialAPITests: XCTestCase {
     private var api: HTTPSocialAPI!
 
     private let meJSON = """
-    {"id":"6f1c2c1e-1b7a-4c47-9d0f-0c7a3c2c9a11","username":"sam_test","email":"sam@example.com",
-     "createdAt":"2026-12-05T14:00:00.123Z","sharing":{"focusMinutes":true,"xp":false,"streak":false}}
+    {"id":"6f1c2c1e-1b7a-4c47-9d0f-0c7a3c2c9a11","username":"sam_test","email":null,"pendingEmail":"sam@example.com",
+     "emailVerified":false,"hasPassword":true,"appleLinked":false,"createdAt":"2026-12-05T14:00:00.123Z",
+     "timeZone":"Europe/Amsterdam","sharing":{"focusMinutes":true,"xp":false,"streak":false}}
     """
 
     private var me: Me {
@@ -395,7 +434,7 @@ final class HTTPSocialAPITests: XCTestCase {
             XCTAssertNil(request.value(forHTTPHeaderField: "Authorization"))
             return (200, [:], self.json(#"{"accessToken":"A1","refreshToken":"R1","expiresIn":900,"user":\#(self.meJSON)}"#))
         }
-        let result = try await api.login(email: "sam@example.com", password: "lang-genoeg-wachtwoord")
+        let result = try await api.login(identifier: "sam@example.com", password: "lang-genoeg-wachtwoord")
         XCTAssertEqual(result.username, "sam_test")
         let stored = try XCTUnwrap(tokens.load())
         XCTAssertEqual(stored.accessToken, "A1")
@@ -447,7 +486,7 @@ final class HTTPSocialAPITests: XCTestCase {
             (409, [:], self.json(#"{"error":{"code":"username_taken","message":"bezet"}}"#))
         }
         do {
-            _ = try await api.register(email: "sam@example.com", password: "lang-genoeg-wachtwoord", username: "sam_test")
+            _ = try await api.register(username: "sam_test", password: "lang-genoeg-wachtwoord", email: nil, isAtLeast16: true)
             XCTFail("verwacht fout")
         } catch {
             XCTAssertEqual(error as? SocialError, .usernameTaken)
@@ -455,7 +494,7 @@ final class HTTPSocialAPITests: XCTestCase {
 
         StubURLProtocol.handler = { _ in (429, ["Retry-After": "120"], Data()) }
         do {
-            _ = try await api.login(email: "sam@example.com", password: "x")
+            _ = try await api.login(identifier: "sam@example.com", password: "x")
             XCTFail("verwacht fout")
         } catch {
             XCTAssertEqual(error as? SocialError, .rateLimited(retryAfter: 120))
@@ -463,7 +502,7 @@ final class HTTPSocialAPITests: XCTestCase {
 
         StubURLProtocol.handler = { _ in (401, [:], self.json(#"{"error":{"code":"invalid_credentials"}}"#)) }
         do {
-            _ = try await api.login(email: "sam@example.com", password: "x")
+            _ = try await api.login(identifier: "sam@example.com", password: "x")
             XCTFail("verwacht fout")
         } catch {
             XCTAssertEqual(error as? SocialError, .invalidCredentials)
@@ -520,7 +559,68 @@ final class HTTPSocialAPITests: XCTestCase {
             XCTAssertEqual(body?["totalFocusMinutes"] as? Int, 30)
             return (204, [:], Data())
         }
-        let upload = StatsUpload.make(sessions: [(Date(), 30)], xp: 999, streak: 3, sharing: SharingSettings(focusMinutes: true))
+        let upload = StatsUpload.make(sessions: [(Date(), 30)], streak: 3, sharing: SharingSettings(focusMinutes: true))
         try await api.uploadStats(upload)
+    }
+
+    func testRegisterSendsAgeConfirmationAndOmitsEmptyEmail() async throws {
+        StubURLProtocol.handler = { request in
+            let body = try JSONSerialization.jsonObject(with: request.httpBody ?? Data()) as? [String: Any] ?? [:]
+            XCTAssertEqual(body["isAtLeast16"] as? Bool, true)
+            XCTAssertEqual(body["username"] as? String, "sam_test")
+            XCTAssertEqual(body["acceptedPrivacyVersion"] as? String, SocialConfig.privacyVersion)
+            XCTAssertNil(body["email"], "geen e-mail = veld weglaten (server weigert onbekende/lege velden)")
+            return (201, [:], self.json(#"{"accessToken":"A1","refreshToken":"R1","tokenType":"Bearer","expiresIn":900,"user":\#(self.meJSON)}"#))
+        }
+        let me = try await api.register(username: "sam_test", password: "lang-genoeg-wachtwoord", email: nil, isAtLeast16: true)
+        XCTAssertNil(me.email)
+        XCTAssertEqual(me.pendingEmail, "sam@example.com")
+    }
+
+    func testAgeRequirementIsMapped() async throws {
+        StubURLProtocol.handler = { _ in (400, [:], self.json(#"{"error":{"code":"age_requirement","message":"16+"}}"#)) }
+        do {
+            _ = try await api.register(username: "sam_test", password: "lang-genoeg-wachtwoord", email: nil, isAtLeast16: false)
+            XCTFail("verwacht fout")
+        } catch {
+            XCTAssertEqual(error as? SocialError, .ageRequirement)
+        }
+    }
+
+    func testChangePasswordStoresNewTokens() async throws {
+        try tokens.save(StoredSession(accessToken: "A", refreshToken: "R", me: me))
+        StubURLProtocol.handler = { request in
+            XCTAssertEqual(request.url?.path, "/v1/me/password")
+            return (200, [:], self.json(#"{"accessToken":"A2","refreshToken":"R2","tokenType":"Bearer","expiresIn":900,"user":\#(self.meJSON)}"#))
+        }
+        try await api.changePassword(current: "oud-wachtwoord-123", new: "nieuw-wachtwoord-123")
+        XCTAssertEqual(tokens.load()?.accessToken, "A2")
+        XCTAssertEqual(tokens.load()?.refreshToken, "R2")
+    }
+
+    func testFriendRequestCanBecomeFriendshipImmediately() async throws {
+        try tokens.save(StoredSession(accessToken: "A", refreshToken: "R", me: me))
+        StubURLProtocol.handler = { _ in
+            (200, [:], self.json(#"{"user":{"id":"7a1c2c1e-1b7a-4c47-9d0f-0c7a3c2c9a22","username":"noor"},"since":"2026-12-05T14:00:00Z"}"#))
+        }
+        let result = try await api.sendFriendRequest(username: "noor")
+        guard case let .friends(friend) = result else { return XCTFail("verwacht directe vriendschap") }
+        XCTAssertEqual(friend.user.username, "noor")
+
+        StubURLProtocol.handler = { _ in
+            (201, [:], self.json(#"{"id":"8a1c2c1e-1b7a-4c47-9d0f-0c7a3c2c9a33","from":{"id":"6f1c2c1e-1b7a-4c47-9d0f-0c7a3c2c9a11","username":"sam_test"},"to":{"id":"7a1c2c1e-1b7a-4c47-9d0f-0c7a3c2c9a22","username":"noor"},"createdAt":"2026-12-05T14:00:00Z"}"#))
+        }
+        guard case .requested = try await api.sendFriendRequest(username: "noor") else { return XCTFail("verwacht open verzoek") }
+    }
+
+    func testLogoutEverywhereClearsTokens() async throws {
+        try tokens.save(StoredSession(accessToken: "A", refreshToken: "R", me: me))
+        StubURLProtocol.handler = { request in
+            XCTAssertEqual(request.url?.path, "/v1/auth/logout-all")
+            XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer A")
+            return (204, [:], Data())
+        }
+        try await api.logoutEverywhere()
+        XCTAssertNil(tokens.load())
     }
 }

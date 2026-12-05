@@ -5,6 +5,10 @@ struct AccountView: View {
     @EnvironmentObject private var social: SocialStore
     @Environment(\.dismiss) private var dismiss
     @State private var confirmLogout = false
+    @State private var confirmLogoutAll = false
+    @State private var exportURL: URL?
+    @State private var busy = false
+    @State private var info: String?
 
     var body: some View {
         List {
@@ -14,13 +18,23 @@ struct AccountView: View {
                         AvatarView(name: me.username, size: Theme.Size.avatarLarge, highlighted: true)
                         VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                             Text(me.username).font(.title3.weight(.semibold))
-                            Text(me.email).font(.subheadline).foregroundStyle(.secondary)
+                            Text(me.email ?? "Geen e-mailadres").font(.subheadline).foregroundStyle(.secondary)
                         }
                     }
                     .padding(.vertical, Theme.Spacing.xs)
                     NavigationLink("Gebruikersnaam wijzigen") { UsernameView() }
+                    NavigationLink(me.email == nil ? "E-mailadres toevoegen" : "E-mailadres wijzigen") { EmailView() }
                 } footer: {
-                    Text("Vrienden zien alleen je gebruikersnaam, nooit je e-mailadres.")
+                    Text("Vrienden zien alleen je gebruikersnaam, nooit je e-mailadres. Je gebruikersnaam kun je één keer per 30 dagen wijzigen.")
+                }
+
+                if let pending = me.pendingEmail {
+                    Section {
+                        Label("Bevestig \(pending) via de link in je e-mail.", systemImage: "envelope.badge")
+                        Button("Stuur de link opnieuw") { resend() }.disabled(busy)
+                    } footer: {
+                        Text("Tot je het adres bevestigt, kun je er je wachtwoord niet mee herstellen.")
+                    }
                 }
 
                 Section {
@@ -35,6 +49,20 @@ struct AccountView: View {
                 Section {
                     NavigationLink("Wachtwoord wijzigen") { ChangePasswordView() }
                     Button("Uitloggen") { confirmLogout = true }
+                    Button("Uitloggen op alle apparaten") { confirmLogoutAll = true }
+                }
+
+                Section {
+                    if let exportURL {
+                        ShareLink(item: exportURL) { Label("Deel export (JSON)", systemImage: "square.and.arrow.up") }
+                    } else {
+                        Button { makeExport() } label: {
+                            Label("Download mijn gegevens", systemImage: "arrow.down.doc")
+                        }
+                        .disabled(busy)
+                    }
+                } footer: {
+                    Text("Alles wat de vriendenserver over je bewaart, als JSON-bestand. Het tijdelijke bestand wordt verwijderd als je dit scherm verlaat.")
                 }
 
                 Section {
@@ -59,15 +87,55 @@ struct AccountView: View {
         } message: {
             Text("Je vrienden en ranglijst zie je weer als je opnieuw inlogt. Gegevens op deze telefoon blijven staan.")
         }
+        .confirmationDialog("Overal uitloggen?", isPresented: $confirmLogoutAll, titleVisibility: .visible) {
+            Button("Uitloggen op alle apparaten", role: .destructive) {
+                Task {
+                    do { try await social.logoutEverywhere() } catch { social.handle(error) }
+                }
+            }
+        } message: {
+            Text("Handig als je denkt dat iemand anders in je account zit. Verander daarna ook je wachtwoord.")
+        }
+        .alert(info ?? "", isPresented: Binding(get: { info != nil }, set: { if !$0 { info = nil } })) {
+            Button("OK", role: .cancel) {}
+        }
         .onChange(of: social.isSignedIn) { signedIn in
             if !signedIn { dismiss() }
+        }
+        .onDisappear {
+            exportURL = nil
+            social.removeExportFile()
+        }
+    }
+
+    private func resend() {
+        busy = true
+        Task {
+            defer { busy = false }
+            do {
+                try await social.resendEmailVerification()
+                info = "We hebben een nieuwe link gestuurd."
+            } catch {
+                info = error.localizedDescription
+            }
+        }
+    }
+
+    private func makeExport() {
+        busy = true
+        Task {
+            defer { busy = false }
+            do {
+                exportURL = try await social.exportFile()
+            } catch {
+                info = error.localizedDescription
+            }
         }
     }
 
     private func summary(_ sharing: SharingSettings) -> String {
         var parts: [String] = []
         if sharing.focusMinutes { parts.append("focustijd") }
-        if sharing.xp { parts.append("XP") }
         if sharing.streak { parts.append("streak") }
         return parts.isEmpty ? "Niets" : parts.joined(separator: ", ")
     }
@@ -121,6 +189,53 @@ struct UsernameView: View {
     }
 }
 
+struct EmailView: View {
+    @EnvironmentObject private var social: SocialStore
+    @Environment(\.dismiss) private var dismiss
+    @State private var email = ""
+    @State private var busy = false
+    @State private var error: String?
+
+    var body: some View {
+        Form {
+            Section {
+                TextField("E-mailadres", text: $email)
+                    .textContentType(.emailAddress)
+                    .keyboardType(.emailAddress)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+            } footer: {
+                Text("Je krijgt een link om het adres te bevestigen. Pas daarna wordt het gekoppeld. Alleen gebruikt voor je wachtwoord herstellen.")
+            }
+            if let error {
+                Section { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.Colors.critical) }
+            }
+        }
+        .navigationTitle("E-mailadres")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Bewaar", action: save)
+                    .disabled(busy || SocialValidation.emailProblem(email) != nil)
+            }
+        }
+        .onAppear { email = social.me?.pendingEmail ?? social.me?.email ?? "" }
+    }
+
+    private func save() {
+        busy = true
+        Task {
+            defer { busy = false }
+            do {
+                try await social.updateEmail(email)
+                dismiss()
+            } catch {
+                self.error = error.localizedDescription
+            }
+        }
+    }
+}
+
 struct BlockedUsersView: View {
     @EnvironmentObject private var social: SocialStore
 
@@ -166,7 +281,7 @@ struct ChangePasswordView: View {
                 SecureField("Huidig wachtwoord", text: $current).textContentType(.password)
                 SecureField("Nieuw wachtwoord", text: $new).textContentType(.newPassword)
             } footer: {
-                Text(SocialValidation.passwordProblem(new) ?? "Je wordt op andere apparaten uitgelogd.")
+                Text(SocialValidation.passwordProblem(new) ?? "Je wordt op alle andere apparaten uitgelogd.")
             }
             if let error {
                 Section { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.Colors.critical) }

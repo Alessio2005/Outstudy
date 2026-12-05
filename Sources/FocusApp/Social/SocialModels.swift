@@ -5,12 +5,16 @@ import Foundation
 // Die gegevens verlaten de telefoon nooit.
 
 /// Wat de gebruiker met vrienden deelt. Standaard staat alles uit.
+///
+/// XP deelt de app nooit (de server kent het veld wel): XP bevat een bonus die afhangt van het aantal pogingen
+/// om een geblokkeerde app te openen, en die pogingen komen uit Family Controls. Het Apple Developer Program
+/// License Agreement verbiedt het delen van zulke gegevens (zie docs/app-store-compliance.md, eis C-1).
 struct SharingSettings: Codable, Equatable {
     var focusMinutes = false
     var xp = false
     var streak = false
 
-    var sharesAnything: Bool { focusMinutes || xp || streak }
+    var sharesAnything: Bool { focusMinutes || streak }
 
     func shares(_ metric: LeaderboardMetric) -> Bool {
         switch metric {
@@ -25,8 +29,15 @@ struct SharingSettings: Codable, Equatable {
 struct Me: Codable, Equatable {
     var id: UUID
     var username: String
-    var email: String
+    /// Geverifieerd e-mailadres (optioneel).
+    var email: String?
+    /// Nieuw adres dat nog op de verificatielink wacht.
+    var pendingEmail: String?
+    var emailVerified: Bool?
+    var hasPassword: Bool?
+    var appleLinked: Bool?
     var createdAt: Date
+    var timeZone: String?
     var sharing: SharingSettings
 }
 
@@ -77,6 +88,9 @@ enum LeaderboardMetric: String, Codable, CaseIterable, Identifiable {
     case focusMinutes, xp, streak
     var id: String { rawValue }
 
+    /// Wat de app laat zien. Geen XP: zie `SharingSettings`.
+    static let shown: [LeaderboardMetric] = [.focusMinutes, .streak]
+
     var title: String {
         switch self {
         case .focusMinutes: return "Focustijd"
@@ -108,6 +122,13 @@ struct LeaderboardEntry: Codable, Equatable, Identifiable {
     var id: UUID { user.id }
 }
 
+/// Antwoord op een vriendschapsverzoek: meestal een open verzoek, maar met een uitnodigingscode
+/// (of als de ander jou al een verzoek stuurde) zijn jullie meteen vrienden.
+enum FriendRequestResult: Equatable {
+    case requested(FriendRequest)
+    case friends(Friend)
+}
+
 struct Leaderboard: Codable, Equatable {
     var period: LeaderboardPeriod
     var metric: LeaderboardMetric
@@ -131,7 +152,7 @@ enum ReportReason: String, Codable, CaseIterable, Identifiable {
 }
 
 /// Wat de app naar de server stuurt: alleen opgetelde cijfers, en alleen wat de gebruiker deelt.
-/// Een cijfer dat niet gedeeld wordt, gaat als `null` mee; de server wist het dan.
+/// Een cijfer dat niet gedeeld wordt, gaat als `null` mee.
 struct StatsUpload: Encodable, Equatable {
     struct Day: Codable, Equatable {
         var date: String
@@ -152,7 +173,7 @@ struct StatsUpload: Encodable, Equatable {
     func encode(to encoder: Encoder) throws {
         var c = encoder.container(keyedBy: CodingKeys.self)
         try c.encode(timeZone, forKey: .timeZone)
-        // Expliciet null in plaats van weglaten: zo weet de server dat het cijfer niet meer gedeeld wordt.
+        // Expliciet null: "niet meegestuurd". Wissen gebeurt op de server zodra delen uit gaat (PATCH /me).
         if let days { try c.encode(days, forKey: .days) } else { try c.encodeNil(forKey: .days) }
         if let totalFocusMinutes { try c.encode(totalFocusMinutes, forKey: .totalFocusMinutes) } else { try c.encodeNil(forKey: .totalFocusMinutes) }
         if let xp { try c.encode(xp, forKey: .xp) } else { try c.encodeNil(forKey: .xp) }
@@ -160,10 +181,10 @@ struct StatsUpload: Encodable, Equatable {
     }
 
     /// Bouwt de upload uit lokale blokken. Alleen datum en minuten per dag gaan mee; taak, vak, tijdstip,
-    /// blokkeerlijst en pogingen blijven op de telefoon.
+    /// blokkeerlijst en pogingen blijven op de telefoon. XP gaat nooit mee (zie `SharingSettings`).
+    /// Geef alleen afgeronde blokken mee, met minuten van FocusBloks eigen timer.
     static func make(
         sessions: [(start: Date, minutes: Int)],
-        xp: Int,
         streak: Int,
         sharing: SharingSettings,
         now: Date = Date(),
@@ -189,7 +210,6 @@ struct StatsUpload: Encodable, Equatable {
             upload.days = perDay.keys.sorted().map { Day(date: formatter.string(from: $0), focusMinutes: min(perDay[$0] ?? 0, 1440)) }
             upload.totalFocusMinutes = max(total, upload.days?.reduce(0) { $0 + $1.focusMinutes } ?? 0)
         }
-        if sharing.xp { upload.xp = max(xp, 0) }
         if sharing.streak { upload.streak = max(streak, 0) }
         return upload
     }
@@ -198,7 +218,7 @@ struct StatsUpload: Encodable, Equatable {
 /// Controles in de app, zodat je meteen ziet wat er mis is. De server controleert hetzelfde nog eens.
 enum SocialValidation {
     static let usernameRange = 3...20
-    static let passwordRange = 10...128
+    static let passwordRange = 12...128
     static let emailMax = 254
     static let reportDetailsMax = 500
 
@@ -214,7 +234,9 @@ enum SocialValidation {
         guard name.allSatisfy({ allowed.contains($0) }) else {
             return "Gebruik alleen letters (a–z), cijfers, punt en liggend streepje."
         }
-        if name.hasPrefix(".") || name.hasSuffix(".") { return "Een gebruikersnaam mag niet met een punt beginnen of eindigen." }
+        if name.hasPrefix(".") || name.hasPrefix("_") || name.hasSuffix(".") || name.contains("..") {
+            return "Begin met een letter of cijfer, eindig niet op een punt en gebruik geen twee punten achter elkaar."
+        }
         return nil
     }
 

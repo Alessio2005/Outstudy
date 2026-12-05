@@ -97,16 +97,44 @@ final class SocialStore: ObservableObject {
 
     // MARK: Account
 
-    func register(email: String, password: String, username: String) async throws {
+    /// E-mail is optioneel (leeg = geen e-mail). Zonder e-mail kun je je wachtwoord niet herstellen.
+    func register(username: String, password: String, email: String, isAtLeast16: Bool) async throws {
         let email = email.trimmingCharacters(in: .whitespacesAndNewlines)
-        let username = SocialValidation.normalizedUsername(username)
-        me = try await api.register(email: email, password: password, username: username)
+        me = try await api.register(username: SocialValidation.normalizedUsername(username), password: password,
+                                    email: email.isEmpty ? nil : email, isAtLeast16: isAtLeast16)
         await reload()
     }
 
-    func login(email: String, password: String) async throws {
-        me = try await api.login(email: email.trimmingCharacters(in: .whitespacesAndNewlines), password: password)
+    /// Inloggen met e-mailadres of gebruikersnaam.
+    func login(identifier: String, password: String) async throws {
+        me = try await api.login(identifier: identifier.trimmingCharacters(in: .whitespacesAndNewlines), password: password)
         await reload()
+    }
+
+    func logoutEverywhere() async throws {
+        try await api.logoutEverywhere()
+        clearLocalState()
+    }
+
+    func resendEmailVerification() async throws {
+        try await api.resendEmailVerification()
+    }
+
+    func updateEmail(_ email: String) async throws {
+        me = try await api.updateMe(username: nil, email: email.trimmingCharacters(in: .whitespacesAndNewlines), sharing: nil)
+    }
+
+    /// Schrijft de export van de server naar een tijdelijk bestand om te delen.
+    func exportFile() async throws -> URL {
+        let data = try await api.exportData()
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("FocusBlok-account-export.json")
+        try data.write(to: url, options: [.atomic, .completeFileProtection])
+        return url
+    }
+
+    func removeExportFile() {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("FocusBlok-account-export.json")
+        try? FileManager.default.removeItem(at: url)
     }
 
     func requestPasswordReset(email: String) async throws {
@@ -129,24 +157,26 @@ final class SocialStore: ObservableObject {
     }
 
     func updateUsername(_ username: String) async throws {
-        me = try await api.updateMe(username: SocialValidation.normalizedUsername(username), sharing: nil)
+        me = try await api.updateMe(username: SocialValidation.normalizedUsername(username), email: nil, sharing: nil)
         await loadLeaderboard()
     }
 
     /// Past aan wat je deelt. Wat je uitzet, wordt op de server gewist.
-    func updateSharing(_ sharing: SharingSettings, sessions: [(start: Date, minutes: Int)], xp: Int, streak: Int) async throws {
-        me = try await api.updateMe(username: nil, sharing: sharing)
-        await syncStats(sessions: sessions, xp: xp, streak: streak, force: true)
+    func updateSharing(_ sharing: SharingSettings, sessions: [(start: Date, minutes: Int)], streak: Int) async throws {
+        var sharing = sharing
+        sharing.xp = false // XP wordt nooit gedeeld (Family Controls, zie SharingSettings).
+        me = try await api.updateMe(username: nil, email: nil, sharing: sharing)
+        await syncStats(sessions: sessions, streak: streak, force: true)
         await loadLeaderboard()
     }
 
     // MARK: Cijfers delen
 
     /// Stuurt de gedeelde cijfers naar de server. Doet niets zonder account of als je niets deelt.
-    func syncStats(sessions: [(start: Date, minutes: Int)], xp: Int, streak: Int, force: Bool = false, now: Date = Date()) async {
+    func syncStats(sessions: [(start: Date, minutes: Int)], streak: Int, force: Bool = false, now: Date = Date()) async {
         guard let me else { return }
         if !force, let lastSync, now.timeIntervalSince(lastSync) < Self.syncInterval { return }
-        let upload = StatsUpload.make(sessions: sessions, xp: xp, streak: streak, sharing: me.sharing, now: now)
+        let upload = StatsUpload.make(sessions: sessions, streak: streak, sharing: me.sharing, now: now)
         // Niets gedeeld en niets te wissen: niet versturen.
         if !me.sharing.sharesAnything && !force { return }
         do {
@@ -159,9 +189,17 @@ final class SocialStore: ObservableObject {
 
     // MARK: Vrienden
 
-    func sendRequest(to username: String) async throws {
-        _ = try await api.sendFriendRequest(username: SocialValidation.normalizedUsername(username))
+    /// Geeft true terug als jullie meteen vrienden zijn (de ander had jou al een verzoek gestuurd).
+    @discardableResult
+    func sendRequest(to username: String) async throws -> Bool {
+        let result = try await api.sendFriendRequest(username: SocialValidation.normalizedUsername(username))
         requests = try await api.friendRequests()
+        if case let .friends(friend) = result {
+            if !friends.contains(where: { $0.id == friend.id }) { friends.append(friend) }
+            await loadLeaderboard()
+            return true
+        }
+        return false
     }
 
     func redeemInvite(_ code: String) async throws {
@@ -254,6 +292,7 @@ final class SocialStore: ObservableObject {
     }
 
     private func clearLocalState() {
+        removeExportFile()
         me = nil
         friends = []
         requests = FriendRequests()
@@ -264,8 +303,9 @@ final class SocialStore: ObservableObject {
 }
 
 extension AppStore {
-    /// Alleen startdatum en minuten per blok: precies wat nodig is voor de gedeelde cijfers.
+    /// Alleen startdatum en minuten van afgeronde blokken (FocusBloks eigen timer): precies wat nodig is
+    /// voor de gedeelde cijfers. Pogingen en andere Schermtijd-gegevens zitten er niet in.
     var focusMinutesPerSession: [(start: Date, minutes: Int)] {
-        sessions.map { (start: $0.startedAt, minutes: $0.focusedMinutes) }
+        sessions.filter(\.completed).map { (start: $0.startedAt, minutes: $0.focusedMinutes) }
     }
 }

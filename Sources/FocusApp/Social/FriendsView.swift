@@ -127,7 +127,7 @@ private struct FriendsListView: View {
 
             Section {
                 Picker("Wat", selection: $social.metric) {
-                    ForEach(LeaderboardMetric.allCases) { Text($0.title).tag($0) }
+                    ForEach(LeaderboardMetric.shown) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 if social.metric.usesPeriod {
@@ -235,7 +235,7 @@ private struct FriendsListView: View {
     }
 
     private func reloadAll() async {
-        await social.syncStats(sessions: store.focusMinutesPerSession, xp: store.profile.xp, streak: store.currentStreak)
+        await social.syncStats(sessions: store.focusMinutesPerSession, streak: store.currentStreak)
         await social.reload()
     }
 }
