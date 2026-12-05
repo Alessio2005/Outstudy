@@ -97,6 +97,7 @@ struct ActiveSessionView: View {
                     HStack {
                         TextField("Bijv. mail docent over deadline", text: $noteText)
                             .textFieldStyle(.roundedBorder)
+                            .limitText($noteText, to: InputLimits.note)
                             .onSubmit(park)
                         Button(action: park) { Image(systemName: "plus.circle.fill").font(.title2) }
                             .disabled(noteText.trimmingCharacters(in: .whitespaces).isEmpty)
