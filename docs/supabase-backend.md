@@ -49,8 +49,12 @@ account zelf deed blijven geanonimiseerd. Let op: het Free-plan van Supabase maa
 regelt de productiethread (fase 1). Daarin blijven verwijderde gegevens staan tot de back-up verloopt; die
 bewaartermijn hoort in de privacyverklaring.
 
-**Bewaartermijnen** (pg_cron, elk uur): dagcijfers 62 dagen, rate-limit-tellers 2 dagen, verlopen uitnodigingen,
-afgehandelde meldingen 180 dagen, accounts 24 maanden zonder login (behalve de demo-accounts).
+**Bewaartermijnen** (pg_cron, elk uur, `private.run_retention`): dagcijfers 62 dagen, rate-limit-tellers 2 dagen,
+verlopen uitnodigingen, afgehandelde meldingen 180 dagen, open vriendverzoeken 30 dagen, sessies (IP-adres, user
+agent) 180 dagen na de laatste verversing, Auth-auditlog 30 dagen, pg_cron-logboek 30 dagen, accounts 24 maanden
+niet gebruikt (behalve de demo-accounts). "Gebruikt" is de laatste van: inlog, sessieverversing
+(`account_settings.last_active_at`, elk uur bijgewerkt uit `auth.sessions`) of upload van cijfers; de laatste inlog
+alleen telt niet, want die verandert niet bij het verversen van een token.
 
 **Moderatie.** Meldingen komen in `private.reports`. Als er in Vault een secret `moderation_webhook_url` staat
 (bijvoorbeeld een Discord-webhook of ntfy-onderwerp), stuurt een trigger een korte melding zonder de toelichting.
@@ -73,9 +77,10 @@ De MCP-koppeling kan Auth-instellingen niet zetten. In het Supabase-dashboard va
 
 ## AVG en App Store
 
-- **Verwerker:** Supabase Inc. (VS) met datacenter in Frankfurt (AWS eu-central-1). Gegevens staan in de EU, maar
-  Supabase is een Amerikaans bedrijf; doorgifte (support, subverwerkers) valt onder het EU-VS Data Privacy Framework
-  en de standaardcontractbepalingen in Supabase's DPA. **Actie:** de DPA van Supabase ondertekenen (dashboard →
+- **Verwerker:** Supabase (Supabase Pte. Ltd., Singapore, en Supabase Inc., VS) met datacenter in Frankfurt
+  (AWS eu-central-1). Gegevens staan in de EU, maar toegang vanuit Singapore en de VS (support, subverwerkers) is
+  doorgifte buiten de EER. Die loopt via de standaardcontractbepalingen (SCC's) in de DPA van Supabase, niet via het
+  EU-VS Data Privacy Framework. **Actie:** de DPA van Supabase ondertekenen (dashboard →
   Organization → Legal Documents, of via supabase.com/legal/dpa) en bewaren. Neem Supabase op in het
   verwerkingsregister.
 - **Privacyverklaring bijwerken** (`docs/privacy.md`): Supabase als verwerker, EU-opslag (Frankfurt), wat we opslaan

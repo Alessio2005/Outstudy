@@ -76,7 +76,7 @@ is het account kwijt (de app werkt gewoon lokaal door). Zie `docs/supabase-backe
 | Gebruikersnaam wijzigen | `rpc/change_username {p_username}` | `200 Me`; `409 username_taken`, `409 username_change_limit` (1× per 30 dagen), `422 username_not_allowed` |
 | Wachtwoord wijzigen | `POST /functions/v1/change-password {currentPassword, newPassword}` (Bearer) | `200 {status:"changed"}`. **Alle** sessies stoppen; log opnieuw in met het nieuwe wachtwoord. `401 invalid_credentials` bij fout huidig wachtwoord |
 | Account verwijderen | `POST /functions/v1/delete-account {password}` (Bearer) | `204`. Wist alles definitief (zie hieronder). Daarna lokale sessie wissen |
-| Gegevens exporteren | `rpc/export_my_data` | `200` JSON met alles wat de server over je heeft (AVG art. 15/20) |
+| Gegevens exporteren | `rpc/export_my_data` | `200` JSON met alles wat de server over je heeft (AVG art. 15/20), ook `account.lastActiveAt` en `sessions` (tijden, IP-adres, user agent) |
 
 Gebruik **niet** `auth.update(user: .init(password:))` rechtstreeks: de Edge Function controleert ook het huidige
 wachtwoord en de wachtwoordregels.
