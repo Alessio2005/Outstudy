@@ -17,7 +17,7 @@ Er zijn twee manieren:
    (kan ook in de Apple Developer-app op je iPhone). Goedkeuring duurt meestal 1 tot 2 dagen.
 2. **Team ID**: https://developer.apple.com/account > Membership details. Tien tekens, bijvoorbeeld `AB12CD34EF`.
 3. **App Store Connect API-sleutel**: https://appstoreconnect.apple.com/access/integrations/api
-   - Klik op *Team-sleutel genereren*, naam `GitHub`, toegang **Admin**.
+   - Klik op *Team-sleutel genereren*, naam `GitHub`, toegang **Admin** (waarom: zie *Waarom een Admin-sleutel?* hieronder).
    - Download het `.p8`-bestand. Dat kan maar één keer, bewaar het goed.
    - Noteer de **Key ID** (naast de sleutel) en de **Issuer ID** (boven de lijst).
 4. **Secrets in GitHub**: open https://github.com/Alessio2005/focus-ios/settings/secrets/actions en maak met
@@ -63,3 +63,22 @@ Er zijn twee manieren:
   (die staat in `project.yml` en in de App Group in `Sources/Shared/FocusShared.swift`).
 - **TestFlight-upload geweigerd om Family Controls**: de aanvraag uit stap 3.1 is nog niet goedgekeurd.
   De ontwikkel-build werkt intussen wel.
+
+## Waarom een Admin-sleutel? En hoe houd je hem veilig?
+
+De workflow laat Xcode de app in de cloud ondertekenen (*cloud signing*, `-allowProvisioningUpdates` met een API-sleutel).
+Daarvoor moet de sleutel certificaten en profielen mogen aanmaken. Apple staat dat alleen toe voor een sleutel met de rol
+**Admin**: met een App Manager-sleutel faalt de build met *"Cloud signing permission error"*. Een kleinere rol is voor deze
+manier van ondertekenen dus niet mogelijk. Wel kun je de risico's beperken:
+
+- De sleutel staat alleen in GitHub-secrets (`ASC_KEY_P8`), nooit in de repository. `.gitignore` sluit `*.p8`, `*.p12`,
+  `*.mobileprovision` en `.env` uit, zodat je ze niet per ongeluk commit.
+- De workflow zet de sleutel alleen tijdens de build in een tijdelijke map en verwijdert hem daarna (stap *Remove key*).
+- De workflows hebben standaard alleen leesrechten (`permissions: contents: read`) en gebruiken externe Actions op een
+  vaste commit (SHA), zodat een gewijzigde versie van zo'n Action niet ongemerkt bij je sleutel kan.
+- De ondertekende workflow start alleen handmatig (*Run workflow*). Alleen mensen met schrijfrechten op de repository kunnen dat.
+- Aanrader: zet in GitHub onder *Settings > Environments* een omgeving `release` met jezelf als verplichte goedkeurder,
+  verplaats de vier secrets daarheen en bescherm `main` met een branch-regel (*Settings > Rules*: geen force-push,
+  wijzigingen via pull request). Dan kan niemand de sleutel gebruiken zonder jouw goedkeuring.
+- Gebruik je de sleutel niet meer, of denk je dat hij gelekt is: trek hem in via
+  https://appstoreconnect.apple.com/access/integrations/api en maak een nieuwe.

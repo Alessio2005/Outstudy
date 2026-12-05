@@ -1,53 +1,96 @@
 # FocusBlok (iOS)
 
-iOS-versie van FocusBlok: blokkeert afleidende apps tijdens telefoonvrije studieblokken en beloont je voor gefocust studeren.
-Gemaakt door Alessio, Isabelle en Ties (Saxion Deventer, Design Challenge).
+FocusBlok helpt studenten om tijdens zelfstandig studeren minder afgeleid te worden door hun telefoon. Je plant een
+telefoonvrij studieblok met één concrete taak; FocusBlok zet de apps die jou afleiden op slot met Apple's Schermtijd en
+beloont je als je het blok afmaakt.
 
-Gebouwd met Swift en SwiftUI op Windows, gecompileerd door GitHub Actions op macOS. Geen Mac nodig.
+Gemaakt door Alessio, Isabelle en Ties (Saxion Deventer, Design Challenge). Gebouwd met Swift en SwiftUI op Windows en
+gecompileerd door GitHub Actions op macOS: er is geen Mac nodig.
 
 ## Functies
 
-- **Studieblok** met één concrete taak en optioneel vak: vrij (15–180 min) of Pomodoro (focus, pauze, rondes)
-- **Blokkeerlijsten** met Apple's appkiezer. Tijdens een focusronde gaan de apps op slot met Apple's systeembrede blokkeerscherm
-- **Eigen blokkeerscherm** met je taak en de resterende tijd. Elke tik op het blokkeerscherm telt als poging
+**Studeren**
+- **Studieblok** met één taak en optioneel een vak: vrij (15 tot 180 minuten) of Pomodoro (focus, pauze en rondes instelbaar)
+- **Echte blokkade** via Apple's Schermtijd (Family Controls, ManagedSettings, DeviceActivity). De blokkade loopt door als
+  FocusBlok dicht is en gaat in Pomodoro-pauzes vanzelf open en dicht
+- **Blokkeerlijsten**: kies apps, categorieën en websites met Apple's appkiezer
+- **Eigen blokkeerscherm** met de resterende tijd. Elke tik op het blokkeerscherm telt als poging
 - **Parkeerlijst** voor gedachten tijdens je blok
-- **Pauzetegoed** (5 of 10 min apps vrij) en **strikte modus** (30 s wachten + zin overtypen, apps niet te verwijderen)
-- **Beloningen**: XP en levels met een groeiende plant, streaks met streak-freezes, munten, 14 prestaties, kleurthema's in de winkel
-- **Inzicht**: minuten per dag (grafiek), per vak, pogingen en geschiedenis
-- **Vaste studietijden** die vanzelf starten (ook als de app dicht is) en **dagelijkse limieten**
-- Onboarding, meldingen bij pauze en einde, licht/donker, naam, export (JSON) en alles wissen
-- Alles lokaal: geen account, geen internet
+- **Pauzetegoed** (5 of 10 minuten apps vrij) en **strikte modus** (30 seconden wachten en een zin overtypen om te stoppen,
+  geen pauzetegoed, geblokkeerde apps niet te verwijderen)
+- **Vaste studietijden** die vanzelf starten op gekozen dagen en tijden (minstens 15 minuten), ook als de app dicht is.
+  Na afloop krijg je je beloning zodra je de app opent
+- **Dagelijkse limieten**: na de limiet blokkeert iOS de gekozen apps tot middernacht
+- **Noodknop** in Instellingen die alle limieten en vaste tijden uitzet
+- Bellen en berichten van iOS blijven altijd werken
+
+**Motivatie en inzicht**
+- XP en levels met een groeiende plant, streaks met streak-freezes, munten, 14 prestaties en kleurthema's in de winkel
+- Bonus-XP als je tijdens een blok geen geblokkeerde app probeerde te openen
+- Inzicht: minuten per dag (grafiek), per vak, pogingen en geschiedenis
+- Meldingen bij pauze, volgende ronde en einde van je blok
+
+**Privacy en je gegevens**
+- Geen account, geen server, geen analytics of advertenties: alles blijft op de telefoon
+- Een studieblok start alleen als iOS echt kan blokkeren (Schermtijd-toestemming en een gevulde blokkeerlijst).
+  Wordt de toestemming tijdens een blok ingetrokken, dan levert dat blok geen beloning op
+- Je taak staat standaard niet in meldingen en op het blokkeerscherm (aan te zetten onder *Instellingen > Privacy*)
+- Export van al je gegevens als JSON, alleen op verzoek; het tijdelijke bestand wordt daarna weer verwijderd
+- *Alle gegevens wissen* verwijdert bestanden, regels, blokkades, geplande en getoonde meldingen en exports, en meldt
+  het als er iets is blijven staan
+- Scherm *Meer > Privacy en je gegevens* legt uit wat er wordt bewaard, waar, en hoe back-ups werken
+- Invoerlimieten: naam 30, taak 150, vak 60, notitie 500 en lijstnaam 40 tekens
+
+**Overig**: onboarding, licht/donker/systeem, naam voor de begroeting, credits.
 
 ## Structuur
 
 ```
-project.yml                        XcodeGen-configuratie (maakt Focus.xcodeproj)
-Sources/FocusApp/                  De app: Domain (regels), Store (opslag, Schermtijd), Views (schermen), Assets (logo)
-Sources/ActivityMonitor/           DeviceActivityMonitor: blokkeert en geeft vrij op de achtergrond
-Sources/ShieldConfiguration/       Uiterlijk van het blokkeerscherm
-Sources/ShieldAction/              Telt pogingen op het blokkeerscherm
-Sources/Shared/                    Code die app en extensies delen
-.github/workflows/ios-build.yml    Build op GitHub Actions
+project.yml                          XcodeGen-configuratie (maakt Focus.xcodeproj)
+Sources/FocusApp/                    De app: Domain (beloningen), Store (opslag, Schermtijd), Views (schermen), Assets
+Sources/ActivityMonitor/             Extensie die op de achtergrond blokkeert en vrijgeeft (DeviceActivityMonitor)
+Sources/ShieldConfiguration/         Extensie voor het uiterlijk van het blokkeerscherm
+Sources/ShieldAction/                Extensie die pogingen op het blokkeerscherm telt
+Sources/Shared/                      Code die app en extensies delen, plus PrivacyInfo.xcprivacy voor alle vier
+Tests/FocusTests/                    Unit-tests (invoerlimieten, tijdvakken, privacyteksten, wissen, beloningen)
+docs/privacy.md                      Privacyverklaring (Nederlands en Engels)
+docs/app-store-privacy.md            Wat je invult bij App Privacy in App Store Connect
+.github/workflows/ios-build.yml      Simulator-build, controle privacy manifests en unit-tests
+.github/workflows/ios-iphone.yml     Ondertekende build voor je iPhone of upload naar TestFlight
+scripts/register_device.rb           Registreert een iPhone (UDID) in je Apple Developer-account
 ```
 
-App en extensies delen gegevens via App Group `group.nl.focusapp.focus`.
+App en extensies delen gegevens via App Group `group.nl.focusapp.focus`. Bundle-ID's: `nl.focusapp.focus` en
+`nl.focusapp.focus.ActivityMonitor`, `.ShieldConfiguration` en `.ShieldAction`.
 
-## Op je iPhone
+## Bouwen en testen
 
-Zie [IPHONE.md](IPHONE.md): ondertekende build via GitHub Actions, installeren vanaf Windows, of TestFlight.
+Push naar `main`, open een pull request of start de workflow handmatig onder **Actions > Build iOS App > Run workflow**.
+De workflow genereert het Xcode-project met XcodeGen, bouwt een simulator-build zonder signing, controleert dat de app en
+alle drie de extensies een geldige privacy manifest bevatten, draait de unit-tests in een iPhone-simulator en zet
+`Focus.app` klaar als artifact **Focus-iOS-Build**.
 
-## Bouwen
+## Op je iPhone en in TestFlight
 
-Push naar `main` of start de workflow handmatig onder **Actions > Build iOS App > Run workflow**. De workflow
-genereert het Xcode-project met XcodeGen, bouwt een simulator-build zonder signing en zet `Focus.app`
-klaar als artifact **Focus-iOS-Build**.
+Zie [IPHONE.md](IPHONE.md). De workflow **iPhone-build (ondertekend)** maakt met een App Store Connect API-sleutel
+(automatische cloud signing) een ontwikkel-build voor geregistreerde iPhones of uploadt een build naar TestFlight. Daarvoor
+zijn het Apple Developer Program en het Family Controls-entitlement (Development en Distribution) nodig, voor alle vier
+de bundle-ID's.
+
+## Privacy
+
+Zie [docs/privacy.md](docs/privacy.md) en in de app *Meer > Privacy en je gegevens*. Voor App Store Connect:
+[docs/app-store-privacy.md](docs/app-store-privacy.md) (FocusBlok verzamelt geen gegevens: *Data Not Collected*).
 
 ## Wat (nog) niet kan
 
-- De simulator-build bewijst dat alles compileert. Echt blokkeren werkt niet in de simulator.
-- Voor een echte iPhone is een ondertekende build nodig met de **Family Controls**-capability. Die is niet
-  beschikbaar voor een gratis Apple ID; daarvoor is het Apple Developer Program (99 dollar per jaar) nodig.
-  Voor TestFlight of de App Store moet je daarnaast het Family Controls (Distribution)-entitlement bij Apple aanvragen.
-- iOS laat apps Niet storen niet automatisch aanzetten (dat kan de Android-versie wel). Gebruik een iOS-focusmodus.
-- Schermtijd per app tonen in de app vereist een apart DeviceActivityReport-rapport; die zit er nog niet in.
-- Bellen en berichten blokkeert iOS nooit; dat is ook de bedoeling.
+- Echt blokkeren werkt niet in de simulator; daarvoor is een ondertekende build op een iPhone nodig.
+- iOS laat apps Niet storen niet automatisch aanzetten (de Android-versie kan dat wel). Gebruik een iOS-focusmodus.
+- Schermtijd per app tonen in de app vereist een apart DeviceActivityReport-rapport; dat zit er nog niet in.
+- Losse studieblokken uit je geschiedenis verwijderen kan nog niet; alles wissen wel.
+
+## Licentie
+
+Copyright © 2026 Alessio, Isabelle en Ties. Alle rechten voorbehouden; zie [LICENSE](LICENSE). Je mag de code bekijken,
+maar niet hergebruiken of verspreiden zonder toestemming. Ideeën zijn opgedaan bij de open-source apps Rewire en Reef;
+er is geen code uit die apps overgenomen.

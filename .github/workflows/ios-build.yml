@@ -6,13 +6,19 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Deze workflow leest alleen de code; het GITHUB_TOKEN krijgt geen schrijfrechten.
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: macos-latest
 
     steps:
       - name: Download source code
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
 
       - name: Check Xcode
         run: xcodebuild -version
@@ -36,8 +42,46 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
+      - name: Check privacy manifests
+        run: |
+          set -e
+          APP=build/Build/Products/Debug-iphonesimulator/Focus.app
+          status=0
+          for bundle in "$APP" "$APP"/PlugIns/*.appex; do
+            manifest="$bundle/PrivacyInfo.xcprivacy"
+            if [ ! -f "$manifest" ]; then
+              echo "::error::Geen PrivacyInfo.xcprivacy in $(basename "$bundle")"
+              status=1
+              continue
+            fi
+            plutil -lint "$manifest"
+            if ! plutil -p "$manifest" | grep -q '1C8F.1'; then
+              echo "::error::Reden 1C8F.1 (UserDefaults, App Group) ontbreekt in $(basename "$bundle")"
+              status=1
+            fi
+            echo "OK: $(basename "$bundle")"
+          done
+          exit $status
+
+      - name: Run unit tests
+        run: |
+          set -o pipefail
+          SIM_ID=$(xcrun simctl list devices available -j | ruby -rjson -e '
+            devices = JSON.parse(STDIN.read)["devices"].select { |runtime, _| runtime.include?("iOS") }.values.flatten
+            phone = devices.find { |d| d["name"].start_with?("iPhone") }
+            abort("Geen iPhone-simulator gevonden") unless phone
+            puts phone["udid"]')
+          echo "Simulator: $SIM_ID"
+          xcodebuild \
+            -project Focus.xcodeproj \
+            -scheme Focus \
+            -destination "id=$SIM_ID" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            test
+
       - name: Upload build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: Focus-iOS-Build
           path: build/Build/Products/Debug-iphonesimulator/*.app

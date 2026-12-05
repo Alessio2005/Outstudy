@@ -4,3 +4,18 @@ build/
 DerivedData/
 .DS_Store
 xcuserdata/
+
+# Geheimen en signing-bestanden: nooit committen
+.env
+.env.*
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+*.keystore
+*.jks
+AuthKey_*.p8
+Secrets.xcconfig
+*.secrets.xcconfig
+*-secrets.xcconfig

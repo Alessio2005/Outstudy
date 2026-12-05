@@ -10,6 +10,7 @@ enum FocusShared {
     private static let scheduleStartsKey = "focus.scheduleStarts"
     private static let scheduleAttemptsKey = "focus.scheduleAttempts"
     private static let pendingRunsKey = "focus.pendingRuns"
+    private static let showTaskKey = "focus.privacy.showTaskName"
 
     static var defaults: UserDefaults {
         UserDefaults(suiteName: appGroup) ?? .standard
@@ -26,6 +27,15 @@ enum FocusShared {
             return
         }
         defaults.set(data, forKey: key)
+    }
+
+    // MARK: Privacy
+
+    /// Taaknaam tonen in meldingen en op het blokkeerscherm? Standaard uit, omdat beide
+    /// zichtbaar kunnen zijn voor anderen (vergrendelscherm, over je schouder meekijken).
+    static var showTaskName: Bool {
+        get { defaults.bool(forKey: showTaskKey) }
+        set { defaults.set(newValue, forKey: showTaskKey) }
     }
 
     // MARK: Regels (limieten en vaste studietijden)
@@ -110,9 +120,14 @@ enum FocusShared {
         return runs
     }
 
-    static func wipe() {
-        for key in [rulesKey, activeKey, sessionKey, attemptsKey, scheduleStartsKey, scheduleAttemptsKey, pendingRunsKey] {
-            defaults.removeObject(forKey: key)
-        }
+    /// Verwijdert alle gedeelde gegevens en geeft de sleutels terug die daarna nog bestaan.
+    @discardableResult
+    static func wipe() -> [String] {
+        let keys = [rulesKey, activeKey, sessionKey, attemptsKey, scheduleStartsKey, scheduleAttemptsKey,
+                    pendingRunsKey, showTaskKey]
+        let shared = defaults
+        for key in keys { shared.removeObject(forKey: key) }
+        shared.synchronize()
+        return keys.filter { shared.object(forKey: $0) != nil }
     }
 }

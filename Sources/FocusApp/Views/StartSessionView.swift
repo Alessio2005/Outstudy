@@ -29,8 +29,15 @@ struct StartSessionView: View {
         store.lists.first { $0.id == listID } ?? store.lists.first
     }
 
+    /// Een studieblok belooft dat apps op slot gaan en levert daarvoor beloningen op.
+    /// Daarom kan het alleen starten als iOS echt kan blokkeren: Schermtijd-toestemming
+    /// is gegeven en de gekozen lijst bevat apps, categorieën of websites.
+    private var blockingReady: Bool {
+        screenTime.isAuthorized && (selectedList?.hasSelection ?? false)
+    }
+
     private var canStart: Bool {
-        !task.trimmingCharacters(in: .whitespaces).isEmpty && selectedList != nil
+        !task.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && selectedList != nil && blockingReady
     }
 
     var body: some View {
@@ -38,6 +45,7 @@ struct StartSessionView: View {
             Form {
                 Section {
                     TextField("Bijv. hoofdstuk 3 samenvatten", text: $task, axis: .vertical)
+                        .limitText($task, to: InputLimits.task)
                 } header: {
                     Text("Wat ga je doen?")
                 } footer: {
@@ -46,11 +54,12 @@ struct StartSessionView: View {
 
                 Section("Vak (optioneel)") {
                     TextField("Bijv. Statistiek", text: $subject)
+                        .limitText($subject, to: InputLimits.subject)
                     if !store.recentSubjects.isEmpty {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack {
                                 ForEach(store.recentSubjects, id: \.self) { s in
-                                    Button(s) { subject = s }
+                                    Button(s) { subject = InputLimits.clamp(s, to: InputLimits.subject) }
                                         .buttonStyle(.bordered)
                                         .controlSize(.small)
                                 }
@@ -91,7 +100,7 @@ struct StartSessionView: View {
                     if let list = selectedList {
                         Text(list.summary).font(.footnote).foregroundStyle(.secondary)
                         if !list.hasSelection {
-                            Text("Deze lijst is nog leeg. Kies apps via het tabblad Blokkeren.")
+                            Text("Deze lijst is nog leeg. Kies apps via het tabblad Blokkeren; zonder apps kan het blok niet starten.")
                                 .font(.footnote).foregroundStyle(.orange)
                         }
                     }
@@ -109,8 +118,14 @@ struct StartSessionView: View {
 
                 if !screenTime.isAuthorized {
                     Section {
-                        Text("Zonder Schermtijd-toestemming loopt de timer wel, maar worden er geen apps geblokkeerd.")
-                            .font(.footnote).foregroundStyle(.orange)
+                        Label("Schermtijd-toestemming nodig", systemImage: "lock.shield")
+                            .font(.headline)
+                        Text("Zonder deze toestemming kan iOS geen apps op slot zetten. Een studieblok start pas als FocusBlok echt kan blokkeren.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                        Button("Toestemming geven") { Task { await screenTime.requestAuthorization() } }
+                        if let error = screenTime.lastError {
+                            Text(error).font(.footnote).foregroundStyle(.red)
+                        }
                     }
                 }
             }

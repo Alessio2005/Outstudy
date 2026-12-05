@@ -8,6 +8,7 @@ struct MoreView: View {
                 Section {
                     NavigationLink { NotesView() } label: { Label("Parkeerlijst", systemImage: "note.text") }
                     NavigationLink { SettingsView() } label: { Label("Instellingen", systemImage: "gearshape") }
+                    NavigationLink { PrivacyView() } label: { Label("Privacy en je gegevens", systemImage: "hand.raised") }
                     NavigationLink { CreditsView() } label: { Label("Over FocusBlok", systemImage: "info.circle") }
                 }
             }
@@ -24,7 +25,9 @@ struct NotesView: View {
         List {
             Section {
                 HStack {
-                    TextField("Nieuwe gedachte", text: $text).onSubmit(add)
+                    TextField("Nieuwe gedachte", text: $text)
+                        .limitText($text, to: InputLimits.note)
+                        .onSubmit(add)
                     Button(action: add) { Image(systemName: "plus.circle.fill") }
                         .disabled(text.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
@@ -69,6 +72,8 @@ struct SettingsView: View {
     @State private var confirmWipe = false
     @State private var confirmStop = false
     @State private var exportURL: URL?
+    @State private var showTaskName = false
+    @State private var wipeMessage: String?
 
     private var statusText: String {
         switch screenTime.authorizationStatus {
@@ -99,10 +104,25 @@ struct SettingsView: View {
                     Text("Donker").tag(2)
                 }
                 TextField("Je naam (voor de begroeting)", text: $nickname)
+                    .limitText($nickname, to: InputLimits.nickname)
                 Button("Naam opslaan") {
-                    let name = nickname.trimmingCharacters(in: .whitespaces)
+                    let name = InputLimits.clean(nickname, to: InputLimits.nickname)
                     store.updateProfile { $0.nickname = name }
                 }
+            }
+
+            Section {
+                Toggle("Taak tonen in meldingen en blokkeerscherm", isOn: Binding(
+                    get: { showTaskName },
+                    set: { value in
+                        showTaskName = value
+                        FocusShared.showTaskName = value
+                    }
+                ))
+            } header: {
+                Text("Privacy")
+            } footer: {
+                Text("Meldingen kunnen op je vergrendelscherm staan en anderen kunnen meekijken op je blokkeerscherm. Staat dit uit, dan zie je daar alleen algemene teksten zoals \"Ronde 2 begint\".")
             }
 
             Section {
@@ -113,32 +133,64 @@ struct SettingsView: View {
 
             Section {
                 if let exportURL {
-                    ShareLink(item: exportURL) { Label("Exporteer mijn gegevens (JSON)", systemImage: "square.and.arrow.up") }
+                    ShareLink(item: exportURL) { Label("Deel export (JSON)", systemImage: "square.and.arrow.up") }
+                } else {
+                    Button { makeExport() } label: { Label("Exporteer mijn gegevens (JSON)", systemImage: "doc.badge.arrow.up") }
                 }
+                NavigationLink("Wat staat er op deze telefoon?") { PrivacyView() }
                 Button("Uitleg opnieuw bekijken") { store.updateProfile { $0.onboardingDone = false } }
                 Button("Alle gegevens wissen", role: .destructive) { confirmWipe = true }
             } header: {
                 Text("Gegevens")
             } footer: {
-                Text("Alles staat alleen op deze telefoon. Er gaat niets naar internet.")
+                Text("Alles staat alleen op deze telefoon; FocusBlok stuurt niets naar internet. De export bevat je profiel, blokken, taken en parkeerlijst en wordt verwijderd zodra je dit scherm verlaat.")
             }
         }
         .navigationTitle("Instellingen")
         .onAppear {
             nickname = store.profile.nickname
-            exportURL = store.exportFile()
+            showTaskName = FocusShared.showTaskName
+        }
+        .onDisappear {
+            // De export is alleen bedoeld om direct te delen: niet langer bewaren dan nodig.
+            exportURL = nil
+            store.removeExport()
         }
         .confirmationDialog("Alles uitzetten?", isPresented: $confirmStop, titleVisibility: .visible) {
             Button("Uitzetten", role: .destructive) { screenTime.stopEverything() }
         }
         .confirmationDialog("Alles wissen?", isPresented: $confirmWipe, titleVisibility: .visible) {
-            Button("Wissen", role: .destructive) {
-                store.wipeAll()
-                screenTime.reload()
-            }
+            Button("Wissen", role: .destructive) { wipe() }
         } message: {
-            Text("Je blokken, XP, munten, streak, lijsten en parkeerlijst worden verwijderd. Dit kan niet ongedaan worden.")
+            Text("Je blokken, taken, XP, munten, streak, lijsten, vaste studietijden, parkeerlijst, meldingen en exports worden verwijderd. Dit kan niet ongedaan worden.")
         }
+        .alert(wipeMessage ?? "", isPresented: Binding(
+            get: { wipeMessage != nil },
+            set: { if !$0 { wipeMessage = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        }
+    }
+
+    private func makeExport() {
+        do {
+            exportURL = try store.makeExport()
+        } catch {
+            wipeMessage = "Exporteren is mislukt: \(error.localizedDescription)"
+        }
+    }
+
+    private func wipe() {
+        exportURL = nil
+        do {
+            try store.wipeAll()
+            wipeMessage = "Alle gegevens zijn gewist."
+        } catch {
+            wipeMessage = error.localizedDescription
+        }
+        nickname = ""
+        showTaskName = FocusShared.showTaskName
+        screenTime.reload()
     }
 }
 
@@ -178,13 +230,15 @@ struct CreditsView: View {
 
             Card(title: "Techniek") {
                 Text("Gebouwd met Swift, SwiftUI en Apple's Screen Time API (FamilyControls, ManagedSettings en DeviceActivity).")
-                Text("Ideeën opgedaan bij de open-source apps Rewire en Reef (MIT-licentie).")
+                Text("Ideeën opgedaan bij de open-source apps Rewire en Reef. Er is geen code uit deze apps overgenomen.")
                 Text("Code geschreven met hulp van Claude (Anthropic).")
             }
             .font(.footnote)
 
             Card(title: "Privacy") {
-                Text("FocusBlok heeft geen account en geen internetverbinding nodig. Je blokken, notities en beloningen staan alleen op deze telefoon. Je kunt ze exporteren of wissen via Instellingen.")
+                Text("FocusBlok heeft geen account en geen internetverbinding nodig. Je blokken, notities en beloningen staan alleen op deze telefoon.")
+                    .font(.footnote)
+                NavigationLink("Lees hoe FocusBlok met je gegevens omgaat") { PrivacyView() }
                     .font(.footnote)
             }
         }

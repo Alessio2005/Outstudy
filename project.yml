@@ -113,8 +113,23 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: nl.focusapp.focus.ShieldAction
+  FocusTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests/FocusTests
+    dependencies:
+      - target: Focus
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: nl.focusapp.focus.tests
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   Focus:
     build:
       targets:
         Focus: all
+        FocusTests: [test]
+    test:
+      targets:
+        - FocusTests

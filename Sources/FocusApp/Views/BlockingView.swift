@@ -97,6 +97,7 @@ struct BlockListEditor: View {
             Form {
                 Section("Naam") {
                     TextField("Bijv. Social media", text: $list.name)
+                        .limitText($list.name, to: InputLimits.listName)
                 }
                 Section {
                     Button { showPicker = true } label: {
