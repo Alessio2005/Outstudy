@@ -19,3 +19,8 @@ AuthKey_*.p8
 Secrets.xcconfig
 *.secrets.xcconfig
 *-secrets.xcconfig
+# Supabase lokaal
+supabase/functions/.local-ca.pem
+supabase/.temp/
+supabase/.branches/
+supabase/.env*
