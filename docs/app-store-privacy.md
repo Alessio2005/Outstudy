@@ -17,37 +17,32 @@ hoef je niet op te geven, zolang je geen eigen crash-SDK toevoegt.
 
 ## Overige velden
 
-- **Leeftijdsclassificatie**: geen van de categorieën (geweld, gokken, enzovoort) is van toepassing → 4+.
-  Geen ongefilterde webtoegang, geen chat, geen gebruikerscontent die anderen zien.
+- **Leeftijdsclassificatie**: zie `app-store-compliance.md`, L-1 (de vragenlijst verandert met het leaderboard).
 - **Beschrijving**: noem dat Schermtijd-toestemming nodig is om apps te blokkeren en dat alles lokaal blijft.
 - **Family Controls**: het Distribution-entitlement moet goedgekeurd zijn voor alle vier de bundle-ID's
   (`nl.focusapp.focus`, `.ActivityMonitor`, `.ShieldConfiguration`, `.ShieldAction`).
 - **Review notes**: leg uit dat de reviewer Schermtijd-toestemming moet geven en apps in een blokkeerlijst moet kiezen
   voordat een studieblok kan starten.
 
-## Zodra Vrienden live gaat (account + vriendenserver)
+---
 
-Vrienden is alleen zichtbaar als `FOCUSBLOK_API_BASE_URL` is ingevuld (of in Debug-builds als demo zonder netwerk).
-Gaat een build met een echte server naar de App Store, dan klopt **Data Not Collected** niet meer. Pas dan aan:
+# Deel 2: met account en vriendenleaderboard
 
-**App Privacy in App Store Connect** (allemaal *Linked to the user*, *niet* voor tracking, doel *App Functionality*):
+Gebruik dit pas bij de versie waarin accounts live gaan. Pas de labels aan **vóór** je die versie indient
+(ze gelden voor de hele app) en houd ze gelijk aan `docs/compliance/PrivacyInfo-met-account.xcprivacy`.
 
-| Apple-categorie | Wat | Waarom |
-|---|---|---|
-| Contact Info → Email Address | e-mailadres | inloggen en wachtwoordherstel |
-| Identifiers → User ID | gebruikersnaam en account-ID | vrienden vinden, ranglijst |
-| Usage Data → Product Interaction | focusminuten per dag, totaal, XP, streak (alleen wat de gebruiker aanzet) | ranglijst |
-| User Content → Other User Content | optionele toelichting bij een melding | moderatie (richtlijn 1.2) |
+*"Do you or your third-party partners collect data from this app?"* → **Yes**. Kies daarna:
 
-Niet verzameld, ook niet met account: Schermtijd-gegevens, gekozen apps/websites, taken, vakken, parkeerlijst,
-tijdstippen van blokken, locatie, contacten.
+| Categorie in App Store Connect | Type | Wat | Gebruik | Linked to user | Tracking |
+|---|---|---|---|---|---|
+| Contact Info | Email Address | inlog-e-mail | App Functionality | Ja | Nee |
+| Identifiers | User ID | account-ID en gebruikersnaam | App Functionality | Ja | Nee |
+| Contacts | Contacts | vriendenlijst (sociale graaf) | App Functionality | Ja | Nee |
+| Usage Data | Product Interaction | focusminuten + afgeronde blokken per week (`LeaderboardScore`) | App Functionality | Ja | Nee |
 
-**Privacy manifest** (`Sources/Shared/PrivacyInfo.xcprivacy`, `NSPrivacyCollectedDataTypes`): dezelfde vier met
-`NSPrivacyCollectedDataTypeEmailAddress`, `…UserID`, `…ProductInteraction`, `…OtherUserContent`,
-`NSPrivacyCollectedDataTypeLinked = true`, `NSPrivacyCollectedDataTypeTracking = false`,
-doel `NSPrivacyCollectedDataTypePurposeAppFunctionality`.
+**Niet** aanvinken (want niet verzameld): naam, telefoon, locatie, gezondheid, browsegeschiedenis, zoekgeschiedenis,
+diagnostics (zolang er geen crash-SDK is), advertentiegegevens, *Other User Content*. Schermtijd, gekozen apps en pogingen
+verlaten het toestel niet (zie `docs/app-store-compliance.md`, C-1).
 
-**Verder:** privacyverklaring aanvullen (verwerker/hosting, bewaartermijnen, rechtsgrond: uitvoering overeenkomst),
-een werkende privacy-URL in `SocialConfig.privacyPolicyURL`, en in de review notes een testaccount
-(geen echt e-mailadres) plus uitleg waar Vrienden, Rapporteren, Blokkeren en Account verwijderen zitten.
-Exportnaleving: alleen HTTPS via iOS zelf, dus `ITSAppUsesNonExemptEncryption = false` blijft kloppen.
+Komt er een crash-SDK of analytics bij → *Diagnostics* toevoegen en dit bestand bijwerken.
+Privacybeleid-URL blijft `https://alessio2005.github.io/focus-ios/privacy` (met de tekst uit `privacy-account-concept.md`).

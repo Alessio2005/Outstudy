@@ -150,3 +150,70 @@ final class RewardsAndPlanTests: XCTestCase {
         XCTAssertEqual(plan.focusedSeconds(at: 55 * 60), 50 * 60)
     }
 }
+
+final class LeaderboardScoreTests: XCTestCase {
+    private var cal: Calendar {
+        var c = Calendar(identifier: .iso8601)
+        c.timeZone = TimeZone(identifier: "Europe/Amsterdam")!
+        return c
+    }
+
+    private func date(_ y: Int, _ m: Int, _ d: Int, _ h: Int = 10) -> Date {
+        cal.date(from: DateComponents(year: y, month: m, day: d, hour: h))!
+    }
+
+    private func session(_ start: Date, minutes: Int, attempts: Int = 0, completed: Bool = true) -> StudySession {
+        StudySession(startedAt: start, endedAt: start.addingTimeInterval(Double(minutes) * 60),
+                     plannedFocusMinutes: minutes, focusedMinutes: minutes,
+                     task: "Geheime taak", subject: "Statistiek", listName: "Sociale media",
+                     strict: false, attempts: attempts, completed: completed,
+                     reward: Rewards.sessionReward(focusedMinutes: minutes, blockedAttempts: attempts, completed: completed))
+    }
+
+    func testOnlyCompletedSessionsOfThisIsoWeekCount() {
+        // Week van maandag 30 november 2026 t/m zondag 6 december 2026.
+        let sessions = [
+            session(date(2026, 11, 30), minutes: 50),
+            session(date(2026, 12, 6, 22), minutes: 25, attempts: 7),
+            session(date(2026, 12, 2), minutes: 40, completed: false),
+            session(date(2026, 11, 29), minutes: 90),   // zondag ervoor
+            session(date(2026, 12, 7), minutes: 30),    // maandag erna
+        ]
+        let score = LeaderboardScore.make(from: sessions, weekOf: date(2026, 12, 5), calendar: cal)
+        XCTAssertEqual(score, LeaderboardScore(week: "2026-11-30", focusMinutes: 75, completedBlocks: 2))
+    }
+
+    func testAttemptsDoNotChangeTheScore() {
+        let clean = LeaderboardScore.make(from: [session(date(2026, 12, 1), minutes: 50, attempts: 0)],
+                                          weekOf: date(2026, 12, 1), calendar: cal)
+        let tried = LeaderboardScore.make(from: [session(date(2026, 12, 1), minutes: 50, attempts: 12)],
+                                          weekOf: date(2026, 12, 1), calendar: cal)
+        XCTAssertEqual(clean, tried, "Schermtijd-pogingen (Family Controls) mogen het leaderboard niet beïnvloeden")
+    }
+
+    func testMinutesAreCapped() {
+        let huge = session(date(2026, 12, 1), minutes: 20_000)
+        let score = LeaderboardScore.make(from: [huge], weekOf: date(2026, 12, 1), calendar: cal)
+        XCTAssertEqual(score.focusMinutes, LeaderboardScore.maxMinutesPerWeek)
+    }
+
+    func testJSONContainsOnlyAllowedKeys() throws {
+        let score = LeaderboardScore.make(from: [session(date(2026, 12, 1), minutes: 50, attempts: 3)],
+                                          weekOf: date(2026, 12, 1), calendar: cal)
+        let data = try JSONEncoder().encode(score)
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        XCTAssertEqual(Set(object.keys), ["week", "focus_minutes", "completed_blocks"])
+        let text = String(decoding: data, as: UTF8.self)
+        XCTAssertFalse(text.contains("Geheime taak"))
+        XCTAssertFalse(text.contains("Statistiek"))
+        XCTAssertFalse(text.contains("Sociale media"))
+    }
+}
+
+final class AppLinksTests: XCTestCase {
+    func testLinksUseHTTPS() {
+        for url in [AppLinks.privacyPolicy, AppLinks.support, AppLinks.terms] {
+            XCTAssertEqual(url.scheme, "https")
+        }
+    }
+}

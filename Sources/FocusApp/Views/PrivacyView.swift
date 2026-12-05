@@ -60,6 +60,12 @@ struct PrivacyView: View {
             Card(title: "Vragen") {
                 Text("FocusBlok is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je stellen via de contactgegevens in de privacyverklaring.")
                     .font(.footnote)
+                Link(destination: AppLinks.privacyPolicy) {
+                    Label("Volledige privacyverklaring", systemImage: "arrow.up.right.square")
+                }
+                Link(destination: AppLinks.support) {
+                    Label("Hulp en contact", systemImage: "arrow.up.right.square")
+                }
             }
         }
         .navigationTitle("Privacy")

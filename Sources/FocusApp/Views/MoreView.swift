@@ -258,6 +258,8 @@ struct CreditsView: View {
 
             Section {
                 NavigationLink("Privacy en je gegevens") { PrivacyView() }
+                Link("Privacyverklaring (website)", destination: AppLinks.privacyPolicy)
+                Link("Hulp en contact", destination: AppLinks.support)
             } footer: {
                 Text("FocusBlok heeft geen account en geen internetverbinding nodig. Je blokken, notities en beloningen staan alleen op deze telefoon. Een vriendenaccount is optioneel.")
             }
