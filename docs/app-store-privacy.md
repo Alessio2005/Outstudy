@@ -35,10 +35,10 @@ Gebruik dit pas bij de versie waarin accounts live gaan. Pas de labels aan **vó
 
 | Categorie in App Store Connect | Type | Wat | Gebruik | Linked to user | Tracking |
 |---|---|---|---|---|---|
-| Contact Info | Email Address | inlog-e-mail | App Functionality | Ja | Nee |
+| Contact Info | Email Address | e-mail (optioneel, pas na verificatie gekoppeld) | App Functionality | Ja | Nee |
 | Identifiers | User ID | account-ID en gebruikersnaam | App Functionality | Ja | Nee |
 | Contacts | Contacts | vriendenlijst (sociale graaf) | App Functionality | Ja | Nee |
-| Usage Data | Product Interaction | focusminuten + afgeronde blokken per week (`LeaderboardScore`) | App Functionality | Ja | Nee |
+| Usage Data | Product Interaction | focusminuten per dag (62 dagen), totaal, focus-XP, streak (`LeaderboardStats`) | App Functionality | Ja | Nee |
 
 **Niet** aanvinken (want niet verzameld): naam, telefoon, locatie, gezondheid, browsegeschiedenis, zoekgeschiedenis,
 diagnostics (zolang er geen crash-SDK is), advertentiegegevens, *Other User Content*. Schermtijd, gekozen apps en pogingen
