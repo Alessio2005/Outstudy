@@ -18,12 +18,12 @@ struct AccountView: View {
                         AvatarView(name: me.username, size: Theme.Size.avatarLarge, highlighted: true)
                         VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                             Text(me.username).font(.title3.weight(.semibold))
-                            Text(me.email ?? "Geen e-mailadres").font(.subheadline).foregroundStyle(.secondary)
+                            Text(me.email ?? L("Geen e-mailadres")).font(.subheadline).foregroundStyle(.secondary)
                         }
                     }
                     .padding(.vertical, Theme.Spacing.xs)
                     NavigationLink("Gebruikersnaam wijzigen") { UsernameView() }
-                    NavigationLink(me.email == nil ? "E-mailadres toevoegen" : "E-mailadres wijzigen") { EmailView() }
+                    NavigationLink(me.email == nil ? L("E-mailadres toevoegen") : L("E-mailadres wijzigen")) { EmailView() }
                 } footer: {
                     Text("Vrienden zien alleen je gebruikersnaam, nooit je e-mailadres. Je gebruikersnaam kun je één keer per 30 dagen wijzigen.")
                 }
@@ -75,7 +75,7 @@ struct AccountView: View {
             }
         }
         .listStyle(.insetGrouped)
-        .navigationTitle("Account")
+        .navigationTitle(L("Account"))
         .navigationBarTitleDisplayMode(.inline)
         .confirmationDialog("Uitloggen?", isPresented: $confirmLogout, titleVisibility: .visible) {
             Button("Uitloggen", role: .destructive) {
@@ -114,7 +114,7 @@ struct AccountView: View {
             defer { busy = false }
             do {
                 try await social.resendEmailVerification()
-                info = "We hebben een nieuwe link gestuurd."
+                info = L("We hebben een nieuwe link gestuurd.")
             } catch {
                 info = error.localizedDescription
             }
@@ -135,10 +135,10 @@ struct AccountView: View {
 
     private func summary(_ sharing: SharingSettings) -> String {
         var parts: [String] = []
-        if sharing.focusMinutes { parts.append("focustijd") }
-        if sharing.xp { parts.append("focus-XP") }
-        if sharing.streak { parts.append("streak") }
-        return parts.isEmpty ? "Niets" : parts.joined(separator: ", ")
+        if sharing.focusMinutes { parts.append(L("focustijd")) }
+        if sharing.xp { parts.append(L("focus-XP")) }
+        if sharing.streak { parts.append(L("streak")) }
+        return parts.isEmpty ? L("Niets") : parts.joined(separator: ", ")
     }
 }
 
@@ -158,13 +158,13 @@ struct UsernameView: View {
                     .autocorrectionDisabled()
                     .limitText($username, to: SocialValidation.usernameRange.upperBound)
             } footer: {
-                Text(SocialValidation.usernameProblem(username) ?? "Vrienden zien je nieuwe naam meteen.")
+                Text(SocialValidation.usernameProblem(username) ?? L("Vrienden zien je nieuwe naam meteen."))
             }
             if let error {
                 Section { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.Colors.critical) }
             }
         }
-        .navigationTitle("Gebruikersnaam")
+        .navigationTitle(L("Gebruikersnaam"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
@@ -212,7 +212,7 @@ struct EmailView: View {
                 Section { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.Colors.critical) }
             }
         }
-        .navigationTitle("E-mailadres")
+        .navigationTitle(L("E-mailadres"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
@@ -263,7 +263,7 @@ struct BlockedUsersView: View {
             }
         }
         .listStyle(.insetGrouped)
-        .navigationTitle("Geblokkeerd")
+        .navigationTitle(L("Geblokkeerd"))
         .task { await social.loadBlocked() }
     }
 }
@@ -282,13 +282,13 @@ struct ChangePasswordView: View {
                 SecureField("Huidig wachtwoord", text: $current).textContentType(.password)
                 SecureField("Nieuw wachtwoord", text: $new).textContentType(.newPassword)
             } footer: {
-                Text(SocialValidation.passwordProblem(new) ?? "Je wordt op alle andere apparaten uitgelogd.")
+                Text(SocialValidation.passwordProblem(new) ?? L("Je wordt op alle andere apparaten uitgelogd."))
             }
             if let error {
                 Section { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.Colors.critical) }
             }
         }
-        .navigationTitle("Wachtwoord")
+        .navigationTitle(L("Wachtwoord"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
@@ -353,7 +353,7 @@ struct DeleteAccountView: View {
                 .disabled(password.isEmpty || busy)
             }
         }
-        .navigationTitle("Account verwijderen")
+        .navigationTitle(L("Account verwijderen"))
         .navigationBarTitleDisplayMode(.inline)
         .confirmationDialog("Account definitief verwijderen?", isPresented: $confirm, titleVisibility: .visible) {
             Button("Verwijder", role: .destructive, action: delete)

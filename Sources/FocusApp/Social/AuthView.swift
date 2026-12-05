@@ -36,8 +36,8 @@ struct AuthView: View {
             if let p = SocialValidation.passwordProblem(password) { list.append(p) }
             if !trimmedEmail.isEmpty, let p = SocialValidation.emailProblem(trimmedEmail) { list.append(p) }
         case .login:
-            if identifier.trimmingCharacters(in: .whitespaces).isEmpty { list.append("Vul je e-mailadres of gebruikersnaam in.") }
-            if password.isEmpty { list.append("Vul je wachtwoord in.") }
+            if identifier.trimmingCharacters(in: .whitespaces).isEmpty { list.append(L("Vul je e-mailadres of gebruikersnaam in.")) }
+            if password.isEmpty { list.append(L("Vul je wachtwoord in.")) }
         }
         return list
     }
@@ -131,7 +131,7 @@ struct AuthView: View {
                 Button(action: submit) {
                     HStack {
                         Spacer()
-                        if busy { ProgressView() } else { Text(mode == .register ? "Account maken" : "Inloggen").fontWeight(.semibold) }
+                        if busy { ProgressView() } else { Text(mode == .register ? L("Account maken") : L("Inloggen")).fontWeight(.semibold) }
                         Spacer()
                     }
                 }
@@ -141,13 +141,13 @@ struct AuthView: View {
                     Button("Wachtwoord vergeten?") { resetPassword() }
                         .disabled(busy)
                 }
-                Button(mode == .register ? "Ik heb al een account" : "Nog geen account? Maak er een") {
+                Button(mode == .register ? L("Ik heb al een account") : L("Nog geen account? Maak er een")) {
                     mode = mode == .register ? .login : .register
                     error = nil
                 }
             }
         }
-        .navigationTitle(mode == .register ? "Account maken" : "Inloggen")
+        .navigationTitle(mode == .register ? L("Account maken") : L("Inloggen"))
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
         .toolbar {
@@ -191,7 +191,7 @@ struct AuthView: View {
     private func resetPassword() {
         let address = identifier.trimmingCharacters(in: .whitespacesAndNewlines)
         guard SocialValidation.emailProblem(address) == nil else {
-            info = "Vul hierboven het e-mailadres in dat je bij je account hebt bevestigd. Heb je geen e-mailadres gekoppeld, dan kan je wachtwoord helaas niet worden hersteld; maak dan een nieuw account."
+            info = L("Vul hierboven het e-mailadres in dat je bij je account hebt bevestigd. Heb je geen e-mailadres gekoppeld, dan kan je wachtwoord helaas niet worden hersteld; maak dan een nieuw account.")
             return
         }
         busy = true
@@ -199,7 +199,7 @@ struct AuthView: View {
             defer { busy = false }
             do {
                 try await social.requestPasswordReset(email: address)
-                info = "Als er een account bij dit adres hoort, krijg je een e-mail met een link om een nieuw wachtwoord te kiezen."
+                info = L("Als er een account bij dit adres hoort, krijg je een e-mail met een link om een nieuw wachtwoord te kiezen.")
             } catch {
                 self.error = error.localizedDescription
             }
@@ -266,14 +266,14 @@ struct SharingSettingsView: View {
                 } label: {
                     HStack {
                         Spacer()
-                        if busy { ProgressView() } else { Text(isOnboarding ? "Klaar" : "Bewaar").fontWeight(.semibold) }
+                        if busy { ProgressView() } else { Text(isOnboarding ? L("Klaar") : L("Bewaar")).fontWeight(.semibold) }
                         Spacer()
                     }
                 }
                 .disabled(busy || (!isOnboarding && sharing == social.sharing))
             }
         }
-        .navigationTitle("Wat je deelt")
+        .navigationTitle(L("Wat je deelt"))
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(isOnboarding)
         .onAppear { sharing = social.sharing }

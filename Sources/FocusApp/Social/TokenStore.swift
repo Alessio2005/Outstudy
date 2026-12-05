@@ -65,7 +65,7 @@ final class KeychainTokenStore: TokenStore {
 
     struct KeychainError: LocalizedError {
         var status: OSStatus
-        var errorDescription: String? { "Je inloggegevens konden niet veilig worden bewaard (code \(status))." }
+        var errorDescription: String? { L("Je inloggegevens konden niet veilig worden bewaard (code \(status)).") }
     }
 
     private static let encoder: JSONEncoder = {

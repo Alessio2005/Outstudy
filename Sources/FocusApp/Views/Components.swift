@@ -242,7 +242,7 @@ struct RankRow: View {
                 .frame(minWidth: 24, alignment: .trailing)
             AvatarView(name: name, size: Theme.Size.avatarSmall, highlighted: isCurrentUser)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                Text(isCurrentUser ? "\(name) (jij)" : name)
+                Text(isCurrentUser ? L("\(name) (jij)", comment: "Eigen regel in de ranglijst") : name)
                     .font(.body.weight(isCurrentUser ? .semibold : .regular))
                     .lineLimit(1)
                 if let detail {
@@ -257,7 +257,14 @@ struct RankRow: View {
         }
         .frame(minHeight: Theme.Size.minTapTarget)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Plaats \(rank), \(name)\(isCurrentUser ? ", jij" : ""), \(value)\(detail.map { ", \($0)" } ?? "")")
+        .accessibilityLabel(accessibilityText)
+    }
+
+    private var accessibilityText: String {
+        let who = isCurrentUser ? L("\(name) (jij)", comment: "Eigen regel in de ranglijst") : name
+        var parts = [L("Plaats \(rank)", comment: "VoiceOver, ranglijst"), who, value]
+        if let detail { parts.append(detail) }
+        return parts.joined(separator: ", ")
     }
 }
 
@@ -344,5 +351,7 @@ func formatClock(_ seconds: TimeInterval) -> String {
 }
 
 func formatMinutes(_ minutes: Int) -> String {
-    minutes >= 60 ? "\(minutes / 60) u \(minutes % 60) m" : "\(minutes) min"
+    minutes >= 60
+        ? L("\(minutes / 60) u \(minutes % 60) m", comment: "Duur in uren en minuten, kort")
+        : L("\(minutes) min", comment: "Duur in minuten, kort")
 }

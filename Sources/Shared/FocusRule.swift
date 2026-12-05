@@ -39,10 +39,10 @@ struct FocusRule: Identifiable, Codable, Equatable {
         let cats = selection.categoryTokens.count
         let webs = selection.webDomainTokens.count
         var parts: [String] = []
-        if apps > 0 { parts.append("\(apps) app\(apps == 1 ? "" : "s")") }
-        if cats > 0 { parts.append("\(cats) categorie\(cats == 1 ? "" : "ën")") }
-        if webs > 0 { parts.append("\(webs) website\(webs == 1 ? "" : "s")") }
-        return parts.isEmpty ? "Nog niets gekozen" : parts.joined(separator: ", ")
+        if apps > 0 { parts.append(L("\(apps) apps", comment: "Aantal gekozen apps (meervoud)")) }
+        if cats > 0 { parts.append(L("\(cats) categorieën", comment: "Aantal gekozen categorieën (meervoud)")) }
+        if webs > 0 { parts.append(L("\(webs) websites", comment: "Aantal gekozen websites (meervoud)")) }
+        return parts.isEmpty ? L("Nog niets gekozen") : ListFormatter.localizedString(byJoining: parts)
     }
 
     var timeRangeText: String {
@@ -50,9 +50,9 @@ struct FocusRule: Identifiable, Codable, Equatable {
     }
 
     var weekdaysText: String {
-        if weekdays.count == 7 { return "Iedere dag" }
-        if weekdays == [2, 3, 4, 5, 6] { return "Ma t/m vr" }
-        if weekdays == [1, 7] { return "Weekend" }
+        if weekdays.count == 7 { return L("Iedere dag") }
+        if weekdays == [2, 3, 4, 5, 6] { return L("Ma t/m vr", comment: "Maandag tot en met vrijdag, kort") }
+        if weekdays == [1, 7] { return L("Weekend") }
         return Weekday.ordered
             .filter { weekdays.contains($0.rawValue) }
             .map(\.shortName)
@@ -79,17 +79,17 @@ struct FocusRule: Identifiable, Codable, Equatable {
     /// Foutmelding voor het tijdvak, of nil als het tijdvak geldig is.
     var scheduleProblem: String? {
         guard kind == .schedule else { return nil }
-        if scheduleDurationMinutes == 0 { return "Begin- en eindtijd zijn gelijk. Kies een tijdvak van minstens 15 minuten." }
+        if scheduleDurationMinutes == 0 { return L("Begin- en eindtijd zijn gelijk. Kies een tijdvak van minstens \(Self.minimumScheduleMinutes) minuten.") }
         if scheduleDurationMinutes < Self.minimumScheduleMinutes {
-            return "Een vaste studietijd duurt minstens \(Self.minimumScheduleMinutes) minuten (nu \(scheduleDurationMinutes))."
+            return L("Een vaste studietijd duurt minstens \(Self.minimumScheduleMinutes) minuten (nu \(scheduleDurationMinutes)).")
         }
-        if weekdays.isEmpty { return "Kies minstens één dag." }
+        if weekdays.isEmpty { return L("Kies minstens één dag.") }
         return nil
     }
 
     var detailText: String {
         switch kind {
-        case .dailyLimit: return "\(dailyLimitMinutes) min per dag"
+        case .dailyLimit: return L("\(dailyLimitMinutes) min per dag")
         case .schedule: return "\(weekdaysText), \(timeRangeText)"
         }
     }
@@ -103,15 +103,17 @@ enum Weekday: Int, CaseIterable, Identifiable {
     /// Nederlandse volgorde: maandag eerst.
     static let ordered: [Weekday] = [.monday, .tuesday, .wednesday, .thursday, .friday, .saturday, .sunday]
 
+    /// Korte dagnaam in de taal van de app (ma, Mon, Mo, lun., ...), van iOS zelf.
     var shortName: String {
-        switch self {
-        case .sunday: return "zo"
-        case .monday: return "ma"
-        case .tuesday: return "di"
-        case .wednesday: return "wo"
-        case .thursday: return "do"
-        case .friday: return "vr"
-        case .saturday: return "za"
-        }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = AppLanguage.locale
+        return calendar.shortStandaloneWeekdaySymbols[rawValue - 1]
+    }
+
+    /// Volledige dagnaam, voor VoiceOver.
+    var fullName: String {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = AppLanguage.locale
+        return calendar.standaloneWeekdaySymbols[rawValue - 1]
     }
 }

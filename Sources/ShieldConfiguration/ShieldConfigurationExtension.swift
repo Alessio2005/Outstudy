@@ -34,14 +34,14 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
 
         if let session = FocusShared.activeSession(), session.shouldBlock() {
             let minutes = max(1, Int((session.phase().remaining / 60).rounded(.up)))
-            title = "Je zit in een studieblok"
+            title = L("Je zit in een studieblok", comment: "Blokkeerscherm, titel")
             subtitle = PrivacyText.shieldLines(
                 task: session.task, minutesLeft: minutes, isPomodoro: session.plan.isPomodoro,
                 strict: session.strict, showTask: FocusShared.showTaskName
             ).joined(separator: "\n")
         } else {
-            title = "Even niet"
-            subtitle = "Deze app is nu geblokkeerd door FocusBlok."
+            title = L("Even niet", comment: "Blokkeerscherm, titel buiten een studieblok")
+            subtitle = L("Deze app is nu geblokkeerd door FocusBlok.", comment: "Blokkeerscherm")
         }
 
         return ShieldConfiguration(
@@ -50,7 +50,7 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
             icon: UIImage(systemName: "hourglass")?.withTintColor(accent, renderingMode: .alwaysOriginal),
             title: ShieldConfiguration.Label(text: title, color: .label),
             subtitle: ShieldConfiguration.Label(text: subtitle, color: .secondaryLabel),
-            primaryButtonLabel: ShieldConfiguration.Label(text: "Terug naar studeren", color: .white),
+            primaryButtonLabel: ShieldConfiguration.Label(text: L("Terug naar studeren", comment: "Knop op het blokkeerscherm"), color: .white),
             primaryButtonBackgroundColor: accent,
             secondaryButtonLabel: nil
         )

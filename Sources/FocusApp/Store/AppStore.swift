@@ -29,13 +29,13 @@ final class AppStore: ObservableObject {
         profile = Self.read(Profile.self, "profile.json", in: dir) ?? Profile()
         sessions = Self.read([StudySession].self, "sessions.json", in: dir) ?? []
         notes = Self.read([ParkedNote].self, "notes.json", in: dir) ?? []
-        lists = Self.read([BlockList].self, "lists.json", in: dir) ?? [BlockList(name: "Social media")]
+        lists = Self.read([BlockList].self, "lists.json", in: dir) ?? [BlockList(name: L("Social media", comment: "Naam van de eerste blokkeerlijst"))]
         active = FocusShared.activeSession()
 
         do {
             try LocalFiles.prepareFolder(dir)
         } catch {
-            lastError = "De opslagmap kon niet worden beveiligd (\(error.localizedDescription))."
+            lastError = L("De opslagmap kon niet worden beveiligd (\(error.localizedDescription)).")
         }
         // Een export is alleen bedoeld om direct te delen; restanten van een vorige keer gaan weg.
         try? LocalFiles.removeExports()
@@ -53,7 +53,7 @@ final class AppStore: ObservableObject {
             let data = try JSONEncoder().encode(value)
             try LocalFiles.write(data, to: folder.appendingPathComponent(name))
         } catch {
-            lastError = "Opslaan is mislukt (\(name)): \(error.localizedDescription)"
+            lastError = L("Opslaan is mislukt (\(name)): \(error.localizedDescription)")
         }
     }
 
@@ -143,7 +143,7 @@ final class AppStore: ObservableObject {
         // Een studieblok belooft echte blokkade (en beloningen). Zonder toestemming of zonder
         // gekozen apps start het daarom niet; het startscherm legt uit wat er nog nodig is.
         guard Self.canBlock, list.hasSelection else {
-            lastError = "Studieblok niet gestart: geef Schermtijd-toestemming en kies apps in je blokkeerlijst."
+            lastError = L("Studieblok niet gestart: geef Schermtijd-toestemming en kies apps in je blokkeerlijst.")
             return
         }
         let session = ActiveSession(
@@ -176,7 +176,7 @@ final class AppStore: ObservableObject {
             do {
                 try center.startMonitoring(ActivityNaming.name(.session, id: session.id, index: window.round), during: schedule)
             } catch {
-                lastError = "Achtergrondbewaking lukte niet (\(error.localizedDescription)). Open FocusBlok na je blok om de apps vrij te geven."
+                lastError = L("Achtergrondbewaking lukte niet (\(error.localizedDescription)). Open FocusBlok na je blok om de apps vrij te geven.")
             }
         }
     }
@@ -204,14 +204,16 @@ final class AppStore: ObservableObject {
         }
         let windows = session.plan.focusWindows(from: session.startedAt)
         for window in windows where window.round < session.plan.rounds {
-            add("break.\(window.round)", "Pauze!", "Ronde \(window.round) zit erop. Even \(session.plan.breakMinutes) minuten pauze.", at: window.end)
+            add("break.\(window.round)", L("Pauze!", comment: "Titel van melding"),
+                L("Ronde \(window.round) zit erop. Even \(session.plan.breakMinutes) minuten pauze.", comment: "Melding"), at: window.end)
             if let next = windows.first(where: { $0.round == window.round + 1 }) {
-                add("focus.\(next.round)", "Weer focussen",
+                add("focus.\(next.round)", L("Weer focussen", comment: "Titel van melding"),
                     PrivacyText.focusRoundBody(round: next.round, task: session.task, showTask: FocusShared.showTaskName),
                     at: next.start)
             }
         }
-        add("done", "Studieblok klaar", "Goed gedaan! Open FocusBlok voor je beloning.", at: session.endsAt)
+        add("done", L("Studieblok klaar", comment: "Titel van melding"),
+            L("Goed gedaan! Open FocusBlok voor je beloning.", comment: "Melding"), at: session.endsAt)
     }
 
     static func requestNotificationPermission() {
@@ -246,7 +248,7 @@ final class AppStore: ObservableObject {
         do {
             try center.startMonitoring(name, during: schedule)
         } catch {
-            lastError = "De pauze kon niet automatisch eindigen. Open FocusBlok om weer te blokkeren."
+            lastError = L("De pauze kon niet automatisch eindigen. Open FocusBlok om weer te blokkeren.")
         }
         return true
     }
@@ -280,7 +282,7 @@ final class AppStore: ObservableObject {
         var completed = completed
         if completed && !Self.canBlock {
             completed = false
-            lastError = "Schermtijd-toestemming is tijdens je blok uitgezet. Dit blok telt daarom niet voor beloningen."
+            lastError = L("Schermtijd-toestemming is tijdens je blok uitgezet. Dit blok telt daarom niet voor beloningen.")
         }
         let attempts = FocusShared.sessionAttempts
         FocusShared.setActiveSession(nil)
@@ -392,14 +394,14 @@ final class AppStore: ObservableObject {
         do {
             try LocalFiles.removeExports()
         } catch {
-            lastError = "De tijdelijke export kon niet worden verwijderd: \(error.localizedDescription)"
+            lastError = L("De tijdelijke export kon niet worden verwijderd: \(error.localizedDescription)")
         }
     }
 
     struct WipeError: LocalizedError {
         var leftovers: [String]
         var errorDescription: String? {
-            "Niet alles kon worden gewist: \(leftovers.joined(separator: ", ")). Probeer het opnieuw of verwijder de app."
+            L("Niet alles kon worden gewist: \(ListFormatter.localizedString(byJoining: leftovers)). Probeer het opnieuw of verwijder de app.")
         }
     }
 
@@ -425,7 +427,7 @@ final class AppStore: ObservableObject {
         profile = Profile()
         sessions = []
         notes = []
-        lists = [BlockList(name: "Social media")]
+        lists = [BlockList(name: L("Social media", comment: "Naam van de eerste blokkeerlijst"))]
         active = nil
         lastResult = nil
         lastError = nil

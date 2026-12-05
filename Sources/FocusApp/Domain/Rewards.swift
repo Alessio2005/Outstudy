@@ -43,13 +43,19 @@ enum Rewards {
         return min(max(Double(xp - from) / Double(to - from), 0), 1)
     }
 
-    private static let levelNames = [
-        "Beginner", "Starter", "Doorzetter", "Focusser", "Studieheld",
-        "Kennisjager", "Meesterbrein", "Focusmeester", "Legende",
-    ]
+    private static var levelNames: [String] {
+        [
+            L("Beginner", comment: "Levelnaam 1"), L("Starter", comment: "Levelnaam 2"),
+            L("Doorzetter", comment: "Levelnaam 3"), L("Focusser", comment: "Levelnaam 4"),
+            L("Studieheld", comment: "Levelnaam 5"), L("Kennisjager", comment: "Levelnaam 6"),
+            L("Meesterbrein", comment: "Levelnaam 7"), L("Focusmeester", comment: "Levelnaam 8"),
+            L("Legende", comment: "Levelnaam 9"),
+        ]
+    }
 
     static func levelName(_ level: Int) -> String {
-        level <= levelNames.count ? levelNames[level - 1] : "Legende \(level - levelNames.count + 1)"
+        let names = levelNames
+        return level <= names.count ? names[max(level, 1) - 1] : L("Legende \(level - names.count + 1)", comment: "Levelnaam na level 9, bijv. Legende 2")
     }
 
     /// Groeifase van de plant op het startscherm (0...4).
@@ -138,39 +144,39 @@ enum Achievement: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .first: return "Eerste blok"
-        case .five: return "Op gang"
-        case .twentyFive: return "Gewoontevormer"
-        case .hundred: return "Honderdklapper"
-        case .streak3: return "Drie op rij"
-        case .streak7: return "Weekstrijder"
-        case .streak30: return "Maandmonster"
-        case .hours10: return "Tien uur"
-        case .hours50: return "Vijftig uur"
-        case .strict: return "IJzeren wil"
-        case .clean: return "Ongestoord"
-        case .clean10: return "Smetteloos"
-        case .parker: return "Gedachteparkeerder"
-        case .level5: return "Studieheld"
+        case .first: return L("Eerste blok")
+        case .five: return L("Op gang")
+        case .twentyFive: return L("Gewoontevormer")
+        case .hundred: return L("Honderdklapper")
+        case .streak3: return L("Drie op rij")
+        case .streak7: return L("Weekstrijder")
+        case .streak30: return L("Maandmonster")
+        case .hours10: return L("Tien uur")
+        case .hours50: return L("Vijftig uur")
+        case .strict: return L("IJzeren wil")
+        case .clean: return L("Ongestoord")
+        case .clean10: return L("Smetteloos")
+        case .parker: return L("Gedachteparkeerder")
+        case .level5: return L("Studieheld")
         }
     }
 
     var detail: String {
         switch self {
-        case .first: return "Rond je eerste studieblok af"
-        case .five: return "Rond 5 studieblokken af"
-        case .twentyFive: return "Rond 25 studieblokken af"
-        case .hundred: return "Rond 100 studieblokken af"
-        case .streak3: return "Haal een streak van 3 dagen"
-        case .streak7: return "Haal een streak van 7 dagen"
-        case .streak30: return "Haal een streak van 30 dagen"
-        case .hours10: return "Studeer in totaal 10 uur gefocust"
-        case .hours50: return "Studeer in totaal 50 uur gefocust"
-        case .strict: return "Rond een blok af in strikte modus"
-        case .clean: return "Rond een blok af zonder een geblokkeerde app te proberen"
-        case .clean10: return "Rond 10 blokken af zonder poging"
-        case .parker: return "Zet 5 gedachten op je parkeerlijst"
-        case .level5: return "Bereik level 5"
+        case .first: return L("Rond je eerste studieblok af")
+        case .five: return L("Rond 5 studieblokken af")
+        case .twentyFive: return L("Rond 25 studieblokken af")
+        case .hundred: return L("Rond 100 studieblokken af")
+        case .streak3: return L("Haal een streak van 3 dagen")
+        case .streak7: return L("Haal een streak van 7 dagen")
+        case .streak30: return L("Haal een streak van 30 dagen")
+        case .hours10: return L("Studeer in totaal 10 uur gefocust")
+        case .hours50: return L("Studeer in totaal 50 uur gefocust")
+        case .strict: return L("Rond een blok af in strikte modus")
+        case .clean: return L("Rond een blok af zonder een geblokkeerde app te proberen")
+        case .clean10: return L("Rond 10 blokken af zonder poging")
+        case .parker: return L("Zet 5 gedachten op je parkeerlijst")
+        case .level5: return L("Bereik level 5")
         }
     }
 
@@ -179,10 +185,10 @@ enum Achievement: String, CaseIterable, Identifiable, Codable {
         case .first, .five, .twentyFive, .hundred: return "checkmark.seal"
         case .streak3, .streak7, .streak30: return "flame"
         case .hours10, .hours50: return "clock"
-        case .strict: return "lock"
+        case .strict: return L("lock")
         case .clean, .clean10: return "sparkles"
-        case .parker: return "note.text"
-        case .level5: return "star"
+        case .parker: return L("note.text")
+        case .level5: return L("star")
         }
     }
 

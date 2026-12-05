@@ -75,19 +75,30 @@ struct SessionResult: Equatable, Identifiable {
 
 struct AppTheme: Identifiable, Equatable {
     var id: String
-    var name: String
     var color: Color
     var price: Int
+
+    /// Naam van de kleur in de taal van de app.
+    var name: String {
+        switch id {
+        case "ocean": return L("Blauw", comment: "Themakleur")
+        case "sunset": return L("Oranje", comment: "Themakleur")
+        case "forest": return L("Groen", comment: "Themakleur")
+        case "lavender": return L("Indigo", comment: "Themakleur")
+        case "raspberry": return L("Roze", comment: "Themakleur")
+        default: return L("Zeegroen", comment: "Themakleur (standaard, blauwgroen)")
+        }
+    }
 
     /// Accentkleuren. De standaardkleur komt uit de asset catalog (met eigen dark-mode-variant);
     /// de rest zijn Apple-systeemkleuren, die zich vanzelf aanpassen aan licht/donker en hoog contrast.
     static let all: [AppTheme] = [
-        AppTheme(id: "teal", name: "Zeegroen", color: Color("AccentColor"), price: 0),
-        AppTheme(id: "ocean", name: "Blauw", color: Color(uiColor: .systemBlue), price: 20),
-        AppTheme(id: "sunset", name: "Oranje", color: Color(uiColor: .systemOrange), price: 30),
-        AppTheme(id: "forest", name: "Groen", color: Color(uiColor: .systemGreen), price: 30),
-        AppTheme(id: "lavender", name: "Indigo", color: Color(uiColor: .systemIndigo), price: 40),
-        AppTheme(id: "raspberry", name: "Roze", color: Color(uiColor: .systemPink), price: 50),
+        AppTheme(id: "teal", color: Color("AccentColor"), price: 0),
+        AppTheme(id: "ocean", color: Color(uiColor: .systemBlue), price: 20),
+        AppTheme(id: "sunset", color: Color(uiColor: .systemOrange), price: 30),
+        AppTheme(id: "forest", color: Color(uiColor: .systemGreen), price: 30),
+        AppTheme(id: "lavender", color: Color(uiColor: .systemIndigo), price: 40),
+        AppTheme(id: "raspberry", color: Color(uiColor: .systemPink), price: 50),
     ]
 
     static func with(id: String) -> AppTheme { all.first { $0.id == id } ?? all[0] }

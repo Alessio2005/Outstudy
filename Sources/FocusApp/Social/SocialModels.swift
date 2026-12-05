@@ -77,9 +77,9 @@ enum LeaderboardPeriod: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .week: return "Week"
-        case .month: return "Maand"
-        case .all: return "Altijd"
+        case .week: return L("Week")
+        case .month: return L("Maand")
+        case .all: return L("Altijd")
         }
     }
 }
@@ -93,9 +93,9 @@ enum LeaderboardMetric: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .focusMinutes: return "Focustijd"
-        case .xp: return "Focus-XP"
-        case .streak: return "Streak"
+        case .focusMinutes: return L("Focustijd")
+        case .xp: return L("Focus-XP")
+        case .streak: return L("Streak")
         }
     }
 
@@ -106,10 +106,10 @@ enum LeaderboardMetric: String, Codable, CaseIterable, Identifiable {
         switch self {
         case .focusMinutes:
             let hours = value / 60, minutes = value % 60
-            if hours == 0 { return "\(minutes) min" }
-            return minutes == 0 ? "\(hours) u" : "\(hours) u \(minutes) min"
-        case .xp: return "\(value) focus-XP"
-        case .streak: return value == 1 ? "1 dag" : "\(value) dagen"
+            if hours == 0 { return L("\(minutes) min") }
+            return minutes == 0 ? L("\(hours) u", comment: "Uren, kort") : L("\(hours) u \(minutes) min", comment: "Uren en minuten, kort")
+        case .xp: return L("\(value) focus-XP")
+        case .streak: return L("\(value) dagen", comment: "Streak in dagen (meervoud)")
         }
     }
 }
@@ -143,10 +143,10 @@ enum ReportReason: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .username: return "Ongepaste gebruikersnaam"
-        case .cheating: return "Valsspelen met de cijfers"
-        case .harassment: return "Pesten of lastigvallen"
-        case .other: return "Iets anders"
+        case .username: return L("Ongepaste gebruikersnaam")
+        case .cheating: return L("Valsspelen met de cijfers")
+        case .harassment: return L("Pesten of lastigvallen")
+        case .other: return L("Iets anders")
         }
     }
 }
@@ -206,30 +206,30 @@ enum SocialValidation {
 
     static func usernameProblem(_ text: String) -> String? {
         let name = normalizedUsername(text)
-        guard usernameRange.contains(name.count) else { return "Kies een gebruikersnaam van 3 tot 20 tekens." }
+        guard usernameRange.contains(name.count) else { return L("Kies een gebruikersnaam van 3 tot 20 tekens.") }
         let allowed = Set("abcdefghijklmnopqrstuvwxyz0123456789_.")
         guard name.allSatisfy({ allowed.contains($0) }) else {
-            return "Gebruik alleen letters (a–z), cijfers, punt en liggend streepje."
+            return L("Gebruik alleen letters (a–z), cijfers, punt en liggend streepje.")
         }
         if name.hasPrefix(".") || name.hasPrefix("_") || name.hasSuffix(".") || name.contains("..") {
-            return "Begin met een letter of cijfer, eindig niet op een punt en gebruik geen twee punten achter elkaar."
+            return L("Begin met een letter of cijfer, eindig niet op een punt en gebruik geen twee punten achter elkaar.")
         }
         return nil
     }
 
     static func passwordProblem(_ text: String) -> String? {
-        if text.count < passwordRange.lowerBound { return "Je wachtwoord moet minstens \(passwordRange.lowerBound) tekens hebben." }
-        if text.count > passwordRange.upperBound { return "Je wachtwoord mag hooguit \(passwordRange.upperBound) tekens hebben." }
+        if text.count < passwordRange.lowerBound { return L("Je wachtwoord moet minstens \(passwordRange.lowerBound) tekens hebben.") }
+        if text.count > passwordRange.upperBound { return L("Je wachtwoord mag hooguit \(passwordRange.upperBound) tekens hebben.") }
         return nil
     }
 
     static func emailProblem(_ text: String) -> String? {
         let email = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard email.count <= emailMax else { return "Dit e-mailadres is te lang." }
+        guard email.count <= emailMax else { return L("Dit e-mailadres is te lang.") }
         let parts = email.split(separator: "@", omittingEmptySubsequences: false)
         guard parts.count == 2, !parts[0].isEmpty, parts[1].contains("."),
               !parts[1].hasPrefix("."), !parts[1].hasSuffix("."), !email.contains(" ") else {
-            return "Vul een geldig e-mailadres in."
+            return L("Vul een geldig e-mailadres in.")
         }
         return nil
     }

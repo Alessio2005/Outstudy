@@ -74,6 +74,10 @@ final class ScheduleValidationTests: XCTestCase {
 }
 
 final class PrivacyTextTests: XCTestCase {
+    // Deze tests controleren de Nederlandse teksten; zie LocalizationTests voor de andere talen.
+    override func setUp() { AppLanguage.set("nl") }
+    override func tearDown() { AppLanguage.set(nil) }
+
     func testNotificationHidesTaskByDefault() {
         let body = PrivacyText.focusRoundBody(round: 2, task: "Hoofdstuk 3 samenvatten", showTask: false)
         XCTAssertFalse(body.contains("Hoofdstuk"))

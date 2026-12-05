@@ -13,7 +13,7 @@ struct MoreView: View {
                     NavigationLink { CreditsView() } label: { Label("Over FocusBlok", systemImage: "info.circle") }
                 }
             }
-            .navigationTitle("Meer")
+            .navigationTitle(L("Meer"))
         }
     }
 }
@@ -43,8 +43,8 @@ struct NotesView: View {
             }
             Section {
                 if store.notes.isEmpty {
-                    EmptyStateView(systemImage: "tray", title: "Niets geparkeerd",
-                                   message: "Gedachten die je tijdens een blok parkeert, verschijnen hier.")
+                    EmptyStateView(systemImage: "tray", title: L("Niets geparkeerd"),
+                                   message: L("Gedachten die je tijdens een blok parkeert, verschijnen hier."))
                         .listRowBackground(Color.clear)
                 }
                 ForEach(store.notes.sorted { !$0.done && $1.done }) { note in
@@ -54,7 +54,7 @@ struct NotesView: View {
                                 .foregroundStyle(note.done ? Color.accentColor : .secondary)
                             VStack(alignment: .leading) {
                                 Text(note.text).strikethrough(note.done).foregroundStyle(note.done ? .secondary : .primary)
-                                Text(note.createdAt.formatted(date: .abbreviated, time: .shortened))
+                                Text(note.createdAt.appFormatted(date: .abbreviated, time: .shortened))
                                     .font(.caption).foregroundStyle(.secondary)
                             }
                         }
@@ -65,7 +65,7 @@ struct NotesView: View {
                 }
             }
         }
-        .navigationTitle("Parkeerlijst")
+        .navigationTitle(L("Parkeerlijst"))
     }
 
     private func add() {
@@ -87,10 +87,10 @@ struct SettingsView: View {
 
     private var statusText: String {
         switch screenTime.authorizationStatus {
-        case .approved: return "Toegestaan"
-        case .denied: return "Geweigerd"
-        case .notDetermined: return "Nog niet gevraagd"
-        default: return "Onbekend"
+        case .approved: return L("Toegestaan")
+        case .denied: return L("Geweigerd")
+        case .notDetermined: return L("Nog niet gevraagd")
+        default: return L("Onbekend")
         }
     }
 
@@ -102,6 +102,30 @@ struct SettingsView: View {
                     Button("Toestemming vragen") { Task { await screenTime.requestAuthorization() } }
                 }
                 Button("Meldingen toestaan") { AppStore.requestNotificationPermission() }
+            }
+
+            Section {
+                Picker("Taal", selection: Binding(
+                    get: { AppLanguage.chosen ?? "" },
+                    set: { code in
+                        MainTabs.pendingTab = 4
+                        AppLanguage.set(code.isEmpty ? nil : code)
+                    }
+                )) {
+                    Text("Zoals iPhone").tag("")
+                    ForEach(AppLanguage.supported, id: \.self) { code in
+                        Text(verbatim: AppLanguage.nativeName(code)).tag(code)
+                    }
+                }
+                Button("Taal kiezen in iOS-instellingen") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        UIApplication.shared.open(url)
+                    }
+                }
+            } header: {
+                Text("Taal")
+            } footer: {
+                Text("Standaard gebruikt de app de taal van je iPhone. Kies je hier een andere taal, dan geldt die ook voor meldingen en het blokkeerscherm.")
             }
 
             Section("Weergave") {
@@ -156,7 +180,7 @@ struct SettingsView: View {
                 Text("Alles staat alleen op deze telefoon. Alleen met een vriendenaccount gaan de totalen die jij kiest naar de vriendenserver. De export bevat je profiel, blokken, taken en parkeerlijst en wordt verwijderd zodra je dit scherm verlaat.")
             }
         }
-        .navigationTitle("Instellingen")
+        .navigationTitle(L("Instellingen"))
         .onAppear {
             nickname = store.profile.nickname
             showTaskName = FocusShared.showTaskName
@@ -186,7 +210,7 @@ struct SettingsView: View {
         do {
             exportURL = try store.makeExport()
         } catch {
-            wipeMessage = "Exporteren is mislukt: \(error.localizedDescription)"
+            wipeMessage = L("Exporteren is mislukt: \(error.localizedDescription)")
         }
     }
 
@@ -194,7 +218,7 @@ struct SettingsView: View {
         exportURL = nil
         do {
             try store.wipeAll()
-            wipeMessage = "Alle gegevens zijn gewist."
+            wipeMessage = L("Alle gegevens zijn gewist.")
         } catch {
             wipeMessage = error.localizedDescription
         }
@@ -264,7 +288,7 @@ struct CreditsView: View {
                 Text("FocusBlok heeft geen account en geen internetverbinding nodig. Je blokken, notities en beloningen staan alleen op deze telefoon. Een vriendenaccount is optioneel.")
             }
         }
-        .navigationTitle("Over")
+        .navigationTitle(L("Over"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }

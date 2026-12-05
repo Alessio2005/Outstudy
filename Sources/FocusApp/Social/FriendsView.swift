@@ -16,7 +16,7 @@ struct FriendsView: View {
                 SocialWelcomeView(authMode: $authMode)
             }
         }
-        .navigationTitle("Vrienden")
+        .navigationTitle(L("Vrienden"))
         .toolbar {
             if social.isSignedIn {
                 ToolbarItem(placement: .primaryAction) {
@@ -64,12 +64,12 @@ struct SocialWelcomeView: View {
                 VStack(alignment: .leading, spacing: Theme.Spacing.l) {
                     Text("Samen focussen")
                         .font(.title2.weight(.semibold))
-                    FeatureRow(systemImage: "person.2", title: "Vrienden toevoegen",
-                               text: "Via je gebruikersnaam of een uitnodigingslink.")
-                    FeatureRow(systemImage: "list.number", title: "Ranglijst",
-                               text: "Vergelijk je focustijd, XP of streak per week, maand of altijd.")
-                    FeatureRow(systemImage: "hand.raised", title: "Jij kiest wat je deelt",
-                               text: "Alleen totalen die jij aanzet. Nooit welke apps je blokkeert, je schermtijd, taken of notities.")
+                    FeatureRow(systemImage: "person.2", title: L("Vrienden toevoegen"),
+                               text: L("Via je gebruikersnaam of een uitnodigingslink."))
+                    FeatureRow(systemImage: "list.number", title: L("Ranglijst"),
+                               text: L("Vergelijk je focustijd, XP of streak per week, maand of altijd."))
+                    FeatureRow(systemImage: "hand.raised", title: L("Jij kiest wat je deelt"),
+                               text: L("Alleen totalen die jij aanzet. Nooit welke apps je blokkeert, je schermtijd, taken of notities."))
                 }
                 .padding(.vertical, Theme.Spacing.s)
             } footer: {
@@ -162,7 +162,7 @@ private struct FriendsListView: View {
                         AvatarView(name: friend.user.username, size: Theme.Size.avatarSmall)
                         VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                             Text(friend.user.username)
-                            Text("Vrienden sinds \(friend.since.formatted(date: .abbreviated, time: .omitted))")
+                            Text("Vrienden sinds \(friend.since.appFormatted(date: .abbreviated, time: .omitted))")
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
                     }
@@ -219,18 +219,31 @@ private struct FriendsListView: View {
             Text(header)
         } footer: {
             if !social.sharing.shares(social.metric) {
-                Text("Je deelt je \(social.metric.title.lowercased()) niet, dus je staat zelf niet in deze ranglijst. Aanpassen kan bij Account > Wat je deelt.")
+                Text(notSharedText)
             } else if social.metric.usesPeriod && social.period == .week {
                 Text("De week loopt van maandag tot en met zondag.")
             }
         }
     }
 
+    private var notSharedText: String {
+        switch social.metric {
+        case .focusMinutes: return L("Je deelt je focustijd niet, dus je staat zelf niet in deze ranglijst. Aanpassen kan bij Account > Wat je deelt.")
+        case .xp: return L("Je deelt je focus-XP niet, dus je staat zelf niet in deze ranglijst. Aanpassen kan bij Account > Wat je deelt.")
+        case .streak: return L("Je deelt je streak niet, dus je staat zelf niet in deze ranglijst. Aanpassen kan bij Account > Wat je deelt.")
+        }
+    }
+
     private var header: String {
         switch social.metric {
-        case .focusMinutes: return "Focustijd · \(social.period.title.lowercased())"
-        case .xp: return "Focus-XP"
-        case .streak: return "Streak"
+        case .focusMinutes:
+            switch social.period {
+            case .week: return L("Focustijd · deze week", comment: "Kop van de ranglijst")
+            case .month: return L("Focustijd · deze maand", comment: "Kop van de ranglijst")
+            case .all: return L("Focustijd · altijd", comment: "Kop van de ranglijst")
+            }
+        case .xp: return L("Focus-XP")
+        case .streak: return L("Streak")
         }
     }
 
@@ -338,8 +351,8 @@ private struct UserActionsModifier: ViewModifier {
 
     private var title: String {
         switch action {
-        case .remove: return "Vriend verwijderen?"
-        case .block: return "Gebruiker blokkeren?"
+        case .remove: return L("Vriend verwijderen?")
+        case .block: return L("Gebruiker blokkeren?")
         default: return ""
         }
     }

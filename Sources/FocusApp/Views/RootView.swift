@@ -58,24 +58,32 @@ struct RootView: View {
 
 struct MainTabs: View {
     @EnvironmentObject private var store: AppStore
-    @State private var tab = ScreenshotMode.initialTab
+    @State private var tab = MainTabs.takeStartTab()
+
+    /// Tabblad om te openen na het opnieuw opbouwen van de interface (bijv. na een taalwissel).
+    static var pendingTab: Int?
+
+    static func takeStartTab() -> Int {
+        defer { pendingTab = nil }
+        return pendingTab ?? ScreenshotMode.initialTab
+    }
 
     var body: some View {
         TabView(selection: $tab) {
             HomeView()
-                .tabItem { Label("Vandaag", systemImage: "timer") }
+                .tabItem { Label(L("Vandaag"), systemImage: "timer") }
                 .tag(0)
             InsightsView()
-                .tabItem { Label("Inzicht", systemImage: "chart.bar") }
+                .tabItem { Label(L("Inzicht"), systemImage: "chart.bar") }
                 .tag(1)
             RewardsView()
-                .tabItem { Label("Beloningen", systemImage: "rosette") }
+                .tabItem { Label(L("Beloningen"), systemImage: "rosette") }
                 .tag(2)
             BlockingView()
-                .tabItem { Label("Blokkeren", systemImage: "lock") }
+                .tabItem { Label(L("Blokkeren"), systemImage: "lock") }
                 .tag(3)
             MoreView()
-                .tabItem { Label("Meer", systemImage: "ellipsis.circle") }
+                .tabItem { Label(L("Meer"), systemImage: "ellipsis.circle") }
                 .tag(4)
         }
         .fullScreenCover(isPresented: Binding(

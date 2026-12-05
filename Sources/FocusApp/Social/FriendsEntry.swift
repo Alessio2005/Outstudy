@@ -10,7 +10,7 @@ struct FriendsToolbarButton: View {
     var body: some View {
         if social.isEnabled {
             NavigationLink { FriendsView() } label: {
-                Label(social.incomingCount > 0 ? "Vrienden, \(social.incomingCount) nieuwe verzoeken" : "Vrienden",
+                Label(social.incomingCount > 0 ? L("Vrienden, \(social.incomingCount) nieuwe verzoeken") : L("Vrienden"),
                       systemImage: "person.2")
             }
         }
