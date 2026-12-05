@@ -25,6 +25,7 @@ struct BlockingView: View {
                                 Text(list.summary).font(.caption).foregroundStyle(.secondary)
                             }
                         }
+                        .tint(.primary)
                     }
                     .onDelete { offsets in
                         let items = store.lists

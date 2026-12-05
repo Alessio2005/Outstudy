@@ -1,0 +1,62 @@
+# Design van FocusBlok
+
+FocusBlok moet aanvoelen als een app van Apple zelf: rustig, duidelijk en zonder versiering.
+Dit document beschrijft de regels. De code staat in `Sources/FocusApp/Views/Theme.swift`
+(kleuren, ruimte, typografie, haptics) en `Sources/FocusApp/Views/Components.swift`
+(herbruikbare onderdelen).
+
+## Principes
+
+1. **Standaardcomponenten eerst.** `NavigationStack`, `TabView`, `List`/`Form`, toolbars,
+   sheets en `confirmationDialog`. Daarmee krijgt de app op iOS 26 vanzelf Liquid Glass in de
+   tab- en navigatiebalk. Zet nooit een eigen achtergrond of kleur achter die balken.
+2. **Eén accentkleur.** `AccentColor` (zeegroen, met een lichtere variant in dark mode). Verder
+   alleen semantische systeemkleuren (`label`, `secondaryLabel`, `systemGroupedBackground`,
+   `secondarySystemGroupedBackground`, `tertiarySystemFill`). Rood, oranje en groen alleen voor
+   betekenis (fout, waarschuwing, gelukt), nooit als decoratie.
+3. **Systeemtypografie.** Alleen tekststijlen (`.largeTitle` t/m `.caption`), zodat Dynamic Type
+   werkt. Getallen met `.monospacedDigit()`. De grote timer schaalt via `@ScaledMetric`.
+4. **SF Symbols, geen plaatjes.** Outline-variant in de UI (iOS vult tab-iconen zelf). Geen
+   emoji, illustraties of logo's in schermen. De plant is een sobere, eenkleurige
+   voortgangsindicator.
+5. **Ruimte.** 8-puntsraster (`Theme.Spacing`), schermmarge 16, kaarthoeken 20 (continuous).
+   Geen schaduwen of randen.
+6. **Toegankelijkheid.** Tikdoelen minimaal 44 × 44 pt, VoiceOver-labels op iconen zonder tekst,
+   gecombineerde elementen voor metrieken en ranglijstregels, Reduce Motion uitgeschakelde
+   animaties (`Theme.Motion.animation(reduceMotion:)`, `ProgressRing`).
+7. **Haptics spaarzaam.** `Haptics.tap()` bij starten, `success()` bij een afgerond blok of
+   aankoop, `warning()` bij stoppen, `selection()` bij een keuze.
+
+## Componenten
+
+| Component | Gebruik |
+| --- | --- |
+| `ScrollScreen` | Scherm met kaarten op de gegroepeerde achtergrond |
+| `Card(title:)` | Vlak met optionele kop |
+| `MetricRow([Metric])` | 2 tot 4 getallen naast elkaar, gescheiden door lijnen |
+| `PrimaryButtonLabel` + `.primaryButtonStyle()` | Eén hoofdactie per scherm |
+| `.secondaryButtonStyle()` | Tweede actie |
+| `FeatureRow` | Symbool + titel + uitleg (onboarding, uitleg) |
+| `NoticeCard` | Melding met één actie, bijv. ontbrekende toestemming |
+| `EmptyStateView` | Lege lijst |
+| `AvatarView` | Initialen op neutraal vlak (vrienden) |
+| `RankRow` | Regel in een ranglijst, in een `List` |
+| `ProgressRing`, `PlantView` | Voortgang |
+
+## Tabbladen
+
+Vandaag (`timer`), Inzicht (`chart.bar`), Beloningen (`rosette`), Blokkeren (`lock`),
+Meer (`ellipsis.circle`). Op de iPhone passen er hooguit vijf; nieuwe onderdelen (zoals
+vrienden) horen onder een bestaand tabblad of onder Meer.
+
+## App-icoon
+
+Een witte voortgangsring (driekwart vol) op zeegroen, hetzelfde beeld als de timer in de app.
+Met aparte varianten voor dark mode en tinted icons (iOS 18 en later). Opnieuw te genereren met
+`scripts/make_app_icon.py`.
+
+## Screenshots
+
+Handmatig gestarte runs van de workflow *Build iOS App* maken screenshots van alle schermen in
+licht en donker, met voorbeeldgegevens (alleen in Debug-builds, via `-demoScreen <scherm>`), en
+zetten ze op de branch `design-screenshots`.

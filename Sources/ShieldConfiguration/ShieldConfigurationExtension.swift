@@ -8,7 +8,7 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
     /// Zelfde accentkleur als de app (AccentColor), met een lichtere variant in dark mode.
     private let accent = UIColor { traits in
         traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0x34 / 255, green: 0xC5 / 255, blue: 0xB3 / 255, alpha: 1)
+            ? UIColor(red: 0x18 / 255, green: 0xA0 / 255, blue: 0x90 / 255, alpha: 1)
             : UIColor(red: 0x0D / 255, green: 0x7C / 255, blue: 0x70 / 255, alpha: 1)
     }
 

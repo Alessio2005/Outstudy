@@ -1,5 +1,6 @@
 name: Focus
 options:
+  developmentLanguage: nl
   bundleIdPrefix: nl.focusapp
   deploymentTarget:
     iOS: "16.0"
@@ -23,6 +24,8 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: FocusBlok
+        CFBundleDevelopmentRegion: nl
+        CFBundleLocalizations: [nl]
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiresFullScreen: true
