@@ -44,9 +44,10 @@ jobs:
       - name: Afhankelijkheden (exact volgens uv.lock)
         run: uv sync --locked
       - name: Lockfile en requirements.txt gelijk
+        shell: bash
         run: |
           uv export --no-dev --format requirements-txt --no-emit-project -o /tmp/req.txt -q
-          diff -u requirements.txt /tmp/req.txt
+          diff -u <(grep -v '^#' requirements.txt) <(grep -v '^#' /tmp/req.txt)
       - name: Lint
         run: uv run ruff check . && uv run ruff format --check .
       - name: Migraties compleet
