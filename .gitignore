@@ -4,3 +4,9 @@ build/
 DerivedData/
 .DS_Store
 xcuserdata/
+
+# Supabase lokaal
+supabase/functions/.local-ca.pem
+supabase/.temp/
+supabase/.branches/
+supabase/.env*
