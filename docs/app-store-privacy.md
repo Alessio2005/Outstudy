@@ -24,3 +24,30 @@ hoef je niet op te geven, zolang je geen eigen crash-SDK toevoegt.
   (`nl.focusapp.focus`, `.ActivityMonitor`, `.ShieldConfiguration`, `.ShieldAction`).
 - **Review notes**: leg uit dat de reviewer Schermtijd-toestemming moet geven en apps in een blokkeerlijst moet kiezen
   voordat een studieblok kan starten.
+
+## Zodra Vrienden live gaat (account + vriendenserver)
+
+Vrienden is alleen zichtbaar als `FOCUSBLOK_API_BASE_URL` is ingevuld (of in Debug-builds als demo zonder netwerk).
+Gaat een build met een echte server naar de App Store, dan klopt **Data Not Collected** niet meer. Pas dan aan:
+
+**App Privacy in App Store Connect** (allemaal *Linked to the user*, *niet* voor tracking, doel *App Functionality*):
+
+| Apple-categorie | Wat | Waarom |
+|---|---|---|
+| Contact Info → Email Address | e-mailadres | inloggen en wachtwoordherstel |
+| Identifiers → User ID | gebruikersnaam en account-ID | vrienden vinden, ranglijst |
+| Usage Data → Product Interaction | focusminuten per dag, totaal, XP, streak (alleen wat de gebruiker aanzet) | ranglijst |
+| User Content → Other User Content | optionele toelichting bij een melding | moderatie (richtlijn 1.2) |
+
+Niet verzameld, ook niet met account: Schermtijd-gegevens, gekozen apps/websites, taken, vakken, parkeerlijst,
+tijdstippen van blokken, locatie, contacten.
+
+**Privacy manifest** (`Sources/Shared/PrivacyInfo.xcprivacy`, `NSPrivacyCollectedDataTypes`): dezelfde vier met
+`NSPrivacyCollectedDataTypeEmailAddress`, `…UserID`, `…ProductInteraction`, `…OtherUserContent`,
+`NSPrivacyCollectedDataTypeLinked = true`, `NSPrivacyCollectedDataTypeTracking = false`,
+doel `NSPrivacyCollectedDataTypePurposeAppFunctionality`.
+
+**Verder:** privacyverklaring aanvullen (verwerker/hosting, bewaartermijnen, rechtsgrond: uitvoering overeenkomst),
+een werkende privacy-URL in `SocialConfig.privacyPolicyURL`, en in de review notes een testaccount
+(geen echt e-mailadres) plus uitleg waar Vrienden, Rapporteren, Blokkeren en Account verwijderen zitten.
+Exportnaleving: alleen HTTPS via iOS zelf, dus `ITSAppUsesNonExemptEncryption = false` blijft kloppen.

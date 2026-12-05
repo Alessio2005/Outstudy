@@ -27,6 +27,13 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiresFullScreen: true
         ITSAppUsesNonExemptEncryption: false
+        # Vriendenserver (alleen https). Leeg = geen server; zie SocialConfig.swift.
+        FocusBlokAPIBaseURL: $(FOCUSBLOK_API_BASE_URL)
+        FocusBlokSocialDemo: $(FOCUSBLOK_SOCIAL_DEMO)
+        # Uitnodigingslinks: focusblok://invite/CODE
+        CFBundleURLTypes:
+          - CFBundleURLName: nl.focusapp.focus.invite
+            CFBundleURLSchemes: [focusblok]
     entitlements:
       path: Sources/FocusApp/Focus.entitlements
       properties:
@@ -37,6 +44,14 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: nl.focusapp.focus
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        FOCUSBLOK_API_BASE_URL: ""
+      configs:
+        # Debug-builds tonen een demo met nepvrienden zolang er geen server is.
+        # Release (TestFlight/App Store) toont Vrienden pas als FOCUSBLOK_API_BASE_URL is ingevuld.
+        Debug:
+          FOCUSBLOK_SOCIAL_DEMO: "YES"
+        Release:
+          FOCUSBLOK_SOCIAL_DEMO: "NO"
     dependencies:
       - target: ActivityMonitor
         embed: true
