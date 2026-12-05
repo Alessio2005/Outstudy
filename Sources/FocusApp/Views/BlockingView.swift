@@ -114,6 +114,8 @@ struct BlockListEditor: View {
                 } footer: {
                     if !screenTime.isAuthorized {
                         Text("Geef eerst Schermtijd-toestemming, anders blijft de appkiezer leeg.")
+                    } else {
+                        Text("Let op: iOS deelt apps in op App Store-categorie. Instagram, YouTube en TikTok vallen onder Foto en video of Entertainment, niet onder Sociale netwerken. Vink ze daarom los aan of kies ook die categorieën.")
                     }
                 }
             }
