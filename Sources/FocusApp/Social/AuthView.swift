@@ -12,8 +12,6 @@ struct AuthView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State var mode: Mode
-    @State private var identifier = ""
-    @State private var email = ""
     @State private var password = ""
     @State private var username = ""
     @State private var isAtLeast16 = false
@@ -23,20 +21,17 @@ struct AuthView: View {
     @State private var info: String?
     @State private var choosingSharing = false
 
-    private enum Field { case username, identifier, email, password }
+    private enum Field { case username, password }
     @FocusState private var focus: Field?
-
-    private var trimmedEmail: String { email.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     private var problems: [String] {
         var list: [String] = []
         switch mode {
         case .register:
             if let p = SocialValidation.usernameProblem(username) { list.append(p) }
-            if let p = SocialValidation.passwordProblem(password) { list.append(p) }
-            if !trimmedEmail.isEmpty, let p = SocialValidation.emailProblem(trimmedEmail) { list.append(p) }
+            if let p = SocialValidation.passwordProblem(password, username: username) { list.append(p) }
         case .login:
-            if identifier.trimmingCharacters(in: .whitespaces).isEmpty { list.append("Vul je e-mailadres of gebruikersnaam in.") }
+            if username.trimmingCharacters(in: .whitespaces).isEmpty { list.append("Vul je gebruikersnaam in.") }
             if password.isEmpty { list.append("Vul je wachtwoord in.") }
         }
         return list
@@ -72,22 +67,9 @@ struct AuthView: View {
                     SecureField("Wachtwoord", text: $password)
                         .textContentType(.newPassword)
                         .focused($focus, equals: .password)
-                        .submitLabel(.next)
-                        .onSubmit { focus = .email }
-                } footer: {
-                    Text("Je gebruikersnaam is het enige wat vrienden van je zien; gebruik liever niet je volledige naam. Wachtwoord: minstens 12 tekens.")
-                }
-
-                Section {
-                    TextField("E-mailadres (optioneel)", text: $email)
-                        .textContentType(.emailAddress)
-                        .keyboardType(.emailAddress)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .focused($focus, equals: .email)
                         .submitLabel(.done)
                 } footer: {
-                    Text("Alleen om je wachtwoord te herstellen. Je krijgt een link om het adres te bevestigen. Vrienden zien het nooit.")
+                    Text("Je gebruikersnaam is het enige wat vrienden van je zien; gebruik liever niet je volledige naam. Wachtwoord: minstens 12 tekens, bijvoorbeeld een korte zin. Er is geen e-mailadres, dus een vergeten wachtwoord kan niet worden hersteld. Laat iCloud-sleutelhanger het bewaren.")
                 }
 
                 Section {
@@ -100,12 +82,11 @@ struct AuthView: View {
                 }
             } else {
                 Section {
-                    TextField("E-mailadres of gebruikersnaam", text: $identifier)
+                    TextField("Gebruikersnaam", text: $username)
                         .textContentType(.username)
-                        .keyboardType(.emailAddress)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
-                        .focused($focus, equals: .identifier)
+                        .focused($focus, equals: .username)
                         .submitLabel(.next)
                         .onSubmit { focus = .password }
                     SecureField("Wachtwoord", text: $password)
@@ -113,6 +94,8 @@ struct AuthView: View {
                         .focused($focus, equals: .password)
                         .submitLabel(.go)
                         .onSubmit { if canSubmit { submit() } }
+                } footer: {
+                    Text("Wachtwoord vergeten? Dat kan nog niet worden hersteld, omdat FocusBlok geen e-mailadres van je heeft. Je studiegegevens op deze telefoon blijven gewoon staan.")
                 }
             }
 
@@ -137,10 +120,6 @@ struct AuthView: View {
                 }
                 .disabled(!canSubmit)
 
-                if mode == .login {
-                    Button("Wachtwoord vergeten?") { resetPassword() }
-                        .disabled(busy)
-                }
                 Button(mode == .register ? "Ik heb al een account" : "Nog geen account? Maak er een") {
                     mode = mode == .register ? .login : .register
                     error = nil
@@ -158,7 +137,7 @@ struct AuthView: View {
         .alert(info ?? "", isPresented: Binding(get: { info != nil }, set: { if !$0 { info = nil } })) {
             Button("OK", role: .cancel) {}
         }
-        .onAppear { focus = mode == .register ? .username : .identifier }
+        .onAppear { focus = .username }
     }
 
     private func submit() {
@@ -170,12 +149,12 @@ struct AuthView: View {
             do {
                 switch mode {
                 case .register:
-                    try await social.register(username: username, password: password, email: email, isAtLeast16: isAtLeast16)
+                    try await social.register(username: username, password: password, isAtLeast16: isAtLeast16)
                     password = ""
                     Haptics.success()
                     choosingSharing = true
                 case .login:
-                    try await social.login(identifier: identifier, password: password)
+                    try await social.login(username: username, password: password)
                     password = ""
                     Haptics.success()
                     await social.syncStats(store.leaderboardStats, force: true)
@@ -183,24 +162,6 @@ struct AuthView: View {
                 }
             } catch {
                 Haptics.warning()
-                self.error = error.localizedDescription
-            }
-        }
-    }
-
-    private func resetPassword() {
-        let address = identifier.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard SocialValidation.emailProblem(address) == nil else {
-            info = "Vul hierboven het e-mailadres in dat je bij je account hebt bevestigd. Heb je geen e-mailadres gekoppeld, dan kan je wachtwoord helaas niet worden hersteld; maak dan een nieuw account."
-            return
-        }
-        busy = true
-        Task {
-            defer { busy = false }
-            do {
-                try await social.requestPasswordReset(email: address)
-                info = "Als er een account bij dit adres hoort, krijg je een e-mail met een link om een nieuw wachtwoord te kiezen."
-            } catch {
                 self.error = error.localizedDescription
             }
         }

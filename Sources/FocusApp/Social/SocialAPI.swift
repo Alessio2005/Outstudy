@@ -1,8 +1,8 @@
 import Foundation
 
-/// Alles wat de app met de vriendenserver kan doen. Contract: /mnt/project-files/backend/api-contract-v1.md
-/// (kopie in docs/api-contract.md). Er zijn twee uitvoeringen:
-/// `HTTPSocialAPI` (de echte server) en `MockSocialAPI` (in het geheugen, voor demo's, previews en tests).
+/// Alles wat de app met de vriendenserver kan doen. Contract: docs/supabase-contract.md (Supabase, v2).
+/// Er zijn twee uitvoeringen: `SupabaseSocialAPI` (de echte server) en `MockSocialAPI` (in het geheugen,
+/// voor demo's, previews en tests).
 ///
 /// De uitvoering beheert zelf de tokens: na `register` of `login` is de gebruiker ingelogd,
 /// na `logout` of `deleteAccount` niet meer.
@@ -10,20 +10,20 @@ protocol SocialAPI: AnyObject {
     /// Is er een opgeslagen sessie? Zegt niets over of de server bereikbaar is.
     func storedSession() async -> Me?
 
-    /// E-mail is optioneel; een opgegeven adres wordt pas gekoppeld na de verificatielink.
-    func register(username: String, password: String, email: String?, isAtLeast16: Bool) async throws -> Me
-    /// Inloggen met e-mailadres of gebruikersnaam.
-    func login(identifier: String, password: String) async throws -> Me
-    /// Trekt het refresh token in op de server (als dat lukt) en wist de tokens op de telefoon (altijd).
+    /// Account aanmaken en meteen inloggen. Er is (nog) geen e-mailadres en dus geen wachtwoordherstel.
+    func register(username: String, password: String, isAtLeast16: Bool) async throws -> Me
+    func login(username: String, password: String) async throws -> Me
+    /// Trekt de sessie in op de server (als dat lukt) en wist de tokens op de telefoon (altijd).
     func logout() async
     /// Uitloggen op alle apparaten, daarna ook hier.
     func logoutEverywhere() async throws
-    func requestPasswordReset(email: String) async throws
-    func resendEmailVerification() async throws
 
     func me() async throws -> Me
-    func updateMe(username: String?, email: String?, sharing: SharingSettings?) async throws -> Me
-    /// Trekt alle sessies in; dit apparaat krijgt nieuwe tokens.
+    /// Delen aan/uit. Uitzetten wist die cijfers direct op de server.
+    func updateSharing(_ sharing: SharingSettings) async throws -> Me
+    /// Hooguit één keer per 30 dagen.
+    func changeUsername(_ username: String) async throws -> Me
+    /// Stopt alle sessies; de app logt daarna zelf opnieuw in met het nieuwe wachtwoord.
     func changePassword(current: String, new: String) async throws
     /// Alles wat de server over je weet, als JSON (AVG art. 15 en 20).
     func exportData() async throws -> Data
@@ -51,13 +51,15 @@ protocol SocialAPI: AnyObject {
     func leaderboard(period: LeaderboardPeriod, metric: LeaderboardMetric) async throws -> Leaderboard
 }
 
-/// Fouten zoals de app ze aan de gebruiker uitlegt. De codes komen uit docs/api-contract.md.
+/// Fouten zoals de app ze aan de gebruiker uitlegt. De codes komen uit docs/supabase-contract.md.
 enum SocialError: LocalizedError, Equatable {
     case invalidCredentials
     /// Sessie verlopen of ingetrokken: opnieuw inloggen.
     case unauthorized
     case validation(field: String?, message: String?)
     case usernameTaken
+    case usernameChangeLimit
+    case accountUnavailable
     case usernameNotAllowed
     case usernameRequired
     case ageRequirement
@@ -76,10 +78,12 @@ enum SocialError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .invalidCredentials: return "E-mailadres of wachtwoord klopt niet."
+        case .invalidCredentials: return "Gebruikersnaam of wachtwoord klopt niet."
         case .unauthorized: return "Je bent uitgelogd. Log opnieuw in om je vrienden te zien."
         case let .validation(_, message): return message ?? "Controleer wat je hebt ingevuld."
         case .usernameTaken: return "Deze gebruikersnaam is al bezet."
+        case .usernameChangeLimit: return "Je kunt je gebruikersnaam maar één keer per 30 dagen wijzigen."
+        case .accountUnavailable: return "Dit account is geblokkeerd door de beheerder."
         case .usernameNotAllowed: return "Deze gebruikersnaam is niet toegestaan. Kies een andere."
         case .usernameRequired: return "Kies eerst een gebruikersnaam."
         case .ageRequirement: return "Een account kan vanaf 16 jaar. Jonger? Dan gebruik je FocusBlok gewoon zonder account."
@@ -108,6 +112,13 @@ enum SocialError: LocalizedError, Equatable {
         case "validation_failed": return .validation(field: field, message: message)
         case "username_taken": return .usernameTaken
         case "username_not_allowed": return .usernameNotAllowed
+        case "username_change_limit": return .usernameChangeLimit
+        case "account_unavailable": return .accountUnavailable
+        // Supabase Auth en PostgREST: verlopen of ongeldige sessie.
+        case "PGRST301", "PGRST302", "PGRST303", "bad_jwt", "session_not_found", "session_expired",
+             "refresh_token_not_found", "refresh_token_already_used", "user_not_found":
+            return .unauthorized
+        case "42501": return status == 401 ? .unauthorized : .forbidden
         case "username_required": return .usernameRequired
         case "age_requirement": return .ageRequirement
         case "already_friends": return .alreadyFriends

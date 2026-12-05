@@ -1,6 +1,6 @@
 import Foundation
 
-// Gegevensmodellen voor vrienden en het leaderboard. Ze volgen docs/api-contract.md.
+// Gegevensmodellen voor vrienden en het leaderboard. Ze volgen docs/supabase-contract.md.
 // Let op: hier staat bewust niets over Schermtijd, gekozen apps, taken of notities.
 // Die gegevens verlaten de telefoon nooit.
 
@@ -25,20 +25,16 @@ struct SharingSettings: Codable, Equatable {
     }
 }
 
-/// Het eigen account. Het e-mailadres ziet alleen de gebruiker zelf.
+/// Het eigen account.
+/// Er is geen e-mailadres: inloggen gaat met gebruikersnaam en wachtwoord.
 struct Me: Codable, Equatable {
     var id: UUID
     var username: String
-    /// Geverifieerd e-mailadres (optioneel).
-    var email: String?
-    /// Nieuw adres dat nog op de verificatielink wacht.
-    var pendingEmail: String?
-    var emailVerified: Bool?
-    var hasPassword: Bool?
-    var appleLinked: Bool?
     var createdAt: Date
     var timeZone: String?
     var sharing: SharingSettings
+    var usernameChangedAt: Date?
+    var acceptedPrivacyVersion: String?
 }
 
 /// Wat andere gebruikers van je zien: alleen je gebruikersnaam.
@@ -66,9 +62,13 @@ struct FriendRequests: Codable, Equatable {
 }
 
 struct Invite: Codable, Equatable {
+    /// Bijvoorbeeld "K7Q2-M9XD".
     var code: String
-    var url: URL
     var expiresAt: Date
+    var maxUses: Int?
+
+    /// Link die de app zelf opent (er is nog geen website).
+    var appLink: URL { URL(string: "focusblok://invite/\(SocialValidation.normalizedInviteCode(code))")! }
 }
 
 enum LeaderboardPeriod: String, Codable, CaseIterable, Identifiable {
@@ -151,36 +151,45 @@ enum ReportReason: String, Codable, CaseIterable, Identifiable {
     }
 }
 
-/// Wat de app naar de server stuurt: alleen opgetelde cijfers, en alleen wat de gebruiker deelt.
-/// Een cijfer dat niet gedeeld wordt, gaat als `null` mee.
+/// Wat de app naar de server stuurt (`rpc/upload_stats`): alleen opgetelde cijfers, en alleen wat de
+/// gebruiker deelt. Wat niet gedeeld wordt, gaat niet mee (ook de tijdzone niet als er niets gedeeld wordt).
+/// Wissen gebeurt op de server zodra je delen uitzet.
 struct StatsUpload: Encodable, Equatable {
     struct Day: Codable, Equatable {
         var date: String
         var focusMinutes: Int
     }
 
-    var timeZone: String
+    var timeZone: String?
     var days: [Day]?
     var totalFocusMinutes: Int?
     var xp: Int?
     var streak: Int?
 
-    enum CodingKeys: String, CodingKey { case timeZone, days, totalFocusMinutes, xp, streak }
+    var isEmpty: Bool { days == nil && totalFocusMinutes == nil && xp == nil && streak == nil }
+
+    /// Namen van de RPC-parameters in de database.
+    enum CodingKeys: String, CodingKey {
+        case timeZone = "p_time_zone"
+        case days = "p_days"
+        case totalFocusMinutes = "p_total_focus_minutes"
+        case xp = "p_xp"
+        case streak = "p_streak"
+    }
 
     func encode(to encoder: Encoder) throws {
         var c = encoder.container(keyedBy: CodingKeys.self)
-        try c.encode(timeZone, forKey: .timeZone)
-        // Expliciet null: "niet meegestuurd". Wissen gebeurt op de server zodra delen uit gaat (PATCH /me).
-        if let days { try c.encode(days, forKey: .days) } else { try c.encodeNil(forKey: .days) }
-        if let totalFocusMinutes { try c.encode(totalFocusMinutes, forKey: .totalFocusMinutes) } else { try c.encodeNil(forKey: .totalFocusMinutes) }
-        if let xp { try c.encode(xp, forKey: .xp) } else { try c.encodeNil(forKey: .xp) }
-        if let streak { try c.encode(streak, forKey: .streak) } else { try c.encodeNil(forKey: .streak) }
+        try c.encodeIfPresent(timeZone, forKey: .timeZone)
+        try c.encodeIfPresent(days, forKey: .days)
+        try c.encodeIfPresent(totalFocusMinutes, forKey: .totalFocusMinutes)
+        try c.encodeIfPresent(xp, forKey: .xp)
+        try c.encodeIfPresent(streak, forKey: .streak)
     }
 
     /// Neemt de toegestane cijfers (`LeaderboardStats`, zie compliance-eis C-1) en laat weg wat de gebruiker
     /// niet deelt. Andere gegevens kunnen hier niet in terechtkomen: alles komt uit `LeaderboardStats`.
     static func make(from stats: LeaderboardStats, sharing: SharingSettings) -> StatsUpload {
-        var upload = StatsUpload(timeZone: stats.timeZone)
+        var upload = StatsUpload()
         if sharing.focusMinutes {
             upload.days = stats.days.map { Day(date: $0.date, focusMinutes: $0.focusMinutes) }
             upload.totalFocusMinutes = stats.totalFocusMinutes
@@ -188,6 +197,8 @@ struct StatsUpload: Encodable, Equatable {
         // Focus-XP: 1 per gefocuste minuut van afgeronde blokken, zonder bonus uit Schermtijd-pogingen.
         if sharing.xp { upload.xp = stats.xp }
         if sharing.streak { upload.streak = stats.streak }
+        // Tijdzone alleen als er iets gedeeld wordt (nodig om weken en maanden goed af te bakenen).
+        if !upload.isEmpty { upload.timeZone = stats.timeZone }
         return upload
     }
 }
@@ -196,7 +207,6 @@ struct StatsUpload: Encodable, Equatable {
 enum SocialValidation {
     static let usernameRange = 3...20
     static let passwordRange = 12...128
-    static let emailMax = 254
     static let reportDetailsMax = 500
 
     /// Kleine letters en spaties eraf; gebruikersnamen zijn niet hoofdlettergevoelig.
@@ -217,19 +227,22 @@ enum SocialValidation {
         return nil
     }
 
-    static func passwordProblem(_ text: String) -> String? {
+    /// Dezelfde regels als de server (die controleert het nog eens, ook met een woordenlijst):
+    /// 12-128 tekens, geen samenstellingseisen, minstens 4 verschillende tekens, niet je gebruikersnaam
+    /// en geen simpele reeks zoals "123456789012" of "qwertyuiopas".
+    static func passwordProblem(_ text: String, username: String = "") -> String? {
         if text.count < passwordRange.lowerBound { return "Je wachtwoord moet minstens \(passwordRange.lowerBound) tekens hebben." }
         if text.count > passwordRange.upperBound { return "Je wachtwoord mag hooguit \(passwordRange.upperBound) tekens hebben." }
-        return nil
-    }
-
-    static func emailProblem(_ text: String) -> String? {
-        let email = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard email.count <= emailMax else { return "Dit e-mailadres is te lang." }
-        let parts = email.split(separator: "@", omittingEmptySubsequences: false)
-        guard parts.count == 2, !parts[0].isEmpty, parts[1].contains("."),
-              !parts[1].hasPrefix("."), !parts[1].hasSuffix("."), !email.contains(" ") else {
-            return "Vul een geldig e-mailadres in."
+        let lower = text.lowercased()
+        if Set(lower).count < 4 { return "Gebruik minstens 4 verschillende tekens." }
+        let name = normalizedUsername(username)
+        if name.count >= 3, lower.contains(name) { return "Je wachtwoord mag je gebruikersnaam niet bevatten." }
+        let compact = lower.filter { !$0.isWhitespace }
+        let runs = ["abcdefghijklmnopqrstuvwxyz", "qwertyuiopasdfghjklzxcvbnm", "azertyuiopqsdfghjklmwxcvbn", "01234567890"]
+        for run in runs {
+            let looped = run + run + run
+            let reversed = String(looped.reversed())
+            if looped.contains(compact) || reversed.contains(compact) { return "Kies iets dat minder makkelijk te raden is dan een reeks." }
         }
         return nil
     }

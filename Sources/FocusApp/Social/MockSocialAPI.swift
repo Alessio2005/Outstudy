@@ -7,7 +7,7 @@ final class MockSocialAPI: SocialAPI {
     struct Account {
         var me: Me
         var password: String
-        var stats = StatsUpload(timeZone: "Europe/Amsterdam")
+        var stats = StatsUpload()
     }
 
     private(set) var accounts: [UUID: Account] = [:]
@@ -66,11 +66,10 @@ final class MockSocialAPI: SocialAPI {
     }
 
     @discardableResult
-    func addUser(username: String, email: String? = nil, password: String = "geheim-wachtwoord", sharing: SharingSettings = SharingSettings(), stats: StatsUpload? = nil) -> UUID {
+    func addUser(username: String, password: String = "geheim-wachtwoord", sharing: SharingSettings = SharingSettings(), stats: StatsUpload? = nil) -> UUID {
         let id = UUID()
-        var account = Account(me: Me(id: id, username: username, email: email ?? "\(username)@example.com", pendingEmail: nil,
-                                     emailVerified: true, hasPassword: true, appleLinked: false, createdAt: Date(),
-                                     timeZone: "Europe/Amsterdam", sharing: sharing), password: password)
+        var account = Account(me: Me(id: id, username: username, createdAt: Date(), timeZone: "Europe/Amsterdam",
+                                     sharing: sharing, acceptedPrivacyVersion: SocialConfig.privacyVersion), password: password)
         if let stats { account.stats = stats }
         accounts[id] = account
         return id
@@ -108,30 +107,23 @@ final class MockSocialAPI: SocialAPI {
         currentUserID.flatMap { accounts[$0]?.me }
     }
 
-    func register(username: String, password: String, email: String?, isAtLeast16: Bool) async throws -> Me {
+    func register(username: String, password: String, isAtLeast16: Bool) async throws -> Me {
         try await pause()
         guard isAtLeast16 else { throw SocialError.ageRequirement }
-        if let email, let problem = SocialValidation.emailProblem(email) { throw SocialError.validation(field: "email", message: problem) }
-        if let problem = SocialValidation.passwordProblem(password) { throw SocialError.validation(field: "password", message: problem) }
+        if let problem = SocialValidation.passwordProblem(password, username: username) { throw SocialError.validation(field: "password", message: problem) }
         if let problem = SocialValidation.usernameProblem(username) { throw SocialError.validation(field: "username", message: problem) }
         let name = SocialValidation.normalizedUsername(username)
         if accounts.values.contains(where: { $0.me.username == name }) { throw SocialError.usernameTaken }
-        let id = addUser(username: name, email: nil, password: password)
-        // Net als de echte server: het adres wacht op de verificatielink.
-        accounts[id]!.me.email = nil
-        accounts[id]!.me.pendingEmail = email
-        accounts[id]!.me.emailVerified = false
+        let id = addUser(username: name, password: password)
         currentUserID = id
         seedDemo(for: id)
         return accounts[id]!.me
     }
 
-    func login(identifier: String, password: String) async throws -> Me {
+    func login(username: String, password: String) async throws -> Me {
         try await pause()
-        let key = identifier.trimmingCharacters(in: .whitespaces).lowercased()
-        guard let account = accounts.values.first(where: {
-            ($0.me.email?.lowercased() == key || $0.me.username == key) && $0.password == password
-        }) else {
+        let key = SocialValidation.normalizedUsername(username)
+        guard let account = accounts.values.first(where: { $0.me.username == key && $0.password == password }) else {
             throw SocialError.invalidCredentials
         }
         currentUserID = account.me.id
@@ -146,15 +138,6 @@ final class MockSocialAPI: SocialAPI {
         try await pause()
         _ = try requireUser()
         currentUserID = nil
-    }
-
-    func requestPasswordReset(email: String) async throws {
-        try await pause()
-    }
-
-    func resendEmailVerification() async throws {
-        try await pause()
-        _ = try requireUser()
     }
 
     func exportData() async throws -> Data {
@@ -175,26 +158,28 @@ final class MockSocialAPI: SocialAPI {
         return accounts[try requireUser()]!.me
     }
 
-    func updateMe(username: String?, email: String?, sharing: SharingSettings?) async throws -> Me {
+    func changeUsername(_ username: String) async throws -> Me {
         try await pause()
         let id = try requireUser()
-        if let username {
-            if let problem = SocialValidation.usernameProblem(username) { throw SocialError.validation(field: "username", message: problem) }
-            let name = SocialValidation.normalizedUsername(username)
-            if accounts.contains(where: { $0.key != id && $0.value.me.username == name }) { throw SocialError.usernameTaken }
-            accounts[id]!.me.username = name
+        if let problem = SocialValidation.usernameProblem(username) { throw SocialError.validation(field: "username", message: problem) }
+        if let changed = accounts[id]!.me.usernameChangedAt, Date().timeIntervalSince(changed) < 30 * 86_400 {
+            throw SocialError.usernameChangeLimit
         }
-        if let email {
-            if let problem = SocialValidation.emailProblem(email) { throw SocialError.validation(field: "email", message: problem) }
-            accounts[id]!.me.pendingEmail = email
-        }
-        if let sharing {
-            accounts[id]!.me.sharing = sharing
-            // Wat niet meer gedeeld wordt, wordt gewist.
-            if !sharing.focusMinutes { accounts[id]!.stats.days = nil; accounts[id]!.stats.totalFocusMinutes = nil }
-            if !sharing.xp { accounts[id]!.stats.xp = nil }
-            if !sharing.streak { accounts[id]!.stats.streak = nil }
-        }
+        let name = SocialValidation.normalizedUsername(username)
+        if accounts.contains(where: { $0.key != id && $0.value.me.username == name }) { throw SocialError.usernameTaken }
+        accounts[id]!.me.username = name
+        accounts[id]!.me.usernameChangedAt = Date()
+        return accounts[id]!.me
+    }
+
+    func updateSharing(_ sharing: SharingSettings) async throws -> Me {
+        try await pause()
+        let id = try requireUser()
+        accounts[id]!.me.sharing = sharing
+        // Wat niet meer gedeeld wordt, wordt direct gewist (net als op de server).
+        if !sharing.focusMinutes { accounts[id]!.stats.days = nil; accounts[id]!.stats.totalFocusMinutes = nil }
+        if !sharing.xp { accounts[id]!.stats.xp = nil }
+        if !sharing.streak { accounts[id]!.stats.streak = nil }
         return accounts[id]!.me
     }
 
@@ -202,7 +187,7 @@ final class MockSocialAPI: SocialAPI {
         try await pause()
         let id = try requireUser()
         guard accounts[id]!.password == current else { throw SocialError.invalidCredentials }
-        if let problem = SocialValidation.passwordProblem(new) { throw SocialError.validation(field: "newPassword", message: problem) }
+        if let problem = SocialValidation.passwordProblem(new, username: accounts[id]!.me.username) { throw SocialError.validation(field: "newPassword", message: problem) }
         accounts[id]!.password = new
     }
 
@@ -225,7 +210,7 @@ final class MockSocialAPI: SocialAPI {
         let sharing = accounts[id]!.me.sharing
         lastUpload = stats
         var stored = accounts[id]!.stats
-        stored.timeZone = stats.timeZone
+        if let timeZone = stats.timeZone { stored.timeZone = timeZone }
         if sharing.focusMinutes, let days = stats.days { stored.days = days; stored.totalFocusMinutes = stats.totalFocusMinutes }
         if sharing.xp, let xp = stats.xp { stored.xp = xp }
         if sharing.streak, let streak = stats.streak { stored.streak = streak }
@@ -321,7 +306,7 @@ final class MockSocialAPI: SocialAPI {
         let alphabet = Array("23456789ABCDEFGHJKMNPQRSTUVWXYZ")
         let code = String((0..<8).map { _ in alphabet.randomElement()! })
         invites[code] = me
-        return Invite(code: code, url: URL(string: "focusblok://invite/\(code)")!, expiresAt: Date().addingTimeInterval(7 * 86_400))
+        return Invite(code: "\(code.prefix(4))-\(code.suffix(4))", expiresAt: Date().addingTimeInterval(7 * 86_400), maxUses: 20)
     }
 
     // MARK: Blokkeren en rapporteren
