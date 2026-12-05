@@ -26,6 +26,8 @@ on:
 jobs:
   iphone:
     runs-on: macos-latest
+    permissions:
+      contents: write
     env:
       TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
@@ -125,6 +127,52 @@ jobs:
         with:
           name: FocusBlok-iPhone
           path: build/export/*.ipa
+
+      - name: Draadloze installatielink maken
+        if: inputs.method == 'development'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          TAG="iphone-${{ github.run_number }}"
+          BASE="https://github.com/${{ github.repository }}/releases/download/$TAG"
+          cp build/export/*.ipa build/FocusBlok.ipa
+          VERSION=$(/usr/libexec/PlistBuddy -c "Print :ApplicationProperties:CFBundleShortVersionString" build/Focus.xcarchive/Info.plist)
+          BUNDLE_ID=$(/usr/libexec/PlistBuddy -c "Print :ApplicationProperties:CFBundleIdentifier" build/Focus.xcarchive/Info.plist)
+          cat > build/manifest.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>items</key>
+            <array>
+              <dict>
+                <key>assets</key>
+                <array>
+                  <dict>
+                    <key>kind</key><string>software-package</string>
+                    <key>url</key><string>$BASE/FocusBlok.ipa</string>
+                  </dict>
+                </array>
+                <key>metadata</key>
+                <dict>
+                  <key>bundle-identifier</key><string>$BUNDLE_ID</string>
+                  <key>bundle-version</key><string>$VERSION</string>
+                  <key>kind</key><string>software</string>
+                  <key>title</key><string>FocusBlok</string>
+                </dict>
+              </dict>
+            </array>
+          </dict>
+          </plist>
+          PLIST
+          LINK="itms-services://?action=download-manifest&url=$BASE/manifest.plist"
+          gh release create "$TAG" build/FocusBlok.ipa build/manifest.plist \
+            --repo "${{ github.repository }}" \
+            --title "FocusBlok iPhone-build ${{ github.run_number }}" \
+            --notes "Draadloos installeren: open deze link in Safari op je iPhone (kopieer en plak in de adresbalk): $LINK" \
+            --prerelease
+          echo "Draadloos installeren: plak deze link in Safari op je iPhone: \`$LINK\`" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Remove key
         if: always()
