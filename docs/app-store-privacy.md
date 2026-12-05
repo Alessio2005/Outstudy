@@ -17,10 +17,32 @@ hoef je niet op te geven, zolang je geen eigen crash-SDK toevoegt.
 
 ## Overige velden
 
-- **Leeftijdsclassificatie**: geen van de categorieën (geweld, gokken, enzovoort) is van toepassing → 4+.
-  Geen ongefilterde webtoegang, geen chat, geen gebruikerscontent die anderen zien.
+- **Leeftijdsclassificatie**: zie `app-store-compliance.md`, L-1 (de vragenlijst verandert met het leaderboard).
 - **Beschrijving**: noem dat Schermtijd-toestemming nodig is om apps te blokkeren en dat alles lokaal blijft.
 - **Family Controls**: het Distribution-entitlement moet goedgekeurd zijn voor alle vier de bundle-ID's
   (`nl.focusapp.focus`, `.ActivityMonitor`, `.ShieldConfiguration`, `.ShieldAction`).
 - **Review notes**: leg uit dat de reviewer Schermtijd-toestemming moet geven en apps in een blokkeerlijst moet kiezen
   voordat een studieblok kan starten.
+
+---
+
+# Deel 2: met account en vriendenleaderboard
+
+Gebruik dit pas bij de versie waarin accounts live gaan. Pas de labels aan **vóór** je die versie indient
+(ze gelden voor de hele app) en houd ze gelijk aan `docs/compliance/PrivacyInfo-met-account.xcprivacy`.
+
+*"Do you or your third-party partners collect data from this app?"* → **Yes**. Kies daarna:
+
+| Categorie in App Store Connect | Type | Wat | Gebruik | Linked to user | Tracking |
+|---|---|---|---|---|---|
+| Contact Info | Email Address | inlog-e-mail | App Functionality | Ja | Nee |
+| Identifiers | User ID | account-ID en gebruikersnaam | App Functionality | Ja | Nee |
+| Contacts | Contacts | vriendenlijst (sociale graaf) | App Functionality | Ja | Nee |
+| Usage Data | Product Interaction | focusminuten + afgeronde blokken per week (`LeaderboardScore`) | App Functionality | Ja | Nee |
+
+**Niet** aanvinken (want niet verzameld): naam, telefoon, locatie, gezondheid, browsegeschiedenis, zoekgeschiedenis,
+diagnostics (zolang er geen crash-SDK is), advertentiegegevens, *Other User Content*. Schermtijd, gekozen apps en pogingen
+verlaten het toestel niet (zie `docs/app-store-compliance.md`, C-1).
+
+Komt er een crash-SDK of analytics bij → *Diagnostics* toevoegen en dit bestand bijwerken.
+Privacybeleid-URL blijft `https://alessio2005.github.io/focus-ios/privacy` (met de tekst uit `privacy-account-concept.md`).

@@ -240,6 +240,10 @@ struct CreditsView: View {
                     .font(.footnote)
                 NavigationLink("Lees hoe FocusBlok met je gegevens omgaat") { PrivacyView() }
                     .font(.footnote)
+                Link("Privacyverklaring (website)", destination: AppLinks.privacyPolicy)
+                    .font(.footnote)
+                Link("Hulp en contact", destination: AppLinks.support)
+                    .font(.footnote)
             }
         }
         .navigationTitle("Over")
