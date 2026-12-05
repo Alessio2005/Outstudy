@@ -150,3 +150,80 @@ final class RewardsAndPlanTests: XCTestCase {
         XCTAssertEqual(plan.focusedSeconds(at: 55 * 60), 50 * 60)
     }
 }
+
+final class LeaderboardStatsTests: XCTestCase {
+    private let tz = TimeZone(identifier: "Europe/Amsterdam")!
+    private var cal: Calendar {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = tz
+        return c
+    }
+
+    private func date(_ y: Int, _ m: Int, _ d: Int, _ h: Int = 10) -> Date {
+        cal.date(from: DateComponents(year: y, month: m, day: d, hour: h))!
+    }
+
+    private func session(_ start: Date, minutes: Int, attempts: Int = 0, completed: Bool = true) -> StudySession {
+        StudySession(startedAt: start, endedAt: start.addingTimeInterval(Double(minutes) * 60),
+                     plannedFocusMinutes: minutes, focusedMinutes: minutes,
+                     task: "Geheime taak", subject: "Statistiek", listName: "Sociale media",
+                     strict: false, attempts: attempts, completed: completed,
+                     reward: Rewards.sessionReward(focusedMinutes: minutes, blockedAttempts: attempts, completed: completed))
+    }
+
+    func testDaysTotalsAndXPUseOnlyCompletedSessions() {
+        let now = date(2026, 12, 5, 18)
+        let sessions = [
+            session(date(2026, 12, 5, 9), minutes: 50),
+            session(date(2026, 12, 5, 14), minutes: 25, attempts: 7),
+            session(date(2026, 12, 4), minutes: 40, completed: false),
+            session(date(2026, 12, 3), minutes: 30),
+            session(date(2026, 9, 1), minutes: 100),   // ouder dan 62 dagen: alleen in totaal
+        ]
+        let stats = LeaderboardStats.make(from: sessions, streak: 3, now: now, timeZone: tz)
+        XCTAssertEqual(stats.timeZone, "Europe/Amsterdam")
+        XCTAssertEqual(stats.days, [.init(date: "2026-12-05", focusMinutes: 75), .init(date: "2026-12-03", focusMinutes: 30)])
+        XCTAssertEqual(stats.totalFocusMinutes, 205)
+        XCTAssertEqual(stats.xp, 205)
+        XCTAssertEqual(stats.streak, 3)
+    }
+
+    func testAttemptsDoNotChangeTheStats() {
+        let now = date(2026, 12, 1, 20)
+        let clean = LeaderboardStats.make(from: [session(date(2026, 12, 1), minutes: 50, attempts: 0)], streak: 1, now: now, timeZone: tz)
+        let tried = LeaderboardStats.make(from: [session(date(2026, 12, 1), minutes: 50, attempts: 12)], streak: 1, now: now, timeZone: tz)
+        XCTAssertEqual(clean, tried, "Schermtijd-pogingen (Family Controls) mogen het leaderboard niet beïnvloeden")
+        XCTAssertEqual(clean.xp, 50, "Leaderboard-XP zonder bonus voor blokken zonder pogingen")
+    }
+
+    func testLimitsFromAPIContract() {
+        let now = date(2026, 12, 1, 23)
+        let stats = LeaderboardStats.make(from: [session(date(2026, 12, 1, 1), minutes: 2000)], streak: 99_999, now: now, timeZone: tz)
+        XCTAssertEqual(stats.days.first?.focusMinutes, LeaderboardStats.maxMinutesPerDay)
+        XCTAssertGreaterThanOrEqual(stats.totalFocusMinutes, stats.days.reduce(0) { $0 + $1.focusMinutes })
+        XCTAssertEqual(stats.streak, LeaderboardStats.maxStreak)
+        XCTAssertLessThanOrEqual(stats.days.count, LeaderboardStats.maxDays)
+    }
+
+    func testJSONContainsOnlyAllowedKeys() throws {
+        let stats = LeaderboardStats.make(from: [session(date(2026, 12, 1), minutes: 50, attempts: 3)],
+                                          streak: 1, now: date(2026, 12, 1, 20), timeZone: tz)
+        let data = try JSONEncoder().encode(stats)
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        XCTAssertEqual(Set(object.keys), ["timeZone", "days", "totalFocusMinutes", "xp", "streak"])
+        let day = try XCTUnwrap((object["days"] as? [[String: Any]])?.first)
+        XCTAssertEqual(Set(day.keys), ["date", "focusMinutes"])
+        let text = String(decoding: data, as: UTF8.self)
+        for secret in ["Geheime taak", "Statistiek", "Sociale media", "attempts"] {
+            XCTAssertFalse(text.contains(secret))
+        }
+    }
+}
+
+final class AppLinksTests: XCTestCase {
+    func testLinksUseHTTPS() {
+        for url in [AppLinks.privacyPolicy, AppLinks.support, AppLinks.terms] {
+            XCTAssertEqual(url.scheme, "https")
+        }
+    }
+}
