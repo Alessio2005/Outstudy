@@ -20,9 +20,13 @@ targets:
     info:
       path: Sources/FocusApp/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: FocusBlok
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
+        ITSAppUsesNonExemptEncryption: false
     entitlements:
       path: Sources/FocusApp/Focus.entitlements
       properties:
@@ -49,6 +53,8 @@ targets:
     info:
       path: Sources/ActivityMonitor/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: FocusBlok Monitor
         NSExtension:
           NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
@@ -70,6 +76,8 @@ targets:
     info:
       path: Sources/ShieldConfiguration/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: FocusBlok Blokkeerscherm
         NSExtension:
           NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-configuration-service
@@ -91,6 +99,8 @@ targets:
     info:
       path: Sources/ShieldAction/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: FocusBlok Blokkeeractie
         NSExtension:
           NSExtensionPointIdentifier: com.apple.ManagedSettings.shield-action-service
