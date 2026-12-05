@@ -1,0 +1,72 @@
+import SwiftUI
+
+/// Uitleg in de app over welke gegevens FocusBlok bewaart, waar, en hoe je ze exporteert of wist.
+/// De volledige privacyverklaring staat in docs/privacy.md in de repository.
+struct PrivacyView: View {
+    var body: some View {
+        ScrollScreen {
+            Card(title: "Kort gezegd") {
+                Text("FocusBlok heeft geen account, geen eigen server, geen advertenties en geen analytics. Alles wat je invult blijft op deze telefoon. FocusBlok stuurt niets naar internet, ook niet naar de makers.")
+            }
+
+            Card(title: "Wat FocusBlok bewaart") {
+                bullet("Je naam voor de begroeting (als je die invult)")
+                bullet("Je studieblokken: taak, vak, datum, tijd, duur en of je het blok afrondde")
+                bullet("Hoe vaak je tijdens een blok een geblokkeerde app probeerde te openen")
+                bullet("Je parkeerlijst")
+                bullet("Je blokkeerlijsten, vaste studietijden en limieten")
+                bullet("XP, munten, streak, prestaties, thema en weergave-instellingen")
+                Text("Welke apps je kiest, ziet FocusBlok zelf niet: iOS geeft alleen versleutelde verwijzingen (tokens) door. Je schermtijd per app leest FocusBlok niet uit.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+
+            Card(title: "Waar het staat") {
+                Text("In de beveiligde opslag van FocusBlok op deze iPhone, gedeeld met de onderdelen van FocusBlok die apps blokkeren (de Schermtijd-extensies). Andere apps kunnen er niet bij. De bestanden zijn versleuteld zolang je iPhone na een herstart nog niet ontgrendeld is.")
+            }
+
+            Card(title: "Back-ups") {
+                Text("Maak je een iPhone-back-up in iCloud of op je computer, dan neemt iOS de gegevens van FocusBlok daarin mee, net als bij andere apps. Die back-up valt onder jouw eigen Apple-account; FocusBlok en de makers kunnen er niet bij. Je appkeuzes werken na het terugzetten op een nieuwe telefoon niet meer: die kies je daar opnieuw.")
+            }
+
+            Card(title: "Meldingen en blokkeerscherm") {
+                Text("Meldingen kunnen op je vergrendelscherm verschijnen. Daarom staat je taak standaard niet in meldingen en op het blokkeerscherm. Je kunt dat aanzetten in Instellingen > Privacy.")
+            }
+
+            Card(title: "Exporteren") {
+                Text("Via Instellingen > Gegevens maak je een JSON-bestand met je profiel, blokken, taken en parkeerlijst. Jij kiest met wie of waar je het deelt. Het tijdelijke bestand wordt verwijderd zodra je het scherm verlaat, en ook bij het wissen van al je gegevens.")
+            }
+
+            Card(title: "Wissen") {
+                Text("Instellingen > Alle gegevens wissen verwijdert alles: bestanden, vaste studietijden, limieten, lopende blokkades, geplande en getoonde meldingen en exports. Lukt iets niet, dan zie je precies wat er is blijven staan. Verwijder je de app, dan wist iOS alle gegevens van FocusBlok ook.")
+                Text("Back-ups die je al eerder hebt gemaakt, beheer je zelf in je iCloud- of computerinstellingen.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+
+            Card(title: "Toestemmingen") {
+                Text("Schermtijd: nodig om apps te blokkeren. Je kunt dit altijd uitzetten in de iOS-instellingen; een lopend blok telt dan niet meer voor beloningen.")
+                Text("Meldingen: voor pauzes en het einde van je blok. Optioneel.")
+            }
+
+            Card(title: "Vragen") {
+                Text("FocusBlok is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je stellen via de contactgegevens in de privacyverklaring.")
+                    .font(.footnote)
+            }
+        }
+        .navigationTitle("Privacy")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func bullet(_ text: String) -> some View {
+        Label(text, systemImage: "circle.fill")
+            .labelStyle(BulletLabelStyle())
+    }
+}
+
+private struct BulletLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text("•").foregroundStyle(.secondary)
+            configuration.title
+        }
+    }
+}

@@ -30,9 +30,10 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
         if let session = FocusShared.activeSession(), session.shouldBlock() {
             let minutes = max(1, Int((session.phase().remaining / 60).rounded(.up)))
             title = "Je zit in een studieblok"
-            var lines = ["Taak: \(session.task)", "Nog \(minutes) min tot \(session.plan.isPomodoro ? "je pauze" : "het einde")."]
-            if !session.strict { lines.append("Pauzetegoed gebruiken kan in FocusBlok.") }
-            subtitle = lines.joined(separator: "\n")
+            subtitle = PrivacyText.shieldLines(
+                task: session.task, minutesLeft: minutes, isPomodoro: session.plan.isPomodoro,
+                strict: session.strict, showTask: FocusShared.showTaskName
+            ).joined(separator: "\n")
         } else {
             title = "Even niet"
             subtitle = "Deze app is nu geblokkeerd door FocusBlok."
