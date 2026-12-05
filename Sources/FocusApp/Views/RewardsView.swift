@@ -67,6 +67,9 @@ struct RewardsView: View {
                 }
             }
             .navigationTitle("Beloningen")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) { FriendsToolbarButton() }
+            }
         }
     }
 

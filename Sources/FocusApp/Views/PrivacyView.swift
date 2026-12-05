@@ -6,7 +6,17 @@ struct PrivacyView: View {
     var body: some View {
         ScrollScreen {
             Card(title: "Kort gezegd") {
-                Text("FocusBlok heeft geen account, geen eigen server, geen advertenties en geen analytics. Alles wat je invult blijft op deze telefoon. FocusBlok stuurt niets naar internet, ook niet naar de makers.")
+                Text("FocusBlok werkt zonder account, zonder advertenties en zonder analytics. Alles wat je invult blijft op deze telefoon. Zonder vriendenaccount stuurt FocusBlok niets naar internet, ook niet naar de makers.")
+            }
+
+            if SocialConfig.isEnabled {
+                Card(title: "Vrienden (optioneel)") {
+                    Text("Maak je een vriendenaccount, dan bewaart de vriendenserver je gebruikersnaam, je e-mailadres (als je dat invult), een versleutelde vorm van je wachtwoord (nooit het wachtwoord zelf) en alleen de totalen die jij deelt: focusminuten per dag van afgeronde blokken, focus-XP (1 per gefocuste minuut) en je streak. Je gewone XP, level en pogingen deelt FocusBlok nooit.")
+                    Text("Nooit naar de server: welke apps je blokkeert, je schermtijd, taken, vakken, je parkeerlijst en wanneer je precies studeert. Je inloggegevens staan op deze telefoon in de beveiligde Keychain.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                    Text("Je account en alles op de server verwijder je zelf bij Vrienden > Account > Account verwijderen.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
             }
 
             Card(title: "Wat FocusBlok bewaart") {
