@@ -15,72 +15,88 @@ struct HomeView: View {
     var body: some View {
         NavigationStack {
             ScrollScreen {
-                Text(greeting).font(.title2.bold())
+                Text(greeting)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, Theme.Spacing.xs)
 
                 if !screenTime.isAuthorized {
-                    Card(title: "Schermtijd-toegang nodig") {
-                        Text("FocusBlok heeft toestemming nodig om apps te blokkeren tijdens je studieblok.")
-                            .font(.subheadline).foregroundStyle(.secondary)
-                        Button("Toestemming geven") {
-                            Task { await screenTime.requestAuthorization() }
-                        }
-                        .buttonStyle(.borderedProminent)
+                    NoticeCard(systemImage: "lock.shield",
+                               title: "Schermtijd-toegang nodig",
+                               message: "FocusBlok heeft toestemming nodig om apps te blokkeren tijdens je studieblok.",
+                               actionTitle: "Toestemming geven") {
+                        Task { await screenTime.requestAuthorization() }
                     }
                 }
 
+                MetricRow(metrics: [
+                    Metric(value: "\(store.minutesToday)", label: "min vandaag"),
+                    Metric(value: "\(store.currentStreak)", label: store.currentStreak == 1 ? "dag streak" : "dagen streak"),
+                    Metric(value: "\(store.profile.coins)", label: "munten"),
+                ])
+
+                Button {
+                    Haptics.tap()
+                    showStart = true
+                } label: {
+                    PrimaryButtonLabel("Start studieblok", systemImage: "play.fill")
+                }
+                .primaryButtonStyle()
+
                 Card {
-                    HStack(spacing: 16) {
+                    HStack(spacing: Theme.Spacing.l) {
                         PlantView(stage: Rewards.plantStage(store.level))
-                            .frame(width: 96, height: 120)
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text("Level \(store.level) · \(Rewards.levelName(store.level))").font(.headline)
+                            .frame(width: 56, height: 72)
+                        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                            Text("Level \(store.level)").font(.headline)
+                            Text(Rewards.levelName(store.level)).font(.subheadline).foregroundStyle(.secondary)
                             ProgressView(value: Rewards.levelProgress(xp: store.profile.xp))
+                                .padding(.top, Theme.Spacing.xs)
+                                .accessibilityLabel("Voortgang naar level \(store.level + 1)")
                             Text("\(store.profile.xp) XP").font(.caption).foregroundStyle(.secondary)
                         }
                     }
                 }
 
-                HStack(spacing: 10) {
-                    StatTile(value: "\(store.currentStreak)", label: "dagen streak", systemImage: "flame.fill")
-                    StatTile(value: "\(store.minutesToday)", label: "min vandaag", systemImage: "clock.fill")
-                    StatTile(value: "\(store.profile.coins)", label: "munten", systemImage: "circle.hexagongrid.fill")
-                }
-
-                Button {
-                    showStart = true
-                } label: {
-                    Label("Start studieblok", systemImage: "play.fill")
-                        .font(.title3.bold())
-                        .frame(maxWidth: .infinity, minHeight: 56)
-                }
-                .buttonStyle(.borderedProminent)
-                .buttonBorderShape(.roundedRectangle(radius: 16))
-
-                Card(title: "Zo werkt het") {
-                    Label("Kies één concrete taak voor dit blok.", systemImage: "1.circle.fill")
-                    Label("Afleidende apps gaan op slot tot het blok klaar is.", systemImage: "2.circle.fill")
-                    Label("Schiet je iets te binnen? Zet het op je parkeerlijst.", systemImage: "3.circle.fill")
-                    Label("Klaar? Je krijgt XP, munten en pauzetegoed.", systemImage: "4.circle.fill")
-                }
-                .font(.subheadline)
-
                 if store.profile.pauseBank > 0 || store.profile.freezes > 0 {
                     Card {
                         if store.profile.pauseBank > 0 {
-                            Label("Pauzetegoed: \(store.profile.pauseBank) min", systemImage: "cup.and.saucer.fill")
+                            LabeledContent {
+                                Text("\(store.profile.pauseBank) min").monospacedDigit()
+                            } label: {
+                                Label("Pauzetegoed", systemImage: "cup.and.saucer")
+                            }
                         }
                         if store.profile.freezes > 0 {
-                            Label("Streak-freezes: \(store.profile.freezes)", systemImage: "snowflake")
+                            LabeledContent {
+                                Text("\(store.profile.freezes)").monospacedDigit()
+                            } label: {
+                                Label("Streak-freezes", systemImage: "snowflake")
+                            }
                         }
                     }
                     .font(.subheadline)
                 }
 
+                Card(title: "Zo werkt het") {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.m) {
+                        FeatureRow(systemImage: "checklist", title: "Eén taak",
+                                   text: "Kies één concrete taak voor dit blok.")
+                        FeatureRow(systemImage: "lock", title: "Afleiding op slot",
+                                   text: "Gekozen apps gaan op slot tot het blok klaar is.")
+                        FeatureRow(systemImage: "tray", title: "Parkeerlijst",
+                                   text: "Schiet je iets te binnen? Parkeer het en ga door.")
+                        FeatureRow(systemImage: "rosette", title: "Beloning",
+                                   text: "Klaar? Je krijgt XP, munten en pauzetegoed.")
+                    }
+                    .padding(.top, Theme.Spacing.xs)
+                }
+
                 if let error = store.lastError {
-                    Text(error).font(.footnote).foregroundStyle(.red)
+                    Text(error).font(.footnote).foregroundStyle(Theme.Colors.critical)
                 }
             }
-            .navigationTitle("FocusBlok")
+            .navigationTitle("Vandaag")
             .sheet(isPresented: $showStart) {
                 StartSessionView()
             }

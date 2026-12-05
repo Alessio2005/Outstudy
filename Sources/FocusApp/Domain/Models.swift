@@ -79,13 +79,15 @@ struct AppTheme: Identifiable, Equatable {
     var color: Color
     var price: Int
 
+    /// Accentkleuren. De standaardkleur komt uit de asset catalog (met eigen dark-mode-variant);
+    /// de rest zijn Apple-systeemkleuren, die zich vanzelf aanpassen aan licht/donker en hoog contrast.
     static let all: [AppTheme] = [
-        AppTheme(id: "teal", name: "Zeegroen", color: Color(red: 0x0F / 255, green: 0x76 / 255, blue: 0x6E / 255), price: 0),
-        AppTheme(id: "ocean", name: "Oceaan", color: Color(red: 0x1D / 255, green: 0x4E / 255, blue: 0xD8 / 255), price: 20),
-        AppTheme(id: "sunset", name: "Zonsondergang", color: Color(red: 0xC2 / 255, green: 0x41 / 255, blue: 0x0C / 255), price: 30),
-        AppTheme(id: "forest", name: "Bos", color: Color(red: 0x15 / 255, green: 0x80 / 255, blue: 0x3D / 255), price: 30),
-        AppTheme(id: "lavender", name: "Lavendel", color: Color(red: 0x7C / 255, green: 0x3A / 255, blue: 0xED / 255), price: 40),
-        AppTheme(id: "raspberry", name: "Framboos", color: Color(red: 0xBE / 255, green: 0x18 / 255, blue: 0x5D / 255), price: 50),
+        AppTheme(id: "teal", name: "Zeegroen", color: Color("AccentColor"), price: 0),
+        AppTheme(id: "ocean", name: "Blauw", color: Color(uiColor: .systemBlue), price: 20),
+        AppTheme(id: "sunset", name: "Oranje", color: Color(uiColor: .systemOrange), price: 30),
+        AppTheme(id: "forest", name: "Groen", color: Color(uiColor: .systemGreen), price: 30),
+        AppTheme(id: "lavender", name: "Indigo", color: Color(uiColor: .systemIndigo), price: 40),
+        AppTheme(id: "raspberry", name: "Roze", color: Color(uiColor: .systemPink), price: 50),
     ]
 
     static func with(id: String) -> AppTheme { all.first { $0.id == id } ?? all[0] }
