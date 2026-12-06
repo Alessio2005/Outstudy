@@ -1,14 +1,11 @@
 # Gebruiksvoorwaarden Outstudy
 
-*Versie 2026-12 · geldt vanaf [datum van publicatie] · [English below](#terms-of-use-focusblok)*
+*Versie 2026-12 · geldt vanaf 6 december 2026 · [English below](#terms-of-use-outstudy)*
 
-> **Status: concept, nog niet publiceren.** Geldt pas zodra accounts en het vriendenleaderboard live zijn. Vul alles
-> tussen **[vierkante haken]** in (zie [privacy/README.md](privacy/README.md#invullijst)). Dit is conceptwerk en geen
-> juridisch advies. Verandert de appnaam, vervang dan "Outstudy" overal.
 
 Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject (Saxion Deventer). De dienst wordt aangeboden door
-**[naam aanbieder, gelijk aan de verwerkingsverantwoordelijke in de privacyverklaring]**, [woonplaats], e-mail
-**[contact-e-mailadres]** ("wij").
+**Alessio Gulizia**, Handelskade 75, Deventer, e-mail
+**582906@student.saxion.nl** ("wij").
 
 Voor de app zelf geldt de standaard licentieovereenkomst van Apple
 ([Licensed Application End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/)).
@@ -39,14 +36,14 @@ sturen), en proberen bij gegevens van anderen te komen.
 ## 3. Melden, blokkeren en moderatie
 
 1. Je kunt iedere gebruiker **blokkeren** en **melden** in de app (tik op de naam). Je kunt ook mailen naar
-   **[moderatie-e-mailadres]**; dat adres is ook ons contactpunt voor autoriteiten.
+   **582906@student.saxion.nl**; dat adres is ook ons contactpunt voor autoriteiten.
 2. Een mens bekijkt meldingen, in de regel **binnen 24 uur**.
 3. Overtreed je de regels, dan kunnen we, afhankelijk van hoe ernstig het is: je gebruikersnaam vervangen door een
    neutrale naam (je kiest daarna zelf een nieuwe), je account tijdelijk of blijvend blokkeren (verbannen), of je
    account verwijderen. Bij ernstige overtredingen doen we dat zonder vooraankondiging.
 4. Een filter weigert aanstootgevende gebruikersnamen al bij het kiezen. Verder beslist altijd een mens.
 5. Nemen we een maatregel, dan laten we je in de app weten welke en waarom, voor zover dat kan. Ben je het er niet mee
-   eens, mail dan binnen 6 maanden naar **[moderatie-e-mailadres]**; iemand die niet bij het eerste besluit betrokken was
+   eens, mail dan binnen 6 maanden naar **582906@student.saxion.nl**; iemand die niet bij het eerste besluit betrokken was
    kijkt er dan opnieuw naar, als dat kan. Je kunt ook naar de rechter.
 
 ## 4. Scores en leaderboard
@@ -86,16 +83,16 @@ wet van dat land je als consument geeft.
 
 ## Contact
 
-**[naam aanbieder]** · E-mail: **[contact-e-mailadres]** · Moderatie en autoriteiten: **[moderatie-e-mailadres]**
+**Alessio Gulizia** · E-mail: **582906@student.saxion.nl** · Moderatie en autoriteiten: **582906@student.saxion.nl**
 
 ---
 
 # Terms of use Outstudy
 
-*Version 2026-12 · effective [date of publication]*
+*Version 2026-12 · effective 6 December 2026*
 
-Outstudy is a student project by Alessio, Isabelle and Ties (Saxion, Deventer), offered by **[name of provider]**,
-[town], email **[contact email]** ("we"). Apple's standard EULA applies to the app itself. These terms cover the
+Outstudy is a student project by Alessio, Isabelle and Ties (Saxion, Deventer), offered by **Alessio Gulizia**,
+Handelskade 75, Deventer, email **582906@student.saxion.nl** ("we"). Apple's standard EULA applies to the app itself. These terms cover the
 **account**, **friends** and the **leaderboard**; by creating an account you accept them.
 
 1. **Account.** Optional; only needed for friends and the leaderboard. You must be **16 or older**. One account per
@@ -105,11 +102,11 @@ Outstudy is a student project by Alessio, Isabelle and Ties (Saxion, Deventer), 
    may not impersonate others (including Outstudy, Apple, Saxion or teachers), may not contain personal data, ads or
    links, and may not break the law. Faking scores, tampering with or abusing the app or server, and trying to access
    other people's data are prohibited.
-3. **Reporting and moderation.** Block or report any user in the app, or email **[moderation email]** (also our point of
+3. **Reporting and moderation.** Block or report any user in the app, or email **582906@student.saxion.nl** (also our point of
    contact for authorities). A person reviews reports, normally **within 24 hours**. Depending on severity we may replace
    your username with a neutral one, ban your account temporarily or permanently, or delete it, without notice for
    serious violations. A filter rejects offensive usernames; all other decisions are made by a person. We tell you in
-   the app which measure we took and why where possible. To appeal, email **[moderation email]** within 6 months; you may
+   the app which measure we took and why where possible. To appeal, email **582906@student.saxion.nl** within 6 months; you may
    also go to court.
 4. **Leaderboard.** Friends see your username and only the numbers you share (focus minutes, focus XP, streak). Sharing
    is off by default. No prizes. We may reject or remove implausible scores.
@@ -124,4 +121,4 @@ Outstudy is a student project by Alessio, Isabelle and Ties (Saxion, Deventer), 
 8. **Privacy.** See the [privacy policy](privacy).
 9. **Law.** Dutch law applies, without affecting the mandatory consumer protection of your country of residence in the EU.
 
-Contact: **[name of provider]** · **[contact email]** · moderation and authorities: **[moderation email]**
+Contact: **Alessio Gulizia** · **582906@student.saxion.nl** · moderation and authorities: **582906@student.saxion.nl**

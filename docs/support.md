@@ -1,13 +1,11 @@
 # Hulp en contact · Outstudy
 
-> Concept: de antwoorden over accounts gelden pas in de versie met account. Vul het e-mailadres in (zie
-> [privacy/README.md](privacy/README.md#invullijst)).
 
-*[English below](#help-and-contact-focusblok)*
+*[English below](#help-and-contact-outstudy)*
 
 ## Contact
 
-E-mail: **[e-mailadres invullen vóór publicatie]**
+E-mail: **582906@student.saxion.nl**
 We reageren binnen 2 werkdagen. Meldingen over aanstootgevende gebruikersnamen of intimidatie behandelen we binnen 24 uur.
 
 Outstudy is gemaakt door Alessio, Isabelle en Ties (studieproject, Saxion Deventer).
@@ -52,7 +50,7 @@ Lees de [privacyverklaring](privacy) en de [gebruiksvoorwaarden](voorwaarden).
 
 # Help and contact · Outstudy
 
-Email: **[add email address before publishing]** · We reply within 2 working days; reports of offensive usernames or
+Email: **582906@student.saxion.nl** · We reply within 2 working days; reports of offensive usernames or
 harassment are handled within 24 hours.
 
 - **Screen Time permission** is needed to block apps. Outstudy cannot see which apps you select and does not read your
