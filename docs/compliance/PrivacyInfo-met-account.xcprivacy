@@ -8,7 +8,10 @@
     2. Zorg dat Sources/Shared/PrivacyInfo.xcprivacy niet ook in de app-target komt (alleen in de extensies),
        anders bevat de app twee manifesten.
     3. Controleer dat deze lijst gelijk is aan de App Privacy-labels in App Store Connect (docs/app-store-privacy.md).
-  Gebruikt de backend-code een SDK (Supabase, Firebase, Sentry ...), dan heeft die SDK een eigen manifest nodig.
+  Gebruikt de backend-code een SDK (Supabase, Firebase, Sentry ...), dan heeft die SDK een eigen manifest nodig
+  (supabase-swift levert er een mee). Toelichting en controle: docs/privacy/app-privacy-labels.md.
+  Supabase-versie (v2) heeft geen e-mailadres: Email Address staat er daarom niet in. Komt e-mail terug, voeg
+  NSPrivacyCollectedDataTypeEmailAddress weer toe (en in App Store Connect).
 -->
 <plist version="1.0">
 <dict>
@@ -18,18 +21,6 @@
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array>
-		<dict>
-			<key>NSPrivacyCollectedDataType</key>
-			<string>NSPrivacyCollectedDataTypeEmailAddress</string>
-			<key>NSPrivacyCollectedDataTypeLinked</key>
-			<true/>
-			<key>NSPrivacyCollectedDataTypeTracking</key>
-			<false/>
-			<key>NSPrivacyCollectedDataTypePurposes</key>
-			<array>
-				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
-			</array>
-		</dict>
 		<dict>
 			<!-- account-ID en gebruikersnaam (screen name) -->
 			<key>NSPrivacyCollectedDataType</key>
@@ -60,6 +51,19 @@
 			<!-- LeaderboardStats: focusminuten per dag, totaal, focus-XP, streak -->
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeProductInteraction</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<!-- toelichting en reden bij een melding (rpc/report_user, max 500 tekens) -->
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeOtherUserContent</string>
 			<key>NSPrivacyCollectedDataTypeLinked</key>
 			<true/>
 			<key>NSPrivacyCollectedDataTypeTracking</key>

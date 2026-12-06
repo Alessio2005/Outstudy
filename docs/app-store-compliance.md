@@ -166,21 +166,23 @@ overstap: sjabloon naar `Sources/FocusApp/PrivacyInfo.xcprivacy` en het gedeelde
 Voegt de backend-thread een SDK toe (Firebase, Supabase-SDK, Sentry …), dan moet die SDK een eigen manifest + signature
 hebben (Apple's lijst [commonly used SDKs](https://developer.apple.com/support/third-party-SDK-requirements/)).
 Keychain en URLSession zijn geen Required Reason API's.
+Gecontroleerd en uitgewerkt (incl. `project.yml`-excludes en supabase-swift-manifest): [privacy/app-privacy-labels.md](privacy/app-privacy-labels.md) §3.
 
 ### P-2 App Privacy-labels · 👤
-Zie [app-store-privacy.md](app-store-privacy.md), deel 2 (met account). Kort: E-mailadres (optioneel, na verificatie),
-User ID (gebruikersnaam en account-ID), Contacten (vriendenlijst = sociale graaf), Productinteractie (focusminuten per dag,
-totaal, focus-XP, streak). Alles
+Zie [app-store-privacy.md](app-store-privacy.md), deel 2 (met account). Supabase-versie (v2, geen e-mail): User ID (gebruikersnaam
+en account-ID), Contacten (vriendenlijst = sociale graaf), Productinteractie (focusminuten per dag, totaal, focus-XP,
+streak), Other User Content (toelichting bij meldingen). Geen e-mailadres zolang er geen e-mail is. Details en verschil met
+App Store Connect: [privacy/app-privacy-labels.md](privacy/app-privacy-labels.md). Alles
 *App Functionality*, *Linked to the user*, **geen** tracking. Zolang de versie zonder account in de winkel staat: *Data Not
 Collected*. **Ingevuld op 5 december 2026 maar nog NIET gepubliceerd**: publiceer pas (App Privacy > Publish) als de versie
 met account wordt ingediend, en vul eerst de Privacy Policy URL in.
 
 ### P-3 Privacyverklaring · 🟡 👤
 `docs/privacy.md` klopt voor de huidige app. Voor de versie met account staat een concept klaar in
-[privacy-account-concept.md](privacy-account-concept.md): welke gegevens, doel, grondslag, bewaartermijn, verwerker,
+[privacy/privacyverklaring-account.md](privacy/privacyverklaring-account.md): welke gegevens, doel, grondslag, bewaartermijn, verwerker,
 doorgifte, rechten, minimumleeftijd. Vervang `privacy.md` door die tekst in dezelfde release als het account.
 In de app staat een link naar de online verklaring (*Meer > Privacy > Volledige privacyverklaring* en *Over*).
-**Alessio.** E-mailadres invullen, hostingpartij invullen, publiceren, URL invullen in App Store Connect (*App Privacy >
+**Alessio.** Invullijst in [privacy/README.md](privacy/README.md#invullijst) afwerken, publiceren (na akkoord), URL invullen in App Store Connect (*App Privacy >
 Privacy Policy URL*).
 
 ### P-4 Toestemming en doelbinding · ⏳
