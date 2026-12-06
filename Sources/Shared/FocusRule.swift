@@ -90,7 +90,7 @@ struct FocusRule: Identifiable, Codable, Equatable {
     var detailText: String {
         switch kind {
         case .dailyLimit: return L("\(dailyLimitMinutes) min per dag")
-        case .schedule: return "\(weekdaysText), \(timeRangeText)"
+        case .schedule: return "\(weekdaysText), \(timeRangeText)" // l10n-ok
         }
     }
 }

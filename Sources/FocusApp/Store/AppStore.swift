@@ -456,8 +456,8 @@ extension AppStore {
                                 reward: completed ? SessionReward(xp: minutes, coins: minutes / 10, freeMinutes: minutes >= 50 ? 10 : 0) : .none)
         }
         sessions = [
-            session(daysAgo: 0, minutes: 50, task: "Hoofdstuk 3 samenvatten", subject: "Statistiek"),
-            session(daysAgo: 0, minutes: 25, task: "Oefentoets maken", subject: "Statistiek"),
+            session(daysAgo: 0, minutes: 50, task: L("Hoofdstuk 3 samenvatten", comment: "Voorbeeldtekst voor screenshots"), subject: L("Statistiek", comment: "Voorbeeldvak voor screenshots")),
+            session(daysAgo: 0, minutes: 25, task: "Oefentoets maken", subject: L("Statistiek", comment: "Voorbeeldvak voor screenshots")),
             session(daysAgo: 1, minutes: 45, task: "Literatuur zoeken", subject: "Onderzoek"),
             session(daysAgo: 2, minutes: 60, task: "Verslag schrijven", subject: "Design Challenge"),
             session(daysAgo: 3, minutes: 30, task: "Flashcards herhalen", subject: "Psychologie", completed: false),
@@ -475,18 +475,18 @@ extension AppStore {
         p.achievements = ["first", "five", "streak3", "clean", "hours10"]
         p.nickname = "Sam"
         profile = p
-        notes = [ParkedNote(sessionStart: nil, text: "Mail docent over deadline"),
-                 ParkedNote(sessionStart: nil, text: "Boodschappen bestellen", done: true)]
+        notes = [ParkedNote(sessionStart: nil, text: L("Mail docent over deadline", comment: "Voorbeeldtekst voor screenshots")),
+                 ParkedNote(sessionStart: nil, text: L("Boodschappen bestellen", comment: "Voorbeeldtekst voor screenshots"), done: true)]
 
         let list = lists.first ?? BlockList(name: "Social media")
         switch screen {
         case "active":
             active = ActiveSession(startedAt: now.addingTimeInterval(-11 * 60 - 23), plan: SessionPlan(focusMinutes: 25, breakMinutes: 5, rounds: 4),
-                                   task: "Hoofdstuk 3 samenvatten", subject: "Statistiek", listName: list.name,
+                                   task: L("Hoofdstuk 3 samenvatten", comment: "Voorbeeldtekst voor screenshots"), subject: L("Statistiek", comment: "Voorbeeldvak voor screenshots"), listName: list.name,
                                    selection: list.selection, strict: false)
-            notes.append(ParkedNote(sessionStart: active?.startedAt, text: "Mail docent over deadline"))
+            notes.append(ParkedNote(sessionStart: active?.startedAt, text: L("Mail docent over deadline", comment: "Voorbeeldtekst voor screenshots")))
         case "result":
-            lastResult = SessionResult(completed: true, task: "Hoofdstuk 3 samenvatten", focusedMinutes: 50, attempts: 0,
+            lastResult = SessionResult(completed: true, task: L("Hoofdstuk 3 samenvatten", comment: "Voorbeeldtekst voor screenshots"), focusedMinutes: 50, attempts: 0,
                                        reward: SessionReward(xp: 60, coins: 5, freeMinutes: 10), streak: 5,
                                        usedFreeze: false, earnedFreeze: false, newAchievements: [.five],
                                        levelBefore: 3, levelAfter: 3)
