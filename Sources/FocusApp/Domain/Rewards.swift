@@ -57,8 +57,6 @@ enum Rewards {
         let names = levelNames
         return level <= names.count ? names[max(level, 1) - 1] : L("Legende \(level - names.count + 1)", comment: "Levelnaam na level 9, bijv. Legende 2")
     }
-
-    }
 }
 
 struct StreakState: Codable, Equatable {
