@@ -25,7 +25,7 @@ gecompileerd door GitHub Actions op macOS: er is geen Mac nodig.
 - Bellen en berichten van iOS blijven altijd werken
 
 **Motivatie en inzicht**
-- XP en levels met een groeiende plant, streaks met streak-freezes, munten, 14 prestaties en kleurthema's in de winkel
+- XP en levels, een ranglijst met vrienden, streaks met streak-freezes, munten, 14 prestaties en kleurthema's in de winkel
 - Bonus-XP als je tijdens een blok geen geblokkeerde app probeerde te openen
 - Inzicht: minuten per dag (grafiek), per vak, pogingen en geschiedenis
 - Meldingen bij pauze, volgende ronde en einde van je blok

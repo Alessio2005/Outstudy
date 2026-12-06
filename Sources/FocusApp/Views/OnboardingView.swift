@@ -61,8 +61,8 @@ struct OnboardingView: View {
                            text: L("De apps die jou afleiden gaan op slot. Bellen en berichten blijven werken."))
                 FeatureRow(systemImage: "tray", title: L("Parkeer je gedachten"),
                            text: L("Schiet je iets te binnen? Zet het op je parkeerlijst en ga door."))
-                FeatureRow(systemImage: "rosette", title: L("Houd het vol"),
-                           text: L("Verdien XP en pauzetegoed, laat je plant groeien en houd je streak vast."))
+                FeatureRow(systemImage: "trophy", title: L("Strijd om de top"),
+                           text: L("Verdien XP, houd je streak vast en klim op de ranglijst met je vrienden."))
             }
         }
     }

@@ -1,6 +1,52 @@
 {
   "sourceLanguage": "nl",
   "strings": {
+    "#%lld van %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platz %lld von %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#%lld of %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N.º %lld de %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N° %lld sur %lld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N. %lld di %lld"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nº %lld de %lld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld. sıra"
+          }
+        }
+      }
+    },
     "%@ (jij)": {
       "localizations": {
         "de": {
@@ -138,6 +184,9 @@
           }
         }
       }
+    },
+    "%@ · %@": {
+      "shouldTranslate": false
     },
     "%lld": {
       "shouldTranslate": false
@@ -1358,6 +1407,52 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%lld procent naar het volgende level": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Prozent bis zum nächsten Level"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld percent to the next level"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld por ciento para el siguiente nivel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pour cent vers le niveau suivant"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld percento verso il livello successivo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld por cento para o próximo nível"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki seviyeye yüzde %lld"
           }
         }
       }
@@ -5071,6 +5166,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Girdiklerini kontrol et."
+          }
+        }
+      }
+    },
+    "Daag je vrienden uit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fordere deine Freunde heraus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Challenge your friends"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reta a tus amigos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Défie tes amis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sfida i tuoi amici"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desafie seus amigos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkadaşlarına meydan oku"
           }
         }
       }
@@ -13470,6 +13611,52 @@
         }
       }
     },
+    "Jij staat bovenaan. Houd het vast!": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du bist ganz vorn. Halte die Spitze!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're on top. Hold on to it!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vas en cabeza. ¡Mantenlo!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu es en tête. Garde ta place !"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sei in testa. Resta lì!"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você está no topo. Segure a liderança!"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zirvedesin. Yerini koru!"
+          }
+        }
+      }
+    },
     "Jonger dan 16? Gebruik FocusBlok dan gewoon zonder account; alles behalve Vrienden werkt hetzelfde. Welke apps je blokkeert, je schermtijd, taken en je parkeerlijst gaan nooit naar de server. Je account verwijder je altijd zelf in de app.": {
       "localizations": {
         "de": {
@@ -14340,6 +14527,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seviye %lld: %@"
+          }
+        }
+      }
+    },
+    "Level, prestaties en kleuren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level, Erfolge und Farben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level, achievements and colors"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nivel, logros y colores"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveau, succès et couleurs"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Livello, traguardi e colori"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nível, conquistas e cores"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seviye, başarılar ve renkler"
           }
         }
       }
@@ -16182,6 +16415,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Birini davet et"
+          }
+        }
+      }
+    },
+    "Nog %@ tot %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch %1$@ bis %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ to catch %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te faltan %1$@ para alcanzar a %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encore %1$@ pour rattraper %2$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora %1$@ per raggiungere %2$@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltam %1$@ para alcançar %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ için %1$@ kaldı"
           }
         }
       }
@@ -21124,6 +21403,52 @@
         }
       }
     },
+    "Strijd om de top": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kämpf um die Spitze"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fight for the top"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lucha por el primer puesto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vise la première place"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punta alla vetta"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispute o topo"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zirve için yarış"
+          }
+        }
+      }
+    },
     "Strikte modus": {
       "localizations": {
         "de": {
@@ -23424,6 +23749,98 @@
         }
       }
     },
+    "Verdien XP, houd je streak vast en klim op de ranglijst met je vrienden.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammle XP, halte deine Serie und klettere mit deinen Freunden die Rangliste hinauf."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earn XP, keep your streak and climb the leaderboard with your friends."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gana XP, mantén tu racha y sube en la clasificación con tus amigos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gagne des XP, garde ta série et grimpe dans le classement avec tes amis."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guadagna XP, mantieni la serie e scala la classifica con i tuoi amici."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganhe XP, mantenha sua sequência e suba no ranking com seus amigos."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "XP kazan, serini koru ve arkadaşlarınla sıralamada yüksel."
+          }
+        }
+      }
+    },
+    "Vergelijk je focustijd met vrienden op de ranglijst. Een account is optioneel.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergleiche deine Fokuszeit mit Freunden in der Rangliste. Ein Account ist optional."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare your focus time with friends on the leaderboard. An account is optional."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compara tu tiempo de concentración con amigos en la clasificación. La cuenta es opcional."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare ton temps de concentration avec tes amis dans le classement. Un compte est facultatif."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confronta il tuo tempo di concentrazione con gli amici in classifica. L'account è facoltativo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare seu tempo de foco com amigos no ranking. A conta é opcional."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odak süreni sıralamada arkadaşlarınla karşılaştır. Hesap isteğe bağlı."
+          }
+        }
+      }
+    },
     "Vergelijk je focustijd, XP of streak per week, maand of altijd.": {
       "localizations": {
         "de": {
@@ -24249,6 +24666,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "İlk arkadaşını ekle"
+          }
+        }
+      }
+    },
+    "Voeg vrienden toe en kijk wie het meest focust.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge Freunde hinzu und sieh, wer am meisten fokussiert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add friends and see who focuses most."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade amigos y mira quién se concentra más."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoute des amis et vois qui se concentre le plus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi amici e scopri chi si concentra di più."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicione amigos e veja quem mais se concentra."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkadaş ekle, kim daha çok odaklanıyor gör."
           }
         }
       }

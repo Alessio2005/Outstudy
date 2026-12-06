@@ -16,7 +16,7 @@ struct FriendsView: View {
                 SocialWelcomeView(authMode: $authMode)
             }
         }
-        .navigationTitle(L("Vrienden"))
+        .navigationTitle(L("Ranglijst"))
         .toolbar {
             if social.isSignedIn {
                 ToolbarItem(placement: .primaryAction) {

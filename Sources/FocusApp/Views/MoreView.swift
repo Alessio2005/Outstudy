@@ -5,7 +5,7 @@ struct MoreView: View {
     var body: some View {
         NavigationStack {
             List {
-                FriendsMoreSection()
+                RewardsMoreSection()
                 Section {
                     NavigationLink { NotesView() } label: { Label("Parkeerlijst", systemImage: "tray") }
                     NavigationLink { SettingsView() } label: { Label("Instellingen", systemImage: "gearshape") }
