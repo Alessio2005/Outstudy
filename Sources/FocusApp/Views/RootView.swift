@@ -25,7 +25,7 @@ struct RootView: View {
                 // Voor screenshots van de ranglijst: inloggen bij de nepserver en alles delen.
                 if social.isDemo {
                     Task {
-                        try? await social.register(username: "sam", password: "Demo-focus-2026!", email: "", isAtLeast16: true) // l10n-ok
+                        try? await social.register(username: "sam", password: "Demo-focus-2026!", isAtLeast16: true) // l10n-ok
                         try? await social.updateSharing(SharingSettings(focusMinutes: true, xp: true, streak: true),
                                                         stats: store.leaderboardStats)
                     }
