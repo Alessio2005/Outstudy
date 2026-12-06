@@ -48,7 +48,7 @@ targets:
         FOCUSBLOK_SUPABASE_URL: "https://efrcliycffavngstleqh.supabase.co"
         # Alleen de publishable key (sb_publishable_...), NOOIT de secret/service-role key.
         # Die staat in Supabase > Project Settings > API Keys. Leeg = Vrienden staat uit (of demo in Debug).
-        FOCUSBLOK_SUPABASE_KEY: ""
+        FOCUSBLOK_SUPABASE_KEY: "sb_publishable_KddEhXwRLAqrbQg3ypUgoA_K7qunS8-"
       configs:
         # Debug-builds tonen een demo met nepvrienden zolang de sleutel leeg is.
         # Release (TestFlight/App Store) toont Vrienden pas als URL en publishable key zijn ingevuld.
