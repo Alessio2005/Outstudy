@@ -1,145 +1,260 @@
-# Privacyverklaring FocusBlok
+# Privacyverklaring Outstudy (versie met account)
 
-*Laatst bijgewerkt: 5 december 2026 · [English version below](#privacy-policy-focusblok-english)*
+*Versie 2026-12 · laatst bijgewerkt: 6 december 2026 · [English version below](#privacy-policy-outstudy-version-with-account)*
 
-FocusBlok is een iOS-app die afleidende apps blokkeert tijdens studieblokken. De app is gemaakt door Alessio, Isabelle en
-Ties als studieproject (Saxion Deventer, Design Challenge). In deze verklaring lees je welke gegevens FocusBlok gebruikt,
-waar die staan en wat je ermee kunt.
 
-## In het kort
+---
 
-- FocusBlok heeft **geen account**, **geen eigen server**, **geen advertenties**, **geen analytics** en **geen tracking**.
-- Alles wat je invult blijft **op je eigen iPhone**. FocusBlok stuurt niets naar internet, ook niet naar de makers.
-- De makers kunnen je gegevens dus niet inzien, niet verzamelen en niet verkopen.
-- Je kunt al je gegevens zelf **exporteren** en **wissen**.
+Outstudy is een iOS-app die afleidende apps blokkeert tijdens studieblokken. De app is gemaakt door Alessio, Isabelle
+en Ties als studieproject (Saxion Deventer, Design Challenge). In deze verklaring lees je welke gegevens Outstudy
+gebruikt, waar die staan, hoe lang we ze bewaren en wat je rechten zijn.
 
-## Welke gegevens bewaart FocusBlok op je iPhone?
+## 1. In het kort
+
+- **Zonder account** blijft alles op je iPhone. Outstudy stuurt dan niets naar internet.
+- **Een account is optioneel** en alleen nodig voor vrienden en het leaderboard. Je moet daarvoor **16 jaar of ouder** zijn.
+- Met een account bewaren we op onze server alleen wat daarvoor nodig is: je **gebruikersnaam**, een **beveiligde
+  versie van je wachtwoord**, je **vrienden** en alleen de **cijfers die jij zelf deelt** (gefocuste minuten, focus-XP,
+  streak). Delen staat standaard **uit**.
+- We vragen **geen e-mailadres, geen echte naam, geen geboortedatum en geen telefoonnummer**.
+- **Nooit** naar de server: welke apps je blokkeert, je schermtijd, hoe vaak je een geblokkeerde app probeerde te
+  openen, je taken, vakken en parkeerlijst. Die gegevens komen deels van Apple's Schermtijd en blijven op je telefoon.
+- **Geen advertenties, geen tracking, geen analytics** en we verkopen niets.
+- Je kunt je gegevens in de app **downloaden**, **aanpassen** en je account **verwijderen**.
+
+## 2. Wie is verantwoordelijk?
+
+Verwerkingsverantwoordelijke voor de gegevens van accounts is: **Alessio Gulizia**,
+Handelskade 75, Deventer, e-mail **582906@student.saxion.nl**.
+
+Gegevens die alleen op je iPhone staan, verwerken wij niet: daar heb je zelf de controle over.
+
+## 3. Gegevens op je iPhone (met en zonder account)
 
 | Gegeven | Voorbeeld | Waarvoor |
 |---|---|---|
 | Naam (optioneel) | "Sam" | Begroeting in de app |
-| Studieblokken | taak, vak, datum, begin- en eindtijd, duur, afgerond of niet | Je geschiedenis, statistieken en beloningen |
+| Studieblokken | taak, vak, datum, begin- en eindtijd, duur, afgerond of niet | Geschiedenis, statistieken, beloningen |
 | Pogingen | hoe vaak je tijdens een blok een geblokkeerde app probeerde te openen | Feedback en beloningen |
 | Parkeerlijst | "mail docent over deadline" | Gedachten die je tijdens een blok parkeert |
 | Blokkeerlijsten en regels | naam van de lijst, vaste studietijden, dagelijkse limieten | Bepalen wat wanneer op slot gaat |
-| Voortgang en instellingen | XP, munten, streak, prestaties, thema, weergave | Beloningen en weergave |
+| Voortgang en instellingen | XP, munten, streak, prestaties, thema | Beloningen en weergave |
+| Inlogsessie (alleen met account) | toegangs- en verversingstoken | Ingelogd blijven |
 
-**Welke apps je kiest**, ziet FocusBlok niet: Apple's Schermtijd geeft de app alleen versleutelde verwijzingen (tokens),
-geen namen. FocusBlok leest je **schermtijd per app niet** uit en heeft geen toegang tot je berichten, contacten, locatie,
-foto's of gezondheidsgegevens.
+**Welke apps je kiest**, ziet Outstudy niet: Apple's Schermtijd geeft de app alleen versleutelde verwijzingen (tokens),
+geen namen. Outstudy leest je schermtijd per app niet uit en heeft geen toegang tot je berichten, contacten,
+locatie, foto's of gezondheidsgegevens.
 
-## Waar staan de gegevens?
+De gegevens staan in de afgeschermde opslag van Outstudy (een App Group die alleen Outstudy en de eigen
+Schermtijd-extensies kunnen lezen). Je inlogsessie staat in de beveiligde iOS-sleutelhanger, alleen op dit toestel
+(niet in iCloud-sleutelhanger). Maak je een iPhone-back-up via iCloud of je computer, dan neemt iOS de appgegevens daarin
+mee; die back-up valt onder jouw eigen Apple-account.
 
-In de afgeschermde opslag van FocusBlok op je iPhone (een App Group die alleen FocusBlok en de eigen Schermtijd-extensies
-kunnen lezen). Andere apps kunnen er niet bij. De bestanden zijn door iOS versleuteld zolang je iPhone na een herstart nog
-niet ontgrendeld is.
+**Meldingen en blokkeerscherm.** Outstudy stuurt alleen lokale meldingen. De naam van je taak staat standaard niet in
+meldingen en op het blokkeerscherm, omdat anderen die kunnen zien. Je kunt dat aanzetten in *Meer > Instellingen > Privacy*.
 
-**Back-ups.** Maak je een iPhone-back-up via iCloud of je computer, dan neemt iOS de gegevens van FocusBlok daarin mee,
-zoals bij de meeste apps. Die back-up valt onder jouw eigen Apple-account en de voorwaarden van Apple; de makers van
-FocusBlok kunnen er niet bij. Wil je dat niet, dan kun je iCloud-back-up voor je iPhone uitzetten in de iOS-instellingen.
+**Toestemmingen.** *Schermtijd* (nodig om apps te blokkeren) en *Meldingen* (optioneel). Je kunt beide intrekken in de
+iOS-instellingen.
 
-## Meldingen en blokkeerscherm
+## 4. Gegevens op de server (alleen met account)
 
-FocusBlok stuurt alleen lokale meldingen (pauze, volgende ronde, einde van je blok). Die kunnen op je vergrendelscherm
-verschijnen. Daarom staat de naam van je taak standaard **niet** in meldingen en op het blokkeerscherm. Je kunt dat zelf
-aanzetten in *Meer > Instellingen > Privacy*.
+| Gegeven | Waarvoor | Grondslag (AVG art. 6) | Hoe lang |
+|---|---|---|---|
+| Account-ID (willekeurige code) en **gebruikersnaam** | Inloggen; herkenbaar zijn voor je vrienden | Overeenkomst (1b) | Tot je je account verwijdert, of na 24 maanden zonder gebruik |
+| **Wachtwoord** | Inloggen. We bewaren alleen een onomkeerbare hash (bcrypt), nooit het wachtwoord zelf | Overeenkomst (1b) | Idem |
+| Intern inlogadres (`<account-ID>@users.focusblok.invalid`) | Technisch nodig voor de inlogdienst. Het is geen e-mailadres: er kan geen mail heen | Overeenkomst (1b) | Idem |
+| Bevestiging 16+ (tijdstip) en akkoord met de privacyverklaring (versie) | Aantonen dat je 16+ hebt bevestigd en welke versie je zag | Wettelijke plicht (1c) en gerechtvaardigd belang (1f) | Idem |
+| Tijdzone (bijv. `Europe/Amsterdam`) | Week en maand van het leaderboard op de juiste dag laten beginnen | Overeenkomst (1b) | Idem |
+| Instellingen voor delen, datum van laatste naamswijziging | Je keuzes onthouden; naam max. 1× per 30 dagen wijzigen | Overeenkomst (1b) | Idem |
+| **Gefocuste minuten per dag** (alleen als je die deelt) | Leaderboard per week en maand | Overeenkomst (1b) | **62 dagen**, daarna automatisch gewist. Delen uit = direct gewist |
+| Totaal gefocuste minuten, **focus-XP** (1 punt per gefocuste minuut), **streak** (alleen als je die deelt) | Leaderboard | Overeenkomst (1b) | Tot je delen uitzet (dan direct gewist) of je account verwijdert |
+| **Vrienden**, vriendverzoeken, geblokkeerde gebruikers | Leaderboard tonen aan wie jij kiest; contact voorkomen met wie jij blokkeert | Overeenkomst (1b) | Tot jij of de ander het weghaalt of een account verwijderd wordt. Open verzoeken: **30 dagen** |
+| Uitnodigingscode (we bewaren alleen een hash) | Vrienden toevoegen met een code | Overeenkomst (1b) | **7 dagen** |
+| **Meldingen** die jij doet of die over jou gaan (reden, eventuele toelichting, gebruikersnaam op dat moment) | Misbruik tegengaan, een veilige dienst | Gerechtvaardigd belang (1f) | Tot **180 dagen** na afhandeling |
+| Verbanning (tijdstip) | Voorkomen dat een verbannen account weer meedoet | Gerechtvaardigd belang (1f) | Zolang het account bestaat |
+| Inlogsessies: tijdstip, IP-adres en apparaattype (user agent); tijdstip laatste inlog | Ingelogd blijven; misbruik en inbraak herkennen; uitloggen op alle apparaten | Overeenkomst (1b) en gerechtvaardigd belang (1f) | Tot je uitlogt, je account verwijdert of **180 dagen** na laatste gebruik |
+| Tellers tegen misbruik (per account, of per IP-adres als onomkeerbare hash bij registreren) | Te veel verzoeken in korte tijd blokkeren | Gerechtvaardigd belang (1f) | **2 dagen** |
+| Beveiligingslogboek van de inlogdienst (inloggen, uitloggen, wachtwoord wijzigen; met IP-adres) | Beveiliging, inbraak onderzoeken | Gerechtvaardigd belang (1f) | **30 dagen** |
+| Logboek van verzoeken aan de server (tijdstip, IP-adres, wat er werd opgevraagd) | Beveiliging en storingen | Gerechtvaardigd belang (1f) | **1 dag**, door onze hostingpartij |
 
-## Toestemmingen
+**Wat zien anderen?** Andere gebruikers zien alleen je **gebruikersnaam**: je vrienden, wie een vriendverzoek met jou
+heeft openstaan, en wie je gebruikersnaam precies intypt. Je **vrienden** zien daarnaast alleen de cijfers die jij
+deelt. Niemand ziet je wachtwoord, tijdzone, sessies of meldingen.
 
-- **Schermtijd (Family Controls)**: nodig om apps te blokkeren. Je kunt dit altijd intrekken in de iOS-instellingen.
-- **Meldingen**: optioneel, voor pauzes en het einde van je blok.
+**Gerechtvaardigd belang.** Waar we ons daarop baseren (beveiliging, misbruik tegengaan, moderatie), hebben we
+afgewogen dat het belang van een veilige dienst zwaarder weegt, omdat het om weinig gegevens gaat die we kort bewaren
+en niet voor iets anders gebruiken. Je kunt bezwaar maken (zie 8).
 
-## Exporteren en wissen
+**Geen geautomatiseerde besluiten.** Een filter weigert aanstootgevende gebruikersnamen. Verder nemen we geen
+besluiten over je op basis van alleen automatische verwerking; meldingen beoordeelt een mens.
 
-- **Exporteren**: *Meer > Instellingen > Gegevens > Exporteer mijn gegevens* maakt een JSON-bestand met je profiel,
-  blokken, taken en parkeerlijst. Jij bepaalt met wie of waar je het deelt. Het tijdelijke bestand wordt verwijderd zodra
-  je het scherm verlaat en bij het wissen van al je gegevens.
-- **Losse items**: notities op de parkeerlijst, blokkeerlijsten en regels kun je los verwijderen.
-- **Alles wissen**: *Meer > Instellingen > Alle gegevens wissen* verwijdert alle bestanden, regels, lopende blokkades,
-  geplande en getoonde meldingen en exports. Lukt iets niet, dan meldt de app wat er is blijven staan.
-- **App verwijderen**: iOS verwijdert dan ook alle gegevens van FocusBlok. Eerder gemaakte back-ups beheer je zelf.
+## 5. Waar staan de gegevens en wie helpt ons?
 
-## Bewaartermijn
+- **Hosting: Supabase** (database, inlogdienst en serverfuncties). De gegevens staan in een datacenter in **Frankfurt,
+  Duitsland** (Amazon Web Services, regio eu-central-1). Supabase is onze **verwerker**: zij gebruiken je gegevens
+  alleen voor ons. Hun verwerkersovereenkomst (DPA) maakt deel uit van hun voorwaarden.
+- **Buiten de EU.** Supabase-bedrijven in **Singapore** (Supabase Pte. Ltd.) en de **Verenigde Staten** (Supabase, Inc.)
+  kunnen voor beheer en ondersteuning bij de gegevens. Daarvoor gelden de **standaardcontractbepalingen van de Europese
+  Commissie** (art. 46 AVG), die in de verwerkersovereenkomst van Supabase zijn opgenomen. Je kunt een kopie van deze
+  waarborgen bij ons opvragen.
+- **Apple** levert de App Store en TestFlight en is daarvoor zelf verantwoordelijk (zie Apple's privacybeleid). Wij
+  krijgen van Apple alleen geanonimiseerde statistieken en, als je dat hebt toegestaan, crashrapporten.
+- Alle verbindingen zijn versleuteld (HTTPS). Toegang tot het beheer van de server heeft alleen
+  **Alessio**.
 
-Gegevens blijven op je iPhone tot jij ze wist of de app verwijdert. FocusBlok verwijdert niets automatisch, omdat je
-geschiedenis nodig is voor je statistieken en streak.
+## 6. Back-ups
 
-## Je rechten (AVG)
+Onze hostingpartij maakt op ons huidige abonnement geen automatische back-ups. Back-ups die wij zelf maken zijn
+versleuteld en worden na uiterlijk **14 dagen** automatisch verwijderd. Verwijder je je account, dan kunnen je gegevens
+dus nog tot **14 dagen** in een back-up staan. Moeten we een back-up terugzetten, dan verwijderen we accounts die in de
+tussentijd verwijderd zijn opnieuw.
 
-Omdat FocusBlok niets naar de makers stuurt, verwerken de makers geen persoonsgegevens van jou. Je hebt zelf volledige
-controle: inzien (in de app en via export), corrigeren, verwijderen en meenemen (export). Heb je toch een vraag of klacht,
-neem dan contact op via het adres hieronder. Je kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens.
+## 7. Minimumleeftijd
 
-## Kinderen
+Een account kan vanaf **16 jaar**. Bij registreren vragen we je dat te bevestigen; we vragen geen geboortedatum. Ben je
+jonger, gebruik Outstudy dan zonder account: alles behalve vrienden en het leaderboard werkt dan gewoon. Merken we dat
+een account van iemand jonger dan 16 is, dan verwijderen we het.
 
-FocusBlok is bedoeld voor studenten. De app vraagt geen leeftijd, geboortedatum of contactgegevens en stuurt niets door.
+## 8. Je rechten
 
-## Wijzigingen
+| Recht | Hoe |
+|---|---|
+| **Inzage en meenemen** (art. 15 en 20) | In de app: *Account > Download mijn gegevens* geeft een JSON-bestand met alles wat de server over je heeft. *Meer > Instellingen > Exporteer mijn gegevens* geeft de gegevens op je telefoon |
+| **Corrigeren** (art. 16) | Gebruikersnaam wijzigen in *Account* (max. 1× per 30 dagen). Delen per cijfer aan of uit. Je tijdzone volgt je iPhone. Verkeerde cijfers worden bij de volgende synchronisatie overschreven |
+| **Verwijderen** (art. 17) | *Account > Account verwijderen* (met je wachtwoord). Je account, gebruikersnaam, vriendschappen, verzoeken, blokkades, cijfers, sessies en meldingen over jou worden **direct** verwijderd. Meldingen die jij deed blijven zonder jouw naam bestaan tot 180 dagen na afhandeling. Back-ups: zie 6. Gegevens op je telefoon wis je met *Alle gegevens wissen* of door de app te verwijderen |
+| **Beperking en bezwaar** (art. 18 en 21) | Mail ons. Bezwaar tegen verwerking op basis van gerechtvaardigd belang (beveiliging, moderatie) |
+| **Toestemming intrekken** | Delen van cijfers zet je zelf uit; die cijfers wissen we dan direct |
 
-Gaat FocusBlok ooit gegevens versturen (bijvoorbeeld door een synchronisatie- of analysefunctie), dan passen we deze
-verklaring eerst aan en vragen we waar nodig om toestemming.
+**Wachtwoord kwijt?** We hebben geen e-mailadres van je, dus we kunnen je wachtwoord niet herstellen en niet
+controleren of een account van jou is. Je kunt een nieuw account maken; het oude account verdwijnt automatisch na 24
+maanden zonder gebruik. Mail ons gerust; we helpen als we kunnen aantonen dat het account van jou is.
 
-## Contact
+We reageren binnen **een maand**. Om misbruik te voorkomen kunnen we je vragen aan te tonen dat het account van jou is,
+bijvoorbeeld door in de app in te loggen. Ben je het niet met ons eens, dan kun je een klacht indienen bij de
+**Autoriteit Persoonsgegevens** (autoriteitpersoonsgegevens.nl) of de toezichthouder in je eigen land.
 
-FocusBlok · Alessio, Isabelle en Ties · Saxion Deventer
-E-mail: **[e-mailadres invullen vóór publicatie]**
+## 9. Beveiliging en datalekken
+
+We nemen passende maatregelen: versleutelde verbindingen, gehashte wachtwoorden, korte inlogtokens, strikte
+toegangsregels in de database (elke gebruiker ziet alleen wat hij mag zien), limieten tegen misbruik, beperkte toegang tot
+het beheer en automatisch opschonen. Gaat er toch iets mis dat een risico voor jou geeft, dan melden we dat binnen 72 uur
+bij de Autoriteit Persoonsgegevens en, als het risico hoog is, ook aan jou (in de app).
+
+## 10. Wijzigingen
+
+Verandert er iets belangrijks, dan zie je de nieuwe versie in de app voordat die ingaat. Elke versie heeft een
+versienummer bovenaan deze pagina.
+
+## 11. Contact
+
+**Alessio Gulizia** · Outstudy (studieproject van Alessio, Isabelle en Ties, Saxion Deventer)
+Handelskade 75, Deventer · E-mail: **582906@student.saxion.nl**
 
 ---
 
-# Privacy Policy FocusBlok (English)
+# Privacy Policy Outstudy (version with account)
 
-*Last updated: 5 December 2026*
+*Version 2026-12 · last updated: 6 December 2026*
 
-FocusBlok is an iOS app that blocks distracting apps during study sessions, made by Alessio, Isabelle and Ties as a
-student project (Saxion University of Applied Sciences, Deventer).
+Outstudy is an iOS app that blocks distracting apps during study sessions, made by Alessio, Isabelle and Ties as a
+student project (Saxion University of Applied Sciences, Deventer, the Netherlands).
 
-## Summary
+## 1. Summary
 
-- **No account**, **no server of our own**, **no ads**, **no analytics**, **no tracking**.
-- Everything you enter stays **on your iPhone**. FocusBlok sends nothing over the internet, not even to its makers.
-- The makers therefore cannot see, collect or sell your data.
-- You can **export** and **delete** all your data yourself.
+- **Without an account** everything stays on your iPhone and Outstudy sends nothing over the internet.
+- **An account is optional** and only needed for friends and the leaderboard. You must be **16 or older**.
+- With an account our server stores only what that needs: your **username**, a **protected form of your password**,
+  your **friends** and only the **numbers you choose to share** (focus minutes, focus XP, streak). Sharing is **off** by
+  default.
+- We do **not** ask for an email address, real name, date of birth or phone number.
+- **Never** sent to the server: which apps you block, your screen time, how often you tried to open a blocked app, your
+  tasks, subjects and parking list.
+- **No ads, no tracking, no analytics**, and we sell nothing.
+- You can **download** and **correct** your data and **delete** your account in the app.
 
-## What FocusBlok stores on your iPhone
+## 2. Who is responsible?
 
-Your optional nickname; your study sessions (task, subject, date, start and end time, duration, completed or not); how
-often you tried to open a blocked app during a session; your parking list notes; your block lists, scheduled study times
-and daily limits; and your progress and settings (XP, coins, streak, achievements, theme).
+The controller for account data is **Alessio Gulizia**, Handelskade 75, Deventer, email **582906@student.saxion.nl**. Data that only lives
+on your iPhone is not processed by us.
 
-FocusBlok **cannot see which apps you select**: Apple's Screen Time only hands the app encrypted tokens, not names. It does
-not read your per-app screen time and has no access to your messages, contacts, location, photos or health data.
+## 3. Data on your iPhone
 
-## Where it is stored
+Your optional nickname; study sessions (task, subject, date, times, duration, completed or not); how often you tried to
+open a blocked app; parking list notes; block lists, scheduled study times and limits; progress and settings; and, with
+an account, your sign-in session (stored in the iOS Keychain on this device only, not synced to iCloud). Outstudy
+cannot see which apps you select (Screen Time only provides encrypted tokens) and does not read your per-app screen time.
+Your task name is hidden in notifications and on the shield screen by default.
 
-In FocusBlok's private storage on your iPhone (an App Group that only FocusBlok and its own Screen Time extensions can
-read). iOS encrypts these files until you first unlock your iPhone after a restart. If you back up your iPhone to iCloud
-or a computer, iOS includes FocusBlok's data in that backup, as it does for most apps; that backup is under your own Apple
-account and the makers of FocusBlok cannot access it.
+## 4. Data on the server (account only)
 
-## Notifications and the shield screen
+| Data | Purpose | Legal basis (GDPR art. 6) | Retention |
+|---|---|---|---|
+| Account ID and **username** | Sign in; be recognisable to friends | Contract (1b) | Until you delete your account, or after 24 months without use |
+| **Password** (only a one-way bcrypt hash) | Sign in | Contract (1b) | Same |
+| Internal sign-in address (`<account ID>@users.focusblok.invalid`, not a real mailbox) | Technical requirement of the sign-in service | Contract (1b) | Same |
+| 16+ confirmation (time) and accepted policy version | Show that you confirmed 16+ and which version you saw | Legal obligation (1c), legitimate interest (1f) | Same |
+| Time zone, sharing settings, date of last username change | Correct week/month boundaries; remember your choices | Contract (1b) | Same |
+| **Focus minutes per day** (only if shared) | Weekly and monthly leaderboard | Contract (1b) | **62 days**; deleted immediately when you stop sharing |
+| Total focus minutes, **focus XP**, **streak** (only if shared) | Leaderboard | Contract (1b) | Until you stop sharing or delete your account |
+| **Friends**, friend requests, blocked users | Show the leaderboard to the people you choose | Contract (1b) | Until removed; open requests **30 days** |
+| Invite code (hash only) | Add friends with a code | Contract (1b) | **7 days** |
+| **Reports** you make or that concern you | Prevent abuse | Legitimate interest (1f) | Up to **180 days** after handling |
+| Ban (time) | Keep banned accounts out | Legitimate interest (1f) | As long as the account exists |
+| Sign-in sessions: time, IP address, device type (user agent); last sign-in | Stay signed in; detect abuse; sign out everywhere | Contract (1b), legitimate interest (1f) | Until sign-out, account deletion, or **180 days** after last use |
+| Abuse counters (per account, or a one-way hash of the IP address at registration) | Rate limiting | Legitimate interest (1f) | **2 days** |
+| Security log of the sign-in service (with IP address) | Security | Legitimate interest (1f) | **30 days** |
+| Server request logs (time, IP address, request) | Security and troubleshooting | Legitimate interest (1f) | **1 day**, kept by our hosting provider |
 
-FocusBlok only uses local notifications. By default your task name is **not** shown in notifications or on the shield
-screen, because both can be seen by others. You can turn this on under *More > Settings > Privacy*.
+Other users only see your **username**; your **friends** also see the numbers you share. A filter rejects offensive
+usernames; reports are reviewed by a person. No other automated decision-making takes place.
 
-## Export and deletion
+## 5. Where is the data and who helps us?
 
-*Settings > Data > Export my data* creates a JSON file that you choose how to share; the temporary file is removed when you
-leave the screen and when you delete all data. *Settings > Delete all data* removes all files, rules, active blocks,
-scheduled and delivered notifications and exports, and tells you if anything could not be removed. Deleting the app also
-deletes all its data. Data is kept until you delete it.
+- **Hosting: Supabase** (database, sign-in service, server functions), data centre in **Frankfurt, Germany** (AWS
+  eu-central-1). Supabase is our **processor** under its Data Processing Addendum.
+- Supabase entities in **Singapore** and the **United States** may access data for operations and support. These
+  transfers are covered by the European Commission's **Standard Contractual Clauses** (GDPR art. 46), included in
+  Supabase's DPA. You can ask us for a copy.
+- **Apple** runs the App Store and TestFlight as an independent controller.
+- All connections use HTTPS. Only **Alessio** can access server administration.
 
-## Your rights (GDPR)
+## 6. Backups
 
-Because FocusBlok sends nothing to its makers, the makers do not process your personal data. You remain in full control:
-access, correct, delete and export your data in the app. For questions or complaints, contact us at the address below. You
-may also lodge a complaint with your data protection authority (in the Netherlands: Autoriteit Persoonsgegevens).
+Our hosting plan makes no automatic backups. Backups we make ourselves are encrypted and deleted automatically after
+at most **14 days**; after you delete your account, your data may remain in a backup for up to **14 days**. If we ever
+restore a backup, we delete accounts that were deleted in the meantime again.
 
-## Changes
+## 7. Minimum age
 
-If FocusBlok ever starts sending data (for example sync or analytics), we will update this policy first and ask for
-consent where required.
+An account requires you to be **16 or older**; we ask you to confirm this and do not ask for your date of birth. If you
+are younger, use Outstudy without an account. If we learn that an account belongs to someone under 16, we delete it.
 
-## Contact
+## 8. Your rights
 
-FocusBlok · Alessio, Isabelle and Ties · Saxion Deventer
-Email: **[add email address before publishing]**
+- **Access and portability:** *Account > Download my data* (server data, JSON) and *More > Settings > Export my data*
+  (data on your phone).
+- **Rectification:** change your username in *Account* (once every 30 days); turn sharing on or off per number.
+- **Erasure:** *Account > Delete account* (with your password) deletes your account, username, friendships, requests,
+  blocks, numbers, sessions and reports about you **immediately**. Reports you made remain without your name until 180
+  days after handling. Backups: see 6. Delete data on your phone with *Delete all data* or by removing the app.
+- **Restriction and objection:** email us.
+- **Lost your password?** We have no email address for you, so we cannot reset it or verify that an account is yours.
+  You can create a new account; unused accounts are deleted automatically after 24 months.
+
+We reply within **one month** and may ask you to prove that the account is yours (for example by signing in). You can
+lodge a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens) or your local authority.
+
+## 9. Security and data breaches
+
+Encrypted connections, hashed passwords, short-lived tokens, strict database access rules, rate limits, restricted admin
+access and automatic clean-up. If a breach poses a risk to you, we notify the Dutch DPA within 72 hours and, if the risk
+is high, you as well (in the app).
+
+## 10. Changes
+
+You will see important changes in the app before they take effect. Each version has a version number at the top.
+
+## 11. Contact
+
+**Alessio Gulizia** · Outstudy (student project by Alessio, Isabelle and Ties, Saxion Deventer)
+Handelskade 75, Deventer · Email: **582906@student.saxion.nl**
