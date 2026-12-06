@@ -97,31 +97,21 @@ final class SocialStore: ObservableObject {
 
     // MARK: Account
 
-    /// E-mail is optioneel (leeg = geen e-mail). Zonder e-mail kun je je wachtwoord niet herstellen.
-    func register(username: String, password: String, email: String, isAtLeast16: Bool) async throws {
-        let email = email.trimmingCharacters(in: .whitespacesAndNewlines)
+    /// Er is (nog) geen e-mailadres en dus geen wachtwoordherstel: de app zegt dat bij registreren.
+    func register(username: String, password: String, isAtLeast16: Bool) async throws {
         me = try await api.register(username: SocialValidation.normalizedUsername(username), password: password,
-                                    email: email.isEmpty ? nil : email, isAtLeast16: isAtLeast16)
+                                    isAtLeast16: isAtLeast16)
         await reload()
     }
 
-    /// Inloggen met e-mailadres of gebruikersnaam.
-    func login(identifier: String, password: String) async throws {
-        me = try await api.login(identifier: identifier.trimmingCharacters(in: .whitespacesAndNewlines), password: password)
+    func login(username: String, password: String) async throws {
+        me = try await api.login(username: SocialValidation.normalizedUsername(username), password: password)
         await reload()
     }
 
     func logoutEverywhere() async throws {
         try await api.logoutEverywhere()
         clearLocalState()
-    }
-
-    func resendEmailVerification() async throws {
-        try await api.resendEmailVerification()
-    }
-
-    func updateEmail(_ email: String) async throws {
-        me = try await api.updateMe(username: nil, email: email.trimmingCharacters(in: .whitespacesAndNewlines), sharing: nil)
     }
 
     /// Schrijft de export van de server naar een tijdelijk bestand om te delen.
@@ -135,10 +125,6 @@ final class SocialStore: ObservableObject {
     func removeExportFile() {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("FocusBlok-account-export.json")
         try? FileManager.default.removeItem(at: url)
-    }
-
-    func requestPasswordReset(email: String) async throws {
-        try await api.requestPasswordReset(email: email.trimmingCharacters(in: .whitespacesAndNewlines))
     }
 
     func logout() async {
@@ -157,13 +143,13 @@ final class SocialStore: ObservableObject {
     }
 
     func updateUsername(_ username: String) async throws {
-        me = try await api.updateMe(username: SocialValidation.normalizedUsername(username), email: nil, sharing: nil)
+        me = try await api.changeUsername(SocialValidation.normalizedUsername(username))
         await loadLeaderboard()
     }
 
     /// Past aan wat je deelt. Wat je uitzet, wordt op de server gewist.
     func updateSharing(_ sharing: SharingSettings, stats: LeaderboardStats) async throws {
-        me = try await api.updateMe(username: nil, email: nil, sharing: sharing)
+        me = try await api.updateSharing(sharing)
         await syncStats(stats, force: true)
         await loadLeaderboard()
     }
@@ -172,13 +158,16 @@ final class SocialStore: ObservableObject {
 
     /// Stuurt de gedeelde cijfers naar de server. Doet niets zonder account of als je niets deelt.
     func syncStats(_ stats: LeaderboardStats, force: Bool = false, now: Date = Date()) async {
-        guard let me else { return }
+        // Niets gedeeld: niets versturen, ook niet bij force en ook geen tijdzone (security S-3).
+        guard let me, me.sharing.sharesAnything else { return }
         if !force, let lastSync, now.timeIntervalSince(lastSync) < Self.syncInterval { return }
         let upload = StatsUpload.make(from: stats, sharing: me.sharing)
-        // Niets gedeeld en niets te wissen: niet versturen.
-        if !me.sharing.sharesAnything && !force { return }
+        if upload.isEmpty || upload.timeZone == nil { return }
         do {
             try await api.uploadStats(upload)
+            lastSync = now
+        } catch SocialError.implausibleStats {
+            // De server vond de cijfers onwaarschijnlijk. Stil negeren; de volgende upload probeert het opnieuw.
             lastSync = now
         } catch {
             handle(error, quiet: true)

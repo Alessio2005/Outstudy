@@ -18,23 +18,14 @@ struct AccountView: View {
                         AvatarView(name: me.username, size: Theme.Size.avatarLarge, highlighted: true)
                         VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                             Text(me.username).font(.title3.weight(.semibold))
-                            Text(me.email ?? "Geen e-mailadres").font(.subheadline).foregroundStyle(.secondary)
+                            Text("Lid sinds \(me.createdAt.formatted(date: .abbreviated, time: .omitted))")
+                                .font(.subheadline).foregroundStyle(.secondary)
                         }
                     }
                     .padding(.vertical, Theme.Spacing.xs)
                     NavigationLink("Gebruikersnaam wijzigen") { UsernameView() }
-                    NavigationLink(me.email == nil ? "E-mailadres toevoegen" : "E-mailadres wijzigen") { EmailView() }
                 } footer: {
-                    Text("Vrienden zien alleen je gebruikersnaam, nooit je e-mailadres. Je gebruikersnaam kun je één keer per 30 dagen wijzigen.")
-                }
-
-                if let pending = me.pendingEmail {
-                    Section {
-                        Label("Bevestig \(pending) via de link in je e-mail.", systemImage: "envelope.badge")
-                        Button("Stuur de link opnieuw") { resend() }.disabled(busy)
-                    } footer: {
-                        Text("Tot je het adres bevestigt, kun je er je wachtwoord niet mee herstellen.")
-                    }
+                    Text("Vrienden zien alleen je gebruikersnaam. Die kun je één keer per 30 dagen wijzigen.")
                 }
 
                 Section {
@@ -108,19 +99,6 @@ struct AccountView: View {
         }
     }
 
-    private func resend() {
-        busy = true
-        Task {
-            defer { busy = false }
-            do {
-                try await social.resendEmailVerification()
-                info = "We hebben een nieuwe link gestuurd."
-            } catch {
-                info = error.localizedDescription
-            }
-        }
-    }
-
     private func makeExport() {
         busy = true
         Task {
@@ -190,53 +168,6 @@ struct UsernameView: View {
     }
 }
 
-struct EmailView: View {
-    @EnvironmentObject private var social: SocialStore
-    @Environment(\.dismiss) private var dismiss
-    @State private var email = ""
-    @State private var busy = false
-    @State private var error: String?
-
-    var body: some View {
-        Form {
-            Section {
-                TextField("E-mailadres", text: $email)
-                    .textContentType(.emailAddress)
-                    .keyboardType(.emailAddress)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-            } footer: {
-                Text("Je krijgt een link om het adres te bevestigen. Pas daarna wordt het gekoppeld. Alleen gebruikt voor je wachtwoord herstellen.")
-            }
-            if let error {
-                Section { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.Colors.critical) }
-            }
-        }
-        .navigationTitle("E-mailadres")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .confirmationAction) {
-                Button("Bewaar", action: save)
-                    .disabled(busy || SocialValidation.emailProblem(email) != nil)
-            }
-        }
-        .onAppear { email = social.me?.pendingEmail ?? social.me?.email ?? "" }
-    }
-
-    private func save() {
-        busy = true
-        Task {
-            defer { busy = false }
-            do {
-                try await social.updateEmail(email)
-                dismiss()
-            } catch {
-                self.error = error.localizedDescription
-            }
-        }
-    }
-}
-
 struct BlockedUsersView: View {
     @EnvironmentObject private var social: SocialStore
 
@@ -282,7 +213,7 @@ struct ChangePasswordView: View {
                 SecureField("Huidig wachtwoord", text: $current).textContentType(.password)
                 SecureField("Nieuw wachtwoord", text: $new).textContentType(.newPassword)
             } footer: {
-                Text(SocialValidation.passwordProblem(new) ?? "Je wordt op alle andere apparaten uitgelogd.")
+                Text(SocialValidation.passwordProblem(new, username: social.me?.username ?? "") ?? "Je wordt overal uitgelogd en hier meteen weer ingelogd. Er is geen e-mailherstel: laat iCloud-sleutelhanger het nieuwe wachtwoord bewaren.")
             }
             if let error {
                 Section { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.Colors.critical) }
@@ -293,7 +224,7 @@ struct ChangePasswordView: View {
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Bewaar", action: save)
-                    .disabled(busy || current.isEmpty || SocialValidation.passwordProblem(new) != nil)
+                    .disabled(busy || current.isEmpty || SocialValidation.passwordProblem(new, username: social.me?.username ?? "") != nil)
             }
         }
     }
@@ -326,7 +257,7 @@ struct DeleteAccountView: View {
     var body: some View {
         Form {
             Section("Dit wordt verwijderd") {
-                Label("Je account, e-mailadres en wachtwoord", systemImage: "person.crop.circle.badge.xmark")
+                Label("Je account, gebruikersnaam en wachtwoord", systemImage: "person.crop.circle.badge.xmark")
                 Label("Alle cijfers die je deelde", systemImage: "chart.bar")
                 Label("Je vrienden, verzoeken en uitnodigingen", systemImage: "person.2")
                 Label("Wie je blokkeerde", systemImage: "hand.raised")
