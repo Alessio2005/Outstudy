@@ -86,6 +86,8 @@ rt3 = d['refresh_token']
 time.sleep(12)  # na refresh_token_reuse_interval (10 s)
 s, d = refresh(rt1)
 check('ouder (al vervangen) token hergebruiken na de reuse-interval: geweigerd', s >= 400, (s, d))
+# Intrekken zet updated_at op nu; binnen de reuse-interval van 10 s accepteert Auth een ingetrokken token nog.
+time.sleep(12)
 s, d = refresh(rt3)
 check('hergebruik trekt de hele tokenfamilie in (ook het nieuwste token)', s >= 400, (s, d))
 
