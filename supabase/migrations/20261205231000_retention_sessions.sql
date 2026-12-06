@@ -13,13 +13,16 @@ comment on column public.account_settings.last_active_at is
   'Laatste keer dat een sessie van dit account ververst werd (bijgewerkt door private.run_retention). Alleen voor de bewaartermijn van 24 maanden.';
 
 -- Het bijwerken van last_active_at door de opruimtaak telt niet als wijziging van de instellingen.
+-- De tijdzoneregel (S-3) komt uit 20261205210000_security_hardening.sql en blijft gelijk.
 create or replace function private.account_settings_before_update()
 returns trigger
 language plpgsql
 set search_path = ''
 as $$
 begin
-  if new.time_zone is distinct from old.time_zone and not private.is_valid_time_zone(new.time_zone) then
+  if not (new.share_focus_minutes or new.share_xp or new.share_streak) then
+    new.time_zone := 'Europe/Amsterdam';   -- standaardwaarde, zegt niets over de gebruiker
+  elsif new.time_zone is distinct from old.time_zone and not private.is_valid_time_zone(new.time_zone) then
     perform private.fail(400, 'validation_failed', 'Onbekende tijdzone.');
   end if;
   if (to_jsonb(new) - 'last_active_at' - 'updated_at') is distinct from (to_jsonb(old) - 'last_active_at' - 'updated_at') then

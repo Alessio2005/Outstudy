@@ -155,7 +155,7 @@ select is(public.export_my_data() -> 'profile' ->> 'username', 'test_anna', 'exp
 select is(jsonb_array_length(public.export_my_data() -> 'reportsYouMade'), 0, 'export toont geen meldingen óver Anna');
 
 -- Gebruikersnaam wijzigen: bezet en ongepast.
-select throws_ok($$ select public.change_username('test_bram') $$, 'PGRST', null, 'bezette naam wordt geweigerd');
+select is(public.change_username('test_bram') ->> 'code', 'username_taken', 'bezette naam wordt geweigerd (soft_error 409)');
 select throws_ok($$ select public.change_username('admin') $$, 'PGRST', null, 'gereserveerde naam wordt geweigerd');
 select is(public.change_username('anna_nieuw') ->> 'username', 'anna_nieuw', 'naam wijzigen werkt');
 select throws_ok($$ select public.change_username('anna_weer') $$, 'PGRST', null, 'maar maximaal één keer per 30 dagen');
