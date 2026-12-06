@@ -19,6 +19,8 @@ final class MockSocialAPI: SocialAPI {
     private(set) var currentUserID: UUID?
     /// Laatst ontvangen upload (voor tests).
     private(set) var lastUpload: StatsUpload?
+    /// Voor tests: de volgende upload faalt met deze fout.
+    var nextUploadError: Error?
     /// Zet op een fout om netwerkproblemen na te bootsen.
     var failNextCall: SocialError?
     private let delay: UInt64
@@ -207,6 +209,7 @@ final class MockSocialAPI: SocialAPI {
     func uploadStats(_ stats: StatsUpload) async throws {
         try await pause()
         let id = try requireUser()
+        if let error = nextUploadError { nextUploadError = nil; throw error }
         let sharing = accounts[id]!.me.sharing
         lastUpload = stats
         var stored = accounts[id]!.stats

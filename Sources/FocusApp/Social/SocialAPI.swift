@@ -68,6 +68,7 @@ enum SocialError: LocalizedError, Equatable {
     case friendLimit
     case requestLimit
     case payloadTooLarge
+    case implausibleStats
     case appleUnavailable
     case notFound
     case forbidden
@@ -92,6 +93,7 @@ enum SocialError: LocalizedError, Equatable {
         case .friendLimit: return "Je hebt het maximum van 200 vrienden bereikt."
         case .requestLimit: return "Je hebt al 50 verzoeken openstaan. Wacht tot er een paar beantwoord zijn."
         case .payloadTooLarge: return "Dat is te veel tekst in één keer."
+        case .implausibleStats: return "Je cijfers konden niet worden bijgewerkt."
         case .appleUnavailable: return "Apple is even niet bereikbaar. Probeer het later opnieuw."
         case .notFound: return "Niet gevonden. Controleer de gebruikersnaam of code."
         case .forbidden: return "Dat kan niet."
@@ -126,6 +128,7 @@ enum SocialError: LocalizedError, Equatable {
         case "friend_limit": return .friendLimit
         case "request_limit": return .requestLimit
         case "payload_too_large": return .payloadTooLarge
+        case "implausible_stats": return .implausibleStats
         case "apple_unavailable": return .appleUnavailable
         case "not_found": return .notFound
         case "forbidden": return .forbidden

@@ -158,13 +158,16 @@ final class SocialStore: ObservableObject {
 
     /// Stuurt de gedeelde cijfers naar de server. Doet niets zonder account of als je niets deelt.
     func syncStats(_ stats: LeaderboardStats, force: Bool = false, now: Date = Date()) async {
-        guard let me else { return }
+        // Niets gedeeld: niets versturen, ook niet bij force en ook geen tijdzone (security S-3).
+        guard let me, me.sharing.sharesAnything else { return }
         if !force, let lastSync, now.timeIntervalSince(lastSync) < Self.syncInterval { return }
         let upload = StatsUpload.make(from: stats, sharing: me.sharing)
-        // Niets gedeeld: niets versturen, ook geen tijdzone. Wissen gebeurt al bij het uitzetten van delen.
-        if upload.isEmpty { return }
+        if upload.isEmpty || upload.timeZone == nil { return }
         do {
             try await api.uploadStats(upload)
+            lastSync = now
+        } catch SocialError.implausibleStats {
+            // De server vond de cijfers onwaarschijnlijk. Stil negeren; de volgende upload probeert het opnieuw.
             lastSync = now
         } catch {
             handle(error, quiet: true)

@@ -206,7 +206,19 @@ final class SocialStoreTests: XCTestCase {
     func testSyncDoesNothingWhenNothingShared() async throws {
         try await registerSam()
         await social.syncStats(stats(30, streak: 2))
-        XCTAssertNil(api.lastUpload)
+        await social.syncStats(stats(30, streak: 2), force: true)
+        try await social.updateSharing(SharingSettings(), stats: stats(30, streak: 2))
+        XCTAssertNil(api.lastUpload, "niets gedeeld: ook bij force geen upload en geen tijdzone")
+    }
+
+    func testImplausibleStatsAreIgnoredQuietly() async throws {
+        try await registerSam()
+        try await social.updateSharing(SharingSettings(focusMinutes: true), stats: stats(30))
+        api.nextUploadError = SocialError.implausibleStats
+        await social.syncStats(stats(9000), force: true)
+        XCTAssertNil(social.message)
+        XCTAssertTrue(social.isSignedIn)
+        XCTAssertEqual(SocialError.from(status: 422, code: "implausible_stats", message: nil, field: nil, retryAfter: nil), .implausibleStats)
     }
 
     func testSharingSendsOnlyChosenStatsAndAppearsOnLeaderboard() async throws {
