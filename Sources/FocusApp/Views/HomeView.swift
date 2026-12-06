@@ -35,14 +35,6 @@ struct HomeView: View {
                     Metric(value: "\(store.profile.coins)", label: L("munten")),
                 ])
 
-                Button {
-                    Haptics.tap()
-                    showStart = true
-                } label: {
-                    PrimaryButtonLabel(L("Start studieblok"), systemImage: "play.fill")
-                }
-                .primaryButtonStyle()
-
                 Card {
                     HStack(spacing: Theme.Spacing.l) {
                         PlantView(stage: Rewards.plantStage(store.level))
@@ -95,6 +87,20 @@ struct HomeView: View {
                 if let error = store.lastError {
                     Text(error).font(.footnote).foregroundStyle(Theme.Colors.critical)
                 }
+            }
+            // De hoofdactie zweeft onderaan, binnen duimbereik (HIG Layout). Het is een massief
+            // inktvlak, dus er hoort geen extra glas achter (HIG Liquid Glass: met mate).
+            .safeAreaInset(edge: .bottom) {
+                Button {
+                    Haptics.tap()
+                    showStart = true
+                } label: {
+                    PrimaryButtonLabel(L("Start studieblok"), systemImage: "play.fill")
+                }
+                .primaryButtonStyle()
+                .padding(.horizontal, Theme.Spacing.screen)
+                .padding(.bottom, Theme.Spacing.s)
+                .frame(maxWidth: 600)
             }
             .navigationTitle(L("Vandaag"))
             .sheet(isPresented: $showStart) {

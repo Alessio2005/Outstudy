@@ -7,6 +7,7 @@ struct InsightsView: View {
     private struct DayMinutes: Identifiable {
         let date: Date
         let minutes: Int
+        let isToday: Bool
         var id: Date { date }
     }
 
@@ -15,7 +16,7 @@ struct InsightsView: View {
         let today = cal.startOfDay(for: Date())
         return (0..<7).reversed().compactMap { offset in
             guard let day = cal.date(byAdding: .day, value: -offset, to: today) else { return nil }
-            return DayMinutes(date: day, minutes: store.minutes(on: day))
+            return DayMinutes(date: day, minutes: store.minutes(on: day), isToday: offset == 0)
         }
     }
 
@@ -51,10 +52,21 @@ struct InsightsView: View {
                             x: .value("Dag", day.date, unit: .day),
                             y: .value("Minuten", day.minutes)
                         )
-                        .foregroundStyle(Color.accentColor)
+                        // Monochroom: vandaag in inkt, de andere dagen in grijs (secondaryLabel,
+                        // minstens 3:1 tegen de kaart). Vandaag krijgt ook een waardelabel, zodat de
+                        // betekenis niet alleen van kleur afhangt (HIG › Charts › Color).
+                        .foregroundStyle(day.isToday ? AnyShapeStyle(.tint) : AnyShapeStyle(Color(uiColor: .secondaryLabel)))
                         .cornerRadius(Theme.Radius.small / 2)
+                        .annotation(position: .top, alignment: .center) {
+                            Text(day.isToday ? String(day.minutes) : "")
+                                .font(.caption2.weight(.semibold))
+                                .monospacedDigit()
+                                .foregroundStyle(.primary)
+                        }
+                        .accessibilityLabel(day.date.formatted(Date.FormatStyle().weekday(.wide).locale(AppLanguage.locale)))
+                        .accessibilityValue(L("\(day.minutes) min", comment: "Duur in minuten, kort"))
                         RuleMark(y: .value("Streakdoel", Streaks.dailyMinutes))
-                            .foregroundStyle(Color.secondary.opacity(0.6))
+                            .foregroundStyle(Color(uiColor: .secondaryLabel))
                             .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
                     }
                     .chartXAxis {
@@ -117,8 +129,8 @@ struct InsightsView: View {
 
     private func historyRow(_ s: StudySession) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.m) {
-            Image(systemName: s.completed ? "checkmark.circle.fill" : "minus.circle")
-                .foregroundStyle(s.completed ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+            Image(systemName: s.completed ? "checkmark.circle.fill" : "xmark.circle")
+                .foregroundStyle(s.completed ? .primary : .secondary)
                 .accessibilityLabel(s.completed ? L("Afgerond") : L("Gestopt"))
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(s.task).font(.subheadline.weight(.medium))

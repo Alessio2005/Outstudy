@@ -51,7 +51,8 @@ struct NotesView: View {
                     Button { store.toggle(note) } label: {
                         HStack {
                             Image(systemName: note.done ? "checkmark.circle.fill" : "circle")
-                                .foregroundStyle(note.done ? Color.accentColor : .secondary)
+                                .foregroundStyle(note.done ? Theme.Colors.accent : .secondary)
+                                .accessibilityHidden(true)
                             VStack(alignment: .leading) {
                                 Text(note.text).strikethrough(note.done).foregroundStyle(note.done ? .secondary : .primary)
                                 Text(note.createdAt.appFormatted(date: .abbreviated, time: .shortened))
@@ -59,6 +60,7 @@ struct NotesView: View {
                             }
                         }
                     }
+                    .accessibilityAddTraits(note.done ? .isSelected : [])
                     .swipeActions {
                         Button(role: .destructive) { store.delete(note) } label: { Label("Verwijder", systemImage: "trash") }
                     }
@@ -128,15 +130,9 @@ struct SettingsView: View {
                 Text("Standaard gebruikt de app de taal van je iPhone. Kies je hier een andere taal, dan geldt die ook voor meldingen en het blokkeerscherm.")
             }
 
-            Section("Weergave") {
-                Picker("Thema", selection: Binding(
-                    get: { store.profile.darkMode },
-                    set: { value in store.updateProfile { $0.darkMode = value } }
-                )) {
-                    Text("Systeem").tag(0)
-                    Text("Licht").tag(1)
-                    Text("Donker").tag(2)
-                }
+            // Geen eigen licht/donker-keuze: de app volgt altijd de weergave van iOS
+            // (HIG, Dark Mode: "Avoid offering an app-specific appearance setting").
+            Section("Naam") {
                 TextField("Je naam (voor de begroeting)", text: $nickname)
                     .limitText($nickname, to: InputLimits.nickname)
                 Button("Naam opslaan") {

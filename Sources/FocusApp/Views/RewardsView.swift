@@ -13,13 +13,13 @@ struct RewardsView: View {
                         PlantView(stage: Rewards.plantStage(store.level))
                             .frame(width: 64, height: 80)
                         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                            Text("Level \(store.level)").font(.title3.weight(.semibold))
+                            Text("Level \(store.level)").font(.title3.weight(.semibold)).monospacedDigit()
                             Text(Rewards.levelName(store.level)).font(.subheadline).foregroundStyle(.secondary)
                             ProgressView(value: Rewards.levelProgress(xp: store.profile.xp))
                                 .padding(.top, Theme.Spacing.xs)
                                 .accessibilityLabel("Voortgang naar level \(store.level + 1)")
                             Text("Nog \(xpToNext) XP tot level \(store.level + 1)")
-                                .font(.footnote).foregroundStyle(.secondary)
+                                .font(.footnote).foregroundStyle(.secondary).monospacedDigit()
                         }
                     }
                 }
@@ -47,7 +47,7 @@ struct RewardsView: View {
 
                 Card(title: L("Prestaties")) {
                     Text("\(store.profile.achievements.count) van \(Achievement.allCases.count) behaald")
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: Theme.Spacing.s)],
                               spacing: Theme.Spacing.s) {
                         ForEach(Achievement.allCases) { a in
@@ -57,8 +57,8 @@ struct RewardsView: View {
                     .padding(.top, Theme.Spacing.xs)
                 }
 
-                Card(title: L("Accentkleur")) {
-                    Text("Koop een andere accentkleur met je munten.")
+                Card(title: L("Tint")) {
+                    Text("Kies de tint van knoppen en voortgang. Nieuwe tinten koop je met munten.")
                         .font(.subheadline).foregroundStyle(.secondary)
                     ForEach(AppTheme.all) { theme in
                         Divider()
@@ -77,7 +77,7 @@ struct RewardsView: View {
         VStack(spacing: Theme.Spacing.xs) {
             Image(systemName: unlocked ? a.symbol : "lock")
                 .font(.title2)
-                .foregroundStyle(unlocked ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
+                .foregroundStyle(unlocked ? AnyShapeStyle(.primary) : AnyShapeStyle(.tertiary))
                 .frame(height: 30)
             Text(a.title).font(.footnote.weight(.semibold)).multilineTextAlignment(.center)
                 .foregroundStyle(unlocked ? .primary : .secondary)
@@ -95,7 +95,11 @@ struct RewardsView: View {
         let owned = store.profile.ownedThemes.contains(theme.id)
         let inUse = store.profile.themeID == theme.id
         return HStack(spacing: Theme.Spacing.m) {
-            Circle().fill(theme.color).frame(width: 22, height: 22).accessibilityHidden(true)
+            // Dunne rand, zodat ook een lichte of donkere tint op elk vlak zichtbaar is.
+            Circle().fill(theme.color)
+                .overlay(Circle().strokeBorder(Theme.Colors.separator, lineWidth: 1))
+                .frame(width: 22, height: 22)
+                .accessibilityHidden(true)
             Text(theme.name)
             Spacer()
             if inUse {
@@ -106,13 +110,15 @@ struct RewardsView: View {
                     Haptics.selection()
                     store.updateProfile { $0.themeID = theme.id }
                 }
-                .buttonStyle(.bordered).buttonBorderShape(.capsule)
+                .buttonStyle(.bordered).buttonBorderShape(.capsule).tint(.primary)
             } else {
-                Button("\(theme.price) munten") {
+                Button {
                     Haptics.success()
                     store.buy(theme)
+                } label: {
+                    Text("\(theme.price) munten").monospacedDigit()
                 }
-                .buttonStyle(.bordered).buttonBorderShape(.capsule)
+                .buttonStyle(.bordered).buttonBorderShape(.capsule).tint(.primary)
                 .disabled(store.profile.coins < theme.price)
             }
         }

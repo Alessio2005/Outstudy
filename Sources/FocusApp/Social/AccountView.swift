@@ -149,6 +149,7 @@ struct UsernameView: View {
                 Button("Bewaar", action: save)
                     .disabled(busy || SocialValidation.newUsernameProblem(username) != nil
                               || SocialValidation.normalizedUsername(username) == social.me?.username)
+                    .confirmationTint()
             }
         }
         .onAppear { username = social.me?.username ?? "" }
@@ -225,6 +226,7 @@ struct ChangePasswordView: View {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Bewaar", action: save)
                     .disabled(busy || current.isEmpty || SocialValidation.passwordProblem(new, username: social.me?.username ?? "") != nil)
+                    .confirmationTint()
             }
         }
     }

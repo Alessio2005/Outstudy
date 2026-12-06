@@ -99,6 +99,7 @@ struct RuleEditorView: View {
                         dismiss()
                     }
                     .disabled(!isValid)
+                    .confirmationTint()
                 }
             }
         }
@@ -132,7 +133,7 @@ private struct WeekdayPicker: View {
                         .font(.subheadline.weight(.semibold))
                         .frame(maxWidth: .infinity, minHeight: Theme.Size.minTapTarget)
                         .background(isOn ? AnyShapeStyle(.tint) : AnyShapeStyle(Theme.Colors.fill), in: Circle())
-                        .foregroundStyle(isOn ? .white : .primary)
+                        .foregroundStyle(isOn ? Theme.Colors.onAccent : .primary)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(day.shortName)

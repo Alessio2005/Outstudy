@@ -132,6 +132,7 @@ struct BlockListEditor: View {
                         dismiss()
                     }
                     .disabled(list.name.trimmingCharacters(in: .whitespaces).isEmpty)
+                    .confirmationTint()
                 }
             }
         }
@@ -143,15 +144,14 @@ struct AuthorizationBanner: View {
     @EnvironmentObject private var screenTime: ScreenTimeManager
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.s) {
             Label("Schermtijd-toegang nodig", systemImage: "lock.shield").font(.headline)
             Text("FocusBlok heeft toestemming nodig om apps te kiezen en te blokkeren.")
                 .font(.subheadline).foregroundStyle(.secondary)
             Button("Toestemming geven") {
                 Task { await screenTime.requestAuthorization() }
             }
-            .buttonStyle(.borderedProminent)
-            .buttonBorderShape(.capsule)
+            .compactPrimaryButtonStyle()
         }
         .padding(.vertical, 4)
     }

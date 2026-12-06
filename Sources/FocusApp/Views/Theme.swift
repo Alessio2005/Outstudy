@@ -50,6 +50,10 @@ enum Theme {
                 : UIColor(red: 0x1C / 255, green: 0x1C / 255, blue: 0x1E / 255, alpha: 1)
         })
 
+        /// Vlak van de glazen hoofdknop in een toolbar (iOS 26, `.confirmationAction`). iOS zet daar
+        /// witte tekst op; in donker is inkt bijna wit, dus daar donkergrijs (#636366, wit erop 5,7:1).
+        static let toolbarProminent = toggleOn
+
         /// Gelukt: geen groen meer. Gebruik inkt met een symbool (`checkmark.circle.fill`), zodat
         /// betekenis nooit alleen van kleur afhangt.
         static let positive = Color.primary
@@ -170,6 +174,17 @@ extension View {
         }
     }
 
+    /// Voor de bevestigknop in een toolbar (`.confirmationAction`, zoals "Klaar" of "Bewaar").
+    /// iOS 26 maakt die knop een getint glasvlak met witte tekst; zie `Theme.Colors.toolbarProminent`.
+    @ViewBuilder
+    func confirmationTint() -> some View {
+        if #available(iOS 26.0, *) {
+            tint(Theme.Colors.toolbarProminent)
+        } else {
+            self
+        }
+    }
+
     /// Schakelaars in het monochrome palet (iOS maakt ze anders groen).
     func monochromeToggles() -> some View {
         toggleStyle(MonochromeToggleStyle())
@@ -195,6 +210,7 @@ struct InkButtonStyle: ButtonStyle {
             .foregroundStyle(Theme.Colors.onAccent)
             .padding(.horizontal, Theme.Spacing.l)
             .padding(.vertical, Theme.Spacing.s)
+            .frame(minHeight: Theme.Size.minTapTarget)
             .background(Theme.Colors.accent, in: Capsule())
             .opacity(isEnabled ? (configuration.isPressed ? 0.75 : 1) : 0.35)
             .contentShape(Capsule())
