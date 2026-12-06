@@ -48,7 +48,7 @@ struct OnboardingView: View {
 
     private var welcome: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xxl) {
-            Text("Welkom bij\nFocusBlok")
+            Text("Welkom bij\nOutstudy")
                 .font(.largeTitle.bold())
                 .frame(maxWidth: .infinity, alignment: .center)
                 .multilineTextAlignment(.center)
@@ -61,8 +61,8 @@ struct OnboardingView: View {
                            text: L("De apps die jou afleiden gaan op slot. Bellen en berichten blijven werken."))
                 FeatureRow(systemImage: "tray", title: L("Parkeer je gedachten"),
                            text: L("Schiet je iets te binnen? Zet het op je parkeerlijst en ga door."))
-                FeatureRow(systemImage: "rosette", title: L("Houd het vol"),
-                           text: L("Verdien XP en pauzetegoed, laat je plant groeien en houd je streak vast."))
+                FeatureRow(systemImage: "trophy", title: L("Strijd om de top"),
+                           text: L("Verdien XP, houd je streak vast en klim op de ranglijst met je vrienden."))
             }
         }
     }
@@ -77,7 +77,7 @@ struct OnboardingView: View {
             Text("Schermtijd")
                 .font(.largeTitle.bold())
                 .accessibilityAddTraits(.isHeader)
-            Text("FocusBlok gebruikt Schermtijd van iOS om apps te blokkeren. Je kiest zelf welke apps. Alles blijft op je iPhone.")
+            Text("Outstudy gebruikt Schermtijd van iOS om apps te blokkeren. Je kiest zelf welke apps. Alles blijft op je iPhone.")
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

@@ -26,7 +26,7 @@ targets:
       properties:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        CFBundleDisplayName: FocusBlok
+        CFBundleDisplayName: Outstudy
         # Teksten in de code zijn Nederlands; een taal zonder vertaling valt terug op Engels.
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [nl, en, de, fr, es, it, pt-BR, tr]
@@ -81,7 +81,7 @@ targets:
       properties:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        CFBundleDisplayName: FocusBlok Monitor
+        CFBundleDisplayName: Outstudy Monitor
         CFBundleDevelopmentRegion: en
         NSExtension:
           NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
@@ -105,7 +105,7 @@ targets:
       properties:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        CFBundleDisplayName: FocusBlok Blokkeerscherm
+        CFBundleDisplayName: Outstudy Blokkeerscherm
         CFBundleDevelopmentRegion: en
         NSExtension:
           NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-configuration-service
@@ -129,7 +129,7 @@ targets:
       properties:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        CFBundleDisplayName: FocusBlok Blokkeeractie
+        CFBundleDisplayName: Outstudy Blokkeeractie
         CFBundleDevelopmentRegion: en
         NSExtension:
           NSExtensionPointIdentifier: com.apple.ManagedSettings.shield-action-service

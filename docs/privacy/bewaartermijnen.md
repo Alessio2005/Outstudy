@@ -1,4 +1,4 @@
-# Bewaartermijnen FocusBlok (Supabase-versie)
+# Bewaartermijnen Outstudy (Supabase-versie)
 
 *Vastgesteld als concept op 5 december 2026. Bron van waarheid voor de privacyverklaring (§4 en §6) en het
 verwerkingsregister. Verandert een termijn, pas dan alle drie aan.*

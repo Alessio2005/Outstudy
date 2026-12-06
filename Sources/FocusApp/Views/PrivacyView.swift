@@ -1,17 +1,17 @@
 import SwiftUI
 
-/// Uitleg in de app over welke gegevens FocusBlok bewaart, waar, en hoe je ze exporteert of wist.
+/// Uitleg in de app over welke gegevens Outstudy bewaart, waar, en hoe je ze exporteert of wist.
 /// De volledige privacyverklaring staat in docs/privacy.md in de repository.
 struct PrivacyView: View {
     var body: some View {
         ScrollScreen {
             Card(title: L("Kort gezegd")) {
-                Text("FocusBlok werkt zonder account, zonder advertenties en zonder analytics. Alles wat je invult blijft op deze telefoon. Zonder vriendenaccount stuurt FocusBlok niets naar internet, ook niet naar de makers.")
+                Text("Outstudy werkt zonder account, zonder advertenties en zonder analytics. Alles wat je invult blijft op deze telefoon. Zonder vriendenaccount stuurt Outstudy niets naar internet, ook niet naar de makers.")
             }
 
             if SocialConfig.isEnabled {
                 Card(title: L("Vrienden (optioneel)")) {
-                    Text("Maak je een vriendenaccount, dan bewaart de vriendenserver (Supabase, in de EU) je gebruikersnaam, een versleutelde vorm van je wachtwoord (nooit het wachtwoord zelf) en alleen de totalen die jij deelt: focusminuten per dag van afgeronde blokken, focus-XP (1 per gefocuste minuut) en je streak. Je gewone XP, level en pogingen deelt FocusBlok nooit.")
+                    Text("Maak je een vriendenaccount, dan bewaart de vriendenserver (Supabase, in de EU) je gebruikersnaam, een versleutelde vorm van je wachtwoord (nooit het wachtwoord zelf) en alleen de totalen die jij deelt: focusminuten per dag van afgeronde blokken, focus-XP (1 per gefocuste minuut) en je streak. Je gewone XP, level en pogingen deelt Outstudy nooit.")
                     Text("Nooit naar de server: welke apps je blokkeert, je schermtijd, taken, vakken, je parkeerlijst en wanneer je precies studeert. Je inloggegevens staan op deze telefoon in de beveiligde Keychain.")
                         .font(.footnote).foregroundStyle(.secondary)
                     Text("Je account en alles op de server verwijder je zelf bij Vrienden > Account > Account verwijderen.")
@@ -19,23 +19,23 @@ struct PrivacyView: View {
                 }
             }
 
-            Card(title: L("Wat FocusBlok bewaart")) {
+            Card(title: L("Wat Outstudy bewaart")) {
                 bullet("Je naam voor de begroeting (als je die invult)")
                 bullet("Je studieblokken: taak, vak, datum, tijd, duur en of je het blok afrondde")
                 bullet("Hoe vaak je tijdens een blok een geblokkeerde app probeerde te openen")
                 bullet("Je parkeerlijst")
                 bullet("Je blokkeerlijsten, vaste studietijden en limieten")
                 bullet("XP, munten, streak, prestaties, thema en weergave-instellingen")
-                Text("Welke apps je kiest, ziet FocusBlok zelf niet: iOS geeft alleen versleutelde verwijzingen (tokens) door. Je schermtijd per app leest FocusBlok niet uit.")
+                Text("Welke apps je kiest, ziet Outstudy zelf niet: iOS geeft alleen versleutelde verwijzingen (tokens) door. Je schermtijd per app leest Outstudy niet uit.")
                     .font(.footnote).foregroundStyle(.secondary)
             }
 
             Card(title: L("Waar het staat")) {
-                Text("In de beveiligde opslag van FocusBlok op deze iPhone, gedeeld met de onderdelen van FocusBlok die apps blokkeren (de Schermtijd-extensies). Andere apps kunnen er niet bij. De bestanden zijn versleuteld zolang je iPhone na een herstart nog niet ontgrendeld is.")
+                Text("In de beveiligde opslag van Outstudy op deze iPhone, gedeeld met de onderdelen van Outstudy die apps blokkeren (de Schermtijd-extensies). Andere apps kunnen er niet bij. De bestanden zijn versleuteld zolang je iPhone na een herstart nog niet ontgrendeld is.")
             }
 
             Card(title: L("Back-ups")) {
-                Text("Maak je een iPhone-back-up in iCloud of op je computer, dan neemt iOS de gegevens van FocusBlok daarin mee, net als bij andere apps. Die back-up valt onder jouw eigen Apple-account; FocusBlok en de makers kunnen er niet bij. Je appkeuzes werken na het terugzetten op een nieuwe telefoon niet meer: die kies je daar opnieuw.")
+                Text("Maak je een iPhone-back-up in iCloud of op je computer, dan neemt iOS de gegevens van Outstudy daarin mee, net als bij andere apps. Die back-up valt onder jouw eigen Apple-account; Outstudy en de makers kunnen er niet bij. Je appkeuzes werken na het terugzetten op een nieuwe telefoon niet meer: die kies je daar opnieuw.")
             }
 
             Card(title: L("Meldingen en blokkeerscherm")) {
@@ -47,7 +47,7 @@ struct PrivacyView: View {
             }
 
             Card(title: L("Wissen")) {
-                Text("Instellingen > Alle gegevens wissen verwijdert alles: bestanden, vaste studietijden, limieten, lopende blokkades, geplande en getoonde meldingen en exports. Lukt iets niet, dan zie je precies wat er is blijven staan. Verwijder je de app, dan wist iOS alle gegevens van FocusBlok ook.")
+                Text("Instellingen > Alle gegevens wissen verwijdert alles: bestanden, vaste studietijden, limieten, lopende blokkades, geplande en getoonde meldingen en exports. Lukt iets niet, dan zie je precies wat er is blijven staan. Verwijder je de app, dan wist iOS alle gegevens van Outstudy ook.")
                 Text("Back-ups die je al eerder hebt gemaakt, beheer je zelf in je iCloud- of computerinstellingen.")
                     .font(.footnote).foregroundStyle(.secondary)
             }
@@ -58,7 +58,7 @@ struct PrivacyView: View {
             }
 
             Card(title: L("Vragen")) {
-                Text("FocusBlok is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je stellen via de contactgegevens in de privacyverklaring.")
+                Text("Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je stellen via de contactgegevens in de privacyverklaring.")
                     .font(.footnote)
                 Link(destination: AppLinks.privacyPolicy) {
                     Label("Volledige privacyverklaring", systemImage: "arrow.up.right.square")

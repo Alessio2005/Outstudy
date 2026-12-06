@@ -1,8 +1,8 @@
-# Moderatie FocusBlok
+# Moderatie Outstudy
 
 *Versie 1 · 5 december 2026 · geldt voor de vriendenfunctie op Supabase (PR 10).*
 
-FocusBlok heeft weinig gebruikerscontent: alleen **gebruikersnamen** en de **cijfers op het vriendenleaderboard**.
+Outstudy heeft weinig gebruikerscontent: alleen **gebruikersnamen** en de **cijfers op het vriendenleaderboard**.
 Er is geen chat, geen profielfoto en geen vrije tekst die anderen zien. Toch eist Apple (richtlijn 1.2) voor elke app
 met gebruikerscontent: een filter, melden, blokkeren, een gepubliceerd contactadres en **binnen 24 uur actie** op
 meldingen. Dit document legt vast wie dat doet en hoe.
@@ -68,7 +68,7 @@ Beslis met deze tabel:
 | Niets aan de hand (bijv. naam is prima, ruzie zonder overtreding) | Geen actie | `select private.resolve_report('<id>', 'GEEN; <initialen>; <korte reden>');` |
 | Ongepaste gebruikersnaam | Naam vervangen door `user_…`; de gebruiker kiest zelf een nieuwe | `select private.force_rename('<reported_id>');` daarna `resolve_report(…, 'HERNOEMD; …')` |
 | Valsspelen (onmogelijke cijfers) | Eerste keer: geen ban, cijfers zijn per dag al begrensd. Herhaald of duidelijk opzet: ban | zie hieronder |
-| Intimidatie, haat, seksuele naam, imitatie van FocusBlok/Apple/moderator, herhaalde overtreding | Ban (nultolerantie, zie voorwaarden) | `select private.ban_user('<reported_id>');` daarna `resolve_report(…, 'BAN; …')` |
+| Intimidatie, haat, seksuele naam, imitatie van Outstudy/Apple/moderator, herhaalde overtreding | Ban (nultolerantie, zie voorwaarden) | `select private.ban_user('<reported_id>');` daarna `resolve_report(…, 'BAN; …')` |
 | Melding over een demo-account (App Review test het melden) | Geen actie | `resolve_report(…, 'GEEN; <initialen>; App Review-test')` |
 | Misbruik van melden (spam) | Melder waarschuwen kan niet (geen e-mail); bij herhaling melder bannen | — |
 

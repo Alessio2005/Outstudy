@@ -4,6 +4,7 @@ struct HomeView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
     @State private var showStart = ScreenshotMode.screen == "start"
+    var openLeaderboard: () -> Void = {}
 
     private var greeting: String {
         let hour = Calendar.current.component(.hour, from: Date())
@@ -23,7 +24,7 @@ struct HomeView: View {
                 if !screenTime.isAuthorized {
                     NoticeCard(systemImage: "lock.shield",
                                title: L("Schermtijd-toegang nodig"),
-                               message: L("FocusBlok heeft toestemming nodig om apps te blokkeren tijdens je studieblok."),
+                               message: L("Outstudy heeft toestemming nodig om apps te blokkeren tijdens je studieblok."),
                                actionTitle: L("Toestemming geven")) {
                         Task { await screenTime.requestAuthorization() }
                     }
@@ -43,20 +44,27 @@ struct HomeView: View {
                 }
                 .primaryButtonStyle()
 
-                Card {
-                    HStack(spacing: Theme.Spacing.l) {
-                        PlantView(stage: Rewards.plantStage(store.level))
-                            .frame(width: 56, height: 72)
-                        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                            Text("Level \(store.level)").font(.headline)
-                            Text(Rewards.levelName(store.level)).font(.subheadline).foregroundStyle(.secondary)
-                            ProgressView(value: Rewards.levelProgress(xp: store.profile.xp))
-                                .padding(.top, Theme.Spacing.xs)
-                                .accessibilityLabel("Voortgang naar level \(store.level + 1)")
-                            Text("\(store.profile.xp) XP").font(.caption).foregroundStyle(.secondary)
+                RankSummaryCard(openLeaderboard: openLeaderboard)
+
+                NavigationLink { RewardsView() } label: {
+                    Card {
+                        HStack(spacing: Theme.Spacing.l) {
+                            LevelBadge(level: store.level, progress: Rewards.levelProgress(xp: store.profile.xp))
+                                .frame(width: 56, height: 56)
+                            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                                Text("Level \(store.level)").font(.headline)
+                                Text(Rewards.levelName(store.level)).font(.subheadline).foregroundStyle(.secondary)
+                                Text("\(store.profile.xp) XP").font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 0)
+                            Image(systemName: "chevron.right")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                                .accessibilityHidden(true)
                         }
                     }
                 }
+                .buttonStyle(.plain)
 
                 if store.profile.pauseBank > 0 || store.profile.freezes > 0 {
                     Card {

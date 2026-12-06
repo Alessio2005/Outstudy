@@ -21,6 +21,14 @@ struct RootView: View {
             #if DEBUG
             if let screen = ScreenshotMode.screen {
                 store.loadScreenshotDemo(screen: screen)
+                // Voor screenshots van de ranglijst: inloggen bij de nepserver en alles delen.
+                if social.isDemo {
+                    Task {
+                        try? await social.register(username: "sam", password: "Demo-focus-2026!", email: "", isAtLeast16: true) // l10n-ok
+                        try? await social.updateSharing(SharingSettings(focusMinutes: true, xp: true, streak: true),
+                                                        stats: store.leaderboardStats)
+                    }
+                }
                 return
             }
             #endif
@@ -58,6 +66,7 @@ struct RootView: View {
 
 struct MainTabs: View {
     @EnvironmentObject private var store: AppStore
+    @EnvironmentObject private var social: SocialStore
     @State private var tab = MainTabs.takeStartTab()
 
     /// Tabblad om te openen na het opnieuw opbouwen van de interface (bijv. na een taalwissel).
@@ -70,15 +79,23 @@ struct MainTabs: View {
 
     var body: some View {
         TabView(selection: $tab) {
-            HomeView()
+            HomeView(openLeaderboard: { tab = 2 })
                 .tabItem { Label(L("Vandaag"), systemImage: "timer") }
                 .tag(0)
             InsightsView()
                 .tabItem { Label(L("Inzicht"), systemImage: "chart.bar") }
                 .tag(1)
-            RewardsView()
-                .tabItem { Label(L("Beloningen"), systemImage: "rosette") }
-                .tag(2)
+            Group {
+                if social.isEnabled {
+                    LeaderboardTab()
+                        .tabItem { Label(L("Ranglijst"), systemImage: "trophy") }
+                        .badge(social.incomingCount)
+                } else {
+                    NavigationStack { RewardsView() }
+                        .tabItem { Label(L("Beloningen"), systemImage: "rosette") }
+                }
+            }
+            .tag(2)
             BlockingView()
                 .tabItem { Label(L("Blokkeren"), systemImage: "lock") }
                 .tag(3)

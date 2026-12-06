@@ -1,4 +1,4 @@
-# Verwerkingsregister FocusBlok (AVG art. 30)
+# Verwerkingsregister Outstudy (AVG art. 30)
 
 *Versie 2026-12 · opgesteld 5 december 2026 · eigenaar: [naam verantwoordelijke] · eens per half jaar en bij elke
 wijziging in de backend nakijken. Concept, geen juridisch advies.*

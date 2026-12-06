@@ -155,14 +155,14 @@ jobs:
           if [ "$METHOD" = "testflight" ]; then
             echo "Geüpload naar App Store Connect. Over 10 tot 30 minuten staat build ${{ github.run_number }} in TestFlight." >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "Download het artifact FocusBlok-iPhone en installeer de .ipa met iMazing of 3uTools op Windows." >> "$GITHUB_STEP_SUMMARY"
+            echo "Download het artifact Outstudy-iPhone en installeer de .ipa met iMazing of 3uTools op Windows." >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Upload .ipa
         if: inputs.method == 'development'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: FocusBlok-iPhone
+          name: Outstudy-iPhone
           path: build/export/*.ipa
 
       - name: Draadloze installatielink maken
@@ -173,7 +173,7 @@ jobs:
           set -e
           TAG="iphone-${{ github.run_number }}"
           BASE="https://github.com/${{ github.repository }}/releases/download/$TAG"
-          cp build/export/*.ipa build/FocusBlok.ipa
+          cp build/export/*.ipa build/Outstudy.ipa
           VERSION=$(/usr/libexec/PlistBuddy -c "Print :ApplicationProperties:CFBundleShortVersionString" build/Focus.xcarchive/Info.plist)
           BUNDLE_ID=$(/usr/libexec/PlistBuddy -c "Print :ApplicationProperties:CFBundleIdentifier" build/Focus.xcarchive/Info.plist)
           cat > build/manifest.plist <<PLIST
@@ -188,7 +188,7 @@ jobs:
                 <array>
                   <dict>
                     <key>kind</key><string>software-package</string>
-                    <key>url</key><string>$BASE/FocusBlok.ipa</string>
+                    <key>url</key><string>$BASE/Outstudy.ipa</string>
                   </dict>
                 </array>
                 <key>metadata</key>
@@ -196,7 +196,7 @@ jobs:
                   <key>bundle-identifier</key><string>$BUNDLE_ID</string>
                   <key>bundle-version</key><string>$VERSION</string>
                   <key>kind</key><string>software</string>
-                  <key>title</key><string>FocusBlok</string>
+                  <key>title</key><string>Outstudy</string>
                 </dict>
               </dict>
             </array>
@@ -204,9 +204,9 @@ jobs:
           </plist>
           PLIST
           LINK="itms-services://?action=download-manifest&url=$BASE/manifest.plist"
-          gh release create "$TAG" build/FocusBlok.ipa build/manifest.plist \
+          gh release create "$TAG" build/Outstudy.ipa build/manifest.plist \
             --repo "${{ github.repository }}" \
-            --title "FocusBlok iPhone-build ${{ github.run_number }}" \
+            --title "Outstudy iPhone-build ${{ github.run_number }}" \
             --notes "Draadloos installeren: open deze link in Safari op je iPhone (kopieer en plak in de adresbalk): $LINK" \
             --prerelease
           echo "Draadloos installeren: plak deze link in Safari op je iPhone: \`$LINK\`" >> "$GITHUB_STEP_SUMMARY"

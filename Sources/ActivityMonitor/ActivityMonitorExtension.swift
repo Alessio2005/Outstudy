@@ -2,7 +2,7 @@ import DeviceActivity
 import Foundation
 import ManagedSettings
 
-/// iOS roept deze extensie aan op de achtergrond, ook als FocusBlok dicht is.
+/// iOS roept deze extensie aan op de achtergrond, ook als Outstudy dicht is.
 class ActivityMonitorExtension: DeviceActivityMonitor {
 
     override func intervalDidStart(for activity: DeviceActivityName) {

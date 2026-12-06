@@ -1,6 +1,6 @@
 import Foundation
 
-/// Praat rechtstreeks via HTTPS met het Supabase-project van FocusBlok (docs/supabase-contract.md):
+/// Praat rechtstreeks via HTTPS met het Supabase-project van Outstudy (docs/supabase-contract.md):
 /// Supabase Auth voor inloggen, PostgREST-RPC's voor vrienden en cijfers, en Edge Functions voor registreren,
 /// wachtwoord wijzigen en account verwijderen. Geen extra SDK nodig.
 ///

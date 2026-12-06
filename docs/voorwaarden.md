@@ -1,12 +1,12 @@
-# Gebruiksvoorwaarden FocusBlok
+# Gebruiksvoorwaarden Outstudy
 
 *Versie 2026-12 · geldt vanaf [datum van publicatie] · [English below](#terms-of-use-focusblok)*
 
 > **Status: concept, nog niet publiceren.** Geldt pas zodra accounts en het vriendenleaderboard live zijn. Vul alles
 > tussen **[vierkante haken]** in (zie [privacy/README.md](privacy/README.md#invullijst)). Dit is conceptwerk en geen
-> juridisch advies. Verandert de appnaam, vervang dan "FocusBlok" overal.
+> juridisch advies. Verandert de appnaam, vervang dan "Outstudy" overal.
 
-FocusBlok is gemaakt door Alessio, Isabelle en Ties als studieproject (Saxion Deventer). De dienst wordt aangeboden door
+Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject (Saxion Deventer). De dienst wordt aangeboden door
 **[naam aanbieder, gelijk aan de verwerkingsverantwoordelijke in de privacyverklaring]**, [woonplaats], e-mail
 **[contact-e-mailadres]** ("wij").
 
@@ -17,7 +17,7 @@ deze voorwaarden akkoord.
 
 ## 1. Account
 
-1. Je hebt geen account nodig om FocusBlok te gebruiken. Een account is alleen nodig voor vrienden en het leaderboard.
+1. Je hebt geen account nodig om Outstudy te gebruiken. Een account is alleen nodig voor vrienden en het leaderboard.
 2. Je moet **16 jaar of ouder** zijn om een account te maken.
 3. Eén account per persoon. Je account is persoonlijk; deel je wachtwoord met niemand.
 4. We hebben geen e-mailadres van je. **Ben je je wachtwoord kwijt, dan kunnen we het niet herstellen.** De app blijft
@@ -28,7 +28,7 @@ deze voorwaarden akkoord.
 
 Je gebruikersnaam en je gedrag richting anderen mogen niet:
 - beledigend, discriminerend, seksueel, bedreigend of intimiderend zijn;
-- iemand anders nadoen (ook niet FocusBlok, Apple, Saxion of een docent);
+- iemand anders nadoen (ook niet Outstudy, Apple, Saxion of een docent);
 - persoonsgegevens bevatten, zoals een echte volledige naam van een ander, e-mailadres of telefoonnummer;
 - reclame, links of verwijzingen naar andere diensten bevatten;
 - in strijd zijn met de wet.
@@ -59,7 +59,7 @@ sturen), en proberen bij gegevens van anderen te komen.
 
 ## 5. Beschikbaarheid en wijzigingen
 
-FocusBlok is een studieproject. We doen ons best de dienst beschikbaar en veilig te houden, maar kunnen niet beloven
+Outstudy is een studieproject. We doen ons best de dienst beschikbaar en veilig te houden, maar kunnen niet beloven
 dat hij altijd werkt. We kunnen functies aanpassen of het leaderboard stoppen. Stoppen we, dan laten we dat minstens
 30 dagen vooraf in de app weten en verwijderen we daarna de accountgegevens. Wijzigen we deze voorwaarden op een
 belangrijk punt, dan zie je dat in de app voordat de wijziging ingaat.
@@ -71,7 +71,7 @@ gebruikt, verwijderen we automatisch.
 
 ## 7. Aansprakelijkheid
 
-FocusBlok wordt gratis en "zoals hij is" aangeboden. Voor zover de wet dat toestaat, zijn we niet aansprakelijk voor
+Outstudy wordt gratis en "zoals hij is" aangeboden. Voor zover de wet dat toestaat, zijn we niet aansprakelijk voor
 schade door het gebruik of het niet beschikbaar zijn van het account of leaderboard. Dit beperkt niet je rechten als
 consument die de wet je geeft, en niet onze aansprakelijkheid voor opzet of grove nalatigheid.
 
@@ -90,11 +90,11 @@ wet van dat land je als consument geeft.
 
 ---
 
-# Terms of use FocusBlok
+# Terms of use Outstudy
 
 *Version 2026-12 · effective [date of publication]*
 
-FocusBlok is a student project by Alessio, Isabelle and Ties (Saxion, Deventer), offered by **[name of provider]**,
+Outstudy is a student project by Alessio, Isabelle and Ties (Saxion, Deventer), offered by **[name of provider]**,
 [town], email **[contact email]** ("we"). Apple's standard EULA applies to the app itself. These terms cover the
 **account**, **friends** and the **leaderboard**; by creating an account you accept them.
 
@@ -102,7 +102,7 @@ FocusBlok is a student project by Alessio, Isabelle and Ties (Saxion, Deventer),
    person; keep your password to yourself. We have no email address for you, so **a lost password cannot be recovered**.
    The account is free; there are no paid features or prizes.
 2. **Zero tolerance.** Usernames and behaviour may not be offensive, discriminatory, sexual, threatening or harassing,
-   may not impersonate others (including FocusBlok, Apple, Saxion or teachers), may not contain personal data, ads or
+   may not impersonate others (including Outstudy, Apple, Saxion or teachers), may not contain personal data, ads or
    links, and may not break the law. Faking scores, tampering with or abusing the app or server, and trying to access
    other people's data are prohibited.
 3. **Reporting and moderation.** Block or report any user in the app, or email **[moderation email]** (also our point of

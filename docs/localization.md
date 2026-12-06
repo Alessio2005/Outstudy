@@ -33,7 +33,7 @@ eerste controle.
 
 1. **Zoals iPhone** (standaard): de app volgt de taal van iOS.
 2. **In de app** (Instellingen > Taal): direct wisselen zonder herstart.
-3. **In iOS** (Instellingen > FocusBlok > Taal, via de knop in de app): Apple's eigen per-app-taal.
+3. **In iOS** (Instellingen > Outstudy > Taal, via de knop in de app): Apple's eigen per-app-taal.
 
 Route 2 en 3 schrijven naar dezelfde `AppleLanguages`-instelling, zodat ze nooit tegen elkaar in werken. De keuze staat
 daarnaast in de App Group (`app.language`), zodat de extensies (blokkeerscherm, meldingen die de monitor plant) dezelfde
@@ -78,31 +78,31 @@ Let op: in het Duits is *Sperrbildschirm* het vergrendelscherm van de iPhone; he
 
 ## App Store-teksten / App Store metadata
 
-Voorstellen, nog **niet** ingevuld in App Store Connect (alleen na akkoord van Alessio). De naam is nog `FocusBlok`; na de
-keuze voor een nieuwe naam worden deze regels aangepast. Ondertitel max. 30 tekens, trefwoorden max. 100 tekens, geen
+Voorstellen, nog **niet** ingevuld in App Store Connect (alleen na akkoord van Alessio). De naam is `Outstudy` (gekozen 6 december 2026, voorheen FocusBlok); in App Store Connect bijvoorbeeld
+`Outstudy: Focus vs Friends` (max. 30 tekens). Ondertitel max. 30 tekens, trefwoorden max. 100 tekens, geen
 merknamen van anderen.
 
 | Taal | Ondertitel | Trefwoorden |
 |---|---|---|
-| nl | Telefoonvrij studeren | studeren,focus,pomodoro,blokkeren,schermtijd,concentratie,huiswerk,tentamen,timer,afleiding |
-| en | Study without your phone | study,focus,pomodoro,app blocker,screen time,concentration,homework,exam,timer,distraction |
-| de | Lernen ohne Handy | lernen,fokus,pomodoro,apps sperren,bildschirmzeit,konzentration,hausaufgaben,prüfung,timer |
-| fr | Réviser sans ton téléphone | réviser,focus,pomodoro,bloquer apps,temps d'écran,concentration,devoirs,examen,minuteur |
-| es | Estudia sin el móvil | estudiar,concentración,pomodoro,bloquear apps,tiempo de uso,deberes,examen,temporizador |
-| it | Studia senza telefono | studiare,focus,pomodoro,bloccare app,tempo di utilizzo,concentrazione,compiti,esame,timer |
-| pt-BR | Estude sem o celular | estudar,foco,pomodoro,bloquear apps,tempo de uso,concentração,lição,prova,timer,distração |
-| tr | Telefonsuz ders çalış | ders,odak,pomodoro,uygulama engelle,ekran süresi,konsantrasyon,ödev,sınav,zamanlayıcı |
+| nl | Studeer meer dan je vrienden | studeren,focus,pomodoro,blokkeren,schermtijd,concentratie,huiswerk,tentamen,timer,afleiding |
+| en | Focus more than your friends | study,focus,pomodoro,app blocker,screen time,concentration,homework,exam,timer,distraction |
+| de | Lern mehr als deine Freunde | lernen,fokus,pomodoro,apps sperren,bildschirmzeit,konzentration,hausaufgaben,prüfung,timer |
+| fr | Révise plus que tes amis | réviser,focus,pomodoro,bloquer apps,temps d'écran,concentration,devoirs,examen,minuteur |
+| es | Estudia más que tus amigos | estudiar,concentración,pomodoro,bloquear apps,tiempo de uso,deberes,examen,temporizador |
+| it | Studia più dei tuoi amici | studiare,focus,pomodoro,bloccare app,tempo di utilizzo,concentrazione,compiti,esame,timer |
+| pt-BR | Estude mais que seus amigos | estudar,foco,pomodoro,bloquear apps,tempo de uso,concentração,lição,prova,timer,distração |
+| tr | Arkadaşlarından çok çalış | ders,odak,pomodoro,uygulama engelle,ekran süresi,konsantrasyon,ödev,sınav,zamanlayıcı |
 
 Beschrijving (begin, per taal aan te vullen vanuit de Nederlandse tekst in [app-store-compliance.md](app-store-compliance.md#m-1-teksten)):
 
-- **nl** Plan een studieblok met één concrete taak. FocusBlok zet afleidende apps op slot tot het blok klaar is.
-- **en** Plan a study block with one clear task. FocusBlok locks distracting apps until the block is done.
-- **de** Plane einen Lernblock mit einer klaren Aufgabe. FocusBlok sperrt ablenkende Apps, bis der Block geschafft ist.
-- **fr** Planifie un bloc d'étude avec une tâche précise. FocusBlok verrouille les apps qui te distraient jusqu'à la fin.
-- **es** Planifica un bloque de estudio con una tarea concreta. FocusBlok bloquea las apps que te distraen hasta que acabe.
-- **it** Pianifica un blocco di studio con un compito preciso. FocusBlok blocca le app che ti distraggono fino alla fine.
-- **pt-BR** Planeje um bloco de estudo com uma tarefa clara. O FocusBlok bloqueia apps que distraem até o bloco terminar.
-- **tr** Tek ve net bir görevle bir çalışma bloğu planla. FocusBlok, blok bitene kadar dikkat dağıtan uygulamaları kilitler.
+- **nl** Plan een studieblok met één concrete taak. Outstudy zet afleidende apps op slot tot het blok klaar is.
+- **en** Plan a study block with one clear task. Outstudy locks distracting apps until the block is done.
+- **de** Plane einen Lernblock mit einer klaren Aufgabe. Outstudy sperrt ablenkende Apps, bis der Block geschafft ist.
+- **fr** Planifie un bloc d'étude avec une tâche précise. Outstudy verrouille les apps qui te distraient jusqu'à la fin.
+- **es** Planifica un bloque de estudio con una tarea concreta. Outstudy bloquea las apps que te distraen hasta que acabe.
+- **it** Pianifica un blocco di studio con un compito preciso. Outstudy blocca le app che ti distraggono fino alla fine.
+- **pt-BR** Planeje um bloco de estudo com uma tarefa clara. O Outstudy bloqueia apps que distraem até o bloco terminar.
+- **tr** Tek ve net bir görevle bir çalışma bloğu planla. Outstudy, blok bitene kadar dikkat dağıtan uygulamaları kilitler.
 
 ## English summary
 

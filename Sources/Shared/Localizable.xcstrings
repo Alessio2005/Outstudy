@@ -1,6 +1,52 @@
 {
   "sourceLanguage": "nl",
   "strings": {
+    "#%lld van %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platz %lld von %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#%lld of %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N.º %lld de %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N° %lld sur %lld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N. %lld di %lld"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nº %lld de %lld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld. sıra"
+          }
+        }
+      }
+    },
     "%@ (jij)": {
       "localizations": {
         "de": {
@@ -138,6 +184,9 @@
           }
         }
       }
+    },
+    "%@ · %@": {
+      "shouldTranslate": false
     },
     "%lld": {
       "shouldTranslate": false
@@ -1362,6 +1411,52 @@
         }
       }
     },
+    "%lld procent naar het volgende level": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Prozent bis zum nächsten Level"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld percent to the next level"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld por ciento para el siguiente nivel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pour cent vers le niveau suivant"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld percento verso il livello successivo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld por cento para o próximo nível"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki seviyeye yüzde %lld"
+          }
+        }
+      }
+    },
     "%lld u": {
       "localizations": {
         "de": {
@@ -2451,48 +2546,48 @@
         }
       }
     },
-    "Achtergrondbewaking lukte niet (%@). Open FocusBlok na je blok om de apps vrij te geven.": {
+    "Achtergrondbewaking lukte niet (%@). Open Outstudy na je blok om de apps vrij te geven.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrundüberwachung fehlgeschlagen (%@). Öffne FocusBlok nach deinem Block, um die Apps freizugeben."
+            "value": "Hintergrundüberwachung fehlgeschlagen (%@). Öffne Outstudy nach deinem Block, um die Apps freizugeben."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Background monitoring failed (%@). Open FocusBlok after your block to unlock the apps."
+            "value": "Background monitoring failed (%@). Open Outstudy after your block to unlock the apps."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Falló la supervisión en segundo plano (%@). Abre FocusBlok después del bloque para desbloquear las apps."
+            "value": "Falló la supervisión en segundo plano (%@). Abre Outstudy después del bloque para desbloquear las apps."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La surveillance en arrière-plan a échoué (%@). Ouvre FocusBlok après ton bloc pour débloquer les apps."
+            "value": "La surveillance en arrière-plan a échoué (%@). Ouvre Outstudy après ton bloc pour débloquer les apps."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Monitoraggio in background non riuscito (%@). Apri FocusBlok dopo il blocco per sbloccare le app."
+            "value": "Monitoraggio in background non riuscito (%@). Apri Outstudy dopo il blocco per sbloccare le app."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O monitoramento em segundo plano falhou (%@). Abra o FocusBlok depois do bloco para liberar os apps."
+            "value": "O monitoramento em segundo plano falhou (%@). Abra o Outstudy depois do bloco para liberar os apps."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arka plan takibi başarısız (%@). Uygulamaların kilidini açmak için bloktan sonra FocusBlok'u aç."
+            "value": "Arka plan takibi başarısız (%@). Uygulamaların kilidini açmak için bloktan sonra Outstudy'u aç."
           }
         }
       }
@@ -5075,6 +5170,52 @@
         }
       }
     },
+    "Daag je vrienden uit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fordere deine Freunde heraus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Challenge your friends"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reta a tus amigos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Défie tes amis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sfida i tuoi amici"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desafie seus amigos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkadaşlarına meydan oku"
+          }
+        }
+      }
+    },
     "Dag": {
       "localizations": {
         "de": {
@@ -5443,48 +5584,48 @@
         }
       }
     },
-    "De pauze kon niet automatisch eindigen. Open FocusBlok om weer te blokkeren.": {
+    "De pauze kon niet automatisch eindigen. Open Outstudy om weer te blokkeren.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Pause konnte nicht automatisch enden. Öffne FocusBlok, um wieder zu sperren."
+            "value": "Die Pause konnte nicht automatisch enden. Öffne Outstudy, um wieder zu sperren."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The break couldn't end automatically. Open FocusBlok to block again."
+            "value": "The break couldn't end automatically. Open Outstudy to block again."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El descanso no pudo terminar automáticamente. Abre FocusBlok para volver a bloquear."
+            "value": "El descanso no pudo terminar automáticamente. Abre Outstudy para volver a bloquear."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La pause n'a pas pu se terminer automatiquement. Ouvre FocusBlok pour rebloquer."
+            "value": "La pause n'a pas pu se terminer automatiquement. Ouvre Outstudy pour rebloquer."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La pausa non è terminata automaticamente. Apri FocusBlok per bloccare di nuovo."
+            "value": "La pausa non è terminata automaticamente. Apri Outstudy per bloccare di nuovo."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A pausa não terminou automaticamente. Abra o FocusBlok para bloquear de novo."
+            "value": "A pausa não terminou automaticamente. Abra o Outstudy para bloquear de novo."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mola otomatik olarak bitemedi. Tekrar engellemek için FocusBlok'u aç."
+            "value": "Mola otomatik olarak bitemedi. Tekrar engellemek için Outstudy'u aç."
           }
         }
       }
@@ -5996,48 +6137,48 @@
         }
       }
     },
-    "Deze app is nu geblokkeerd door FocusBlok.": {
+    "Deze app is nu geblokkeerd door Outstudy.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diese App ist gerade von FocusBlok gesperrt."
+            "value": "Diese App ist gerade von Outstudy gesperrt."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This app is blocked by FocusBlok right now."
+            "value": "This app is blocked by Outstudy right now."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "FocusBlok ha bloqueado esta app por ahora."
+            "value": "Outstudy ha bloqueado esta app por ahora."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cette app est bloquée par FocusBlok pour le moment."
+            "value": "Cette app est bloquée par Outstudy pour le moment."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questa app è bloccata da FocusBlok in questo momento."
+            "value": "Questa app è bloccata da Outstudy in questo momento."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este app está bloqueado pelo FocusBlok agora."
+            "value": "Este app está bloqueado pelo Outstudy agora."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu uygulama şu an FocusBlok tarafından engellendi."
+            "value": "Bu uygulama şu an Outstudy tarafından engellendi."
           }
         }
       }
@@ -6916,94 +7057,94 @@
         }
       }
     },
-    "Een account is optioneel. Zonder account werkt FocusBlok precies hetzelfde en blijft alles op deze telefoon.": {
+    "Een account is optioneel. Zonder account werkt Outstudy precies hetzelfde en blijft alles op deze telefoon.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ein Account ist optional. Ohne Account funktioniert FocusBlok genauso und alles bleibt auf diesem Handy."
+            "value": "Ein Account ist optional. Ohne Account funktioniert Outstudy genauso und alles bleibt auf diesem Handy."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "An account is optional. Without one, FocusBlok works exactly the same and everything stays on this phone."
+            "value": "An account is optional. Without one, Outstudy works exactly the same and everything stays on this phone."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La cuenta es opcional. Sin cuenta, FocusBlok funciona igual y todo se queda en este teléfono."
+            "value": "La cuenta es opcional. Sin cuenta, Outstudy funciona igual y todo se queda en este teléfono."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le compte est facultatif. Sans compte, FocusBlok fonctionne exactement pareil et tout reste sur ce téléphone."
+            "value": "Le compte est facultatif. Sans compte, Outstudy fonctionne exactement pareil et tout reste sur ce téléphone."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'account è facoltativo. Senza, FocusBlok funziona allo stesso modo e tutto resta su questo telefono."
+            "value": "L'account è facoltativo. Senza, Outstudy funziona allo stesso modo e tutto resta su questo telefono."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A conta é opcional. Sem conta, o FocusBlok funciona do mesmo jeito e tudo fica neste celular."
+            "value": "A conta é opcional. Sem conta, o Outstudy funciona do mesmo jeito e tudo fica neste celular."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hesap isteğe bağlıdır. Hesapsız da FocusBlok aynen çalışır ve her şey bu telefonda kalır."
+            "value": "Hesap isteğe bağlıdır. Hesapsız da Outstudy aynen çalışır ve her şey bu telefonda kalır."
           }
         }
       }
     },
-    "Een account kan vanaf 16 jaar. Jonger? Dan gebruik je FocusBlok gewoon zonder account.": {
+    "Een account kan vanaf 16 jaar. Jonger? Dan gebruik je Outstudy gewoon zonder account.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ein Account ist ab 16 Jahren möglich. Jünger? Dann nutze FocusBlok einfach ohne Account."
+            "value": "Ein Account ist ab 16 Jahren möglich. Jünger? Dann nutze Outstudy einfach ohne Account."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You need to be 16 or older for an account. Younger? Then just use FocusBlok without an account."
+            "value": "You need to be 16 or older for an account. Younger? Then just use Outstudy without an account."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se necesita tener 16 años para crear una cuenta. ¿Eres más joven? Usa FocusBlok sin cuenta."
+            "value": "Se necesita tener 16 años para crear una cuenta. ¿Eres más joven? Usa Outstudy sin cuenta."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un compte est possible à partir de 16 ans. Plus jeune ? Utilise FocusBlok sans compte."
+            "value": "Un compte est possible à partir de 16 ans. Plus jeune ? Utilise Outstudy sans compte."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Per un account servono almeno 16 anni. Più giovane? Usa FocusBlok senza account."
+            "value": "Per un account servono almeno 16 anni. Più giovane? Usa Outstudy senza account."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "É preciso ter 16 anos para criar uma conta. Mais novo? Use o FocusBlok sem conta."
+            "value": "É preciso ter 16 anos para criar uma conta. Mais novo? Use o Outstudy sem conta."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hesap 16 yaşından itibaren açılabilir. Daha mı küçüksün? FocusBlok'u hesapsız kullan."
+            "value": "Hesap 16 yaşından itibaren açılabilir. Daha mı küçüksün? Outstudy'u hesapsız kullan."
           }
         }
       }
@@ -7146,48 +7287,48 @@
         }
       }
     },
-    "Een vaste studietijd start vanzelf, ook als FocusBlok dicht is. Na afloop krijg je je beloning zodra je de app opent.": {
+    "Een vaste studietijd start vanzelf, ook als Outstudy dicht is. Na afloop krijg je je beloning zodra je de app opent.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eine feste Lernzeit startet von selbst, auch wenn FocusBlok geschlossen ist. Danach bekommst du deine Belohnung, sobald du die App öffnest."
+            "value": "Eine feste Lernzeit startet von selbst, auch wenn Outstudy geschlossen ist. Danach bekommst du deine Belohnung, sobald du die App öffnest."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A scheduled study time starts by itself, even when FocusBlok is closed. Afterwards you get your reward as soon as you open the app."
+            "value": "A scheduled study time starts by itself, even when Outstudy is closed. Afterwards you get your reward as soon as you open the app."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un horario de estudio empieza solo, aunque FocusBlok esté cerrado. Al terminar, recibes tu recompensa en cuanto abras la app."
+            "value": "Un horario de estudio empieza solo, aunque Outstudy esté cerrado. Al terminar, recibes tu recompensa en cuanto abras la app."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un horaire d'étude démarre tout seul, même quand FocusBlok est fermé. Ensuite, tu reçois ta récompense dès que tu ouvres l'app."
+            "value": "Un horaire d'étude démarre tout seul, même quand Outstudy est fermé. Ensuite, tu reçois ta récompense dès que tu ouvres l'app."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un orario di studio fisso parte da solo, anche con FocusBlok chiuso. Alla fine ricevi la ricompensa appena apri l'app."
+            "value": "Un orario di studio fisso parte da solo, anche con Outstudy chiuso. Alla fine ricevi la ricompensa appena apri l'app."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um horário de estudo fixo começa sozinho, mesmo com o FocusBlok fechado. Depois, você recebe a recompensa assim que abrir o app."
+            "value": "Um horário de estudo fixo começa sozinho, mesmo com o Outstudy fechado. Depois, você recebe a recompensa assim que abrir o app."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sabit çalışma saati FocusBlok kapalıyken bile kendiliğinden başlar. Sonrasında uygulamayı açtığında ödülünü alırsın."
+            "value": "Sabit çalışma saati Outstudy kapalıyken bile kendiliğinden başlar. Sonrasında uygulamayı açtığında ödülünü alırsın."
           }
         }
       }
@@ -7985,48 +8126,48 @@
         }
       }
     },
-    "Focus je met me mee in FocusBlok? Mijn code is %@.": {
+    "Focus je met me mee in Outstudy? Mijn code is %@.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fokussierst du mit mir in FocusBlok? Mein Code ist %@."
+            "value": "Fokussierst du mit mir in Outstudy? Mein Code ist %@."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Want to focus with me in FocusBlok? My code is %@."
+            "value": "Want to focus with me in Outstudy? My code is %@."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Te concentras conmigo en FocusBlok? Mi código es %@."
+            "value": "¿Te concentras conmigo en Outstudy? Mi código es %@."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "On se concentre ensemble dans FocusBlok ? Mon code : %@."
+            "value": "On se concentre ensemble dans Outstudy ? Mon code : %@."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ti concentri con me su FocusBlok? Il mio codice è %@."
+            "value": "Ti concentri con me su Outstudy? Il mio codice è %@."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bora focar comigo no FocusBlok? Meu código é %@."
+            "value": "Bora focar comigo no Outstudy? Meu código é %@."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "FocusBlok'ta benimle odaklanır mısın? Kodum: %@."
+            "value": "Outstudy'ta benimle odaklanır mısın? Kodum: %@."
           }
         }
       }
@@ -8119,374 +8260,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odak: %lld dk"
-          }
-        }
-      }
-    },
-    "FocusBlok": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok"
-          }
-        }
-      }
-    },
-    "FocusBlok gebruikt Schermtijd van iOS om apps te blokkeren. Je kiest zelf welke apps. Alles blijft op je iPhone.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok nutzt die Bildschirmzeit von iOS, um Apps zu sperren. Du wählst selbst, welche. Alles bleibt auf deinem iPhone."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok uses iOS Screen Time to block apps. You choose which apps. Everything stays on your iPhone."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok usa Tiempo de uso de iOS para bloquear apps. Tú eliges cuáles. Todo se queda en tu iPhone."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok utilise Temps d'écran d'iOS pour bloquer des apps. Tu choisis lesquelles. Tout reste sur ton iPhone."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok usa Tempo di utilizzo di iOS per bloccare le app. Scegli tu quali. Tutto resta sul tuo iPhone."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O FocusBlok usa o Tempo de Uso do iOS para bloquear apps. Você escolhe quais. Tudo fica no seu iPhone."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok uygulamaları engellemek için iOS Ekran Süresi'ni kullanır. Hangi uygulamalar olacağını sen seçersin. Her şey iPhone'unda kalır."
-          }
-        }
-      }
-    },
-    "FocusBlok heeft geen account en geen internetverbinding nodig. Je blokken, notities en beloningen staan alleen op deze telefoon. Een vriendenaccount is optioneel.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok braucht keinen Account und keine Internetverbindung. Deine Blöcke, Notizen und Belohnungen sind nur auf diesem Handy. Ein Freunde-Account ist optional."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok doesn't need an account or an internet connection. Your blocks, notes and rewards are only on this phone. A friends account is optional."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok no necesita cuenta ni conexión a internet. Tus bloques, notas y recompensas están solo en este teléfono. La cuenta de amigos es opcional."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok ne nécessite ni compte ni connexion Internet. Tes blocs, notes et récompenses restent sur ce téléphone. Un compte d'amis est facultatif."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok non richiede account né connessione a internet. Blocchi, note e ricompense restano solo su questo telefono. L'account amici è facoltativo."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O FocusBlok não precisa de conta nem de internet. Seus blocos, notas e recompensas ficam só neste celular. A conta de amigos é opcional."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok hesap veya internet bağlantısı gerektirmez. Blokların, notların ve ödüllerin yalnızca bu telefonda. Arkadaş hesabı isteğe bağlıdır."
-          }
-        }
-      }
-    },
-    "FocusBlok heeft toestemming nodig om apps te blokkeren tijdens je studieblok.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok braucht deine Erlaubnis, um Apps während deines Lernblocks zu sperren."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok needs permission to block apps during your study block."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok necesita permiso para bloquear apps durante tu bloque de estudio."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok a besoin d'une autorisation pour bloquer des apps pendant ton bloc d'étude."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok ha bisogno dell'autorizzazione per bloccare le app durante il blocco di studio."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O FocusBlok precisa de permissão para bloquear apps durante seu bloco de estudo."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok'un çalışma bloğun sırasında uygulamaları engellemek için izne ihtiyacı var."
-          }
-        }
-      }
-    },
-    "FocusBlok heeft toestemming nodig om apps te kiezen en te blokkeren.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok braucht deine Erlaubnis, um Apps auszuwählen und zu sperren."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok needs permission to choose and block apps."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok necesita permiso para elegir y bloquear apps."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok a besoin d'une autorisation pour choisir et bloquer des apps."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok ha bisogno dell'autorizzazione per scegliere e bloccare le app."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O FocusBlok precisa de permissão para escolher e bloquear apps."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok'un uygulama seçmek ve engellemek için izne ihtiyacı var."
-          }
-        }
-      }
-    },
-    "FocusBlok is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je stellen via de contactgegevens in de privacyverklaring.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok wurde von Alessio, Isabelle und Ties als Studienprojekt an der Saxion Deventer entwickelt. Fragen zum Datenschutz kannst du über die Kontaktdaten in der Datenschutzerklärung stellen."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok was made by Alessio, Isabelle and Ties as a study project at Saxion Deventer. You can ask privacy questions via the contact details in the privacy policy."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok lo crearon Alessio, Isabelle y Ties como proyecto de estudios en Saxion Deventer. Puedes enviar preguntas sobre privacidad a través de los datos de contacto de la política de privacidad."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok a été créé par Alessio, Isabelle et Ties dans le cadre d'un projet d'études à Saxion Deventer. Pour toute question sur la confidentialité, utilise les coordonnées de la politique de confidentialité."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok è stato creato da Alessio, Isabelle e Ties come progetto di studio alla Saxion Deventer. Per domande sulla privacy usa i contatti indicati nell'informativa."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O FocusBlok foi criado por Alessio, Isabelle e Ties como projeto de estudo na Saxion Deventer. Perguntas sobre privacidade podem ser enviadas pelos contatos na política de privacidade."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok, Saxion Deventer'de bir okul projesi olarak Alessio, Isabelle ve Ties tarafından yapıldı. Gizlilikle ilgili sorularını gizlilik politikasındaki iletişim bilgileri üzerinden sorabilirsin."
-          }
-        }
-      }
-    },
-    "FocusBlok is ontworpen voor studenten zoals onze persona Sam: wie de strategieën wel kent, maar ze niet altijd toepast. Telefoonvrije blokken met één duidelijke taak, een parkeerlijst voor lastige vragen en een beloning na afloop.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok ist für Studierende wie unsere Persona Sam gemacht: Leute, die die Strategien kennen, sie aber nicht immer anwenden. Handyfreie Blöcke mit einer klaren Aufgabe, eine Parkliste für lästige Gedanken und eine Belohnung danach."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok is designed for students like our persona Sam: people who know the strategies but don't always apply them. Phone-free blocks with one clear task, a parking list for nagging thoughts and a reward afterwards."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok está pensado para estudiantes como nuestra persona Sam: quien conoce las estrategias pero no siempre las aplica. Bloques sin móvil con una tarea clara, una lista para después para las ideas que molestan y una recompensa al terminar."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok est conçu pour des étudiants comme notre persona Sam : ceux qui connaissent les stratégies sans toujours les appliquer. Des blocs sans téléphone avec une tâche claire, un pense-bête pour les pensées qui dérangent et une récompense à la fin."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok è pensato per studenti come la nostra persona Sam: chi conosce le strategie ma non sempre le applica. Blocchi senza telefono con un'attività chiara, un parcheggio per i pensieri e una ricompensa alla fine."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O FocusBlok foi feito para estudantes como nossa persona Sam: quem conhece as estratégias, mas nem sempre as aplica. Blocos sem celular com uma tarefa clara, uma lista para depois para pensamentos insistentes e uma recompensa no fim."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok, kişiliğimiz Sam gibi öğrenciler için tasarlandı: stratejileri bilen ama her zaman uygulamayanlar. Tek bir net görevle telefonsuz bloklar, aklını kurcalayanlar için sonra bakılacaklar listesi ve sonunda bir ödül."
-          }
-        }
-      }
-    },
-    "FocusBlok werkt zonder account, zonder advertenties en zonder analytics. Alles wat je invult blijft op deze telefoon. Zonder vriendenaccount stuurt FocusBlok niets naar internet, ook niet naar de makers.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok funktioniert ohne Account, ohne Werbung und ohne Analytics. Alles, was du eingibst, bleibt auf diesem Handy. Ohne Freunde-Account sendet FocusBlok nichts ins Internet, auch nicht an die Entwickler."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok works without an account, ads or analytics. Everything you enter stays on this phone. Without a friends account, FocusBlok sends nothing to the internet, not even to its makers."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok funciona sin cuenta, sin anuncios y sin analíticas. Todo lo que escribes se queda en este teléfono. Sin cuenta de amigos, FocusBlok no envía nada a internet, ni siquiera a sus creadores."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok fonctionne sans compte, sans publicité et sans analytics. Tout ce que tu saisis reste sur ce téléphone. Sans compte d'amis, FocusBlok n'envoie rien sur Internet, pas même à ses créateurs."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok funziona senza account, pubblicità o analytics. Tutto ciò che inserisci resta su questo telefono. Senza account amici, FocusBlok non invia nulla a internet, nemmeno a chi l'ha creato."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O FocusBlok funciona sem conta, sem anúncios e sem analytics. Tudo o que você digita fica neste celular. Sem conta de amigos, o FocusBlok não envia nada para a internet, nem para os criadores."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FocusBlok hesap, reklam veya analiz olmadan çalışır. Girdiğin her şey bu telefonda kalır. Arkadaş hesabı olmadan FocusBlok internete, yapımcılarına bile, hiçbir şey göndermez."
           }
         }
       }
@@ -9503,48 +9276,48 @@
         }
       }
     },
-    "Geen verbinding met internet. De rest van FocusBlok werkt gewoon.": {
+    "Geen verbinding met internet. De rest van Outstudy werkt gewoon.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keine Internetverbindung. Der Rest von FocusBlok funktioniert trotzdem."
+            "value": "Keine Internetverbindung. Der Rest von Outstudy funktioniert trotzdem."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No internet connection. The rest of FocusBlok still works."
+            "value": "No internet connection. The rest of Outstudy still works."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin conexión a internet. El resto de FocusBlok funciona con normalidad."
+            "value": "Sin conexión a internet. El resto de Outstudy funciona con normalidad."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pas de connexion Internet. Le reste de FocusBlok fonctionne normalement."
+            "value": "Pas de connexion Internet. Le reste de Outstudy fonctionne normalement."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nessuna connessione a internet. Il resto di FocusBlok funziona normalmente."
+            "value": "Nessuna connessione a internet. Il resto di Outstudy funziona normalmente."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sem conexão com a internet. O resto do FocusBlok funciona normalmente."
+            "value": "Sem conexão com a internet. O resto do Outstudy funciona normalmente."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İnternet bağlantısı yok. FocusBlok'un geri kalanı çalışmaya devam eder."
+            "value": "İnternet bağlantısı yok. Outstudy'un geri kalanı çalışmaya devam eder."
           }
         }
       }
@@ -9963,48 +9736,48 @@
         }
       }
     },
-    "Goed gedaan! Open FocusBlok voor je beloning.": {
+    "Goed gedaan! Open Outstudy voor je beloning.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gut gemacht! Öffne FocusBlok für deine Belohnung."
+            "value": "Gut gemacht! Öffne Outstudy für deine Belohnung."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Well done! Open FocusBlok for your reward."
+            "value": "Well done! Open Outstudy for your reward."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¡Bien hecho! Abre FocusBlok para ver tu recompensa."
+            "value": "¡Bien hecho! Abre Outstudy para ver tu recompensa."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bravo ! Ouvre FocusBlok pour ta récompense."
+            "value": "Bravo ! Ouvre Outstudy pour ta récompense."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ottimo lavoro! Apri FocusBlok per la tua ricompensa."
+            "value": "Ottimo lavoro! Apri Outstudy per la tua ricompensa."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mandou bem! Abra o FocusBlok para ver sua recompensa."
+            "value": "Mandou bem! Abra o Outstudy para ver sua recompensa."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aferin! Ödülün için FocusBlok'u aç."
+            "value": "Aferin! Ödülün için Outstudy'u aç."
           }
         }
       }
@@ -11206,48 +10979,48 @@
         }
       }
     },
-    "In de beveiligde opslag van FocusBlok op deze iPhone, gedeeld met de onderdelen van FocusBlok die apps blokkeren (de Schermtijd-extensies). Andere apps kunnen er niet bij. De bestanden zijn versleuteld zolang je iPhone na een herstart nog niet ontgrendeld is.": {
+    "In de beveiligde opslag van Outstudy op deze iPhone, gedeeld met de onderdelen van Outstudy die apps blokkeren (de Schermtijd-extensies). Andere apps kunnen er niet bij. De bestanden zijn versleuteld zolang je iPhone na een herstart nog niet ontgrendeld is.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Im geschützten Speicher von FocusBlok auf diesem iPhone, geteilt mit den Teilen von FocusBlok, die Apps sperren (den Bildschirmzeit-Erweiterungen). Andere Apps haben keinen Zugriff. Die Dateien sind verschlüsselt, bis dein iPhone nach einem Neustart entsperrt wird."
+            "value": "Im geschützten Speicher von Outstudy auf diesem iPhone, geteilt mit den Teilen von Outstudy, die Apps sperren (den Bildschirmzeit-Erweiterungen). Andere Apps haben keinen Zugriff. Die Dateien sind verschlüsselt, bis dein iPhone nach einem Neustart entsperrt wird."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "In FocusBlok's protected storage on this iPhone, shared with the parts of FocusBlok that block apps (the Screen Time extensions). Other apps can't access it. The files are encrypted until your iPhone is unlocked after a restart."
+            "value": "In Outstudy's protected storage on this iPhone, shared with the parts of Outstudy that block apps (the Screen Time extensions). Other apps can't access it. The files are encrypted until your iPhone is unlocked after a restart."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En el almacenamiento protegido de FocusBlok en este iPhone, compartido con las partes de FocusBlok que bloquean apps (las extensiones de Tiempo de uso). Otras apps no pueden acceder. Los archivos están cifrados hasta que desbloqueas el iPhone tras reiniciarlo."
+            "value": "En el almacenamiento protegido de Outstudy en este iPhone, compartido con las partes de Outstudy que bloquean apps (las extensiones de Tiempo de uso). Otras apps no pueden acceder. Los archivos están cifrados hasta que desbloqueas el iPhone tras reiniciarlo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dans le stockage protégé de FocusBlok sur cet iPhone, partagé avec les parties de FocusBlok qui bloquent les apps (les extensions Temps d'écran). Les autres apps n'y ont pas accès. Les fichiers restent chiffrés tant que ton iPhone n'a pas été déverrouillé après un redémarrage."
+            "value": "Dans le stockage protégé de Outstudy sur cet iPhone, partagé avec les parties de Outstudy qui bloquent les apps (les extensions Temps d'écran). Les autres apps n'y ont pas accès. Les fichiers restent chiffrés tant que ton iPhone n'a pas été déverrouillé après un redémarrage."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nello spazio protetto di FocusBlok su questo iPhone, condiviso con le parti di FocusBlok che bloccano le app (le estensioni di Tempo di utilizzo). Le altre app non possono accedervi. I file restano cifrati finché non sblocchi l'iPhone dopo un riavvio."
+            "value": "Nello spazio protetto di Outstudy su questo iPhone, condiviso con le parti di Outstudy che bloccano le app (le estensioni di Tempo di utilizzo). Le altre app non possono accedervi. I file restano cifrati finché non sblocchi l'iPhone dopo un riavvio."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "No armazenamento protegido do FocusBlok neste iPhone, compartilhado com as partes do FocusBlok que bloqueiam apps (as extensões do Tempo de Uso). Outros apps não têm acesso. Os arquivos ficam criptografados até você desbloquear o iPhone depois de reiniciar."
+            "value": "No armazenamento protegido do Outstudy neste iPhone, compartilhado com as partes do Outstudy que bloqueiam apps (as extensões do Tempo de Uso). Outros apps não têm acesso. Os arquivos ficam criptografados até você desbloquear o iPhone depois de reiniciar."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu iPhone'da FocusBlok'un korumalı depolamasında; uygulamaları engelleyen FocusBlok bölümleriyle (Ekran Süresi uzantıları) paylaşılır. Diğer uygulamalar erişemez. iPhone'un yeniden başlatıldıktan sonra kilidi açılana kadar dosyalar şifrelidir."
+            "value": "Bu iPhone'da Outstudy'un korumalı depolamasında; uygulamaları engelleyen Outstudy bölümleriyle (Ekran Süresi uzantıları) paylaşılır. Diğer uygulamalar erişemez. iPhone'un yeniden başlatıldıktan sonra kilidi açılana kadar dosyalar şifrelidir."
           }
         }
       }
@@ -11482,48 +11255,48 @@
         }
       }
     },
-    "Instellingen > Alle gegevens wissen verwijdert alles: bestanden, vaste studietijden, limieten, lopende blokkades, geplande en getoonde meldingen en exports. Lukt iets niet, dan zie je precies wat er is blijven staan. Verwijder je de app, dan wist iOS alle gegevens van FocusBlok ook.": {
+    "Instellingen > Alle gegevens wissen verwijdert alles: bestanden, vaste studietijden, limieten, lopende blokkades, geplande en getoonde meldingen en exports. Lukt iets niet, dan zie je precies wat er is blijven staan. Verwijder je de app, dan wist iOS alle gegevens van Outstudy ook.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Einstellungen > Alle Daten löschen entfernt alles: Dateien, feste Lernzeiten, Limits, laufende Sperren, geplante und angezeigte Mitteilungen und Exporte. Klappt etwas nicht, siehst du genau, was übrig geblieben ist. Löschst du die App, entfernt iOS auch alle Daten von FocusBlok."
+            "value": "Einstellungen > Alle Daten löschen entfernt alles: Dateien, feste Lernzeiten, Limits, laufende Sperren, geplante und angezeigte Mitteilungen und Exporte. Klappt etwas nicht, siehst du genau, was übrig geblieben ist. Löschst du die App, entfernt iOS auch alle Daten von Outstudy."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Settings > Erase all data deletes everything: files, scheduled study times, limits, active blocks, scheduled and delivered notifications and exports. If something fails, you'll see exactly what was left. If you delete the app, iOS erases all of FocusBlok's data too."
+            "value": "Settings > Erase all data deletes everything: files, scheduled study times, limits, active blocks, scheduled and delivered notifications and exports. If something fails, you'll see exactly what was left. If you delete the app, iOS erases all of Outstudy's data too."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajustes > Borrar todos los datos elimina todo: archivos, horarios de estudio, límites, bloqueos activos, notificaciones programadas y mostradas y exportaciones. Si algo falla, verás exactamente qué ha quedado. Si eliminas la app, iOS borra también todos los datos de FocusBlok."
+            "value": "Ajustes > Borrar todos los datos elimina todo: archivos, horarios de estudio, límites, bloqueos activos, notificaciones programadas y mostradas y exportaciones. Si algo falla, verás exactamente qué ha quedado. Si eliminas la app, iOS borra también todos los datos de Outstudy."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Réglages > Effacer toutes les données supprime tout : fichiers, horaires d'étude, limites, blocages en cours, notifications programmées et affichées, et exports. Si quelque chose échoue, tu vois exactement ce qui reste. Si tu supprimes l'app, iOS efface aussi toutes les données de FocusBlok."
+            "value": "Réglages > Effacer toutes les données supprime tout : fichiers, horaires d'étude, limites, blocages en cours, notifications programmées et affichées, et exports. Si quelque chose échoue, tu vois exactement ce qui reste. Si tu supprimes l'app, iOS efface aussi toutes les données de Outstudy."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impostazioni > Cancella tutti i dati elimina tutto: file, orari di studio, limiti, blocchi attivi, notifiche programmate e mostrate ed esportazioni. Se qualcosa non riesce, vedi esattamente cosa è rimasto. Se elimini l'app, iOS cancella anche tutti i dati di FocusBlok."
+            "value": "Impostazioni > Cancella tutti i dati elimina tutto: file, orari di studio, limiti, blocchi attivi, notifiche programmate e mostrate ed esportazioni. Se qualcosa non riesce, vedi esattamente cosa è rimasto. Se elimini l'app, iOS cancella anche tutti i dati di Outstudy."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajustes > Apagar todos os dados remove tudo: arquivos, horários de estudo, limites, bloqueios ativos, notificações agendadas e exibidas e exportações. Se algo falhar, você vê exatamente o que ficou. Se excluir o app, o iOS também apaga todos os dados do FocusBlok."
+            "value": "Ajustes > Apagar todos os dados remove tudo: arquivos, horários de estudo, limites, bloqueios ativos, notificações agendadas e exibidas e exportações. Se algo falhar, você vê exatamente o que ficou. Se excluir o app, o iOS também apaga todos os dados do Outstudy."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ayarlar > Tüm verileri sil her şeyi kaldırır: dosyalar, sabit çalışma saatleri, sınırlar, süren engeller, planlanmış ve gösterilmiş bildirimler ve dışa aktarımlar. Bir şey başarısız olursa tam olarak neyin kaldığını görürsün. Uygulamayı silersen iOS da FocusBlok'un tüm verilerini siler."
+            "value": "Ayarlar > Tüm verileri sil her şeyi kaldırır: dosyalar, sabit çalışma saatleri, sınırlar, süren engeller, planlanmış ve gösterilmiş bildirimler ve dışa aktarımlar. Bir şey başarısız olursa tam olarak neyin kaldığını görürsün. Uygulamayı silersen iOS da Outstudy'un tüm verilerini siler."
           }
         }
       }
@@ -13470,48 +13243,94 @@
         }
       }
     },
-    "Jonger dan 16? Gebruik FocusBlok dan gewoon zonder account; alles behalve Vrienden werkt hetzelfde. Welke apps je blokkeert, je schermtijd, taken en je parkeerlijst gaan nooit naar de server. Je account verwijder je altijd zelf in de app.": {
+    "Jij staat bovenaan. Houd het vast!": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jünger als 16? Dann nutze FocusBlok einfach ohne Account; alles außer Freunde funktioniert gleich. Welche Apps du sperrst, deine Bildschirmzeit, Aufgaben und deine Parkliste gehen nie an den Server. Deinen Account löschst du jederzeit selbst in der App."
+            "value": "Du bist ganz vorn. Halte die Spitze!"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Under 16? Just use FocusBlok without an account; everything except Friends works the same. The apps you block, your screen time, tasks and parking list never go to the server. You can always delete your account yourself in the app."
+            "value": "You're on top. Hold on to it!"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Menos de 16 años? Usa FocusBlok sin cuenta; todo menos Amigos funciona igual. Las apps que bloqueas, tu tiempo de uso, tus tareas y tus ideas para después nunca van al servidor. Siempre puedes eliminar tu cuenta tú mismo en la app."
+            "value": "Vas en cabeza. ¡Mantenlo!"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Moins de 16 ans ? Utilise FocusBlok sans compte ; tout fonctionne pareil sauf Amis. Les apps que tu bloques, ton temps d'écran, tes tâches et ton pense-bête ne vont jamais sur le serveur. Tu peux toujours supprimer ton compte toi-même dans l'app."
+            "value": "Tu es en tête. Garde ta place !"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hai meno di 16 anni? Usa FocusBlok senza account; tutto tranne Amici funziona allo stesso modo. Le app che blocchi, il tuo tempo di utilizzo, le attività e il parcheggio dei pensieri non vanno mai al server. Puoi sempre eliminare l'account da solo nell'app."
+            "value": "Sei in testa. Resta lì!"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Menos de 16 anos? Use o FocusBlok sem conta; tudo funciona igual, menos Amigos. Os apps que você bloqueia, seu tempo de uso, tarefas e ideias para depois nunca vão para o servidor. Você sempre pode excluir sua conta no próprio app."
+            "value": "Você está no topo. Segure a liderança!"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "16 yaşından küçük müsün? FocusBlok'u hesapsız kullan; Arkadaşlar dışında her şey aynı çalışır. Engellediğin uygulamalar, ekran süren, görevlerin ve sonra bakılacakların asla sunucuya gitmez. Hesabını her zaman uygulamada kendin silebilirsin."
+            "value": "Zirvedesin. Yerini koru!"
+          }
+        }
+      }
+    },
+    "Jonger dan 16? Gebruik Outstudy dan gewoon zonder account; alles behalve Vrienden werkt hetzelfde. Welke apps je blokkeert, je schermtijd, taken en je parkeerlijst gaan nooit naar de server. Je account verwijder je altijd zelf in de app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jünger als 16? Dann nutze Outstudy einfach ohne Account; alles außer Freunde funktioniert gleich. Welche Apps du sperrst, deine Bildschirmzeit, Aufgaben und deine Parkliste gehen nie an den Server. Deinen Account löschst du jederzeit selbst in der App."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Under 16? Just use Outstudy without an account; everything except Friends works the same. The apps you block, your screen time, tasks and parking list never go to the server. You can always delete your account yourself in the app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Menos de 16 años? Usa Outstudy sin cuenta; todo menos Amigos funciona igual. Las apps que bloqueas, tu tiempo de uso, tus tareas y tus ideas para después nunca van al servidor. Siempre puedes eliminar tu cuenta tú mismo en la app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moins de 16 ans ? Utilise Outstudy sans compte ; tout fonctionne pareil sauf Amis. Les apps que tu bloques, ton temps d'écran, tes tâches et ton pense-bête ne vont jamais sur le serveur. Tu peux toujours supprimer ton compte toi-même dans l'app."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai meno di 16 anni? Usa Outstudy senza account; tutto tranne Amici funziona allo stesso modo. Le app che blocchi, il tuo tempo di utilizzo, le attività e il parcheggio dei pensieri non vanno mai al server. Puoi sempre eliminare l'account da solo nell'app."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menos de 16 anos? Use o Outstudy sem conta; tudo funciona igual, menos Amigos. Os apps que você bloqueia, seu tempo de uso, tarefas e ideias para depois nunca vão para o servidor. Você sempre pode excluir sua conta no próprio app."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "16 yaşından küçük müsün? Outstudy'u hesapsız kullan; Arkadaşlar dışında her şey aynı çalışır. Engellediğin uygulamalar, ekran süren, görevlerin ve sonra bakılacakların asla sunucuya gitmez. Hesabını her zaman uygulamada kendin silebilirsin."
           }
         }
       }
@@ -14344,6 +14163,52 @@
         }
       }
     },
+    "Level, prestaties en kleuren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level, Erfolge und Farben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level, achievements and colors"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nivel, logros y colores"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveau, succès et couleurs"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Livello, traguardi e colori"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nível, conquistas e cores"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seviye, başarılar ve renkler"
+          }
+        }
+      }
+    },
     "Licht": {
       "localizations": {
         "de": {
@@ -14667,94 +14532,94 @@
         }
       }
     },
-    "Maak je een iPhone-back-up in iCloud of op je computer, dan neemt iOS de gegevens van FocusBlok daarin mee, net als bij andere apps. Die back-up valt onder jouw eigen Apple-account; FocusBlok en de makers kunnen er niet bij. Je appkeuzes werken na het terugzetten op een nieuwe telefoon niet meer: die kies je daar opnieuw.": {
+    "Maak je een iPhone-back-up in iCloud of op je computer, dan neemt iOS de gegevens van Outstudy daarin mee, net als bij andere apps. Die back-up valt onder jouw eigen Apple-account; Outstudy en de makers kunnen er niet bij. Je appkeuzes werken na het terugzetten op een nieuwe telefoon niet meer: die kies je daar opnieuw.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wenn du ein iPhone-Backup in iCloud oder auf deinem Computer machst, nimmt iOS die Daten von FocusBlok mit auf, wie bei anderen Apps. Dieses Backup gehört zu deinem eigenen Apple Account; FocusBlok und die Entwickler haben keinen Zugriff. Deine App-Auswahl funktioniert nach der Wiederherstellung auf einem neuen Handy nicht mehr: wähle sie dort neu."
+            "value": "Wenn du ein iPhone-Backup in iCloud oder auf deinem Computer machst, nimmt iOS die Daten von Outstudy mit auf, wie bei anderen Apps. Dieses Backup gehört zu deinem eigenen Apple Account; Outstudy und die Entwickler haben keinen Zugriff. Deine App-Auswahl funktioniert nach der Wiederherstellung auf einem neuen Handy nicht mehr: wähle sie dort neu."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "If you back up your iPhone to iCloud or your computer, iOS includes FocusBlok's data, just like other apps. That backup belongs to your own Apple Account; FocusBlok and its makers can't access it. Your app choices won't work after restoring to a new phone: choose them again there."
+            "value": "If you back up your iPhone to iCloud or your computer, iOS includes Outstudy's data, just like other apps. That backup belongs to your own Apple Account; Outstudy and its makers can't access it. Your app choices won't work after restoring to a new phone: choose them again there."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Si haces una copia de seguridad del iPhone en iCloud o en tu ordenador, iOS incluye los datos de FocusBlok, como con otras apps. Esa copia pertenece a tu propia cuenta de Apple; FocusBlok y sus creadores no pueden acceder. Tus apps elegidas no funcionarán tras restaurar en un teléfono nuevo: vuelve a elegirlas allí."
+            "value": "Si haces una copia de seguridad del iPhone en iCloud o en tu ordenador, iOS incluye los datos de Outstudy, como con otras apps. Esa copia pertenece a tu propia cuenta de Apple; Outstudy y sus creadores no pueden acceder. Tus apps elegidas no funcionarán tras restaurar en un teléfono nuevo: vuelve a elegirlas allí."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Si tu sauvegardes ton iPhone sur iCloud ou ton ordinateur, iOS y inclut les données de FocusBlok, comme pour les autres apps. Cette sauvegarde relève de ton propre compte Apple ; FocusBlok et ses créateurs n'y ont pas accès. Tes choix d'apps ne fonctionnent plus après une restauration sur un nouveau téléphone : choisis-les à nouveau."
+            "value": "Si tu sauvegardes ton iPhone sur iCloud ou ton ordinateur, iOS y inclut les données de Outstudy, comme pour les autres apps. Cette sauvegarde relève de ton propre compte Apple ; Outstudy et ses créateurs n'y ont pas accès. Tes choix d'apps ne fonctionnent plus après une restauration sur un nouveau téléphone : choisis-les à nouveau."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se fai un backup dell'iPhone su iCloud o sul computer, iOS include i dati di FocusBlok, come per le altre app. Quel backup appartiene al tuo account Apple; FocusBlok e i suoi autori non possono accedervi. Le app scelte non funzionano più dopo il ripristino su un nuovo telefono: sceglile di nuovo lì."
+            "value": "Se fai un backup dell'iPhone su iCloud o sul computer, iOS include i dati di Outstudy, come per le altre app. Quel backup appartiene al tuo account Apple; Outstudy e i suoi autori non possono accedervi. Le app scelte non funzionano più dopo il ripristino su un nuovo telefono: sceglile di nuovo lì."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se você fizer backup do iPhone no iCloud ou no computador, o iOS inclui os dados do FocusBlok, como nos outros apps. Esse backup pertence à sua Conta Apple; o FocusBlok e os criadores não têm acesso. Seus apps escolhidos não funcionam depois de restaurar em um celular novo: escolha de novo lá."
+            "value": "Se você fizer backup do iPhone no iCloud ou no computador, o iOS inclui os dados do Outstudy, como nos outros apps. Esse backup pertence à sua Conta Apple; o Outstudy e os criadores não têm acesso. Seus apps escolhidos não funcionam depois de restaurar em um celular novo: escolha de novo lá."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone'unu iCloud'a veya bilgisayarına yedeklersen iOS, diğer uygulamalarda olduğu gibi FocusBlok verilerini de dahil eder. Bu yedek kendi Apple Hesabına aittir; FocusBlok ve yapımcıları erişemez. Uygulama seçimlerin yeni bir telefona geri yüklendikten sonra çalışmaz: orada yeniden seç."
+            "value": "iPhone'unu iCloud'a veya bilgisayarına yedeklersen iOS, diğer uygulamalarda olduğu gibi Outstudy verilerini de dahil eder. Bu yedek kendi Apple Hesabına aittir; Outstudy ve yapımcıları erişemez. Uygulama seçimlerin yeni bir telefona geri yüklendikten sonra çalışmaz: orada yeniden seç."
           }
         }
       }
     },
-    "Maak je een vriendenaccount, dan bewaart de vriendenserver je gebruikersnaam, je e-mailadres (als je dat invult), een versleutelde vorm van je wachtwoord (nooit het wachtwoord zelf) en alleen de totalen die jij deelt: focusminuten per dag van afgeronde blokken, focus-XP (1 per gefocuste minuut) en je streak. Je gewone XP, level en pogingen deelt FocusBlok nooit.": {
+    "Maak je een vriendenaccount, dan bewaart de vriendenserver je gebruikersnaam, je e-mailadres (als je dat invult), een versleutelde vorm van je wachtwoord (nooit het wachtwoord zelf) en alleen de totalen die jij deelt: focusminuten per dag van afgeronde blokken, focus-XP (1 per gefocuste minuut) en je streak. Je gewone XP, level en pogingen deelt Outstudy nooit.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wenn du einen Freunde-Account erstellst, speichert der Freunde-Server deinen Benutzernamen, deine E-Mail-Adresse (falls angegeben), eine verschlüsselte Form deines Passworts (nie das Passwort selbst) und nur die Summen, die du teilst: Fokusminuten pro Tag aus abgeschlossenen Blöcken, Fokus-XP (1 pro fokussierter Minute) und deine Serie. Deine normalen XP, dein Level und deine Versuche teilt FocusBlok nie."
+            "value": "Wenn du einen Freunde-Account erstellst, speichert der Freunde-Server deinen Benutzernamen, deine E-Mail-Adresse (falls angegeben), eine verschlüsselte Form deines Passworts (nie das Passwort selbst) und nur die Summen, die du teilst: Fokusminuten pro Tag aus abgeschlossenen Blöcken, Fokus-XP (1 pro fokussierter Minute) und deine Serie. Deine normalen XP, dein Level und deine Versuche teilt Outstudy nie."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "If you create a friends account, the friends server stores your username, your email address (if you enter one), an encrypted form of your password (never the password itself) and only the totals you share: focus minutes per day from finished blocks, focus XP (1 per focused minute) and your streak. FocusBlok never shares your regular XP, level or attempts."
+            "value": "If you create a friends account, the friends server stores your username, your email address (if you enter one), an encrypted form of your password (never the password itself) and only the totals you share: focus minutes per day from finished blocks, focus XP (1 per focused minute) and your streak. Outstudy never shares your regular XP, level or attempts."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Si creas una cuenta de amigos, el servidor de amigos guarda tu nombre de usuario, tu correo (si lo indicas), una forma cifrada de tu contraseña (nunca la contraseña en sí) y solo los totales que compartes: minutos de enfoque al día de bloques completados, XP de enfoque (1 por minuto concentrado) y tu racha. FocusBlok nunca comparte tus XP normales, tu nivel ni tus intentos."
+            "value": "Si creas una cuenta de amigos, el servidor de amigos guarda tu nombre de usuario, tu correo (si lo indicas), una forma cifrada de tu contraseña (nunca la contraseña en sí) y solo los totales que compartes: minutos de enfoque al día de bloques completados, XP de enfoque (1 por minuto concentrado) y tu racha. Outstudy nunca comparte tus XP normales, tu nivel ni tus intentos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Si tu crées un compte d'amis, le serveur d'amis conserve ton nom d'utilisateur, ton adresse e-mail (si tu la renseignes), une forme chiffrée de ton mot de passe (jamais le mot de passe lui-même) et uniquement les totaux que tu partages : minutes de concentration par jour des blocs terminés, XP focus (1 par minute de concentration) et ta série. FocusBlok ne partage jamais tes XP normaux, ton niveau ni tes tentatives."
+            "value": "Si tu crées un compte d'amis, le serveur d'amis conserve ton nom d'utilisateur, ton adresse e-mail (si tu la renseignes), une forme chiffrée de ton mot de passe (jamais le mot de passe lui-même) et uniquement les totaux que tu partages : minutes de concentration par jour des blocs terminés, XP focus (1 par minute de concentration) et ta série. Outstudy ne partage jamais tes XP normaux, ton niveau ni tes tentatives."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se crei un account amici, il server degli amici conserva il tuo nome utente, la tua email (se la inserisci), una forma cifrata della password (mai la password stessa) e solo i totali che condividi: minuti di concentrazione al giorno dei blocchi completati, XP focus (1 per minuto di concentrazione) e la tua serie. FocusBlok non condivide mai i tuoi XP normali, il livello o i tentativi."
+            "value": "Se crei un account amici, il server degli amici conserva il tuo nome utente, la tua email (se la inserisci), una forma cifrata della password (mai la password stessa) e solo i totali che condividi: minuti di concentrazione al giorno dei blocchi completati, XP focus (1 per minuto di concentrazione) e la tua serie. Outstudy non condivide mai i tuoi XP normali, il livello o i tentativi."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se você criar uma conta de amigos, o servidor de amigos guarda seu nome de usuário, seu e-mail (se informar), uma forma criptografada da sua senha (nunca a senha em si) e só os totais que você compartilha: minutos de foco por dia de blocos concluídos, XP de foco (1 por minuto focado) e sua sequência. O FocusBlok nunca compartilha seu XP normal, nível ou tentativas."
+            "value": "Se você criar uma conta de amigos, o servidor de amigos guarda seu nome de usuário, seu e-mail (se informar), uma forma criptografada da sua senha (nunca a senha em si) e só os totais que você compartilha: minutos de foco por dia de blocos concluídos, XP de foco (1 por minuto focado) e sua sequência. O Outstudy nunca compartilha seu XP normal, nível ou tentativas."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arkadaş hesabı oluşturursan arkadaş sunucusu kullanıcı adını, e-posta adresini (girersen), şifrenin şifrelenmiş halini (asla şifrenin kendisini değil) ve yalnızca paylaştığın toplamları saklar: tamamlanan bloklardan günlük odak dakikaları, odak XP (odaklanılan dakika başına 1) ve serin. FocusBlok normal XP'ni, seviyeni ve denemelerini asla paylaşmaz."
+            "value": "Arkadaş hesabı oluşturursan arkadaş sunucusu kullanıcı adını, e-posta adresini (girersen), şifrenin şifrelenmiş halini (asla şifrenin kendisini değil) ve yalnızca paylaştığın toplamları saklar: tamamlanan bloklardan günlük odak dakikaları, odak XP (odaklanılan dakika başına 1) ve serin. Outstudy normal XP'ni, seviyeni ve denemelerini asla paylaşmaz."
           }
         }
       }
@@ -16182,6 +16047,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Birini davet et"
+          }
+        }
+      }
+    },
+    "Nog %@ tot %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch %1$@ bis %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ to catch %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te faltan %1$@ para alcanzar a %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encore %1$@ pour rattraper %2$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora %1$@ per raggiungere %2$@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltam %1$@ para alcançar %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ için %1$@ kaldı"
           }
         }
       }
@@ -17625,6 +17536,374 @@
         }
       }
     },
+    "Outstudy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy"
+          }
+        }
+      }
+    },
+    "Outstudy gebruikt Schermtijd van iOS om apps te blokkeren. Je kiest zelf welke apps. Alles blijft op je iPhone.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy nutzt die Bildschirmzeit von iOS, um Apps zu sperren. Du wählst selbst, welche. Alles bleibt auf deinem iPhone."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy uses iOS Screen Time to block apps. You choose which apps. Everything stays on your iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy usa Tiempo de uso de iOS para bloquear apps. Tú eliges cuáles. Todo se queda en tu iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy utilise Temps d'écran d'iOS pour bloquer des apps. Tu choisis lesquelles. Tout reste sur ton iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy usa Tempo di utilizzo di iOS per bloccare le app. Scegli tu quali. Tutto resta sul tuo iPhone."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Outstudy usa o Tempo de Uso do iOS para bloquear apps. Você escolhe quais. Tudo fica no seu iPhone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy uygulamaları engellemek için iOS Ekran Süresi'ni kullanır. Hangi uygulamalar olacağını sen seçersin. Her şey iPhone'unda kalır."
+          }
+        }
+      }
+    },
+    "Outstudy heeft geen account en geen internetverbinding nodig. Je blokken, notities en beloningen staan alleen op deze telefoon. Een vriendenaccount is optioneel.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy braucht keinen Account und keine Internetverbindung. Deine Blöcke, Notizen und Belohnungen sind nur auf diesem Handy. Ein Freunde-Account ist optional."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy doesn't need an account or an internet connection. Your blocks, notes and rewards are only on this phone. A friends account is optional."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy no necesita cuenta ni conexión a internet. Tus bloques, notas y recompensas están solo en este teléfono. La cuenta de amigos es opcional."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy ne nécessite ni compte ni connexion Internet. Tes blocs, notes et récompenses restent sur ce téléphone. Un compte d'amis est facultatif."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy non richiede account né connessione a internet. Blocchi, note e ricompense restano solo su questo telefono. L'account amici è facoltativo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Outstudy não precisa de conta nem de internet. Seus blocos, notas e recompensas ficam só neste celular. A conta de amigos é opcional."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy hesap veya internet bağlantısı gerektirmez. Blokların, notların ve ödüllerin yalnızca bu telefonda. Arkadaş hesabı isteğe bağlıdır."
+          }
+        }
+      }
+    },
+    "Outstudy heeft toestemming nodig om apps te blokkeren tijdens je studieblok.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy braucht deine Erlaubnis, um Apps während deines Lernblocks zu sperren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy needs permission to block apps during your study block."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy necesita permiso para bloquear apps durante tu bloque de estudio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy a besoin d'une autorisation pour bloquer des apps pendant ton bloc d'étude."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy ha bisogno dell'autorizzazione per bloccare le app durante il blocco di studio."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Outstudy precisa de permissão para bloquear apps durante seu bloco de estudo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy'un çalışma bloğun sırasında uygulamaları engellemek için izne ihtiyacı var."
+          }
+        }
+      }
+    },
+    "Outstudy heeft toestemming nodig om apps te kiezen en te blokkeren.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy braucht deine Erlaubnis, um Apps auszuwählen und zu sperren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy needs permission to choose and block apps."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy necesita permiso para elegir y bloquear apps."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy a besoin d'une autorisation pour choisir et bloquer des apps."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy ha bisogno dell'autorizzazione per scegliere e bloccare le app."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Outstudy precisa de permissão para escolher e bloquear apps."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy'un uygulama seçmek ve engellemek için izne ihtiyacı var."
+          }
+        }
+      }
+    },
+    "Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je stellen via de contactgegevens in de privacyverklaring.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy wurde von Alessio, Isabelle und Ties als Studienprojekt an der Saxion Deventer entwickelt. Fragen zum Datenschutz kannst du über die Kontaktdaten in der Datenschutzerklärung stellen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy was made by Alessio, Isabelle and Ties as a study project at Saxion Deventer. You can ask privacy questions via the contact details in the privacy policy."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy lo crearon Alessio, Isabelle y Ties como proyecto de estudios en Saxion Deventer. Puedes enviar preguntas sobre privacidad a través de los datos de contacto de la política de privacidad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy a été créé par Alessio, Isabelle et Ties dans le cadre d'un projet d'études à Saxion Deventer. Pour toute question sur la confidentialité, utilise les coordonnées de la politique de confidentialité."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy è stato creato da Alessio, Isabelle e Ties come progetto di studio alla Saxion Deventer. Per domande sulla privacy usa i contatti indicati nell'informativa."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Outstudy foi criado por Alessio, Isabelle e Ties como projeto de estudo na Saxion Deventer. Perguntas sobre privacidade podem ser enviadas pelos contatos na política de privacidade."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy, Saxion Deventer'de bir okul projesi olarak Alessio, Isabelle ve Ties tarafından yapıldı. Gizlilikle ilgili sorularını gizlilik politikasındaki iletişim bilgileri üzerinden sorabilirsin."
+          }
+        }
+      }
+    },
+    "Outstudy is ontworpen voor studenten zoals onze persona Sam: wie de strategieën wel kent, maar ze niet altijd toepast. Telefoonvrije blokken met één duidelijke taak, een parkeerlijst voor lastige vragen en een beloning na afloop.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy ist für Studierende wie unsere Persona Sam gemacht: Leute, die die Strategien kennen, sie aber nicht immer anwenden. Handyfreie Blöcke mit einer klaren Aufgabe, eine Parkliste für lästige Gedanken und eine Belohnung danach."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy is designed for students like our persona Sam: people who know the strategies but don't always apply them. Phone-free blocks with one clear task, a parking list for nagging thoughts and a reward afterwards."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy está pensado para estudiantes como nuestra persona Sam: quien conoce las estrategias pero no siempre las aplica. Bloques sin móvil con una tarea clara, una lista para después para las ideas que molestan y una recompensa al terminar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy est conçu pour des étudiants comme notre persona Sam : ceux qui connaissent les stratégies sans toujours les appliquer. Des blocs sans téléphone avec une tâche claire, un pense-bête pour les pensées qui dérangent et une récompense à la fin."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy è pensato per studenti come la nostra persona Sam: chi conosce le strategie ma non sempre le applica. Blocchi senza telefono con un'attività chiara, un parcheggio per i pensieri e una ricompensa alla fine."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Outstudy foi feito para estudantes como nossa persona Sam: quem conhece as estratégias, mas nem sempre as aplica. Blocos sem celular com uma tarefa clara, uma lista para depois para pensamentos insistentes e uma recompensa no fim."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy, kişiliğimiz Sam gibi öğrenciler için tasarlandı: stratejileri bilen ama her zaman uygulamayanlar. Tek bir net görevle telefonsuz bloklar, aklını kurcalayanlar için sonra bakılacaklar listesi ve sonunda bir ödül."
+          }
+        }
+      }
+    },
+    "Outstudy werkt zonder account, zonder advertenties en zonder analytics. Alles wat je invult blijft op deze telefoon. Zonder vriendenaccount stuurt Outstudy niets naar internet, ook niet naar de makers.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy funktioniert ohne Account, ohne Werbung und ohne Analytics. Alles, was du eingibst, bleibt auf diesem Handy. Ohne Freunde-Account sendet Outstudy nichts ins Internet, auch nicht an die Entwickler."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy works without an account, ads or analytics. Everything you enter stays on this phone. Without a friends account, Outstudy sends nothing to the internet, not even to its makers."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy funciona sin cuenta, sin anuncios y sin analíticas. Todo lo que escribes se queda en este teléfono. Sin cuenta de amigos, Outstudy no envía nada a internet, ni siquiera a sus creadores."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy fonctionne sans compte, sans publicité et sans analytics. Tout ce que tu saisis reste sur ce téléphone. Sans compte d'amis, Outstudy n'envoie rien sur Internet, pas même à ses créateurs."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy funziona senza account, pubblicità o analytics. Tutto ciò che inserisci resta su questo telefono. Senza account amici, Outstudy non invia nulla a internet, nemmeno a chi l'ha creato."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Outstudy funciona sem conta, sem anúncios e sem analytics. Tudo o que você digita fica neste celular. Sem conta de amigos, o Outstudy não envia nada para a internet, nem para os criadores."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy hesap, reklam veya analiz olmadan çalışır. Girdiğin her şey bu telefonda kalır. Arkadaş hesabı olmadan Outstudy internete, yapımcılarına bile, hiçbir şey göndermez."
+          }
+        }
+      }
+    },
     "Over": {
       "localizations": {
         "de": {
@@ -17671,48 +17950,48 @@
         }
       }
     },
-    "Over FocusBlok": {
+    "Over Outstudy": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Über FocusBlok"
+            "value": "Über Outstudy"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "About FocusBlok"
+            "value": "About Outstudy"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acerca de FocusBlok"
+            "value": "Acerca de Outstudy"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "À propos de FocusBlok"
+            "value": "À propos de Outstudy"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Info su FocusBlok"
+            "value": "Info su Outstudy"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sobre o FocusBlok"
+            "value": "Sobre o Outstudy"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "FocusBlok hakkında"
+            "value": "Outstudy hakkında"
           }
         }
       }
@@ -18177,48 +18456,48 @@
         }
       }
     },
-    "Pauzetegoed gebruiken kan in FocusBlok.": {
+    "Pauzetegoed gebruiken kan in Outstudy.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pausenguthaben kannst du in FocusBlok nutzen."
+            "value": "Pausenguthaben kannst du in Outstudy nutzen."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can use break credit in FocusBlok."
+            "value": "You can use break credit in Outstudy."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puedes usar tu saldo de descanso en FocusBlok."
+            "value": "Puedes usar tu saldo de descanso en Outstudy."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu peux utiliser ton crédit de pause dans FocusBlok."
+            "value": "Tu peux utiliser ton crédit de pause dans Outstudy."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puoi usare il credito pausa in FocusBlok."
+            "value": "Puoi usare il credito pausa in Outstudy."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Você pode usar o saldo de pausa no FocusBlok."
+            "value": "Você pode usar o saldo de pausa no Outstudy."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mola hakkını FocusBlok'ta kullanabilirsin."
+            "value": "Mola hakkını Outstudy'ta kullanabilirsin."
           }
         }
       }
@@ -18886,7 +19165,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clasificación"
+            "value": "Ranking"
           }
         },
         "fr": {
@@ -20571,48 +20850,48 @@
         }
       }
     },
-    "Start vanzelf op de gekozen dagen en tijden, ook als FocusBlok dicht is. Een tijdvak duurt minstens 15 minuten.": {
+    "Start vanzelf op de gekozen dagen en tijden, ook als Outstudy dicht is. Een tijdvak duurt minstens 15 minuten.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Startet automatisch an den gewählten Tagen und Zeiten, auch wenn FocusBlok geschlossen ist. Ein Zeitfenster dauert mindestens 15 Minuten."
+            "value": "Startet automatisch an den gewählten Tagen und Zeiten, auch wenn Outstudy geschlossen ist. Ein Zeitfenster dauert mindestens 15 Minuten."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starts automatically on the chosen days and times, even when FocusBlok is closed. A time slot lasts at least 15 minutes."
+            "value": "Starts automatically on the chosen days and times, even when Outstudy is closed. A time slot lasts at least 15 minutes."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empieza sola en los días y horas elegidos, aunque FocusBlok esté cerrado. Un intervalo dura al menos 15 minutos."
+            "value": "Empieza sola en los días y horas elegidos, aunque Outstudy esté cerrado. Un intervalo dura al menos 15 minutos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Démarre tout seul aux jours et heures choisis, même quand FocusBlok est fermé. Un créneau dure au moins 15 minutes."
+            "value": "Démarre tout seul aux jours et heures choisis, même quand Outstudy est fermé. Un créneau dure au moins 15 minutes."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Si avvia da solo nei giorni e negli orari scelti, anche con FocusBlok chiuso. Una fascia oraria dura almeno 15 minuti."
+            "value": "Si avvia da solo nei giorni e negli orari scelti, anche con Outstudy chiuso. Una fascia oraria dura almeno 15 minuti."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Começa sozinho nos dias e horários escolhidos, mesmo com o FocusBlok fechado. Um intervalo dura pelo menos 15 minutos."
+            "value": "Começa sozinho nos dias e horários escolhidos, mesmo com o Outstudy fechado. Um intervalo dura pelo menos 15 minutos."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "FocusBlok kapalıyken bile seçilen gün ve saatlerde kendiliğinden başlar. Bir zaman aralığı en az 15 dakikadır."
+            "value": "Outstudy kapalıyken bile seçilen gün ve saatlerde kendiliğinden başlar. Bir zaman aralığı en az 15 dakikadır."
           }
         }
       }
@@ -21120,6 +21399,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seri hedefi"
+          }
+        }
+      }
+    },
+    "Strijd om de top": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kämpf um die Spitze"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fight for the top"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lucha por el primer puesto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vise la première place"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punta alla vetta"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispute o topo"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zirve için yarış"
           }
         }
       }
@@ -23424,6 +23749,98 @@
         }
       }
     },
+    "Verdien XP, houd je streak vast en klim op de ranglijst met je vrienden.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammle XP, halte deine Serie und klettere mit deinen Freunden die Rangliste hinauf."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earn XP, keep your streak and climb the leaderboard with your friends."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gana XP, mantén tu racha y sube en la clasificación con tus amigos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gagne des XP, garde ta série et grimpe dans le classement avec tes amis."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guadagna XP, mantieni la serie e scala la classifica con i tuoi amici."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganhe XP, mantenha sua sequência e suba no ranking com seus amigos."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "XP kazan, serini koru ve arkadaşlarınla sıralamada yüksel."
+          }
+        }
+      }
+    },
+    "Vergelijk je focustijd met vrienden op de ranglijst. Een account is optioneel.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergleiche deine Fokuszeit mit Freunden in der Rangliste. Ein Account ist optional."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare your focus time with friends on the leaderboard. An account is optional."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compara tu tiempo de concentración con amigos en la clasificación. La cuenta es opcional."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare ton temps de concentration avec tes amis dans le classement. Un compte est facultatif."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confronta il tuo tempo di concentrazione con gli amici in classifica. L'account è facoltativo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare seu tempo de foco com amigos no ranking. A conta é opcional."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odak süreni sıralamada arkadaşlarınla karşılaştır. Hesap isteğe bağlı."
+          }
+        }
+      }
+    },
     "Vergelijk je focustijd, XP of streak per week, maand of altijd.": {
       "localizations": {
         "de": {
@@ -24249,6 +24666,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "İlk arkadaşını ekle"
+          }
+        }
+      }
+    },
+    "Voeg vrienden toe en kijk wie het meest focust.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge Freunde hinzu und sieh, wer am meisten fokussiert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add friends and see who focuses most."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade amigos y mira quién se concentra más."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoute des amis et vois qui se concentre le plus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi amici e scopri chi si concentra di più."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicione amigos e veja quem mais se concentra."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkadaş ekle, kim daha çok odaklanıyor gör."
           }
         }
       }
@@ -25597,48 +26060,48 @@
         }
       }
     },
-    "Wat FocusBlok bewaart": {
+    "Wat Outstudy bewaart": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Was FocusBlok speichert"
+            "value": "Was Outstudy speichert"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What FocusBlok stores"
+            "value": "What Outstudy stores"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lo que guarda FocusBlok"
+            "value": "Lo que guarda Outstudy"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce que FocusBlok conserve"
+            "value": "Ce que Outstudy conserve"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cosa conserva FocusBlok"
+            "value": "Cosa conserva Outstudy"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O que o FocusBlok guarda"
+            "value": "O que o Outstudy guarda"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "FocusBlok'un sakladıkları"
+            "value": "Outstudy'un sakladıkları"
           }
         }
       }
@@ -26379,94 +26842,94 @@
         }
       }
     },
-    "Welke apps je kiest, ziet FocusBlok zelf niet: iOS geeft alleen versleutelde verwijzingen (tokens) door. Je schermtijd per app leest FocusBlok niet uit.": {
+    "Welke apps je kiest, ziet Outstudy zelf niet: iOS geeft alleen versleutelde verwijzingen (tokens) door. Je schermtijd per app leest Outstudy niet uit.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Welche Apps du wählst, sieht FocusBlok selbst nicht: iOS gibt nur verschlüsselte Verweise (Tokens) weiter. Deine Bildschirmzeit pro App liest FocusBlok nicht aus."
+            "value": "Welche Apps du wählst, sieht Outstudy selbst nicht: iOS gibt nur verschlüsselte Verweise (Tokens) weiter. Deine Bildschirmzeit pro App liest Outstudy nicht aus."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "FocusBlok itself can't see which apps you choose: iOS only passes on encrypted references (tokens). FocusBlok doesn't read your screen time per app."
+            "value": "Outstudy itself can't see which apps you choose: iOS only passes on encrypted references (tokens). Outstudy doesn't read your screen time per app."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "FocusBlok no ve qué apps eliges: iOS solo pasa referencias cifradas (tokens). FocusBlok no lee tu tiempo de uso por app."
+            "value": "Outstudy no ve qué apps eliges: iOS solo pasa referencias cifradas (tokens). Outstudy no lee tu tiempo de uso por app."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "FocusBlok ne voit pas quelles apps tu choisis : iOS ne transmet que des références chiffrées (jetons). FocusBlok ne lit pas ton temps d'écran par app."
+            "value": "Outstudy ne voit pas quelles apps tu choisis : iOS ne transmet que des références chiffrées (jetons). Outstudy ne lit pas ton temps d'écran par app."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "FocusBlok non vede quali app scegli: iOS passa solo riferimenti cifrati (token). FocusBlok non legge il tempo di utilizzo per app."
+            "value": "Outstudy non vede quali app scegli: iOS passa solo riferimenti cifrati (token). Outstudy non legge il tempo di utilizzo per app."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O FocusBlok não vê quais apps você escolhe: o iOS só passa referências criptografadas (tokens). O FocusBlok não lê seu tempo de uso por app."
+            "value": "O Outstudy não vê quais apps você escolhe: o iOS só passa referências criptografadas (tokens). O Outstudy não lê seu tempo de uso por app."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "FocusBlok hangi uygulamaları seçtiğini görmez: iOS yalnızca şifrelenmiş referanslar (token) iletir. FocusBlok uygulama başına ekran süreni okumaz."
+            "value": "Outstudy hangi uygulamaları seçtiğini görmez: iOS yalnızca şifrelenmiş referanslar (token) iletir. Outstudy uygulama başına ekran süreni okumaz."
           }
         }
       }
     },
-    "Welkom bij\nFocusBlok": {
+    "Welkom bij\nOutstudy": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Willkommen bei\nFocusBlok"
+            "value": "Willkommen bei\nOutstudy"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Welcome to\nFocusBlok"
+            "value": "Welcome to\nOutstudy"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Te damos la bienvenida a\nFocusBlok"
+            "value": "Te damos la bienvenida a\nOutstudy"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bienvenue dans\nFocusBlok"
+            "value": "Bienvenue dans\nOutstudy"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Benvenuto in\nFocusBlok"
+            "value": "Benvenuto in\nOutstudy"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Boas-vindas ao\nFocusBlok"
+            "value": "Boas-vindas ao\nOutstudy"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "FocusBlok'a\nhoş geldin"
+            "value": "Outstudy'a\nhoş geldin"
           }
         }
       }
@@ -26977,48 +27440,48 @@
         }
       }
     },
-    "Zonder deze toestemming kan iOS geen apps op slot zetten. Een studieblok start pas als FocusBlok echt kan blokkeren.": {
+    "Zonder deze toestemming kan iOS geen apps op slot zetten. Een studieblok start pas als Outstudy echt kan blokkeren.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ohne diese Erlaubnis kann iOS keine Apps sperren. Ein Lernblock startet erst, wenn FocusBlok wirklich sperren kann."
+            "value": "Ohne diese Erlaubnis kann iOS keine Apps sperren. Ein Lernblock startet erst, wenn Outstudy wirklich sperren kann."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Without this permission iOS can't lock apps. A study block only starts when FocusBlok can actually block."
+            "value": "Without this permission iOS can't lock apps. A study block only starts when Outstudy can actually block."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin este permiso, iOS no puede bloquear apps. Un bloque de estudio solo empieza si FocusBlok puede bloquear de verdad."
+            "value": "Sin este permiso, iOS no puede bloquear apps. Un bloque de estudio solo empieza si Outstudy puede bloquear de verdad."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sans cette autorisation, iOS ne peut pas bloquer d'apps. Un bloc d'étude ne démarre que si FocusBlok peut vraiment bloquer."
+            "value": "Sans cette autorisation, iOS ne peut pas bloquer d'apps. Un bloc d'étude ne démarre que si Outstudy peut vraiment bloquer."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Senza questa autorizzazione iOS non può bloccare le app. Un blocco di studio parte solo se FocusBlok può bloccare davvero."
+            "value": "Senza questa autorizzazione iOS non può bloccare le app. Un blocco di studio parte solo se Outstudy può bloccare davvero."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sem essa permissão, o iOS não consegue bloquear apps. Um bloco de estudo só começa quando o FocusBlok consegue bloquear de verdade."
+            "value": "Sem essa permissão, o iOS não consegue bloquear apps. Um bloco de estudo só começa quando o Outstudy consegue bloquear de verdade."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu izin olmadan iOS uygulamaları kilitleyemez. Çalışma bloğu ancak FocusBlok gerçekten engelleyebildiğinde başlar."
+            "value": "Bu izin olmadan iOS uygulamaları kilitleyemez. Çalışma bloğu ancak Outstudy gerçekten engelleyebildiğinde başlar."
           }
         }
       }
@@ -27762,48 +28225,48 @@
         }
       }
     },
-    "Focus je met me mee in FocusBlok? Open FocusBlok > Vrienden > Vriend toevoegen en vul mijn code in: %@. Of tik op %@": {
+    "Focus je met me mee in Outstudy? Open Outstudy > Vrienden > Vriend toevoegen en vul mijn code in: %@. Of tik op %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Want to focus with me in FocusBlok? Open FocusBlok > Friends > Add friend and enter my code: %@. Or tap %@"
+            "value": "Want to focus with me in Outstudy? Open Outstudy > Friends > Add friend and enter my code: %@. Or tap %@"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fokussierst du mit mir in FocusBlok? Öffne FocusBlok > Freunde > Freund hinzufügen und gib meinen Code ein: %@. Oder tippe auf %@"
+            "value": "Fokussierst du mit mir in Outstudy? Öffne Outstudy > Freunde > Freund hinzufügen und gib meinen Code ein: %@. Oder tippe auf %@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu te concentres avec moi dans FocusBlok ? Ouvre FocusBlok > Amis > Ajouter un ami et saisis mon code : %@. Ou touche %@"
+            "value": "Tu te concentres avec moi dans Outstudy ? Ouvre Outstudy > Amis > Ajouter un ami et saisis mon code : %@. Ou touche %@"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Te concentras conmigo en FocusBlok? Abre FocusBlok > Amigos > Añadir amigo e introduce mi código: %@. O toca %@"
+            "value": "¿Te concentras conmigo en Outstudy? Abre Outstudy > Amigos > Añadir amigo e introduce mi código: %@. O toca %@"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ti concentri con me in FocusBlok? Apri FocusBlok > Amici > Aggiungi amico e inserisci il mio codice: %@. Oppure tocca %@"
+            "value": "Ti concentri con me in Outstudy? Apri Outstudy > Amici > Aggiungi amico e inserisci il mio codice: %@. Oppure tocca %@"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bora focar comigo no FocusBlok? Abra FocusBlok > Amigos > Adicionar amigo e digite meu código: %@. Ou toque em %@"
+            "value": "Bora focar comigo no Outstudy? Abra Outstudy > Amigos > Adicionar amigo e digite meu código: %@. Ou toque em %@"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "FocusBlok'ta benimle odaklanır mısın? FocusBlok > Arkadaşlar > Arkadaş ekle'yi aç ve kodumu gir: %@. Ya da şuna dokun: %@"
+            "value": "Outstudy'ta benimle odaklanır mısın? Outstudy > Arkadaşlar > Arkadaş ekle'yi aç ve kodumu gir: %@. Ya da şuna dokun: %@"
           }
         }
       }
@@ -28268,48 +28731,48 @@
         }
       }
     },
-    "Maak je een vriendenaccount, dan bewaart de vriendenserver (Supabase, in de EU) je gebruikersnaam, een versleutelde vorm van je wachtwoord (nooit het wachtwoord zelf) en alleen de totalen die jij deelt: focusminuten per dag van afgeronde blokken, focus-XP (1 per gefocuste minuut) en je streak. Je gewone XP, level en pogingen deelt FocusBlok nooit.": {
+    "Maak je een vriendenaccount, dan bewaart de vriendenserver (Supabase, in de EU) je gebruikersnaam, een versleutelde vorm van je wachtwoord (nooit het wachtwoord zelf) en alleen de totalen die jij deelt: focusminuten per dag van afgeronde blokken, focus-XP (1 per gefocuste minuut) en je streak. Je gewone XP, level en pogingen deelt Outstudy nooit.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "If you create a friends account, the friends server (Supabase, in the EU) stores your username, an encrypted form of your password (never the password itself) and only the totals you share: focus minutes per day from completed blocks, focus XP (1 per focused minute) and your streak. FocusBlok never shares your regular XP, level or attempts."
+            "value": "If you create a friends account, the friends server (Supabase, in the EU) stores your username, an encrypted form of your password (never the password itself) and only the totals you share: focus minutes per day from completed blocks, focus XP (1 per focused minute) and your streak. Outstudy never shares your regular XP, level or attempts."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wenn du einen Freunde-Account erstellst, speichert der Freunde-Server (Supabase, in der EU) deinen Benutzernamen, eine verschlüsselte Form deines Passworts (nie das Passwort selbst) und nur die Summen, die du teilst: Fokusminuten pro Tag aus abgeschlossenen Blöcken, Fokus-XP (1 pro fokussierter Minute) und deine Serie. Deine normalen XP, dein Level und deine Versuche teilt FocusBlok nie."
+            "value": "Wenn du einen Freunde-Account erstellst, speichert der Freunde-Server (Supabase, in der EU) deinen Benutzernamen, eine verschlüsselte Form deines Passworts (nie das Passwort selbst) und nur die Summen, die du teilst: Fokusminuten pro Tag aus abgeschlossenen Blöcken, Fokus-XP (1 pro fokussierter Minute) und deine Serie. Deine normalen XP, dein Level und deine Versuche teilt Outstudy nie."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Si tu crées un compte amis, le serveur des amis (Supabase, dans l'UE) enregistre ton nom d'utilisateur, une forme chiffrée de ton mot de passe (jamais le mot de passe lui-même) et uniquement les totaux que tu partages : minutes de concentration par jour issues des blocs terminés, XP focus (1 par minute de concentration) et ta série. FocusBlok ne partage jamais tes XP normaux, ton niveau ni tes tentatives."
+            "value": "Si tu crées un compte amis, le serveur des amis (Supabase, dans l'UE) enregistre ton nom d'utilisateur, une forme chiffrée de ton mot de passe (jamais le mot de passe lui-même) et uniquement les totaux que tu partages : minutes de concentration par jour issues des blocs terminés, XP focus (1 par minute de concentration) et ta série. Outstudy ne partage jamais tes XP normaux, ton niveau ni tes tentatives."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Si creas una cuenta de amigos, el servidor de amigos (Supabase, en la UE) guarda tu nombre de usuario, una forma cifrada de tu contraseña (nunca la contraseña en sí) y solo los totales que compartes: minutos de enfoque por día de bloques completados, XP de enfoque (1 por minuto de enfoque) y tu racha. FocusBlok nunca comparte tu XP normal, tu nivel ni tus intentos."
+            "value": "Si creas una cuenta de amigos, el servidor de amigos (Supabase, en la UE) guarda tu nombre de usuario, una forma cifrada de tu contraseña (nunca la contraseña en sí) y solo los totales que compartes: minutos de enfoque por día de bloques completados, XP de enfoque (1 por minuto de enfoque) y tu racha. Outstudy nunca comparte tu XP normal, tu nivel ni tus intentos."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se crei un account amici, il server amici (Supabase, nell'UE) conserva il tuo nome utente, una forma cifrata della password (mai la password stessa) e solo i totali che condividi: minuti di concentrazione al giorno dai blocchi completati, XP focus (1 per minuto di concentrazione) e la tua serie. FocusBlok non condivide mai i tuoi XP normali, il livello o i tentativi."
+            "value": "Se crei un account amici, il server amici (Supabase, nell'UE) conserva il tuo nome utente, una forma cifrata della password (mai la password stessa) e solo i totali che condividi: minuti di concentrazione al giorno dai blocchi completati, XP focus (1 per minuto di concentrazione) e la tua serie. Outstudy non condivide mai i tuoi XP normali, il livello o i tentativi."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se você criar uma conta de amigos, o servidor de amigos (Supabase, na UE) guarda seu nome de usuário, uma forma criptografada da sua senha (nunca a senha em si) e só os totais que você compartilha: minutos de foco por dia de blocos concluídos, XP de foco (1 por minuto focado) e sua sequência. O FocusBlok nunca compartilha seu XP normal, nível ou tentativas."
+            "value": "Se você criar uma conta de amigos, o servidor de amigos (Supabase, na UE) guarda seu nome de usuário, uma forma criptografada da sua senha (nunca a senha em si) e só os totais que você compartilha: minutos de foco por dia de blocos concluídos, XP de foco (1 por minuto focado) e sua sequência. O Outstudy nunca compartilha seu XP normal, nível ou tentativas."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bir arkadaş hesabı oluşturursan arkadaş sunucusu (Supabase, AB'de) kullanıcı adını, şifrenin şifrelenmiş bir biçimini (asla şifrenin kendisini değil) ve yalnızca paylaştığın toplamları saklar: tamamlanan bloklardan günlük odak dakikaları, odak XP (odaklanılan her dakika için 1) ve serin. FocusBlok normal XP'ni, seviyeni ve denemelerini asla paylaşmaz."
+            "value": "Bir arkadaş hesabı oluşturursan arkadaş sunucusu (Supabase, AB'de) kullanıcı adını, şifrenin şifrelenmiş bir biçimini (asla şifrenin kendisini değil) ve yalnızca paylaştığın toplamları saklar: tamamlanan bloklardan günlük odak dakikaları, odak XP (odaklanılan her dakika için 1) ve serin. Outstudy normal XP'ni, seviyeni ve denemelerini asla paylaşmaz."
           }
         }
       }
@@ -28406,48 +28869,48 @@
         }
       }
     },
-    "Wachtwoord vergeten? Dat kan nog niet worden hersteld, omdat FocusBlok geen e-mailadres van je heeft. Je studiegegevens op deze telefoon blijven gewoon staan.": {
+    "Wachtwoord vergeten? Dat kan nog niet worden hersteld, omdat Outstudy geen e-mailadres van je heeft. Je studiegegevens op deze telefoon blijven gewoon staan.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Forgot your password? It can't be recovered yet, because FocusBlok doesn't have your email address. Your study data on this phone stays as it is."
+            "value": "Forgot your password? It can't be recovered yet, because Outstudy doesn't have your email address. Your study data on this phone stays as it is."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passwort vergessen? Es kann noch nicht wiederhergestellt werden, weil FocusBlok keine E-Mail-Adresse von dir hat. Deine Lerndaten auf diesem Handy bleiben erhalten."
+            "value": "Passwort vergessen? Es kann noch nicht wiederhergestellt werden, weil Outstudy keine E-Mail-Adresse von dir hat. Deine Lerndaten auf diesem Handy bleiben erhalten."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mot de passe oublié ? Il ne peut pas encore être récupéré, car FocusBlok n'a pas ton adresse e-mail. Tes données d'étude sur ce téléphone restent intactes."
+            "value": "Mot de passe oublié ? Il ne peut pas encore être récupéré, car Outstudy n'a pas ton adresse e-mail. Tes données d'étude sur ce téléphone restent intactes."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Has olvidado la contraseña? Todavía no se puede recuperar, porque FocusBlok no tiene tu correo electrónico. Tus datos de estudio en este teléfono se quedan como están."
+            "value": "¿Has olvidado la contraseña? Todavía no se puede recuperar, porque Outstudy no tiene tu correo electrónico. Tus datos de estudio en este teléfono se quedan como están."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Password dimenticata? Non è ancora possibile recuperarla, perché FocusBlok non ha il tuo indirizzo email. I tuoi dati di studio su questo telefono restano dove sono."
+            "value": "Password dimenticata? Non è ancora possibile recuperarla, perché Outstudy non ha il tuo indirizzo email. I tuoi dati di studio su questo telefono restano dove sono."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esqueceu a senha? Ainda não é possível recuperá-la, porque o FocusBlok não tem seu e-mail. Seus dados de estudo neste celular continuam aqui."
+            "value": "Esqueceu a senha? Ainda não é possível recuperá-la, porque o Outstudy não tem seu e-mail. Seus dados de estudo neste celular continuam aqui."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Şifreni mi unuttun? FocusBlok'ta e-posta adresin olmadığı için şimdilik kurtarılamıyor. Bu telefondaki çalışma verilerin olduğu gibi kalır."
+            "value": "Şifreni mi unuttun? Outstudy'ta e-posta adresin olmadığı için şimdilik kurtarılamıyor. Bu telefondaki çalışma verilerin olduğu gibi kalır."
           }
         }
       }

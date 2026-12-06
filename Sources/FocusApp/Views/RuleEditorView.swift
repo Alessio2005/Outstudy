@@ -33,7 +33,7 @@ struct RuleEditorView: View {
                     } header: {
                         Text("Taak (optioneel)")
                     } footer: {
-                        Text("Een vaste studietijd start vanzelf, ook als FocusBlok dicht is. Na afloop krijg je je beloning zodra je de app opent.")
+                        Text("Een vaste studietijd start vanzelf, ook als Outstudy dicht is. Na afloop krijg je je beloning zodra je de app opent.")
                     }
                 }
 

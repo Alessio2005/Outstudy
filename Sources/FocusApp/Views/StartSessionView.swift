@@ -123,7 +123,7 @@ struct StartSessionView: View {
                         Label("Schermtijd-toestemming nodig", systemImage: "lock.shield")
                             .font(.headline)
                             .foregroundStyle(.primary)
-                        Text("Zonder deze toestemming kan iOS geen apps op slot zetten. Een studieblok start pas als FocusBlok echt kan blokkeren.")
+                        Text("Zonder deze toestemming kan iOS geen apps op slot zetten. Een studieblok start pas als Outstudy echt kan blokkeren.")
                             .font(.footnote).foregroundStyle(.secondary)
                         Button("Toestemming geven") { Task { await screenTime.requestAuthorization() } }
                         if let error = screenTime.lastError {

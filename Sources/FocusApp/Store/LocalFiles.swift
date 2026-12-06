@@ -1,6 +1,6 @@
 import Foundation
 
-/// Bestandsopslag van FocusBlok: JSON-bestanden in de App Group en tijdelijke exports.
+/// Bestandsopslag van Outstudy: JSON-bestanden in de App Group en tijdelijke exports.
 ///
 /// Bescherming: de JSON-bestanden krijgen expliciet de klasse
 /// `completeUntilFirstUserAuthentication`. Ze zijn versleuteld zolang de iPhone na een herstart

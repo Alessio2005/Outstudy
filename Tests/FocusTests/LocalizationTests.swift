@@ -160,7 +160,7 @@ final class LocalizationTests: XCTestCase {
 
     /// Labels die in een smalle ruimte staan (tabbalk, metrics, knoppen op het blokkeerscherm).
     private static let shortLabels: [(key: String, max: Int)] = [
-        ("Vandaag", 12), ("Inzicht", 12), ("Beloningen", 12), ("Blokkeren", 12), ("Meer", 12),
+        ("Vandaag", 12), ("Inzicht", 12), ("Beloningen", 12), ("Ranglijst", 12), ("Blokkeren", 12), ("Meer", 12),
         ("min vandaag", 16), ("munten", 16), ("deze week", 16), ("blokken af", 16), ("pogingen", 16),
         ("Terug naar studeren", 28), ("Start studieblok", 28), ("Je zit in een studieblok", 40),
     ]

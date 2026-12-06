@@ -6,7 +6,7 @@
 
 ## Besluit
 
-De online functies van FocusBlok (account, vrienden, ranglijst, melden en blokkeren) draaien op **Supabase**:
+De online functies van Outstudy (account, vrienden, ranglijst, melden en blokkeren) draaien op **Supabase**:
 Postgres met Row Level Security, Supabase Auth en drie Edge Functions, in project `focusblok` in regio
 **eu-central-1 (Frankfurt)**. We draaien geen eigen server. De app werkt zonder account volledig lokaal;
 de online functies blijven optioneel.

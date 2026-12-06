@@ -39,7 +39,7 @@ zet in de Engelse beschrijving dat de app Nederlandstalig is, anders verwachten 
 
 ### Nederlands
 
-- **Naam** (max 30): `FocusBlok`
+- **Naam** (max 30): `Outstudy`
 - **Ondertitel** (24/30): `Studeer zonder afleiding`
 - **Promotietekst** (163/170, kun je altijd zonder nieuwe versie aanpassen):
   `Zet afleidende apps op slot tijdens je studieblok, werk met een vaste taak en verdien beloningen. Werkt volledig zonder account. Nieuw: een ranglijst met vrienden.`
@@ -48,13 +48,13 @@ zet in de Engelse beschrijving dat de app Nederlandstalig is, anders verwachten 
 - **Beschrijving**:
 
 ```
-Pak je telefoon na tien minuten studeren alweer? FocusBlok helpt je om telefoonvrij te studeren, zonder dat je onbereikbaar wordt.
+Pak je telefoon na tien minuten studeren alweer? Outstudy helpt je om telefoonvrij te studeren, zonder dat je onbereikbaar wordt.
 
 STUDIEBLOK MET ÉÉN TAAK
 Kies waar je aan werkt en hoe lang. Tijdens het blok zijn de apps die jou afleiden op slot. Bellen en de apps die je niet blokkeert blijven gewoon werken, dus je blijft bereikbaar.
 
 APPS BLOKKEREN
-Maak blokkeerlijsten met apps en categorieën die je afleiden. Probeer je toch een app te openen, dan zie je het FocusBlok-scherm in plaats van je feed.
+Maak blokkeerlijsten met apps en categorieën die je afleiden. Probeer je toch een app te openen, dan zie je het Outstudy-scherm in plaats van je feed.
 
 POMODORO EN PAUZES
 Werk in blokken met korte pauzes. Met pauzetegoed bepaal je zelf wanneer je even mag kijken. Strikte modus voor als het echt moet.
@@ -77,7 +77,7 @@ Maak een account en vergelijk je focusminuten, XP en reeks met vrienden. Jij kie
 PRIVACY
 Alles werkt zonder account. Wat je blokkeert en je schermtijd blijven op je telefoon. Geen advertenties, geen tracking.
 
-FocusBlok is gemaakt door studenten van Saxion Deventer.
+Outstudy is gemaakt door studenten van Saxion Deventer.
 ```
 
 - **Nieuw in deze versie**:
@@ -85,7 +85,7 @@ FocusBlok is gemaakt door studenten van Saxion Deventer.
 
 ### English
 
-- **Name**: `FocusBlok`
+- **Name**: `Outstudy`
 - **Subtitle** (26/30): `Study without distractions`
 - **Promotional text** (162/170):
   `Lock distracting apps during your study block, work on one clear task and earn rewards. Works fully without an account. New: an optional leaderboard with friends.`
@@ -93,7 +93,7 @@ FocusBlok is gemaakt door studenten van Saxion Deventer.
 - **Description**:
 
 ```
-Picking up your phone ten minutes into studying? FocusBlok helps you study phone-free without becoming unreachable.
+Picking up your phone ten minutes into studying? Outstudy helps you study phone-free without becoming unreachable.
 
 Note: the app is in Dutch.
 
@@ -101,7 +101,7 @@ ONE TASK PER STUDY BLOCK
 Choose what you work on and for how long. During the block, the apps that distract you are locked. Calls and the apps you don't block keep working, so you stay reachable.
 
 BLOCK APPS
-Create block lists with apps and categories that distract you. Try to open one anyway and you see the FocusBlok screen instead of your feed.
+Create block lists with apps and categories that distract you. Try to open one anyway and you see the Outstudy screen instead of your feed.
 
 POMODORO AND BREAKS
 Work in blocks with short breaks. Break credit lets you decide when you may take a quick look. Strict mode for when it really counts.

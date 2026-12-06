@@ -1,4 +1,4 @@
-# FocusBlok-backend op Supabase
+# Outstudy-backend op Supabase
 
 Vervangt de eigen FastAPI + Postgres-backend voor Hetzner (PR 8). Zelfde functies en eisen, maar zonder eigen
 server: Supabase (Postgres, Auth, Edge Functions) in de EU-regio Frankfurt. Contract voor de app:

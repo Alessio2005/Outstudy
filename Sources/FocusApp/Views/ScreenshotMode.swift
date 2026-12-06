@@ -17,7 +17,7 @@ enum ScreenshotMode {
     static var initialTab: Int {
         switch screen {
         case "insights": return 1
-        case "rewards": return 2
+        case "leaderboard", "rewards": return 2
         case "blocking": return 3
         case "more": return 4
         default: return 0

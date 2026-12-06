@@ -5,12 +5,12 @@ struct MoreView: View {
     var body: some View {
         NavigationStack {
             List {
-                FriendsMoreSection()
+                RewardsMoreSection()
                 Section {
                     NavigationLink { NotesView() } label: { Label("Parkeerlijst", systemImage: "tray") }
                     NavigationLink { SettingsView() } label: { Label("Instellingen", systemImage: "gearshape") }
                     NavigationLink { PrivacyView() } label: { Label("Privacy en je gegevens", systemImage: "hand.raised") }
-                    NavigationLink { CreditsView() } label: { Label("Over FocusBlok", systemImage: "info.circle") }
+                    NavigationLink { CreditsView() } label: { Label("Over Outstudy", systemImage: "info.circle") }
                 }
             }
             .navigationTitle(L("Meer"))
@@ -239,7 +239,7 @@ struct CreditsView: View {
         List {
             Section {
                 VStack(spacing: Theme.Spacing.xs) {
-                    Text("FocusBlok").font(.title2.bold())
+                    Text("Outstudy").font(.title2.bold())
                     Text("Versie \(version)").font(.subheadline).foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity)
@@ -261,7 +261,7 @@ struct CreditsView: View {
             Section("Onze ontwerpvraag") {
                 VStack(alignment: .leading, spacing: Theme.Spacing.s) {
                     Text("Hoe kunnen we studenten helpen om tijdens het zelfstandig studeren praktische strategieën toe te passen, zodat hun telefoon hen minder afleidt?")
-                    Text("FocusBlok is ontworpen voor studenten zoals onze persona Sam: wie de strategieën wel kent, maar ze niet altijd toepast. Telefoonvrije blokken met één duidelijke taak, een parkeerlijst voor lastige vragen en een beloning na afloop.")
+                    Text("Outstudy is ontworpen voor studenten zoals onze persona Sam: wie de strategieën wel kent, maar ze niet altijd toepast. Telefoonvrije blokken met één duidelijke taak, een parkeerlijst voor lastige vragen en een beloning na afloop.")
                         .font(.subheadline).foregroundStyle(.secondary)
                     Text("Met dank aan iedereen die meedeed aan onze interviews en brainstormsessie.")
                         .font(.footnote).foregroundStyle(.secondary)
@@ -285,7 +285,7 @@ struct CreditsView: View {
                 Link("Privacyverklaring (website)", destination: AppLinks.privacyPolicy)
                 Link("Hulp en contact", destination: AppLinks.support)
             } footer: {
-                Text("FocusBlok heeft geen account en geen internetverbinding nodig. Je blokken, notities en beloningen staan alleen op deze telefoon. Een vriendenaccount is optioneel.")
+                Text("Outstudy heeft geen account en geen internetverbinding nodig. Je blokken, notities en beloningen staan alleen op deze telefoon. Een vriendenaccount is optioneel.")
             }
         }
         .navigationTitle(L("Over"))

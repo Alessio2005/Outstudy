@@ -78,7 +78,7 @@ struct AuthView: View {
                     Link(destination: AppLinks.terms) { Label("Voorwaarden", systemImage: "doc.text") }
                     Link(destination: AppLinks.privacyPolicy) { Label("Privacyverklaring", systemImage: "hand.raised") }
                 } footer: {
-                    Text("Jonger dan 16? Gebruik FocusBlok dan gewoon zonder account; alles behalve Vrienden werkt hetzelfde. Welke apps je blokkeert, je schermtijd, taken en je parkeerlijst gaan nooit naar de server. Je account verwijder je altijd zelf in de app.")
+                    Text("Jonger dan 16? Gebruik Outstudy dan gewoon zonder account; alles behalve Vrienden werkt hetzelfde. Welke apps je blokkeert, je schermtijd, taken en je parkeerlijst gaan nooit naar de server. Je account verwijder je altijd zelf in de app.")
                 }
             } else {
                 Section {
@@ -95,7 +95,7 @@ struct AuthView: View {
                         .submitLabel(.go)
                         .onSubmit { if canSubmit { submit() } }
                 } footer: {
-                    Text("Wachtwoord vergeten? Dat kan nog niet worden hersteld, omdat FocusBlok geen e-mailadres van je heeft. Je studiegegevens op deze telefoon blijven gewoon staan.")
+                    Text("Wachtwoord vergeten? Dat kan nog niet worden hersteld, omdat Outstudy geen e-mailadres van je heeft. Je studiegegevens op deze telefoon blijven gewoon staan.")
                 }
             }
 

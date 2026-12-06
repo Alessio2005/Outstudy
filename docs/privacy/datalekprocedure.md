@@ -1,4 +1,4 @@
-# Datalekprocedure FocusBlok
+# Datalekprocedure Outstudy
 
 *Versie 2026-12 · concept, 5 december 2026 · eigenaar: [naam verantwoordelijke]. Geen juridisch advies.*
 
@@ -6,7 +6,7 @@ Een **datalek** is elke inbreuk op de beveiliging waardoor persoonsgegevens per 
 gewijzigd worden, of bij iemand terechtkomen die ze niet mag hebben (AVG art. 4 lid 12). Ook een lek dat "maar even"
 open stond, telt.
 
-Voorbeelden voor FocusBlok: de Supabase **secret/service-role key** staat in een commit, log of screenshot; een
+Voorbeelden voor Outstudy: de Supabase **secret/service-role key** staat in een commit, log of screenshot; een
 RLS-fout laat gebruikers cijfers of instellingen van niet-vrienden zien; een beheerder verliest een laptop met
 ingelogd Supabase-dashboard; een database-export (`db dump`) staat in een openbare map; Supabase meldt een incident;
 de moderatiewebhook-URL lekt en iemand leest meldingen mee.

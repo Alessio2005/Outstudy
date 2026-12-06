@@ -57,17 +57,6 @@ enum Rewards {
         let names = levelNames
         return level <= names.count ? names[max(level, 1) - 1] : L("Legende \(level - names.count + 1)", comment: "Levelnaam na level 9, bijv. Legende 2")
     }
-
-    /// Groeifase van de plant op het startscherm (0...4).
-    static func plantStage(_ level: Int) -> Int {
-        switch level {
-        case ...1: return 0
-        case 2: return 1
-        case 3...4: return 2
-        case 5...6: return 3
-        default: return 4
-        }
-    }
 }
 
 struct StreakState: Codable, Equatable {

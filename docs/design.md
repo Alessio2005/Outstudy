@@ -1,6 +1,6 @@
-# Design van FocusBlok
+# Design van Outstudy
 
-FocusBlok moet aanvoelen als een app van Apple zelf: rustig, duidelijk en zonder versiering.
+Outstudy moet aanvoelen als een app van Apple zelf: rustig, duidelijk en zonder versiering.
 Dit document beschrijft de regels. De code staat in `Sources/FocusApp/Views/Theme.swift`
 (kleuren, ruimte, typografie, haptics) en `Sources/FocusApp/Views/Components.swift`
 (herbruikbare onderdelen).
@@ -17,8 +17,8 @@ Dit document beschrijft de regels. De code staat in `Sources/FocusApp/Views/Them
 3. **Systeemtypografie.** Alleen tekststijlen (`.largeTitle` t/m `.caption`), zodat Dynamic Type
    werkt. Getallen met `.monospacedDigit()`. De grote timer schaalt via `@ScaledMetric`.
 4. **SF Symbols, geen plaatjes.** Outline-variant in de UI (iOS vult tab-iconen zelf). Geen
-   emoji, illustraties of logo's in schermen. De plant is een sobere, eenkleurige
-   voortgangsindicator.
+   emoji, illustraties of logo's in schermen. Level toont als getal in een
+   voortgangsring (`LevelBadge`); er is geen plant meer.
 5. **Ruimte.** 8-puntsraster (`Theme.Spacing`), schermmarge 16, kaarthoeken 20 (continuous).
    Geen schaduwen of randen.
 6. **Toegankelijkheid.** Tikdoelen minimaal 44 × 44 pt, VoiceOver-labels op iconen zonder tekst,
@@ -41,13 +41,15 @@ Dit document beschrijft de regels. De code staat in `Sources/FocusApp/Views/Them
 | `EmptyStateView` | Lege lijst |
 | `AvatarView` | Initialen op neutraal vlak (vrienden) |
 | `RankRow` | Regel in een ranglijst, in een `List` |
-| `ProgressRing`, `PlantView` | Voortgang |
+| `ProgressRing`, `LevelBadge` | Voortgang |
 
 ## Tabbladen
 
-Vandaag (`timer`), Inzicht (`chart.bar`), Beloningen (`rosette`), Blokkeren (`lock`),
-Meer (`ellipsis.circle`). Op de iPhone passen er hooguit vijf; nieuwe onderdelen (zoals
-vrienden) horen onder een bestaand tabblad of onder Meer.
+Vandaag (`timer`), Inzicht (`chart.bar`), Ranglijst (`trophy`), Blokkeren (`lock`),
+Meer (`ellipsis.circle`). De competitie staat centraal: Vandaag toont je plek op de ranglijst
+(`RankSummaryCard`), Beloningen (level, prestaties, kleuren) zitten achter de levelkaart en onder
+Meer. Zonder vriendenserver (Release zonder backend) is tab 3 weer Beloningen (`rosette`).
+Op de iPhone passen er hooguit vijf tabs.
 
 ## App-icoon
 
