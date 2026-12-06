@@ -1,7 +1,6 @@
 // Gedeelde hulpcode voor de FocusBlok Edge Functions.
 // De service-role-sleutel bestaat alleen hier (server-side, door Supabase als env gezet), nooit in de app.
 import { createClient, type SupabaseClient, type User } from "npm:@supabase/supabase-js@2.120.0";
-import { COMMON_PASSWORDS } from "./common_passwords.ts";
 
 export const LOGIN_DOMAIN = "users.focusblok.invalid";
 const MAX_BODY = 4096;
@@ -117,25 +116,13 @@ export async function hitRateLimit(admin: SupabaseClient, key: string, max: numb
 }
 
 export function clientIp(req: Request): string {
-  const fwd = req.headers.get("x-forwarded-for") ?? req.headers.get("cf-connecting-ip") ?? "";
+  // cf-connecting-ip zet Cloudflare (voor Supabase) zelf en overschrijft wat de client stuurt; de eerste waarde in
+  // X-Forwarded-For kan de client wél zelf kiezen. Daarom cf-connecting-ip eerst (security-test S-5).
+  const fwd = req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for") ?? "";
   return fwd.split(",")[0].trim() || "onbekend";
 }
 
 export async function sha256Hex(text: string): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
-}
-
-/** Wachtwoordregels (NIST 800-63B): 12-128 tekens, geen samenstellingseisen, geen bekende/simpele wachtwoorden. */
-export function passwordProblem(password: unknown, username?: string): string | null {
-  if (typeof password !== "string") return "Kies een wachtwoord van minimaal 12 tekens.";
-  const length = [...password].length;
-  if (length < 12) return "Kies een wachtwoord van minimaal 12 tekens.";
-  if (length > 128) return "Een wachtwoord mag maximaal 128 tekens zijn.";
-  const lowered = password.toLowerCase();
-  if (COMMON_PASSWORDS.has(lowered) || new Set(lowered).size < 4) {
-    return "Dit wachtwoord is te makkelijk te raden. Kies iets anders.";
-  }
-  if (username && lowered.includes(username.toLowerCase())) return "Je wachtwoord mag je gebruikersnaam niet bevatten.";
-  return null;
 }

@@ -10,7 +10,7 @@ server: Supabase (Postgres, Auth, Edge Functions) in de EU-regio Frankfurt. Cont
 |---|---|
 | `supabase/migrations/` | Schema, RLS, functies, woordfilter, bewaartermijnen (pg_cron) |
 | `supabase/functions/register`, `change-password`, `delete-account` | Edge Functions (Deno, `supabase-js` 2.120.0 gepind) |
-| `supabase/functions/_shared/` | Gedeelde code en de lijst met ~9.000 veelgebruikte wachtwoorden |
+| `supabase/functions/_shared/` | Gedeelde code en de wachtwoordcontrole (`passwords.ts`) |
 | `supabase/tests/database/rls.test.sql` | 48 pgTAP-tests: RLS, rechten, cascade bij verwijderen |
 | `supabase/tests/e2e_api.py` | 55 controles van begin tot eind tegen de lokale stack (Auth + REST + Edge Functions) |
 | `supabase/scripts/seed_demo.sql` | Demo-accounts voor App Review (elke nacht ververst door `private.refresh_review_demo`) |
@@ -36,7 +36,9 @@ signups per ongeluk aan zouden staan.
 (meestal alleen `SELECT` op eigen rijen). Schrijven gaat via RPC-functies die de regels afdwingen. Functies die RLS
 moeten omzeilen (vriendencijfers lezen, opzoeken, melden) zijn `SECURITY DEFINER` in het niet-bereikbare schema
 `private`, met vaste `search_path` en een eigen `auth.uid()`-controle; de app roept een dunne `SECURITY INVOKER`-
-wrapper in `public` aan. Moderatie, uitnodigingen en rate limits staan in `private` en zijn voor de app onzichtbaar.
+wrapper in `public` aan. Moderatie, uitnodigingen en rate limits staan in `private` en zijn voor de app onzichtbaar; de tabellen daar
+hebben RLS plus een restrictieve `using (false)`-policy voor `anon` en `authenticated` (migratie
+`20261205185319_private_deny_policies.sql`), dus ook bij een per ongeluk gegeven grant komt er niets uit.
 
 **Rate limiting** in de database (`private.rate_limits`, vaste vensters) per gebruiker voor opzoeken, verzoeken,
 melden, blokkeren, stats, leaderboard en uitnodigingen; per IP (SHA-256) voor registreren. Inlogpogingen beperkt
@@ -44,11 +46,17 @@ Supabase Auth zelf per IP.
 
 **Account verwijderen** wist de gebruiker hard uit `auth.users`; `ON DELETE CASCADE` haalt profiel, instellingen,
 cijfers, vriendschappen, verzoeken, blokkades, uitnodiging en meldingen óver dat account weg. Meldingen die het
-account zelf deed blijven geanonimiseerd. Back-ups van Supabase (Free: dagelijks, 7 dagen bewaard) bevatten de data
-nog tot ze verlopen; dat staat in de privacyverklaring.
+account zelf deed blijven geanonimiseerd. Let op: het Free-plan van Supabase maakt
+**geen** automatische back-ups (Pro: dagelijks, 7 dagen bewaard; PITR kost extra). Eigen back-ups en de hersteltest
+regelt de productiethread (fase 1). Daarin blijven verwijderde gegevens staan tot de back-up verloopt; die
+bewaartermijn hoort in de privacyverklaring.
 
-**Bewaartermijnen** (pg_cron, elk uur): dagcijfers 62 dagen, rate-limit-tellers 2 dagen, verlopen uitnodigingen,
-afgehandelde meldingen 180 dagen, accounts 24 maanden zonder login (behalve de demo-accounts).
+**Bewaartermijnen** (pg_cron, elk uur, `private.run_retention`): dagcijfers 62 dagen, rate-limit-tellers 2 dagen,
+verlopen uitnodigingen, afgehandelde meldingen 180 dagen, open vriendverzoeken 30 dagen, sessies (IP-adres, user
+agent) 180 dagen na de laatste verversing, Auth-auditlog 30 dagen, pg_cron-logboek 30 dagen, accounts 24 maanden
+niet gebruikt (behalve de demo-accounts). "Gebruikt" is de laatste van: inlog, sessieverversing
+(`account_settings.last_active_at`, elk uur bijgewerkt uit `auth.sessions`) of upload van cijfers; de laatste inlog
+alleen telt niet, want die verandert niet bij het verversen van een token.
 
 **Moderatie.** Meldingen komen in `private.reports`. Als er in Vault een secret `moderation_webhook_url` staat
 (bijvoorbeeld een Discord-webhook of ntfy-onderwerp), stuurt een trigger een korte melding zonder de toelichting.
@@ -71,14 +79,15 @@ De MCP-koppeling kan Auth-instellingen niet zetten. In het Supabase-dashboard va
 
 ## AVG en App Store
 
-- **Verwerker:** Supabase Inc. (VS) met datacenter in Frankfurt (AWS eu-central-1). Gegevens staan in de EU, maar
-  Supabase is een Amerikaans bedrijf; doorgifte (support, subverwerkers) valt onder het EU-VS Data Privacy Framework
-  en de standaardcontractbepalingen in Supabase's DPA. **Actie:** de DPA van Supabase ondertekenen (dashboard →
+- **Verwerker:** Supabase (Supabase Pte. Ltd., Singapore, en Supabase Inc., VS) met datacenter in Frankfurt
+  (AWS eu-central-1). Gegevens staan in de EU, maar toegang vanuit Singapore en de VS (support, subverwerkers) is
+  doorgifte buiten de EER. Die loopt via de standaardcontractbepalingen (SCC's) in de DPA van Supabase, niet via het
+  EU-VS Data Privacy Framework. **Actie:** de DPA van Supabase ondertekenen (dashboard →
   Organization → Legal Documents, of via supabase.com/legal/dpa) en bewaren. Neem Supabase op in het
   verwerkingsregister.
 - **Privacyverklaring bijwerken** (`docs/privacy.md`): Supabase als verwerker, EU-opslag (Frankfurt), wat we opslaan
   (gebruikersnaam, bcrypt-hash van het wachtwoord via Supabase Auth, opt-in focusminuten/XP/streak, vrienden,
-  blokkades, meldingen, tijdzone, laatste login), bewaartermijnen (zie boven), back-ups tot 7 dagen, rechten
+  blokkades, meldingen, tijdzone, laatste login), bewaartermijnen (zie boven), hoe lang back-ups bewaard blijven (volgt uit fase 1), rechten
   (export via de app, verwijderen via de app), geen tracking, analytics of advertenties. Hetzner en Scaleway vervallen.
 - **Supabase logt** API-verzoeken met IP-adres (Free: korte bewaartijd). Noem dat in de verklaring
   (gerechtvaardigd belang: beveiliging).
@@ -111,6 +120,6 @@ psql "$DB_URL" -v demo_password='…' -f supabase/scripts/seed_demo.sql
 
 Alles in `backend/` (FastAPI-code, Alembic, Docker, Caddy, `deploy/`, `HETZNER.md`) en de kopie
 `/mnt/project-files/backend/HETZNER-stappenplan.md`. Herbruikt en hierheen verhuisd: datamodel, woordfilter,
-wachtwoordlijst, limieten, leaderboard- en privacyregels, demo-accounts en bewaartermijnen. Het threat model van
+wachtwoordregels, limieten, leaderboard- en privacyregels, demo-accounts en bewaartermijnen. Het threat model van
 PR 8 blijft als achtergrond nuttig; de Supabase-specifieke maatregelen staan hierboven. Voorstel: PR 8 sluiten
 zonder mergen zodra deze PR is goedgekeurd.

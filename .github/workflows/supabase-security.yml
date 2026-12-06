@@ -1,0 +1,56 @@
+name: Supabase-backend testen
+
+# Draait de hele backend lokaal in de runner (Postgres, Auth, REST, Edge Functions) en test daartegen:
+# pgTAP (RLS, IDOR/BOLA, scores, tijdzone, bewaartermijn) en de end-to-end-tests (tokenrotatie, wachtwoord,
+# account verwijderen). Raakt het echte Supabase-project nooit en gebruikt geen secrets.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['supabase/**', '.github/workflows/supabase-security.yml']
+  push:
+    paths: ['supabase/**', '.github/workflows/supabase-security.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.5.0
+
+      - name: Lokale Supabase-stack starten
+        run: supabase start -x studio,imgproxy,vector,logflare,realtime,storage-api,mailpit,supavisor
+
+      - name: pgTAP-tests (RLS, rechten, securitytests)
+        run: supabase test db
+
+      - name: Edge Functions lokaal starten
+        run: |
+          supabase functions serve > /tmp/functions.log 2>&1 &
+          # Wacht tot register echt antwoordt: {} geeft dan 400 (leeftijd ontbreekt).
+          for i in $(seq 1 90); do
+            code=$(curl -s -o /tmp/body.txt -w '%{http_code}' -X POST http://127.0.0.1:54321/functions/v1/register \
+                   -H 'Content-Type: application/json' -d '{}' || true)
+            echo "poging $i: $code $(head -c 200 /tmp/body.txt)"
+            [ "$code" = "400" ] && echo "functies klaar na $i pogingen" && break
+            sleep 2
+          done
+          [ "$code" = "400" ] || { cat /tmp/functions.log; exit 1; }
+
+      - name: End-to-end securitytest
+        run: python3 supabase/tests/security_e2e.py
+
+      - name: Logs van de functies op persoonsgegevens controleren
+        if: always()
+        run: |
+          cat /tmp/functions.log || true
+          # Geen wachtwoorden of tokens in de logs (de tests gebruiken herkenbare testwachtwoorden).
+          if grep -E 'lange zin met paard|nog een veel langere zin|eyJhbGci' /tmp/functions.log; then
+            echo "::error::Wachtwoord of token in de Edge Function-logs"; exit 1
+          fi

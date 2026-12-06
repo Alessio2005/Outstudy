@@ -45,8 +45,8 @@ Fouten: `400 validation_failed` (veld in `field`), `400 age_requirement`, `409 u
 
 Regels: gebruikersnaam 3-20 tekens `a-z 0-9 _ .`, niet beginnen met `_`/`.` of eindigen op `.`, geen `..`; de server
 maakt er kleine letters van; gereserveerde en aanstootgevende namen (ook l33t) worden geweigerd. Wachtwoord 12-128
-tekens, geen samenstellingseisen, niet in de lijst met ~9.000 veelgebruikte wachtwoorden, minstens 4 verschillende
-tekens, mag de gebruikersnaam niet bevatten. `isAtLeast16` moet `true` zijn (AVG art. 8). Onbekende velden geven 400.
+tekens, geen samenstellingseisen, niet makkelijk te raden (toetsenbord- en alfabetreeksen, herhaling, veelgebruikte woorden),
+minstens 4 verschillende tekens, mag de gebruikersnaam niet bevatten. `isAtLeast16` moet `true` zijn (AVG art. 8). Onbekende velden geven 400.
 
 ### Inloggen met gebruikersnaam
 
@@ -73,13 +73,13 @@ is het account kwijt (de app werkt gewoon lokaal door). Zie `docs/supabase-backe
 | Wat | Aanroep | Antwoord |
 |---|---|---|
 | Delen aan/uit, tijdzone | `PATCH /rest/v1/account_settings?user_id=eq.<mijn id>` met `{share_focus_minutes?, share_xp?, share_streak?, time_zone?}` | `204`. **Delen uitzetten wist die cijfers direct.** Onbekende tijdzone: `400` |
-| Gebruikersnaam wijzigen | `rpc/change_username {p_username}` | `200 Me`; `409 username_taken`, `409 username_change_limit` (1× per 30 dagen), `422 username_not_allowed` |
+| Gebruikersnaam wijzigen | `rpc/change_username {p_username}` | `200 Me`; `409 username_taken` (body `{code, message}`), `409 username_change_limit` (1× per 30 dagen), `422 username_not_allowed`, `429 rate_limited` (10 pogingen per uur) |
 | Wachtwoord wijzigen | `POST /functions/v1/change-password {currentPassword, newPassword}` (Bearer) | `200 {status:"changed"}`. **Alle** sessies stoppen; log opnieuw in met het nieuwe wachtwoord. `401 invalid_credentials` bij fout huidig wachtwoord |
 | Account verwijderen | `POST /functions/v1/delete-account {password}` (Bearer) | `204`. Wist alles definitief (zie hieronder). Daarna lokale sessie wissen |
-| Gegevens exporteren | `rpc/export_my_data` | `200` JSON met alles wat de server over je heeft (AVG art. 15/20) |
+| Gegevens exporteren | `rpc/export_my_data` | `200` JSON met alles wat de server over je heeft (AVG art. 15/20), ook `account.lastActiveAt` en `sessions` (tijden, IP-adres, user agent) |
 
 Gebruik **niet** `auth.update(user: .init(password:))` rechtstreeks: de Edge Function controleert ook het huidige
-wachtwoord en de wachtwoordlijst.
+wachtwoord en de wachtwoordregels.
 
 ## Statistieken (opt-in)
 
