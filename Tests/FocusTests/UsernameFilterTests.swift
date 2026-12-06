@@ -26,7 +26,7 @@ final class UsernameFilterTests: XCTestCase {
     func testMockServerRejectsFilteredName() async {
         let api = MockSocialAPI()
         do {
-            _ = try await api.register(username: "k4nk3r", password: "een-lang-wachtwoord-123", email: nil, isAtLeast16: true)
+            _ = try await api.register(username: "k4nk3r", password: "een-lang-wachtwoord-123", isAtLeast16: true)
             XCTFail("had geweigerd moeten worden")
         } catch let error as SocialError {
             guard case .usernameNotAllowed = error else { return XCTFail("verkeerde fout: \(error)") }
