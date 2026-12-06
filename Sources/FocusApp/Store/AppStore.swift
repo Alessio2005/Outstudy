@@ -205,7 +205,7 @@ final class AppStore: ObservableObject {
         let windows = session.plan.focusWindows(from: session.startedAt)
         for window in windows where window.round < session.plan.rounds {
             add("break.\(window.round)", L("Pauze!", comment: "Titel van melding"),
-                L("Ronde \(window.round) zit erop. Even \(session.plan.breakMinutes) minuten pauze.", comment: "Melding"), at: window.end)
+                L("Ronde \(window.round) zit erop. Even \(session.plan.breakMinutes) min pauze.", comment: "Melding"), at: window.end)
             if let next = windows.first(where: { $0.round == window.round + 1 }) {
                 add("focus.\(next.round)", L("Weer focussen", comment: "Titel van melding"),
                     PrivacyText.focusRoundBody(round: next.round, task: session.task, showTask: FocusShared.showTaskName),

@@ -185,10 +185,10 @@ enum Achievement: String, CaseIterable, Identifiable, Codable {
         case .first, .five, .twentyFive, .hundred: return "checkmark.seal"
         case .streak3, .streak7, .streak30: return "flame"
         case .hours10, .hours50: return "clock"
-        case .strict: return L("lock")
+        case .strict: return "lock"
         case .clean, .clean10: return "sparkles"
-        case .parker: return L("note.text")
-        case .level5: return L("star")
+        case .parker: return "note.text"
+        case .level5: return "star"
         }
     }
 
