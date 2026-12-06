@@ -23,6 +23,12 @@ jobs:
       - name: Check Xcode
         run: xcodebuild -version
 
+      - name: Check entitlements, username filter
+        run: |
+          python3 scripts/check_project_entitlements.py
+          python3 scripts/username_filter.py check
+          python3 scripts/username_filter.py test
+
       - name: Install XcodeGen
         run: brew install xcodegen
 

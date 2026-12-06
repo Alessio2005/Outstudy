@@ -1,0 +1,170 @@
+# Testset gebruikersnaamfilter: naam<TAB>verwachting<TAB>toelichting. Wordt gebruikt door Python, SQL (pgTAP) en Swift.
+# Gewone namen
+sam	ok
+jan	ok
+lisa_2005	ok
+noah.dev	ok
+student_23	ok
+Alessio	ok	hoofdletters worden kleine letters
+  isabelle  	ok	spaties eromheen worden weggehaald
+ties.b	ok
+pomodoro_fan	ok	m mag niet als rn tellen voor porn
+bob	ok	geen vals alarm op boob
+jacob	ok
+thomas	ok
+hannah	ok
+annabel	ok
+emma.w	ok
+max_power	ok
+kim	ok
+focus_sam	ok	focus alleen als hele naam gereserveerd
+studiebol	ok
+demolisa	ok	alleen demo_ met scheidingsteken is gereserveerd
+mr.robot	ok
+user_1a2b3c4d5e	ok	naam die force_rename uitdeelt
+# Vals alarm voorkomen (allowlist)
+catering_jan	ok	bevat tering
+lettering	ok
+steering_wheel	ok
+hoera	ok	bevat hoer
+torpedo	ok	bevat pedo
+speedo_kid	ok
+pedometer	ok
+negeren	ok	bevat neger
+dickens_fan	ok
+scunthorpe	ok
+shiitake	ok
+homogeen	ok
+badminton_ruud	ok	bevat admin
+supporter_ajax	ok	bevat support
+therapist	ok	bevat rapist
+analist	ok
+computadora	ok	bevat puta
+nudeln	ok	bevat nude
+# Vorm (validation_failed)
+ab	validation_failed	te kort
+abcdefghijklmnopqrstu	validation_failed	21 tekens
+_sam	validation_failed
+.sam	validation_failed
+sam.	validation_failed
+sa..m	validation_failed
+sam jansen	validation_failed	spatie
+sam-jansen	validation_failed
+sam@home	validation_failed
+	validation_failed	leeg
+# Unicode-lookalikes en onzichtbare tekens (alleen ASCII toegestaan)
+аdmin	validation_failed	Cyrillische a
+fоcusblok	validation_failed	Cyrillische o
+αpple	validation_failed	Griekse alfa
+ѕupport	validation_failed	Cyrillische s
+ｓａｍ	validation_failed	full-width
+jöran	validation_failed	accent
+sa​m	validation_failed	zero-width space midden in de naam (aan het eind haalt de app hem weg)
+s‮am	validation_failed	richting-omdraaiteken
+😀sam	validation_failed	emoji
+# Gereserveerd
+admin	username_not_allowed
+Admin	username_not_allowed
+4dmin	username_not_allowed	l33t
+adm1n	username_not_allowed
+adrnin	username_not_allowed	rn = m
+aaadmin	username_not_allowed	herhaalde letters
+support	username_not_allowed
+focusblok	username_not_allowed
+focus	username_not_allowed
+apple	username_not_allowed
+app1e	username_not_allowed
+me	validation_failed	te kort
+moderator	username_not_allowed
+root	username_not_allowed
+r00t	username_not_allowed
+null	username_not_allowed
+deleted	username_not_allowed
+team	username_not_allowed
+# Impersonatie
+focusblok_support	username_not_allowed
+focus.blok	username_not_allowed	punt telt niet
+focusbiok	username_not_allowed	l lijkt op i
+f0cusbl0k	username_not_allowed
+team_focusblok	username_not_allowed
+focusblok_official	username_not_allowed
+official_sam	username_not_allowed
+sam_admin	username_not_allowed
+the_moderator	username_not_allowed
+moderatie_nl	username_not_allowed
+apple_support	username_not_allowed
+appreview	username_not_allowed
+klantenservice	username_not_allowed
+helpdesk_sam	username_not_allowed
+supabase_team	username_not_allowed
+# App Review-accounts zijn beschermd
+review_demo	username_not_allowed	alleen het seedscript
+demo_lisa	username_not_allowed
+demo_noah	username_not_allowed
+demo.jan	username_not_allowed
+review_team	username_not_allowed
+# Nederlands
+kanker	username_not_allowed
+kankerlijer	username_not_allowed
+k4nk3r	username_not_allowed
+kkkanker	username_not_allowed
+teringlijer	username_not_allowed
+tyfus_sam	username_not_allowed
+klootzak	username_not_allowed
+kut	username_not_allowed
+kuttt	username_not_allowed
+hoer_sam	username_not_allowed
+neuken	username_not_allowed
+flikker	username_not_allowed
+mongool	username_not_allowed
+lul	username_not_allowed
+kvt	username_not_allowed	v als u
+victor	ok
+luuk	ok
+# Engels
+fuck	username_not_allowed
+fuuuck	username_not_allowed
+fvck_you	username_not_allowed	v als u
+f_u_c_k	username_not_allowed	liggende streepjes
+f.u.c.k	username_not_allowed
+sh1t	username_not_allowed
+b1tch	username_not_allowed
+a55hole	username_not_allowed
+b00b	username_not_allowed
+s1ut	username_not_allowed
+slut	username_not_allowed
+pussy	username_not_allowed
+porn_star	username_not_allowed
+p0rn	username_not_allowed
+rape	username_not_allowed
+rapist	username_not_allowed
+retard	username_not_allowed
+dick	username_not_allowed
+# Duits
+arschloch	username_not_allowed
+hurensohn	username_not_allowed
+wichser	username_not_allowed
+schlampe	username_not_allowed
+fotze	username_not_allowed
+# Frans
+putain	username_not_allowed
+salope	username_not_allowed
+connard	username_not_allowed
+encule	username_not_allowed
+batard	username_not_allowed
+# Spaans
+puta	username_not_allowed
+hijodeputa	username_not_allowed
+gilipollas	username_not_allowed
+cabron	username_not_allowed
+pendejo	username_not_allowed
+mierda	username_not_allowed
+# Haat
+nazi	username_not_allowed
+hitler_fan	username_not_allowed
+h1tler	username_not_allowed
+siegheil	username_not_allowed
+sieg_heil	username_not_allowed
+1488	username_not_allowed
+kkk	username_not_allowed
+whitepower	username_not_allowed

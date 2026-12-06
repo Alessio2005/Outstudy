@@ -227,6 +227,14 @@ enum SocialValidation {
         return nil
     }
 
+    /// Voor een nieuwe of gewijzigde eigen naam: vorm + woordfilter (zelfde regels als de server).
+    /// Niet gebruiken bij vrienden zoeken: bestaande namen (zoals demo_lisa) moeten vindbaar blijven.
+    static func newUsernameProblem(_ text: String) -> String? {
+        if let problem = usernameProblem(text) { return problem }
+        if UsernameFilter.problem(text) != nil { return "Deze gebruikersnaam is niet toegestaan. Kies een andere." }
+        return nil
+    }
+
     /// Dezelfde regels als de server (die controleert het nog eens, ook met een woordenlijst):
     /// 12-128 tekens, geen samenstellingseisen, minstens 4 verschillende tekens, niet je gebruikersnaam
     /// en geen simpele reeks zoals "123456789012" of "qwertyuiopas".

@@ -114,6 +114,7 @@ final class MockSocialAPI: SocialAPI {
         guard isAtLeast16 else { throw SocialError.ageRequirement }
         if let problem = SocialValidation.passwordProblem(password, username: username) { throw SocialError.validation(field: "password", message: problem) }
         if let problem = SocialValidation.usernameProblem(username) { throw SocialError.validation(field: "username", message: problem) }
+        if UsernameFilter.problem(username) != nil { throw SocialError.usernameNotAllowed }
         let name = SocialValidation.normalizedUsername(username)
         if accounts.values.contains(where: { $0.me.username == name }) { throw SocialError.usernameTaken }
         let id = addUser(username: name, password: password)
@@ -164,6 +165,7 @@ final class MockSocialAPI: SocialAPI {
         try await pause()
         let id = try requireUser()
         if let problem = SocialValidation.usernameProblem(username) { throw SocialError.validation(field: "username", message: problem) }
+        if UsernameFilter.problem(username) != nil { throw SocialError.usernameNotAllowed }
         if let changed = accounts[id]!.me.usernameChangedAt, Date().timeIntervalSince(changed) < 30 * 86_400 {
             throw SocialError.usernameChangeLimit
         }
