@@ -52,7 +52,7 @@ enum SocialConfig {
         let info = Bundle.main.infoDictionary ?? [:]
         let version = info["CFBundleShortVersionString"] as? String ?? "?"
         let build = info["CFBundleVersion"] as? String ?? "?"
-        return "\(version) (\(build))"
+        return "\(version) (\(build))" // l10n-ok
     }
 
     /// Maakt de juiste API voor deze build.

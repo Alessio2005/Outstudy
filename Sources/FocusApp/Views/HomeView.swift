@@ -7,7 +7,7 @@ struct HomeView: View {
 
     private var greeting: String {
         let hour = Calendar.current.component(.hour, from: Date())
-        let part = hour < 6 ? "Goedenacht" : hour < 12 ? "Goedemorgen" : hour < 18 ? "Goedemiddag" : "Goedenavond"
+        let part = hour < 6 ? L("Goedenacht") : hour < 12 ? L("Goedemorgen") : hour < 18 ? L("Goedemiddag") : L("Goedenavond")
         let name = store.profile.nickname.trimmingCharacters(in: .whitespaces)
         return name.isEmpty ? part : "\(part), \(name)"
     }
@@ -22,24 +22,24 @@ struct HomeView: View {
 
                 if !screenTime.isAuthorized {
                     NoticeCard(systemImage: "lock.shield",
-                               title: "Schermtijd-toegang nodig",
-                               message: "FocusBlok heeft toestemming nodig om apps te blokkeren tijdens je studieblok.",
-                               actionTitle: "Toestemming geven") {
+                               title: L("Schermtijd-toegang nodig"),
+                               message: L("FocusBlok heeft toestemming nodig om apps te blokkeren tijdens je studieblok."),
+                               actionTitle: L("Toestemming geven")) {
                         Task { await screenTime.requestAuthorization() }
                     }
                 }
 
                 MetricRow(metrics: [
-                    Metric(value: "\(store.minutesToday)", label: "min vandaag"),
-                    Metric(value: "\(store.currentStreak)", label: store.currentStreak == 1 ? "dag streak" : "dagen streak"),
-                    Metric(value: "\(store.profile.coins)", label: "munten"),
+                    Metric(value: "\(store.minutesToday)", label: L("min vandaag")),
+                    Metric(value: "\(store.currentStreak)", label: store.currentStreak == 1 ? L("dag streak") : L("dagen streak")),
+                    Metric(value: "\(store.profile.coins)", label: L("munten")),
                 ])
 
                 Button {
                     Haptics.tap()
                     showStart = true
                 } label: {
-                    PrimaryButtonLabel("Start studieblok", systemImage: "play.fill")
+                    PrimaryButtonLabel(L("Start studieblok"), systemImage: "play.fill")
                 }
                 .primaryButtonStyle()
 
@@ -78,16 +78,16 @@ struct HomeView: View {
                     .font(.subheadline)
                 }
 
-                Card(title: "Zo werkt het") {
+                Card(title: L("Zo werkt het")) {
                     VStack(alignment: .leading, spacing: Theme.Spacing.m) {
-                        FeatureRow(systemImage: "checklist", title: "Eén taak",
-                                   text: "Kies één concrete taak voor dit blok.")
-                        FeatureRow(systemImage: "lock", title: "Afleiding op slot",
-                                   text: "Gekozen apps gaan op slot tot het blok klaar is.")
-                        FeatureRow(systemImage: "tray", title: "Parkeerlijst",
-                                   text: "Schiet je iets te binnen? Parkeer het en ga door.")
-                        FeatureRow(systemImage: "rosette", title: "Beloning",
-                                   text: "Klaar? Je krijgt XP, munten en pauzetegoed.")
+                        FeatureRow(systemImage: "checklist", title: L("Eén taak"),
+                                   text: L("Kies één concrete taak voor dit blok."))
+                        FeatureRow(systemImage: "lock", title: L("Afleiding op slot"),
+                                   text: L("Gekozen apps gaan op slot tot het blok klaar is."))
+                        FeatureRow(systemImage: "tray", title: L("Parkeerlijst"),
+                                   text: L("Schiet je iets te binnen? Parkeer het en ga door."))
+                        FeatureRow(systemImage: "rosette", title: L("Beloning"),
+                                   text: L("Klaar? Je krijgt XP, munten en pauzetegoed."))
                     }
                     .padding(.top, Theme.Spacing.xs)
                 }
@@ -96,7 +96,7 @@ struct HomeView: View {
                     Text(error).font(.footnote).foregroundStyle(Theme.Colors.critical)
                 }
             }
-            .navigationTitle("Vandaag")
+            .navigationTitle(L("Vandaag"))
             .sheet(isPresented: $showStart) {
                 StartSessionView()
             }

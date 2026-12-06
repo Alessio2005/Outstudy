@@ -137,6 +137,9 @@ final class StatsUploadTests: XCTestCase {
 }
 
 final class LeaderboardRankTests: XCTestCase {
+    override func setUp() { AppLanguage.set("nl") }
+    override func tearDown() { AppLanguage.set(nil) }
+
     func testTiesShareRank() {
         let users = (0..<4).map { PublicUser(id: UUID(), username: "u\($0)") }
         let entries = MockSocialAPI.rank([(users[0], 50, false), (users[1], 80, true), (users[2], 50, false), (users[3], 10, false)])

@@ -22,7 +22,7 @@ waar die staan en wat je ermee kunt.
 | Pogingen | hoe vaak je tijdens een blok een geblokkeerde app probeerde te openen | Feedback en beloningen |
 | Parkeerlijst | "mail docent over deadline" | Gedachten die je tijdens een blok parkeert |
 | Blokkeerlijsten en regels | naam van de lijst, vaste studietijden, dagelijkse limieten | Bepalen wat wanneer op slot gaat |
-| Voortgang en instellingen | XP, munten, streak, prestaties, thema, weergave | Beloningen en weergave |
+| Voortgang en instellingen | XP, munten, streak, prestaties, thema, weergave, taalkeuze | Beloningen en weergave |
 
 **Welke apps je kiest**, ziet FocusBlok niet: Apple's Schermtijd geeft de app alleen versleutelde verwijzingen (tokens),
 geen namen. FocusBlok leest je **schermtijd per app niet** uit en heeft geen toegang tot je berichten, contacten, locatie,
@@ -104,7 +104,7 @@ student project (Saxion University of Applied Sciences, Deventer).
 
 Your optional nickname; your study sessions (task, subject, date, start and end time, duration, completed or not); how
 often you tried to open a blocked app during a session; your parking list notes; your block lists, scheduled study times
-and daily limits; and your progress and settings (XP, coins, streak, achievements, theme).
+and daily limits; and your progress and settings (XP, coins, streak, achievements, theme, language choice).
 
 FocusBlok **cannot see which apps you select**: Apple's Screen Time only hands the app encrypted tokens, not names. It does
 not read your per-app screen time and has no access to your messages, contacts, location, photos or health data.

@@ -56,7 +56,7 @@ final class ScreenTimeManager: ObservableObject {
             try await AuthorizationCenter.shared.requestAuthorization(for: .individual)
             lastError = nil
         } catch {
-            lastError = "Toestemming mislukt: \(error.localizedDescription)"
+            lastError = L("Toestemming mislukt: \(error.localizedDescription)")
         }
         refresh()
     }
@@ -115,7 +115,7 @@ final class ScreenTimeManager: ObservableObject {
             }
             lastError = nil
         } catch {
-            lastError = "Bewaking starten mislukt: \(error.localizedDescription)"
+            lastError = L("Bewaking starten mislukt: \(error.localizedDescription)")
         }
         refresh()
     }

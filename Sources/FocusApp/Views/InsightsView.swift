@@ -28,7 +28,7 @@ struct InsightsView: View {
     private var perSubject: [SubjectMinutes] {
         var totals: [String: Int] = [:]
         for s in store.sessions {
-            totals[s.subject.isEmpty ? "Overig" : s.subject, default: 0] += s.focusedMinutes
+            totals[s.subject.isEmpty ? L("Overig") : s.subject, default: 0] += s.focusedMinutes
         }
         return totals.map { SubjectMinutes(subject: $0.key, minutes: $0.value) }.sorted { $0.minutes > $1.minutes }
     }
@@ -40,12 +40,12 @@ struct InsightsView: View {
         NavigationStack {
             ScrollScreen {
                 MetricRow(metrics: [
-                    Metric(value: formatMinutes(weekMinutes), label: "deze week"),
-                    Metric(value: "\(store.completedCount)", label: "blokken af"),
-                    Metric(value: "\(totalAttempts)", label: "pogingen"),
+                    Metric(value: formatMinutes(weekMinutes), label: L("deze week")),
+                    Metric(value: "\(store.completedCount)", label: L("blokken af")),
+                    Metric(value: "\(totalAttempts)", label: L("pogingen")),
                 ])
 
-                Card(title: "Minuten per dag") {
+                Card(title: L("Minuten per dag")) {
                     Chart(lastSevenDays) { day in
                         BarMark(
                             x: .value("Dag", day.date, unit: .day),
@@ -75,7 +75,7 @@ struct InsightsView: View {
                 }
 
                 if !perSubject.isEmpty {
-                    Card(title: "Per vak") {
+                    Card(title: L("Per vak")) {
                         ForEach(Array(perSubject.enumerated()), id: \.element.id) { index, item in
                             if index > 0 { Divider() }
                             LabeledContent(item.subject) {
@@ -86,11 +86,11 @@ struct InsightsView: View {
                     }
                 }
 
-                Card(title: "Geschiedenis") {
+                Card(title: L("Geschiedenis")) {
                     if store.sessions.isEmpty {
                         EmptyStateView(systemImage: "clock",
-                                       title: "Nog geen blokken",
-                                       message: "Je afgeronde studieblokken verschijnen hier.")
+                                       title: L("Nog geen blokken"),
+                                       message: L("Je afgeronde studieblokken verschijnen hier."))
                     } else {
                         ForEach(Array(store.sessions.prefix(30).enumerated()), id: \.element.id) { index, s in
                             if index > 0 { Divider() }
@@ -103,18 +103,26 @@ struct InsightsView: View {
                     .font(.footnote).foregroundStyle(.secondary)
                     .padding(.horizontal, Theme.Spacing.xs)
             }
-            .navigationTitle("Inzicht")
+            .navigationTitle(L("Inzicht"))
         }
+    }
+
+    private func historyDetail(_ s: StudySession) -> String {
+        let date = s.startedAt.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(AppLanguage.locale))
+        var parts = [date, L("\(s.focusedMinutes) min", comment: "Duur in minuten, kort")]
+        if !s.subject.isEmpty { parts.append(s.subject) }
+        if s.scheduled { parts.append(L("vaste tijd", comment: "Blok dat vanzelf startte door een vaste studietijd")) }
+        return parts.joined(separator: " · ")
     }
 
     private func historyRow(_ s: StudySession) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.m) {
             Image(systemName: s.completed ? "checkmark.circle.fill" : "minus.circle")
                 .foregroundStyle(s.completed ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
-                .accessibilityLabel(s.completed ? "Afgerond" : "Gestopt")
+                .accessibilityLabel(s.completed ? L("Afgerond") : L("Gestopt"))
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(s.task).font(.subheadline.weight(.medium))
-                Text("\(s.startedAt.formatted(date: .abbreviated, time: .shortened)) · \(s.focusedMinutes) min\(s.subject.isEmpty ? "" : " · \(s.subject)")\(s.scheduled ? " · vaste tijd" : "")")
+                Text(historyDetail(s))
                     .font(.footnote).foregroundStyle(.secondary)
             }
             Spacer(minLength: Theme.Spacing.s)

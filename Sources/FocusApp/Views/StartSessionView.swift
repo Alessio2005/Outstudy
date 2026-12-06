@@ -9,6 +9,7 @@ struct StartSessionView: View {
         case free = "Vrij"
         case pomodoro = "Pomodoro"
         var id: String { rawValue }
+        var title: String { self == .free ? L("Vrij", comment: "Soort studieblok: zonder rondes") : L("Pomodoro") }
     }
 
     @State private var task = ""
@@ -70,7 +71,7 @@ struct StartSessionView: View {
 
                 Section("Soort blok") {
                     Picker("Soort", selection: $mode) {
-                        ForEach(Mode.allCases) { Text($0.rawValue).tag($0) }
+                        ForEach(Mode.allCases) { Text($0.title).tag($0) }
                     }
                     .pickerStyle(.segmented)
 
@@ -131,7 +132,7 @@ struct StartSessionView: View {
                     }
                 }
             }
-            .navigationTitle("Nieuw studieblok")
+            .navigationTitle(L("Nieuw studieblok"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

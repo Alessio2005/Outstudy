@@ -83,7 +83,7 @@ struct RuleEditorView: View {
                     Toggle("Regel actief", isOn: $rule.isEnabled)
                 }
             }
-            .navigationTitle(rule.kind == .dailyLimit ? "Limiet" : "Vaste studietijd")
+            .navigationTitle(rule.kind == .dailyLimit ? L("Limiet") : L("Vaste studietijd"))
             .navigationBarTitleDisplayMode(.inline)
             .familyActivityPicker(isPresented: $showPicker, selection: $rule.selection)
             .toolbar {

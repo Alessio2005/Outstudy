@@ -31,8 +31,8 @@ struct AuthView: View {
             if let p = SocialValidation.newUsernameProblem(username) { list.append(p) }
             if let p = SocialValidation.passwordProblem(password, username: username) { list.append(p) }
         case .login:
-            if username.trimmingCharacters(in: .whitespaces).isEmpty { list.append("Vul je gebruikersnaam in.") }
-            if password.isEmpty { list.append("Vul je wachtwoord in.") }
+            if username.trimmingCharacters(in: .whitespaces).isEmpty { list.append(L("Vul je gebruikersnaam in.")) }
+            if password.isEmpty { list.append(L("Vul je wachtwoord in.")) }
         }
         return list
     }
@@ -126,7 +126,7 @@ struct AuthView: View {
                 }
             }
         }
-        .navigationTitle(mode == .register ? "Account maken" : "Inloggen")
+        .navigationTitle(mode == .register ? L("Account maken") : L("Inloggen"))
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
         .toolbar {
@@ -234,7 +234,7 @@ struct SharingSettingsView: View {
                 .disabled(busy || (!isOnboarding && sharing == social.sharing))
             }
         }
-        .navigationTitle("Wat je deelt")
+        .navigationTitle(L("Wat je deelt"))
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(isOnboarding)
         .onAppear { sharing = social.sharing }

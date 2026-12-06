@@ -30,7 +30,7 @@ struct OnboardingView: View {
                         store.updateProfile { $0.onboardingDone = true }
                     }
                 } label: {
-                    PrimaryButtonLabel(step == 0 ? "Ga door" : "Aan de slag")
+                    PrimaryButtonLabel(step == 0 ? L("Ga door") : L("Aan de slag"))
                 }
                 .primaryButtonStyle()
 
@@ -55,14 +55,14 @@ struct OnboardingView: View {
                 .accessibilityAddTraits(.isHeader)
 
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                FeatureRow(systemImage: "checklist", title: "Eén blok, één taak",
-                           text: "Plan een telefoonvrij studieblok met één concrete taak. Vrij of met Pomodoro-rondes.")
-                FeatureRow(systemImage: "lock", title: "Afleiding op slot",
-                           text: "De apps die jou afleiden gaan op slot. Bellen en berichten blijven werken.")
-                FeatureRow(systemImage: "tray", title: "Parkeer je gedachten",
-                           text: "Schiet je iets te binnen? Zet het op je parkeerlijst en ga door.")
-                FeatureRow(systemImage: "rosette", title: "Houd het vol",
-                           text: "Verdien XP en pauzetegoed, laat je plant groeien en houd je streak vast.")
+                FeatureRow(systemImage: "checklist", title: L("Eén blok, één taak"),
+                           text: L("Plan een telefoonvrij studieblok met één concrete taak. Vrij of met Pomodoro-rondes."))
+                FeatureRow(systemImage: "lock", title: L("Afleiding op slot"),
+                           text: L("De apps die jou afleiden gaan op slot. Bellen en berichten blijven werken."))
+                FeatureRow(systemImage: "tray", title: L("Parkeer je gedachten"),
+                           text: L("Schiet je iets te binnen? Zet het op je parkeerlijst en ga door."))
+                FeatureRow(systemImage: "rosette", title: L("Houd het vol"),
+                           text: L("Verdien XP en pauzetegoed, laat je plant groeien en houd je streak vast."))
             }
         }
     }

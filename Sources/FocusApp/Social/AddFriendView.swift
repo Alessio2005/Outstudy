@@ -49,8 +49,8 @@ struct AddFriendView: View {
                     if let invite {
                         LabeledContent("Jouw code", value: invite.code)
                             .textSelection(.enabled)
-                        LabeledContent("Geldig tot", value: invite.expiresAt.formatted(date: .abbreviated, time: .omitted))
-                        ShareLink(item: "Focus je met me mee in FocusBlok? Open FocusBlok > Vrienden > Vriend toevoegen en vul mijn code in: \(invite.code). Of tik op \(invite.appLink.absoluteString)") {
+                        LabeledContent("Geldig tot", value: invite.expiresAt.appFormatted(date: .abbreviated, time: .omitted))
+                        ShareLink(item: L("Focus je met me mee in FocusBlok? Open FocusBlok > Vrienden > Vriend toevoegen en vul mijn code in: \(invite.code). Of tik op \(invite.appLink.absoluteString)")) {
                             Label("Deel uitnodiging", systemImage: "square.and.arrow.up")
                         }
                     } else {
@@ -76,7 +76,7 @@ struct AddFriendView: View {
                     }
                 }
             }
-            .navigationTitle("Vriend toevoegen")
+            .navigationTitle(L("Vriend toevoegen"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -113,7 +113,7 @@ struct AddFriendView: View {
         run {
             let friendsNow = try await social.sendRequest(to: name)
             username = ""
-            return friendsNow ? "\(name) had jou al een verzoek gestuurd. Jullie zijn nu vrienden." : "Verzoek verstuurd naar \(name)."
+            return friendsNow ? L("\(name) had jou al een verzoek gestuurd. Jullie zijn nu vrienden.") : L("Verzoek verstuurd naar \(name).")
         }
     }
 
@@ -123,7 +123,7 @@ struct AddFriendView: View {
         run {
             try await social.redeemInvite(clean)
             code = ""
-            return "Gelukt, jullie zijn nu vrienden."
+            return L("Gelukt, jullie zijn nu vrienden.")
         }
     }
 
@@ -183,7 +183,7 @@ struct FriendRequestsView: View {
                         AvatarView(name: request.to.username, size: Theme.Size.avatarSmall)
                         VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                             Text(request.to.username)
-                            Text("Verstuurd \(request.createdAt.formatted(date: .abbreviated, time: .omitted))")
+                            Text("Verstuurd \(request.createdAt.appFormatted(date: .abbreviated, time: .omitted))")
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
                     }
@@ -202,7 +202,7 @@ struct FriendRequestsView: View {
             }
         }
         .listStyle(.insetGrouped)
-        .navigationTitle("Verzoeken")
+        .navigationTitle(L("Verzoeken"))
         .refreshable { await social.reload() }
         .userActions($action)
     }
@@ -263,7 +263,7 @@ struct ReportView: View {
                     }
                 }
             }
-            .navigationTitle("Rapporteer")
+            .navigationTitle(L("Rapporteer"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

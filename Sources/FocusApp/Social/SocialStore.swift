@@ -255,14 +255,14 @@ final class SocialStore: ObservableObject {
                     let before = Set(friends.map(\.id))
                     try await redeemInvite(code)
                     let name = friends.first { !before.contains($0.id) }?.user.username
-                    notice = name.map { "Je bent nu vrienden met \($0)." } ?? "Uitnodiging geaccepteerd."
+                    notice = name.map { L("Je bent nu vrienden met \($0).") } ?? L("Uitnodiging geaccepteerd.")
                 } catch {
                     notice = error.localizedDescription
                 }
             }
         } else {
             pendingInviteCode = code
-            notice = "Je hebt een uitnodiging gekregen. Ga naar Meer > Vrienden en ranglijst om een account te maken of in te loggen."
+            notice = L("Je hebt een uitnodiging gekregen. Ga naar Meer > Vrienden en ranglijst om een account te maken of in te loggen.")
         }
         return true
     }

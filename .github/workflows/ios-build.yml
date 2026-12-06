@@ -145,19 +145,28 @@ jobs:
           APP=build/Build/Products/Debug-iphonesimulator/Focus.app
           xcrun simctl install "$SIM_ID" "$APP"
           mkdir -p shots
-          for look in light dark; do
+          # Taal via de taalkeuze in de app (-appLanguage), terwijl iOS op Nederlands staat: zo testen
+          # we ook dat de keuze in de app voorrang krijgt. "pseudo" = Engels met dubbele lengte.
+          shoot() {
+            lang="$1"; look="$2"; extra="$3"
             xcrun simctl ui "$SIM_ID" appearance "$look"
             n=1
             for screen in onboarding home start active result insights rewards blocking more; do
               xcrun simctl terminate "$SIM_ID" nl.focusapp.focus 2>/dev/null || true
               xcrun simctl launch "$SIM_ID" nl.focusapp.focus -demoScreen "$screen" \
-                -AppleLanguages "(nl)" -AppleLocale nl_NL
+                -AppleLanguages "(nl)" -AppleLocale nl_NL -appLanguage "${lang/pseudo/en}" $extra
               sleep 6
-              xcrun simctl io "$SIM_ID" screenshot "shots/$(printf %02d $n)_${screen}_${look}.png"
+              xcrun simctl io "$SIM_ID" screenshot "shots/${lang}/$(printf %02d $n)_${screen}_${look}.png"
               n=$((n + 1))
             done
-          done
-          ls -la shots
+          }
+          for lang in nl en de pseudo; do mkdir -p "shots/$lang"; done
+          shoot nl light ""
+          shoot nl dark ""
+          shoot en light ""
+          shoot de light ""
+          shoot pseudo light "-NSDoubleLocalizedStrings YES"
+          ls -laR shots
 
       - name: Publish screenshots to branch design-screenshots
         env:
@@ -168,9 +177,80 @@ jobs:
           set -e
           cd shots
           git init -q
-          git checkout -q -b design-screenshots
+          # Eigen branch per bronbranch, zodat parallelle PR's elkaars screenshots niet overschrijven.
+          BRANCH="design-screenshots"
+          if [ "$SOURCE_REF" != "main" ]; then BRANCH="screenshots-$(echo "$SOURCE_REF" | tr '/' '-')"; fi
+          git checkout -q -b "$BRANCH"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
           git commit -qm "Screenshots van $SOURCE_REF ($SOURCE_SHA)"
-          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" design-screenshots
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
+
+  # Alleen bij een handmatige start: haalt alle teksten uit de code (zoals Xcode dat doet bij het
+  # bouwen) en voegt nieuwe sleutels toe aan Localizable.xcstrings. Het resultaat komt op de aparte
+  # branch `l10n-sync`, zodat je het kunt vergelijken en de vertalingen kunt aanvullen.
+  l10n-sync:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download source code
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build with string extraction
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Focus.xcodeproj \
+            -scheme Focus \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            SWIFT_EMIT_LOC_STRINGS=YES \
+            build
+
+      - name: Sync string catalog
+        run: |
+          set -e
+          find build -name '*.stringsdata' > stringsdata.txt
+          wc -l stringsdata.txt
+          mkdir -p out
+          cp Sources/Shared/Localizable.xcstrings out/Localizable.before.xcstrings
+          args=()
+          while read -r f; do args+=(--stringsdata "$f"); done < stringsdata.txt
+          xcrun xcstringstool sync Sources/Shared/Localizable.xcstrings "${args[@]}"
+          cp Sources/Shared/Localizable.xcstrings out/Localizable.xcstrings
+          # Ook de ruwe extractie bewaren (leesbaar), om sleutels te kunnen controleren.
+          mkdir -p out/stringsdata
+          while read -r f; do cp "$f" "out/stringsdata/$(basename "$(dirname "$(dirname "$f")")")-$(basename "$f")" 2>/dev/null || true; done < stringsdata.txt
+          ls -la out
+
+      - name: Publish catalog to branch l10n-sync
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_REF: ${{ github.ref_name }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -e
+          cd out
+          git init -q
+          BRANCH="l10n-sync-$(echo "$SOURCE_REF" | tr '/' '-')"
+          git checkout -q -b "$BRANCH"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -qm "Stringcatalogus van $SOURCE_REF ($SOURCE_SHA)"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"

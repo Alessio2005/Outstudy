@@ -25,27 +25,27 @@ struct RewardsView: View {
                 }
 
                 MetricRow(metrics: [
-                    Metric(value: "\(store.profile.coins)", label: "munten"),
-                    Metric(value: "\(store.currentStreak)", label: "streak"),
-                    Metric(value: "\(store.profile.pauseBank)", label: "min pauze"),
-                    Metric(value: "\(store.profile.freezes)", label: "freezes"),
+                    Metric(value: "\(store.profile.coins)", label: L("munten")),
+                    Metric(value: "\(store.currentStreak)", label: L("streak")),
+                    Metric(value: "\(store.profile.pauseBank)", label: L("min pauze")),
+                    Metric(value: "\(store.profile.freezes)", label: L("freezes")),
                 ])
 
-                Card(title: "Zo verdien je") {
+                Card(title: L("Zo verdien je")) {
                     VStack(alignment: .leading, spacing: Theme.Spacing.m) {
-                        FeatureRow(systemImage: "star", title: "XP",
-                                   text: "1 XP per gefocuste minuut, 20% extra als je geen geblokkeerde app probeert.")
-                        FeatureRow(systemImage: "circle.circle", title: "Munten",
-                                   text: "1 munt per 10 minuten en \(Rewards.achievementCoins) per prestatie.")
-                        FeatureRow(systemImage: "cup.and.saucer", title: "Pauzetegoed",
-                                   text: "10 minuten per 50 minuten focus. Te gebruiken tijdens een blok, niet in strikte modus.")
-                        FeatureRow(systemImage: "snowflake", title: "Streak-freeze",
-                                   text: "Elke 7 dagen streak één freeze (max \(Streaks.maxFreezes)). Die redt je streak als je een dag mist.")
+                        FeatureRow(systemImage: "star", title: L("XP"),
+                                   text: L("1 XP per gefocuste minuut, 20% extra als je geen geblokkeerde app probeert."))
+                        FeatureRow(systemImage: "circle.circle", title: L("Munten"),
+                                   text: L("1 munt per 10 minuten en \(Rewards.achievementCoins) per prestatie."))
+                        FeatureRow(systemImage: "cup.and.saucer", title: L("Pauzetegoed"),
+                                   text: L("10 minuten per 50 minuten focus. Te gebruiken tijdens een blok, niet in strikte modus."))
+                        FeatureRow(systemImage: "snowflake", title: L("Streak-freeze"),
+                                   text: L("Elke 7 dagen streak één freeze (max \(Streaks.maxFreezes)). Die redt je streak als je een dag mist."))
                     }
                     .padding(.top, Theme.Spacing.xs)
                 }
 
-                Card(title: "Prestaties") {
+                Card(title: L("Prestaties")) {
                     Text("\(store.profile.achievements.count) van \(Achievement.allCases.count) behaald")
                         .font(.subheadline).foregroundStyle(.secondary)
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: Theme.Spacing.s)],
@@ -57,7 +57,7 @@ struct RewardsView: View {
                     .padding(.top, Theme.Spacing.xs)
                 }
 
-                Card(title: "Accentkleur") {
+                Card(title: L("Accentkleur")) {
                     Text("Koop een andere accentkleur met je munten.")
                         .font(.subheadline).foregroundStyle(.secondary)
                     ForEach(AppTheme.all) { theme in
@@ -66,7 +66,7 @@ struct RewardsView: View {
                     }
                 }
             }
-            .navigationTitle("Beloningen")
+            .navigationTitle(L("Beloningen"))
             .toolbar {
                 ToolbarItem(placement: .primaryAction) { FriendsToolbarButton() }
             }
@@ -88,7 +88,7 @@ struct RewardsView: View {
         .background(Theme.Colors.fill.opacity(unlocked ? 1 : 0.5),
                     in: RoundedRectangle(cornerRadius: Theme.Radius.control, style: .continuous))
         .accessibilityElement(children: .combine)
-        .accessibilityValue(unlocked ? "Behaald" : "Nog niet behaald")
+        .accessibilityValue(unlocked ? L("Behaald") : L("Nog niet behaald"))
     }
 
     private func themeRow(_ theme: AppTheme) -> some View {
