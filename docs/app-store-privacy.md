@@ -28,21 +28,8 @@ hoef je niet op te geven, zolang je geen eigen crash-SDK toevoegt.
 
 # Deel 2: met account en vriendenleaderboard
 
-Gebruik dit pas bij de versie waarin accounts live gaan. Pas de labels aan **vóór** je die versie indient
-(ze gelden voor de hele app) en houd ze gelijk aan `docs/compliance/PrivacyInfo-met-account.xcprivacy`.
-
-*"Do you or your third-party partners collect data from this app?"* → **Yes**. Kies daarna:
-
-| Categorie in App Store Connect | Type | Wat | Gebruik | Linked to user | Tracking |
-|---|---|---|---|---|---|
-| Contact Info | Email Address | e-mail (optioneel, pas na verificatie gekoppeld) | App Functionality | Ja | Nee |
-| Identifiers | User ID | account-ID en gebruikersnaam | App Functionality | Ja | Nee |
-| Contacts | Contacts | vriendenlijst (sociale graaf) | App Functionality | Ja | Nee |
-| Usage Data | Product Interaction | focusminuten per dag (62 dagen), totaal, focus-XP, streak (`LeaderboardStats`) | App Functionality | Ja | Nee |
-
-**Niet** aanvinken (want niet verzameld): naam, telefoon, locatie, gezondheid, browsegeschiedenis, zoekgeschiedenis,
-diagnostics (zolang er geen crash-SDK is), advertentiegegevens, *Other User Content*. Schermtijd, gekozen apps en pogingen
-verlaten het toestel niet (zie `docs/app-store-compliance.md`, C-1).
-
-Komt er een crash-SDK of analytics bij → *Diagnostics* toevoegen en dit bestand bijwerken.
-Privacybeleid-URL blijft `https://alessio2005.github.io/focus-ios/privacy` (met de tekst uit `privacy-account-concept.md`).
+Verplaatst en bijgewerkt voor de Supabase-versie: zie [privacy/app-privacy-labels.md](privacy/app-privacy-labels.md)
+(labels, verschil met wat nu in App Store Connect staat, controle van het privacy manifest per target).
+Kort: **User ID, Contacts, Product Interaction, Other User Content**; Email Address niet zolang er geen e-mail is.
+Privacybeleid-URL `https://alessio2005.github.io/focus-ios/privacy` met de tekst uit
+[privacy/privacyverklaring-account.md](privacy/privacyverklaring-account.md).
