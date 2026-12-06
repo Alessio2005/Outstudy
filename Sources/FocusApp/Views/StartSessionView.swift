@@ -143,7 +143,7 @@ struct StartSessionView: View {
             // Eén hoofdactie onderaan in inkt, binnen duimbereik (HIG Buttons › Style). Niet in de
             // toolbar als bevestigingsknop: op iOS 26 wordt die een getint glasvlak met wit label,
             // en met een bijna witte inkttint in donker is dat onleesbaar.
-            .safeAreaInset(edge: .bottom) {
+            .floatingBottomBar {
                 Button(action: startSession) {
                     PrimaryButtonLabel(L("Start studieblok"), systemImage: "play.fill")
                 }

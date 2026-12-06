@@ -185,6 +185,20 @@ extension View {
         }
     }
 
+    /// Zwevende balk onderaan met de hoofdactie. iOS 26: `safeAreaBar`, zodat de inhoud eronder
+    /// vervaagt (scroll edge effect, HIG Layout › Visual hierarchy) in plaats van door de knop heen
+    /// te lopen. Ouder: `safeAreaInset` op het dunne systeemmateriaal.
+    @ViewBuilder
+    func floatingBottomBar<Bar: View>(@ViewBuilder _ bar: () -> Bar) -> some View {
+        if #available(iOS 26.0, *) {
+            safeAreaBar(edge: .bottom, content: bar)
+        } else {
+            safeAreaInset(edge: .bottom) {
+                bar().frame(maxWidth: .infinity).background(.bar)
+            }
+        }
+    }
+
     /// Schakelaars in het monochrome palet (iOS maakt ze anders groen).
     func monochromeToggles() -> some View {
         toggleStyle(MonochromeToggleStyle())

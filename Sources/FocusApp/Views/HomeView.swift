@@ -98,7 +98,7 @@ struct HomeView: View {
             }
             // De hoofdactie zweeft onderaan, binnen duimbereik (HIG Layout). Het is een massief
             // inktvlak, dus er hoort geen extra glas achter (HIG Liquid Glass: met mate).
-            .safeAreaInset(edge: .bottom) {
+            .floatingBottomBar {
                 Button {
                     Haptics.tap()
                     showStart = true
