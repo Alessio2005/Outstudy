@@ -294,6 +294,20 @@ Idem: `https://alessio2005.github.io/focus-ios/privacy`.
 - Leaderboard-screenshot met **verzonnen** gebruikersnamen (geen echte vrienden zonder toestemming).
 - Geen prijzen of acties in de afbeeldingen (2.3.14).
 
+### M-6 Talen / Languages · 🟡 👤
+**NL.** De app is vertaald in 8 talen: Nederlands, Engels, Duits, Frans, Spaans, Italiaans, Portugees (Brazilië) en
+Turks. Dat staat in `CFBundleLocalizations`, dus de App Store toont die talen op de productpagina. Apple eist dan
+**geen** vertaalde productpagina, maar het helpt wel: zet in App Store Connect per taal een naam, ondertitel, beschrijving
+en trefwoorden (voorstellen in [localization.md](localization.md#app-store-teksten--app-store-metadata)). De
+privacyverklaring is Nederlands en Engels; voor de andere talen is de Engelse versie de officiële. Screenshots per taal
+zijn optioneel (zonder eigen set gebruikt Apple de primaire taal).
+**Alessio.** Pas na akkoord: talen toevoegen in App Store Connect en teksten invullen. Claude verandert daar niets zonder toestemming.
+
+**EN.** The app ships in 8 languages (nl, en, de, fr, es, it, pt-BR, tr), declared in `CFBundleLocalizations`, so the
+App Store lists them. Apple does **not** require a localized product page, but adding name, subtitle, description and
+keywords per language (proposals in [localization.md](localization.md)) improves search. The privacy policy is available
+in Dutch and English; English is the reference version for all other languages. Per-language screenshots are optional.
+
 ### M-5 Geen verborgen functies · ✅
 2.5.19 (nieuw, oktober 2026): geen verborgen, slapende of ongedocumenteerde functies. De debug-/testfuncties mogen niet in
 de release-build zitten; feature flags die het leaderboard pas later aanzetten zijn riskant → leaderboard pas meesturen
