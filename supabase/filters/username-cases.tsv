@@ -59,7 +59,7 @@ fоcusblok	validation_failed	Cyrillische o
 ѕupport	validation_failed	Cyrillische s
 ｓａｍ	validation_failed	full-width
 jöran	validation_failed	accent
-sam​	validation_failed	zero-width space
+sa​m	validation_failed	zero-width space midden in de naam (aan het eind haalt de app hem weg)
 s‮am	validation_failed	richting-omdraaiteken
 😀sam	validation_failed	emoji
 # Gereserveerd

@@ -60,7 +60,7 @@ select is(private.username_problem(lower(btrim('αpple'))), 'validation_failed':
 select is(private.username_problem(lower(btrim('ѕupport'))), 'validation_failed'::text, 'ѕupport -> validation_failed (Cyrillische s)');
 select is(private.username_problem(lower(btrim('ｓａｍ'))), 'validation_failed'::text, 'ｓａｍ -> validation_failed (full-width)');
 select is(private.username_problem(lower(btrim('jöran'))), 'validation_failed'::text, 'jöran -> validation_failed (accent)');
-select is(private.username_problem(lower(btrim('sam​'))), 'validation_failed'::text, 'sam​ -> validation_failed (zero-width space)');
+select is(private.username_problem(lower(btrim('sa​m'))), 'validation_failed'::text, 'sa​m -> validation_failed (zero-width space midden in de naam (aan het eind haalt de app hem weg))');
 select is(private.username_problem(lower(btrim('s‮am'))), 'validation_failed'::text, 's‮am -> validation_failed (richting-omdraaiteken)');
 select is(private.username_problem(lower(btrim('😀sam'))), 'validation_failed'::text, '😀sam -> validation_failed (emoji)');
 select is(private.username_problem(lower(btrim('admin'))), 'username_not_allowed'::text, 'admin -> username_not_allowed');

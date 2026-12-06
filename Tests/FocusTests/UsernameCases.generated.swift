@@ -59,7 +59,7 @@ enum UsernameCases {
         ("ѕupport", "validation_failed"),
         ("ｓａｍ", "validation_failed"),
         ("jöran", "validation_failed"),
-        ("sam​", "validation_failed"),
+        ("sa​m", "validation_failed"),
         ("s‮am", "validation_failed"),
         ("😀sam", "validation_failed"),
         ("admin", "username_not_allowed"),
