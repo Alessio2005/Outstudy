@@ -457,12 +457,12 @@ extension AppStore {
         }
         sessions = [
             session(daysAgo: 0, minutes: 50, task: L("Hoofdstuk 3 samenvatten", comment: "Voorbeeldtekst voor screenshots"), subject: L("Statistiek", comment: "Voorbeeldvak voor screenshots")),
-            session(daysAgo: 0, minutes: 25, task: "Oefentoets maken", subject: L("Statistiek", comment: "Voorbeeldvak voor screenshots")),
-            session(daysAgo: 1, minutes: 45, task: "Literatuur zoeken", subject: "Onderzoek"),
-            session(daysAgo: 2, minutes: 60, task: "Verslag schrijven", subject: "Design Challenge"),
-            session(daysAgo: 3, minutes: 30, task: "Flashcards herhalen", subject: "Psychologie", completed: false),
-            session(daysAgo: 4, minutes: 90, task: "Persona uitwerken", subject: "Design Challenge"),
-            session(daysAgo: 6, minutes: 40, task: "College terugkijken", subject: "Onderzoek"),
+            session(daysAgo: 0, minutes: 25, task: L("Oefentoets maken", comment: "Voorbeeldtekst voor screenshots"), subject: L("Statistiek", comment: "Voorbeeldvak voor screenshots")),
+            session(daysAgo: 1, minutes: 45, task: L("Literatuur zoeken", comment: "Voorbeeldtekst voor screenshots"), subject: L("Onderzoek", comment: "Voorbeeldvak voor screenshots")),
+            session(daysAgo: 2, minutes: 60, task: L("Verslag schrijven", comment: "Voorbeeldtekst voor screenshots"), subject: L("Design Challenge", comment: "Voorbeeldvak voor screenshots")),
+            session(daysAgo: 3, minutes: 30, task: L("Flashcards herhalen", comment: "Voorbeeldtekst voor screenshots"), subject: L("Psychologie", comment: "Voorbeeldvak voor screenshots"), completed: false),
+            session(daysAgo: 4, minutes: 90, task: L("Persona uitwerken", comment: "Voorbeeldtekst voor screenshots"), subject: L("Design Challenge", comment: "Voorbeeldvak voor screenshots")),
+            session(daysAgo: 6, minutes: 40, task: L("College terugkijken", comment: "Voorbeeldtekst voor screenshots"), subject: L("Onderzoek", comment: "Voorbeeldvak voor screenshots")),
         ]
         var p = Profile()
         p.xp = 620

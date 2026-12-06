@@ -73,9 +73,9 @@ struct ActiveSessionView: View {
                     if !session.subject.isEmpty {
                         infoRow(session.subject, systemImage: "book.closed")
                     }
-                    infoRow("Op slot: \(session.listName)", systemImage: "lock")
+                    infoRow(L("Op slot: \(session.listName)", comment: "Welke blokkeerlijst actief is"), systemImage: "lock")
                     if session.strict {
-                        infoRow("Strikte modus", systemImage: "lock.shield")
+                        infoRow(L("Strikte modus"), systemImage: "lock.shield")
                     }
                     let attempts = store.attempts
                     if attempts > 0 {
