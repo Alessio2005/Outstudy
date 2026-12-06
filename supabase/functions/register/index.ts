@@ -30,6 +30,9 @@ Deno.serve(async (req) => {
     const admin = adminClient();
 
     await hitRateLimit(admin, "register:" + (await sha256Hex(clientIp(req))), 10, 3600);
+    // Vangnet: het IP komt uit X-Forwarded-For en dat kan een client zelf invullen. Een plafond voor het hele
+    // project voorkomt dat iemand met wisselende nep-IP's onbeperkt accounts aanmaakt (security-test S-5).
+    await hitRateLimit(admin, "register:global", 200, 3600);
 
     if (body.isAtLeast16 !== true) {
       throw new ApiError(400, "age_requirement", "Voor een account moet je minimaal 16 jaar zijn.", "isAtLeast16");
