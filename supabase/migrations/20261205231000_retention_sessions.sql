@@ -8,7 +8,7 @@
 -- 5. Logboek van pg_cron na 30 dagen weg.
 -- Daarnaast bevat export_my_data nu ook lastActiveAt en de eigen sessies.
 
-alter table public.account_settings add column last_active_at timestamptz;
+alter table public.account_settings add column if not exists last_active_at timestamptz;
 comment on column public.account_settings.last_active_at is
   'Laatste keer dat een sessie van dit account ververst werd (bijgewerkt door private.run_retention). Alleen voor de bewaartermijn van 24 maanden.';
 
