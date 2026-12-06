@@ -22,6 +22,7 @@ serverkant). Drie liggen bij de bouwthread of bij Alessio (S-3 iOS-kant, S-6, S-
 | S-5 | Registratielimiet per IP te omzeilen met een zelfgekozen `X-Forwarded-For` | Middel | Opgelost (vangnet), header nog verifiëren |
 | S-6 | Migratie met weigerpolicies staat op het project maar niet in de repo | Laag | Open (bouwthread) |
 | S-7 | Geen wachtwoordherstel: wie het wachtwoord kwijt is, kan het account ook niet verwijderen | Middel (AVG art. 17) | Open (keuze Alessio) |
+| S-8 | `functions`-blok in `config.jsonc` stond binnen `storage` (lokaal golden de functie-instellingen niet) | Laag | Opgelost |
 
 Kleinere punten staan onder "Overige observaties".
 
@@ -40,7 +41,7 @@ Kleinere punten staan onder "Overige observaties".
   secrets, geen verbinding met het echte project. Handmatig starten:
   `gh workflow run supabase-security.yml --ref <branch>`.
 
-Alle 101 pgTAP-tests slagen in CI op de echte Supabase-stack. Zonder de fix-migratie falen 12 van de 53 nieuwe
+Alle 101 pgTAP-tests en alle 33 end-to-end-controles slagen in CI op de echte Supabase-stack. Zonder de fix-migratie falen 12 van de 53 nieuwe
 tests. Dat bewijst dat de tests de lekken echt vangen.
 
 ---
@@ -166,8 +167,16 @@ dat nu niet; als dat ooit komt, moeten de cijfers op de server worden opgeteld i
   niets meer opvragen.
 - pgTAP (`rls.test.sql`) controleert ook de cascade naar vriendschappen, blokkades en meldingen.
 
-**Resultaat.** Zie de CI-run in de PR. Stand bij schrijven: pgTAP slaagt volledig, de end-to-end-run is opnieuw
-gestart na een fix in de workflow (de functies waren nog niet klaar).
+**Resultaat.** Alle 33 controles slagen in CI tegen echte Supabase Auth
+([run](https://github.com/Alessio2005/focus-ios/actions/runs/47606217739)). Goed om te weten over tokenrotatie:
+het direct-vorige refresh token geeft bewust nog het actieve token terug (voor als een antwoord onderweg kwijtraakt).
+Een ouder token na de reuse-interval hergebruiken trekt de hele familie in. Dat is het bedoelde gedrag van
+Supabase Auth.
+
+**Bevinding S-8 (configuratie).** In `supabase/config.jsonc` stond het blok `functions` per ongeluk binnen
+`storage`. Lokaal gold `verify_jwt: false` daardoor niet en gaf `register` een 401 zonder Authorization-header.
+Op het echte project staat `verify_jwt` wel uit (gezet bij het deployen), dus productie had hier geen last van.
+Opgelost in deze PR.
 
 **Bevinding S-4 (bewaartermijn).** `run_retention()` wist accounts met `last_sign_in_at` ouder dan 24 maanden.
 Supabase Auth werkt `last_sign_in_at` alleen bij bij echt inloggen, niet bij het verversen van een token. Dat
@@ -265,7 +274,7 @@ geen `uploadStats`-aanroep.
 
 | Wie | Wat |
 |---|---|
-| Deze PR | S-1, S-2, S-3 (server), S-4, S-5, tests en CI-workflow |
+| Deze PR | S-1, S-2, S-3 (server), S-4, S-5, S-8, tests en CI-workflow |
 | Bouwthread (PR 10) | S-6 (deny-migratie in repo), `change_username`-limiet, deze PR in PR 10 opnemen en de nieuwe migratie op het project zetten |
 | iOS (PR 7) | S-3: niets uploaden als niets gedeeld wordt, en `implausible_stats` stil negeren |
 | Alessio | Dashboardinstellingen controleren (sectie 5), keuze voor verwijderen zonder wachtwoord (S-7), na de eerste testweek de logs nog eens laten nakijken |
