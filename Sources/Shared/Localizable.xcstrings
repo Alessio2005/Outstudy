@@ -44,6 +44,12 @@
             "state": "translated",
             "value": "%lld / %lld. sıra"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#%lld van %lld"
+          }
         }
       }
     },
@@ -89,6 +95,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ (sen)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (jij)"
           }
         }
       }
@@ -136,6 +148,12 @@
             "state": "translated",
             "value": "%@ sana zaten istek göndermişti. Artık arkadaşsınız."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ had jou al een verzoek gestuurd. Jullie zijn nu vrienden."
+          }
         }
       }
     },
@@ -181,6 +199,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ artık seni bulamaz veya istek gönderemez ve artık arkadaş değilsiniz. Hesap > Engellenenler bölümünden geri alabilirsin."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kan je niet meer vinden of een verzoek sturen, en jullie zijn geen vrienden meer. Opheffen kan bij Account > Geblokkeerd."
           }
         }
       }
@@ -230,6 +254,12 @@
           }
         },
         "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld XP"
+          }
+        },
+        "nl": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld XP"
@@ -724,6 +754,12 @@
             "state": "translated",
             "value": "%lld odak XP"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld focus-XP"
+          }
         }
       }
     },
@@ -918,6 +954,12 @@
             "state": "translated",
             "value": "%lld dk"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
         }
       }
     },
@@ -963,6 +1005,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Günde %lld dk"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min per dag"
           }
         }
       }
@@ -1454,6 +1502,12 @@
             "state": "translated",
             "value": "Sonraki seviyeye yüzde %lld"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld procent naar het volgende level"
+          }
         }
       }
     },
@@ -1499,6 +1553,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld sa"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld u"
           }
         }
       }
@@ -1546,6 +1606,12 @@
             "state": "translated",
             "value": "%lld sa %lld dk"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld u %lld m"
+          }
         }
       }
     },
@@ -1591,6 +1657,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld sa %lld dk"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld u %lld min"
           }
         }
       }
@@ -1638,6 +1710,12 @@
             "state": "translated",
             "value": "%lld/%lld kazanıldı"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld van %lld behaald"
+          }
         }
       }
     },
@@ -1683,6 +1761,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld/%lld karakter"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld van maximaal %lld tekens"
           }
         }
       }
@@ -1889,6 +1973,12 @@
             "state": "translated",
             "value": "+%lld XP"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld XP"
+          }
         }
       }
     },
@@ -2083,6 +2173,12 @@
             "state": "translated",
             "value": "Odaklanılan dakika başına 1 XP, engellenen uygulamayı denemezsen %20 fazlası."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 XP per gefocuste minuut, 20% extra als je geen geblokkeerde app probeert."
+          }
         }
       }
     },
@@ -2128,6 +2224,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Her 10 dakikada 1 jeton, başarı başına %lld."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 munt per 10 minuten en %lld per prestatie."
           }
         }
       }
@@ -2175,6 +2277,12 @@
             "state": "translated",
             "value": "Tamamlanan bloklarda odaklanılan her dakika için 1 puan"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 punt per gefocuste minuut van afgeronde blokken"
+          }
         }
       }
     },
@@ -2220,6 +2328,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "50 dakika odak başına 10 dakika. Blok sırasında kullanılır, katı modda kullanılamaz."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 minuten per 50 minuten focus. Te gebruiken tijdens een blok, niet in strikte modus."
           }
         }
       }
@@ -2267,6 +2381,12 @@
             "state": "translated",
             "value": "Başlayalım"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aan de slag"
+          }
         }
       }
     },
@@ -2312,6 +2432,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vurgu rengi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accentkleur"
           }
         }
       }
@@ -2359,6 +2485,12 @@
             "state": "translated",
             "value": "%@ isteğini kabul et"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accepteer verzoek van %@"
+          }
         }
       }
     },
@@ -2404,6 +2536,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hesap"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
           }
         }
       }
@@ -2451,6 +2589,12 @@
             "state": "translated",
             "value": "Hesap kalıcı olarak silinsin mi?"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account definitief verwijderen?"
+          }
         }
       }
     },
@@ -2496,6 +2640,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hesap oluştur"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account maken"
           }
         }
       }
@@ -2543,6 +2693,12 @@
             "state": "translated",
             "value": "Hesabı sil"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account verwijderen"
+          }
         }
       }
     },
@@ -2588,6 +2744,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arka plan takibi başarısız (%@). Uygulamaların kilidini açmak için bloktan sonra Outstudy'u aç."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achtergrondbewaking lukte niet (%@). Open Outstudy na je blok om de apps vrij te geven."
           }
         }
       }
@@ -2635,6 +2797,12 @@
             "state": "translated",
             "value": "Tamamlandı"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afgerond"
+          }
         }
       }
     },
@@ -2681,6 +2849,12 @@
             "state": "translated",
             "value": "Dikkat dağıtanlar kilitli"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afleiding op slot"
+          }
         }
       }
     },
@@ -2723,6 +2897,12 @@
           }
         },
         "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alessio"
+          }
+        },
+        "nl": {
           "stringUnit": {
             "state": "translated",
             "value": "Alessio"
@@ -2773,6 +2953,12 @@
             "state": "translated",
             "value": "Paylaştığın tüm sayılar"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle cijfers die je deelde"
+          }
         }
       }
     },
@@ -2818,6 +3004,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tüm verileri sil"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle gegevens wissen"
           }
         }
       }
@@ -2865,6 +3057,12 @@
             "state": "translated",
             "value": "Tüm veriler silindi."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle gegevens zijn gewist."
+          }
         }
       }
     },
@@ -2910,6 +3108,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tüm sınırları ve sabit saatleri kapat"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle limieten en vaste tijden uitzetten"
           }
         }
       }
@@ -2957,6 +3161,12 @@
             "state": "translated",
             "value": "Açtıklarını yalnızca arkadaşların görür. Bir şeyi kapatırsan sunucudan silinir."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen je vrienden zien wat je aanzet. Zet je iets uit, dan wordt het van de server gewist."
+          }
         }
       }
     },
@@ -3002,6 +3212,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yalnızca şifreni sıfırlamak için. Onay bağlantısı alacaksın. Arkadaşların asla görmez."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen om je wachtwoord te herstellen. Je krijgt een link om het adres te bevestigen. Vrienden zien het nooit."
           }
         }
       }
@@ -3049,6 +3265,12 @@
             "state": "translated",
             "value": "Yalnızca açtığın toplamlar. Engellediğin uygulamalar, ekran süren, görevlerin veya notların asla."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen totalen die jij aanzet. Nooit welke apps je blokkeert, je schermtijd, taken of notities."
+          }
         }
       }
     },
@@ -3094,6 +3316,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Her şey yalnızca bu telefonda kalır. Yalnızca arkadaş hesabıyla seçtiğin toplamlar arkadaş sunucusuna gider. Dışa aktarım profilini, bloklarını, görevlerini ve sonra bakılacaklarını içerir ve bu ekrandan çıktığında silinir."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles staat alleen op deze telefoon. Alleen met een vriendenaccount gaan de totalen die jij kiest naar de vriendenserver. De export bevat je profiel, blokken, taken en parkeerlijst en wordt verwijderd zodra je dit scherm verlaat."
           }
         }
       }
@@ -3141,6 +3369,12 @@
             "state": "translated",
             "value": "Her şey kapatılsın mı?"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles uitzetten?"
+          }
         }
       }
     },
@@ -3186,6 +3420,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arkadaş sunucusunun senin hakkında sakladığı her şey, JSON dosyası olarak. Geçici dosya bu ekrandan çıktığında silinir."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles wat de vriendenserver over je bewaart, als JSON-bestand. Het tijdelijke bestand wordt verwijderd als je dit scherm verlaat."
           }
         }
       }
@@ -3233,6 +3473,12 @@
             "state": "translated",
             "value": "Her şey silinsin mi?"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles wissen?"
+          }
         }
       }
     },
@@ -3278,6 +3524,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu adrese ait bir hesap varsa, yeni şifre seçmen için bağlantı içeren bir e-posta alacaksın."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als er een account bij dit adres hoort, krijg je een e-mail met een link om een nieuw wachtwoord te kiezen."
           }
         }
       }
@@ -3325,6 +3577,12 @@
             "state": "translated",
             "value": "Şimdi durursan XP, jeton veya mola hakkı kazanamazsın."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als je nu stopt, krijg je geen XP, munten of pauzetegoed."
+          }
         }
       }
     },
@@ -3370,6 +3628,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tümü"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altijd"
           }
         }
       }
@@ -3417,6 +3681,12 @@
             "state": "translated",
             "value": "Vazgeç"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuleer"
+          }
         }
       }
     },
@@ -3462,6 +3732,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple'a şu an ulaşılamıyor. Daha sonra tekrar dene."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple is even niet bereikbaar. Probeer het later opnieuw."
           }
         }
       }
@@ -3509,6 +3785,12 @@
             "state": "translated",
             "value": "Uygulamalar"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps"
+          }
         }
       }
     },
@@ -3554,6 +3836,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uygulama ve site seç"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps en websites kiezen"
           }
         }
       }
@@ -3601,6 +3889,12 @@
             "state": "translated",
             "value": "Uygulamalar %@ saatine kadar açık"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps vrij tot %@"
+          }
         }
       }
     },
@@ -3646,6 +3940,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yedekler"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back-ups"
           }
         }
       }
@@ -3693,6 +3993,12 @@
             "state": "translated",
             "value": "Daha önce aldığın yedekleri iCloud veya bilgisayar ayarlarından kendin yönetirsin."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back-ups die je al eerder hebt gemaakt, beheer je zelf in je iCloud- of computerinstellingen."
+          }
         }
       }
     },
@@ -3738,6 +4044,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bildirimin için teşekkürler"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedankt voor je melding"
           }
         }
       }
@@ -3785,6 +4097,12 @@
             "state": "translated",
             "value": "Harf veya rakamla başla, noktayla bitirme ve art arda iki nokta kullanma."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begin met een letter of cijfer, eindig niet op een punt en gebruik geen twee punten achter elkaar."
+          }
         }
       }
     },
@@ -3830,6 +4148,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Başlangıç ve bitiş saati aynı. En az %lld dakikalık bir aralık seç."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begin- en eindtijd zijn gelijk. Kies een tijdvak van minstens %lld minuten."
           }
         }
       }
@@ -3877,6 +4201,12 @@
             "state": "translated",
             "value": "Acemi"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beginner"
+          }
         }
       }
     },
@@ -3922,6 +4252,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kazanıldı"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Behaald"
           }
         }
       }
@@ -3969,6 +4305,12 @@
             "state": "translated",
             "value": "iOS'un kendi aramaları ve mesajları her zaman çalışır."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bellen en berichten van iOS zelf blijven altijd werken."
+          }
         }
       }
     },
@@ -4014,6 +4356,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ödül"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beloning"
           }
         }
       }
@@ -4061,6 +4409,12 @@
             "state": "translated",
             "value": "Ödüller"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beloningen"
+          }
         }
       }
     },
@@ -4106,6 +4460,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seviye 5'e ulaş"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereik level 5"
           }
         }
       }
@@ -4153,6 +4513,12 @@
             "state": "translated",
             "value": "%@ adresini e-postandaki bağlantıyla onayla."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bevestig %@ via de link in je e-mail."
+          }
         }
       }
     },
@@ -4198,6 +4564,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaydet"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaar"
           }
         }
       }
@@ -4245,6 +4617,12 @@
             "state": "translated",
             "value": "Takip başlatılamadı: %@"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaking starten mislukt: %@"
+          }
         }
       }
     },
@@ -4290,6 +4668,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ör. Sosyal medya"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bijv. Social media"
           }
         }
       }
@@ -4337,6 +4721,12 @@
             "state": "translated",
             "value": "Ör. İstatistik"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bijv. Statistiek"
+          }
         }
       }
     },
@@ -4382,6 +4772,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ör. 3. bölümü özetle"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bijv. hoofdstuk 3 samenvatten"
           }
         }
       }
@@ -4429,6 +4825,12 @@
             "state": "translated",
             "value": "Ör. teslim tarihi için hocaya yaz"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bijv. mail docent over deadline"
+          }
         }
       }
     },
@@ -4474,6 +4876,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ör. haftalık plan yap"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bijv. weekplanning maken"
           }
         }
       }
@@ -4521,6 +4929,12 @@
             "state": "translated",
             "value": "Örneğin: Sosyal medya"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bijvoorbeeld: Social media"
+          }
         }
       }
     },
@@ -4566,6 +4980,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mavi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blauw"
           }
         }
       }
@@ -4613,6 +5033,12 @@
             "state": "translated",
             "value": "Blok tamamlandı"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blok afgerond"
+          }
         }
       }
     },
@@ -4658,6 +5084,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Blok durduruldu"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blok gestopt"
           }
         }
       }
@@ -4705,6 +5137,12 @@
             "state": "translated",
             "value": "Engelle"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokkeer"
+          }
         }
       }
     },
@@ -4750,6 +5188,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ kişisini engelle"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokkeer %@"
           }
         }
       }
@@ -4797,6 +5241,12 @@
             "state": "translated",
             "value": "%@ kişisini de engelle"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokkeer %@ ook"
+          }
         }
       }
     },
@@ -4842,6 +5292,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Engelleme listesi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokkeerlijst"
           }
         }
       }
@@ -4889,6 +5345,12 @@
             "state": "translated",
             "value": "Engelleme listeleri"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokkeerlijsten"
+          }
         }
       }
     },
@@ -4934,6 +5396,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Engelleme"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokkeren"
           }
         }
       }
@@ -4982,6 +5450,12 @@
             "state": "translated",
             "value": "Market siparişi ver"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boodschappen bestellen"
+          }
         }
       }
     },
@@ -5028,6 +5502,12 @@
             "state": "translated",
             "value": "Kod, Claude (Anthropic) yardımıyla yazıldı."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code geschreven met hulp van Claude (Anthropic)."
+          }
         }
       }
     },
@@ -5073,6 +5553,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kod, ör. K7Q2-M9XD"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code, bijvoorbeeld K7Q2-M9XD"
           }
         }
       }
@@ -5121,6 +5607,12 @@
             "state": "translated",
             "value": "Dersi tekrar izle"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "College terugkijken"
+          }
         }
       }
     },
@@ -5166,6 +5658,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Girdiklerini kontrol et."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controleer wat je hebt ingevuld."
           }
         }
       }
@@ -5213,6 +5711,12 @@
             "state": "translated",
             "value": "Arkadaşlarına meydan oku"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daag je vrienden uit"
+          }
         }
       }
     },
@@ -5258,6 +5762,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gün"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dag"
           }
         }
       }
@@ -5305,6 +5815,12 @@
             "state": "translated",
             "value": "Günlük sınır"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dagelijkse limiet"
+          }
         }
       }
     },
@@ -5350,6 +5866,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Günlük sınırlar"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dagelijkse limieten"
           }
         }
       }
@@ -5397,6 +5919,12 @@
             "state": "translated",
             "value": "Günler"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dagen"
+          }
         }
       }
     },
@@ -5442,6 +5970,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bir seferde çok fazla metin."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dat is te veel tekst in één keer."
           }
         }
       }
@@ -5489,6 +6023,12 @@
             "state": "translated",
             "value": "Bu yapılamaz."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dat kan niet."
+          }
         }
       }
     },
@@ -5534,6 +6074,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dikkatini dağıtan uygulamalar kilitlenir. Aramalar ve mesajlar çalışmaya devam eder."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De apps die jou afleiden gaan op slot. Bellen en berichten blijven werken."
           }
         }
       }
@@ -5581,6 +6127,12 @@
             "state": "translated",
             "value": "Depolama klasörü korunamadı (%@)."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De opslagmap kon niet worden beveiligd (%@)."
+          }
         }
       }
     },
@@ -5626,6 +6178,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mola otomatik olarak bitemedi. Tekrar engellemek için Outstudy'u aç."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De pauze kon niet automatisch eindigen. Open Outstudy om weer te blokkeren."
           }
         }
       }
@@ -5673,6 +6231,12 @@
             "state": "translated",
             "value": "Sıralama yüklenemedi. Tekrar denemek için aşağı çek."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De ranglijst kon niet worden geladen. Trek omlaag om het opnieuw te proberen."
+          }
         }
       }
     },
@@ -5718,6 +6282,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geçici dışa aktarım silinemedi: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De tijdelijke export kon niet worden verwijderd: %@"
           }
         }
       }
@@ -5765,6 +6335,12 @@
             "state": "translated",
             "value": "Arkadaş sunucusu şu an çalışmıyor. Daha sonra tekrar dene."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De vriendenserver doet het even niet. Probeer het later opnieuw."
+          }
         }
       }
     },
@@ -5810,6 +6386,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hafta pazartesiden pazara kadardır."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De week loopt van maandag tot en met zondag."
           }
         }
       }
@@ -5857,6 +6439,12 @@
             "state": "translated",
             "value": "Engeli kaldır"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deblokkeer"
+          }
         }
       }
     },
@@ -5902,6 +6490,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dışa aktarımı paylaş (JSON)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deel export (JSON)"
           }
         }
       }
@@ -5949,6 +6543,12 @@
             "state": "translated",
             "value": "Daveti paylaş"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deel uitnodiging"
+          }
         }
       }
     },
@@ -5994,6 +6594,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arkadaşlarla paylaş"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delen met vrienden"
           }
         }
       }
@@ -6041,6 +6647,12 @@
             "state": "translated",
             "value": "Örnek arkadaşlarla demo. İnternete hiçbir şey gitmez."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo met voorbeeldvrienden. Er gaat niets over internet."
+          }
         }
       }
     },
@@ -6087,6 +6699,12 @@
             "state": "translated",
             "value": "Demo: henüz arkadaş sunucusu yok. Hesabın ve arkadaşların yalnızca uygulamayı kapatana kadar var."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo: er is nog geen vriendenserver. Je account en vrienden bestaan alleen tot je de app sluit."
+          }
         }
       }
     },
@@ -6130,6 +6748,12 @@
           }
         },
         "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Design Challenge"
+          }
+        },
+        "nl": {
           "stringUnit": {
             "state": "translated",
             "value": "Design Challenge"
@@ -6180,6 +6804,12 @@
             "state": "translated",
             "value": "Bu uygulama şu an Outstudy tarafından engellendi."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze app is nu geblokkeerd door Outstudy."
+          }
         }
       }
     },
@@ -6225,6 +6855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu uygulamalar çalışma bloğu boyunca kilitlenir."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze apps gaan op slot tijdens een studieblok."
           }
         }
       }
@@ -6272,6 +6908,12 @@
             "state": "translated",
             "value": "Bu kullanıcı adı zaten alınmış."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze gebruikersnaam is al bezet."
+          }
         }
       }
     },
@@ -6317,6 +6959,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu kullanıcı adına izin verilmiyor. Başka bir tane seç."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze gebruikersnaam is niet toegestaan. Kies een andere."
           }
         }
       }
@@ -6364,6 +7012,12 @@
             "state": "translated",
             "value": "Bu liste henüz boş. Engelleme sekmesinden uygulama seç; uygulama olmadan blok başlayamaz."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze lijst is nog leeg. Kies apps via het tabblad Blokkeren; zonder apps kan het blok niet starten."
+          }
         }
       }
     },
@@ -6409,6 +7063,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bunlar bu telefonda kalır"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit blijft op deze telefoon"
           }
         }
       }
@@ -6456,6 +7116,12 @@
             "state": "translated",
             "value": "Bu e-posta adresi çok uzun."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit e-mailadres is te lang."
+          }
         }
       }
     },
@@ -6501,6 +7167,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Silinecekler"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit wordt verwijderd"
           }
         }
       }
@@ -6548,6 +7220,12 @@
             "state": "translated",
             "value": "Koyu"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Donker"
+          }
         }
       }
     },
@@ -6593,6 +7271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Devam et"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doorgaan"
           }
         }
       }
@@ -6640,6 +7324,12 @@
             "state": "translated",
             "value": "Çalışmaya devam et"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doorgaan met studeren"
+          }
         }
       }
     },
@@ -6685,6 +7375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Azimli"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doorzetter"
           }
         }
       }
@@ -6732,6 +7428,12 @@
             "state": "translated",
             "value": "Verilerimi indir"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download mijn gegevens"
+          }
         }
       }
     },
@@ -6777,6 +7479,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Üst üste üç"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drie op rij"
           }
         }
       }
@@ -6824,6 +7532,12 @@
             "state": "translated",
             "value": "E-posta adresi"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mailadres"
+          }
         }
       }
     },
@@ -6869,6 +7583,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "E-posta adresi (isteğe bağlı)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mailadres (optioneel)"
           }
         }
       }
@@ -6916,6 +7636,12 @@
             "state": "translated",
             "value": "E-posta adresi veya kullanıcı adı"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mailadres of gebruikersnaam"
+          }
         }
       }
     },
@@ -6961,6 +7687,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "E-posta adresi veya şifre yanlış."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mailadres of wachtwoord klopt niet."
           }
         }
       }
@@ -7008,6 +7740,12 @@
             "state": "translated",
             "value": "E-posta adresi ekle"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mailadres toevoegen"
+          }
         }
       }
     },
@@ -7053,6 +7791,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "E-posta adresini değiştir"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mailadres wijzigen"
           }
         }
       }
@@ -7100,6 +7844,12 @@
             "state": "translated",
             "value": "Hesap isteğe bağlıdır. Hesapsız da Outstudy aynen çalışır ve her şey bu telefonda kalır."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een account is optioneel. Zonder account werkt Outstudy precies hetzelfde en blijft alles op deze telefoon."
+          }
         }
       }
     },
@@ -7145,6 +7895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hesap 16 yaşından itibaren açılabilir. Daha mı küçüksün? Outstudy'u hesapsız kullan."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een account kan vanaf 16 jaar. Jonger? Dan gebruik je Outstudy gewoon zonder account."
           }
         }
       }
@@ -7192,6 +7948,12 @@
             "state": "translated",
             "value": "Bir kod 7 gün geçerlidir. Yeni kod öncekini geçersiz kılar. Yalnızca tanıdığın kişilerle paylaş."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een code is 7 dagen geldig. Een nieuwe code maakt de vorige ongeldig. Deel hem alleen met mensen die je kent."
+          }
         }
       }
     },
@@ -7237,6 +7999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bir seri koruma serini kurtardı"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een streak-freeze heeft je streak gered"
           }
         }
       }
@@ -7284,6 +8052,12 @@
             "state": "translated",
             "value": "Sabit çalışma saati en az %lld dakika sürer (şu an %lld)."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een vaste studietijd duurt minstens %lld minuten (nu %lld)."
+          }
         }
       }
     },
@@ -7329,6 +8103,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sabit çalışma saati Outstudy kapalıyken bile kendiliğinden başlar. Sonrasında uygulamayı açtığında ödülünü alırsın."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een vaste studietijd start vanzelf, ook als Outstudy dicht is. Na afloop krijg je je beloning zodra je de app opent."
           }
         }
       }
@@ -7376,6 +8156,12 @@
             "state": "translated",
             "value": "İlk blok"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eerste blok"
+          }
         }
       }
     },
@@ -7421,6 +8207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Her 7 günlük seride bir koruma (en fazla %lld). Bir günü kaçırırsan serini kurtarır."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elke 7 dagen streak één freeze (max %lld). Die redt je streak als je een dag mist."
           }
         }
       }
@@ -7468,6 +8260,12 @@
             "state": "translated",
             "value": "Bağlantıda bir sorun oluştu. Tekrar dene."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er ging iets mis met de verbinding. Probeer het opnieuw."
+          }
         }
       }
     },
@@ -7513,6 +8311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zaten bekleyen bir arkadaşlık isteği var."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er staat al een vriendschapsverzoek open."
           }
         }
       }
@@ -7560,6 +8364,12 @@
             "state": "translated",
             "value": "Şimdi değil"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Even niet"
+          }
         }
       }
     },
@@ -7605,6 +8415,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Çok fazla deneme. Daha sonra tekrar dene."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Even te veel pogingen. Probeer het later opnieuw."
           }
         }
       }
@@ -7800,6 +8616,12 @@
             "state": "translated",
             "value": "Verilerimi dışa aktar (JSON)"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporteer mijn gegevens (JSON)"
+          }
         }
       }
     },
@@ -7845,6 +8667,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dışa aktarma"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporteren"
           }
         }
       }
@@ -7892,6 +8720,12 @@
             "state": "translated",
             "value": "Dışa aktarma başarısız: %@"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporteren is mislukt: %@"
+          }
         }
       }
     },
@@ -7937,6 +8771,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bir blok, bir görev"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eén blok, één taak"
           }
         }
       }
@@ -7984,6 +8824,12 @@
             "state": "translated",
             "value": "Tek bir somut görev “ders çalışmak”tan daha iyi işler."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eén concrete taak werkt beter dan \"studeren\"."
+          }
         }
       }
     },
@@ -8029,6 +8875,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tek görev"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eén taak"
           }
         }
       }
@@ -8077,6 +8929,12 @@
             "state": "translated",
             "value": "Bilgi kartlarını tekrarla"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flashcards herhalen"
+          }
         }
       }
     },
@@ -8122,6 +8980,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odak"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus"
           }
         }
       }
@@ -8169,6 +9033,12 @@
             "state": "translated",
             "value": "Outstudy'ta benimle odaklanır mısın? Kodum: %@."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus je met me mee in Outstudy? Mijn code is %@."
+          }
         }
       }
     },
@@ -8214,6 +9084,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odak XP"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus-XP"
           }
         }
       }
@@ -8261,6 +9137,12 @@
             "state": "translated",
             "value": "Odak: %lld dk"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus: %lld min"
+          }
         }
       }
     },
@@ -8306,6 +9188,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odak ustası"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focusmeester"
           }
         }
       }
@@ -8353,6 +9241,12 @@
             "state": "translated",
             "value": "Odaklı"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focusser"
+          }
         }
       }
     },
@@ -8398,6 +9292,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odak süresi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focustijd"
           }
         }
       }
@@ -8445,6 +9345,12 @@
             "state": "translated",
             "value": "Odak süresi · tüm zamanlar"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focustijd · altijd"
+          }
         }
       }
     },
@@ -8490,6 +9396,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odak süresi · bu ay"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focustijd · deze maand"
           }
         }
       }
@@ -8537,6 +9449,12 @@
             "state": "translated",
             "value": "Odak süresi · bu hafta"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focustijd · deze week"
+          }
         }
       }
     },
@@ -8582,6 +9500,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Devam"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ga door"
           }
         }
       }
@@ -8629,6 +9553,12 @@
             "state": "translated",
             "value": "Engellenenler"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geblokkeerd"
+          }
         }
       }
     },
@@ -8674,6 +9604,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Swift, SwiftUI ve Apple'ın Screen Time API'si (FamilyControls, ManagedSettings ve DeviceActivity) ile geliştirildi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebouwd met Swift, SwiftUI en Apple's Screen Time API (FamilyControls, ManagedSettings en DeviceActivity)."
           }
         }
       }
@@ -8721,6 +9657,12 @@
             "state": "translated",
             "value": "Kullan"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruik"
+          }
         }
       }
     },
@@ -8766,6 +9708,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yalnızca harf (a–z), rakam, nokta ve alt çizgi kullan."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruik alleen letters (a–z), cijfers, punt en liggend streepje."
           }
         }
       }
@@ -8813,6 +9761,12 @@
             "state": "translated",
             "value": "Kodu kullan"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruik code"
+          }
         }
       }
     },
@@ -8858,6 +9812,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kullanıcı engellensin mi?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruiker blokkeren?"
           }
         }
       }
@@ -8905,6 +9865,12 @@
             "state": "translated",
             "value": "Kullanıcı adı"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruikersnaam"
+          }
         }
       }
     },
@@ -8950,6 +9916,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kullanıcı adını değiştir"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruikersnaam wijzigen"
           }
         }
       }
@@ -8997,6 +9969,12 @@
             "state": "translated",
             "value": "Blok sırasında sonraya bıraktığın düşünceler burada görünür."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gedachten die je tijdens een blok parkeert, verschijnen hier."
+          }
         }
       }
     },
@@ -9042,6 +10020,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fikir park ustası"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gedachteparkeerder"
           }
         }
       }
@@ -9089,6 +10073,12 @@
             "state": "translated",
             "value": "Önce Ekran Süresi iznini ver, yoksa uygulama seçici boş kalır."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geef eerst Schermtijd-toestemming, anders blijft de appkiezer leeg."
+          }
         }
       }
     },
@@ -9134,6 +10124,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Erişim ver"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geef toegang"
           }
         }
       }
@@ -9181,6 +10177,12 @@
             "state": "translated",
             "value": "E-posta adresi yok"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen e-mailadres"
+          }
         }
       }
     },
@@ -9226,6 +10228,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeni istek yok."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen nieuwe verzoeken."
           }
         }
       }
@@ -9273,6 +10281,12 @@
             "state": "translated",
             "value": "Bekleyen istek yok."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen openstaande verzoeken."
+          }
         }
       }
     },
@@ -9318,6 +10332,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "İnternet bağlantısı yok. Outstudy'un geri kalanı çalışmaya devam eder."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen verbinding met internet. De rest van Outstudy werkt gewoon."
           }
         }
       }
@@ -9365,6 +10385,12 @@
             "state": "translated",
             "value": "Veriler"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegevens"
+          }
         }
       }
     },
@@ -9410,6 +10436,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seçilen uygulamalar blok bitene kadar kilitli kalır."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gekozen apps gaan op slot tot het blok klaar is."
           }
         }
       }
@@ -9457,6 +10489,12 @@
             "state": "translated",
             "value": "Geçerlilik"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geldig tot"
+          }
         }
       }
     },
@@ -9502,6 +10540,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tamam, artık arkadaşsınız."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelukt, jullie zijn nu vrienden."
           }
         }
       }
@@ -9549,6 +10593,12 @@
             "state": "translated",
             "value": "Geliştirenler"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemaakt door"
+          }
         }
       }
     },
@@ -9594,6 +10644,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geçmiş"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschiedenis"
           }
         }
       }
@@ -9641,6 +10697,12 @@
             "state": "translated",
             "value": "Durduruldu"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestopt"
+          }
         }
       }
     },
@@ -9686,6 +10748,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reddedildi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geweigerd"
           }
         }
       }
@@ -9733,6 +10801,12 @@
             "state": "translated",
             "value": "Alışkanlık ustası"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gewoontevormer"
+          }
         }
       }
     },
@@ -9778,6 +10852,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aferin! Ödülün için Outstudy'u aç."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goed gedaan! Open Outstudy voor je beloning."
           }
         }
       }
@@ -9825,6 +10905,12 @@
             "state": "translated",
             "value": "Tünaydın"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goedemiddag"
+          }
         }
       }
     },
@@ -9870,6 +10956,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Günaydın"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goedemorgen"
           }
         }
       }
@@ -9917,6 +11009,12 @@
             "state": "translated",
             "value": "İyi geceler"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goedenacht"
+          }
         }
       }
     },
@@ -9962,6 +11060,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "İyi akşamlar"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goedenavond"
           }
         }
       }
@@ -10009,6 +11113,12 @@
             "state": "translated",
             "value": "Yeşil"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groen"
+          }
         }
       }
     },
@@ -10054,6 +11164,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "3 günlük seriye ulaş"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haal een streak van 3 dagen"
           }
         }
       }
@@ -10101,6 +11217,12 @@
             "state": "translated",
             "value": "30 günlük seriye ulaş"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haal een streak van 30 dagen"
+          }
         }
       }
     },
@@ -10146,6 +11268,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "7 günlük seriye ulaş"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haal een streak van 7 dagen"
           }
         }
       }
@@ -10193,6 +11321,12 @@
             "state": "translated",
             "value": "Hesabını başka birinin kullandığını düşünüyorsan işe yarar. Ardından şifreni de değiştir."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Handig als je denkt dat iemand anders in je account zit. Verander daarna ook je wachtwoord."
+          }
         }
       }
     },
@@ -10238,6 +11372,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Öğrencilerin kendi başlarına çalışırken pratik stratejiler uygulamasına nasıl yardım edebiliriz ki telefonları dikkatlerini daha az dağıtsın?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoe kunnen we studenten helpen om tijdens het zelfstandig studeren praktische strategieën toe te passen, zodat hun telefoon hen minder afleidt?"
           }
         }
       }
@@ -10285,6 +11425,12 @@
             "state": "translated",
             "value": "Blok sırasında engellenen bir uygulamayı kaç kez açmaya çalıştığın"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoe vaak je tijdens een blok een geblokkeerde app probeerde te openen"
+          }
         }
       }
     },
@@ -10331,6 +11477,12 @@
             "state": "translated",
             "value": "Kaç gün üst üste çalıştığın"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoeveel dagen op rij je studeert"
+          }
         }
       }
     },
@@ -10376,6 +11528,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yüzler kulübü"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Honderdklapper"
           }
         }
       }
@@ -10424,6 +11582,12 @@
             "state": "translated",
             "value": "3. bölümü özetle"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoofdstuk 3 samenvatten"
+          }
         }
       }
     },
@@ -10469,6 +11633,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaldırmak, engellemek veya bildirmek için bir arkadaşa basılı tut ya da sola kaydır."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Houd een vriend ingedrukt of veeg naar links om te verwijderen, blokkeren of rapporteren."
           }
         }
       }
@@ -10516,6 +11686,12 @@
             "state": "translated",
             "value": "Mevcut şifre"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huidig wachtwoord"
+          }
         }
       }
     },
@@ -10561,6 +11737,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yardım ve iletişim"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hulp en contact"
           }
         }
       }
@@ -10608,6 +11790,12 @@
             "state": "translated",
             "value": "Demir irade"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IJzeren wil"
+          }
         }
       }
     },
@@ -10653,6 +11841,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Açık kaynak Rewire ve Reef uygulamalarından ilham alındı. Bu uygulamalardan kod alınmadı."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ideeën opgedaan bij de open-source apps Rewire en Reef. Er is geen code uit deze apps overgenomen."
           }
         }
       }
@@ -10700,6 +11894,12 @@
             "state": "translated",
             "value": "Her gün"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iedere dag"
+          }
         }
       }
     },
@@ -10745,6 +11945,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Başka bir şey"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iets anders"
           }
         }
       }
@@ -10792,6 +11998,12 @@
             "state": "translated",
             "value": "16 yaşında veya daha büyüğüm"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik ben 16 jaar of ouder"
+          }
         }
       }
     },
@@ -10837,6 +12049,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Koşulları ve gizlilik politikasını kabul ediyorum"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik ga akkoord met de voorwaarden en de privacyverklaring"
           }
         }
       }
@@ -10884,6 +12102,12 @@
             "state": "translated",
             "value": "Zaten hesabım var"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik heb al een account"
+          }
         }
       }
     },
@@ -10929,6 +12153,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Çalışma bloğumu bilerek durduruyorum"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik stop bewust met mijn studieblok"
           }
         }
       }
@@ -10976,6 +12206,12 @@
             "state": "translated",
             "value": "Bu iPhone'da Outstudy'un korumalı depolamasında; uygulamaları engelleyen Outstudy bölümleriyle (Ekran Süresi uzantıları) paylaşılır. Diğer uygulamalar erişemez. iPhone'un yeniden başlatıldıktan sonra kilidi açılana kadar dosyalar şifrelidir."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In de beveiligde opslag van Outstudy op deze iPhone, gedeeld met de onderdelen van Outstudy die apps blokkeren (de Schermtijd-extensies). Andere apps kunnen er niet bij. De bestanden zijn versleuteld zolang je iPhone na een herstart nog niet ontgrendeld is."
+          }
         }
       }
     },
@@ -11021,6 +12257,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kullanımda"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In gebruik"
           }
         }
       }
@@ -11068,6 +12310,12 @@
             "state": "translated",
             "value": "%20 bonus dahil: hiç deneme yok"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclusief 20% bonus: geen pogingen"
+          }
         }
       }
     },
@@ -11113,6 +12361,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Çivit"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indigo"
           }
         }
       }
@@ -11160,6 +12414,12 @@
             "state": "translated",
             "value": "Giriş yap"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inloggen"
+          }
         }
       }
     },
@@ -11205,6 +12465,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ayarlar"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instellingen"
           }
         }
       }
@@ -11252,6 +12518,12 @@
             "state": "translated",
             "value": "Ayarlar > Tüm verileri sil her şeyi kaldırır: dosyalar, sabit çalışma saatleri, sınırlar, süren engeller, planlanmış ve gösterilmiş bildirimler ve dışa aktarımlar. Bir şey başarısız olursa tam olarak neyin kaldığını görürsün. Uygulamayı silersen iOS da Outstudy'un tüm verilerini siler."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instellingen > Alle gegevens wissen verwijdert alles: bestanden, vaste studietijden, limieten, lopende blokkades, geplande en getoonde meldingen en exports. Lukt iets niet, dan zie je precies wat er is blijven staan. Verwijder je de app, dan wist iOS alle gegevens van Outstudy ook."
+          }
         }
       }
     },
@@ -11297,6 +12569,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geri çek"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intrekken"
           }
         }
       }
@@ -11344,6 +12622,12 @@
             "state": "translated",
             "value": "İstatistik"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inzicht"
+          }
         }
       }
     },
@@ -11386,6 +12670,12 @@
           }
         },
         "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isabelle"
+          }
+        },
+        "nl": {
           "stringUnit": {
             "state": "translated",
             "value": "Isabelle"
@@ -11436,6 +12726,12 @@
             "state": "translated",
             "value": "Hesabını ve sunucudaki her şeyi Arkadaşlar > Hesap > Hesabı sil bölümünden kendin silebilirsin."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je account en alles op de server verwijder je zelf bij Vrienden > Account > Account verwijderen."
+          }
         }
       }
     },
@@ -11481,6 +12777,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hesabın, e-posta adresin ve şifren"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je account, e-mailadres en wachtwoord"
           }
         }
       }
@@ -11528,6 +12830,12 @@
             "state": "translated",
             "value": "Tamamladığın çalışma blokları burada görünür."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je afgeronde studieblokken verschijnen hier."
+          }
         }
       }
     },
@@ -11573,6 +12881,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ödülün"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je beloning"
           }
         }
       }
@@ -11620,6 +12934,12 @@
             "state": "translated",
             "value": "Artık %@ ile arkadaşsın."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je bent nu vrienden met %@."
+          }
         }
       }
     },
@@ -11665,6 +12985,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Oturumun kapandı. Arkadaşlarını görmek için tekrar giriş yap."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je bent uitgelogd. Log opnieuw in om je vrienden te zien."
           }
         }
       }
@@ -11712,6 +13038,12 @@
             "state": "translated",
             "value": "Erken durdun, bu yüzden bu blok ödül kazandırmaz. Bir dahaki sefere daha kısa bir blok seçebilirsin."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je bent vroeg gestopt, dus dit blok levert geen beloning op. Kies volgende keer gerust een korter blok."
+          }
         }
       }
     },
@@ -11757,6 +13089,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Engelleme listelerin, sabit çalışma saatlerin ve sınırların"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je blokkeerlijsten, vaste studietijden en limieten"
           }
         }
       }
@@ -11804,6 +13142,12 @@
             "state": "translated",
             "value": "Blokların, görevlerin, XP'n, jetonların, serin, listelerin, sabit çalışma saatlerin, sonra bakılacakların, bildirimlerin ve dışa aktarımların silinir ve Arkadaşlar'dan çıkış yaparsın. Bu geri alınamaz. Arkadaş hesabını Arkadaşlar > Hesap bölümünden silebilirsin."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je blokken, taken, XP, munten, streak, lijsten, vaste studietijden, parkeerlijst, meldingen en exports worden verwijderd en je wordt uitgelogd bij Vrienden. Dit kan niet ongedaan worden. Je vriendenaccount verwijder je bij Vrienden > Account."
+          }
         }
       }
     },
@@ -11849,6 +13193,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odak XP'ni paylaşmıyorsun, bu yüzden bu sıralamada yoksun. Hesap > Paylaştıkların bölümünden değiştirebilirsin."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je deelt je focus-XP niet, dus je staat zelf niet in deze ranglijst. Aanpassen kan bij Account > Wat je deelt."
           }
         }
       }
@@ -11896,6 +13246,12 @@
             "state": "translated",
             "value": "Odak süreni paylaşmıyorsun, bu yüzden bu sıralamada yoksun. Hesap > Paylaştıkların bölümünden değiştirebilirsin."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je deelt je focustijd niet, dus je staat zelf niet in deze ranglijst. Aanpassen kan bij Account > Wat je deelt."
+          }
         }
       }
     },
@@ -11942,6 +13298,12 @@
             "state": "translated",
             "value": "Serini paylaşmıyorsun, bu yüzden bu sıralamada yoksun. Hesap > Paylaştıkların bölümünden değiştirebilirsin."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je deelt je streak niet, dus je staat zelf niet in deze ranglijst. Aanpassen kan bij Account > Wat je deelt."
+          }
         }
       }
     },
@@ -11987,6 +13349,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kullanıcı adın, arkadaşlarının gördüğü tek şey; tam adını kullanmamak daha iyi. Şifre: en az 12 karakter."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je gebruikersnaam is het enige wat vrienden van je zien; gebruik liever niet je volledige naam. Wachtwoord: minstens 12 tekens."
           }
         }
       }
@@ -12182,6 +13550,12 @@
             "state": "translated",
             "value": "Zaten 50 bekleyen isteğin var. Bazıları yanıtlanana kadar bekle."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt al 50 verzoeken openstaan. Wacht tot er een paar beantwoord zijn."
+          }
         }
       }
     },
@@ -12227,6 +13601,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bir davetin var (%@). Kabul etmek için hesap oluştur veya giriş yap."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt een uitnodiging (%@). Maak een account of log in om hem te accepteren."
           }
         }
       }
@@ -12274,6 +13654,12 @@
             "state": "translated",
             "value": "Bir davet aldın. Hesap oluşturmak veya giriş yapmak için Diğer > Arkadaşlar ve sıralama bölümüne git."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt een uitnodiging gekregen. Ga naar Meer > Vrienden en ranglijst om een account te maken of in te loggen."
+          }
         }
       }
     },
@@ -12319,6 +13705,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "200 arkadaş sınırına ulaştın."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt het maximum van 200 vrienden bereikt."
           }
         }
       }
@@ -12366,6 +13758,12 @@
             "state": "translated",
             "value": "Kimseyi engellemedin."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt niemand geblokkeerd."
+          }
         }
       }
     },
@@ -12411,6 +13809,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Giriş bilgilerin güvenli şekilde saklanamadı (kod %d)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je inloggegevens konden niet veilig worden bewaard (code %d)."
           }
         }
       }
@@ -12458,6 +13862,12 @@
             "state": "translated",
             "value": "Adresi onaylaman için bir bağlantı alacaksın. Ancak ondan sonra bağlanır. Yalnızca şifre sıfırlamak için kullanılır."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je krijgt een link om het adres te bevestigen. Pas daarna wordt het gekoppeld. Alleen gebruikt voor je wachtwoord herstellen."
+          }
         }
       }
     },
@@ -12503,6 +13913,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bunu daha sonra Ayarlar'dan da yapabilirsin."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je kunt dit ook later doen in Instellingen."
           }
         }
       }
@@ -12550,6 +13966,12 @@
             "state": "translated",
             "value": "Seviyen ve XP bonusun (Ekran Süresi verilerine bağlıdır)"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je level en je XP-bonus (die hangen af van Schermtijd-gegevens)"
+          }
         }
       }
     },
@@ -12595,6 +14017,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adın (karşılama için)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je naam (voor de begroeting)"
           }
         }
       }
@@ -12642,6 +14070,12 @@
             "state": "translated",
             "value": "Karşılama için adın (girersen)"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je naam voor de begroeting (als je die invult)"
+          }
         }
       }
     },
@@ -12687,6 +14121,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sonra bakılacakların"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je parkeerlijst"
           }
         }
       }
@@ -12734,6 +14174,12 @@
             "state": "translated",
             "value": "Ekran süren ve bir uygulamayı kaç kez açmaya çalıştığın"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je schermtijd en hoe vaak je een app probeerde te openen"
+          }
         }
       }
     },
@@ -12779,6 +14225,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Çalışma blokların, XP'n, serin ve ayarların"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je studieblokken, XP, streak en instellingen"
           }
         }
       }
@@ -12826,6 +14278,12 @@
             "state": "translated",
             "value": "Çalışma blokların: görev, ders, tarih, saat, süre ve bloğu bitirip bitirmediğin"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je studieblokken: taak, vak, datum, tijd, duur en of je het blok afrondde"
+          }
         }
       }
     },
@@ -12871,6 +14329,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bir seri koruma kazandın"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je verdiende een streak-freeze"
           }
         }
       }
@@ -12918,6 +14382,12 @@
             "state": "translated",
             "value": "Tekrar giriş yaptığında arkadaşlarını ve sıralamayı yine görürsün. Bu telefondaki veriler kalır."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je vrienden en ranglijst zie je weer als je opnieuw inlogt. Gegevens op deze telefoon blijven staan."
+          }
         }
       }
     },
@@ -12963,6 +14433,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arkadaşların, isteklerin ve davetlerin"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je vrienden, verzoeken en uitnodigingen"
           }
         }
       }
@@ -13010,6 +14486,12 @@
             "state": "translated",
             "value": "Şifren en fazla %lld karakter olabilir."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je wachtwoord mag hooguit %lld tekens hebben."
+          }
         }
       }
     },
@@ -13055,6 +14537,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Şifren en az %lld karakter olmalı."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je wachtwoord moet minstens %lld tekens hebben."
           }
         }
       }
@@ -13102,6 +14590,12 @@
             "state": "translated",
             "value": "Diğer tüm cihazlarda oturumun kapanır."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je wordt op alle andere apparaten uitgelogd."
+          }
         }
       }
     },
@@ -13147,6 +14641,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Çalışma bloğundasın"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je zit in een studieblok"
           }
         }
       }
@@ -13194,6 +14694,12 @@
             "state": "translated",
             "value": "Ne paylaşacağını sen seçersin"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jij kiest wat je deelt"
+          }
         }
       }
     },
@@ -13239,6 +14745,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zirvedesin. Yerini koru!"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jij staat bovenaan. Houd het vast!"
           }
         }
       }
@@ -13286,6 +14798,12 @@
             "state": "translated",
             "value": "16 yaşından küçük müsün? Outstudy'u hesapsız kullan; Arkadaşlar dışında her şey aynı çalışır. Engellediğin uygulamalar, ekran süren, görevlerin ve sonra bakılacakların asla sunucuya gitmez. Hesabını her zaman uygulamada kendin silebilirsin."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jonger dan 16? Gebruik Outstudy dan gewoon zonder account; alles behalve Vrienden werkt hetzelfde. Welke apps je blokkeert, je schermtijd, taken en je parkeerlijst gaan nooit naar de server. Je account verwijder je altijd zelf in de app."
+          }
         }
       }
     },
@@ -13331,6 +14849,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kodun"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jouw code"
           }
         }
       }
@@ -13378,6 +14902,12 @@
             "state": "translated",
             "value": "Artık sıralamada birbirinizi görmeyeceksiniz. %@ bundan haberdar edilmez."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jullie zien elkaar niet meer in de ranglijst. %@ krijgt hier geen melding van."
+          }
         }
       }
     },
@@ -13423,6 +14953,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zaten arkadaşsınız."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jullie zijn al vrienden."
           }
         }
       }
@@ -13470,6 +15006,12 @@
             "state": "translated",
             "value": "Bilgi avcısı"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kennisjager"
+          }
         }
       }
     },
@@ -13515,6 +15057,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "3 ile 20 karakter arasında bir kullanıcı adı seç."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies een gebruikersnaam van 3 tot 20 tekens."
           }
         }
       }
@@ -13562,6 +15110,12 @@
             "state": "translated",
             "value": "Önce bir kullanıcı adı seç."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies eerst een gebruikersnaam."
+          }
         }
       }
     },
@@ -13607,6 +15161,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En az bir gün seç."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies minstens één dag."
           }
         }
       }
@@ -13654,6 +15214,12 @@
             "state": "translated",
             "value": "Bu blok için tek bir somut görev seç."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies één concrete taak voor dit blok."
+          }
         }
       }
     },
@@ -13699,6 +15265,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bitti"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klaar"
           }
         }
       }
@@ -13746,6 +15318,12 @@
             "state": "translated",
             "value": "Bitiş: %@"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klaar om %@"
+          }
         }
       }
     },
@@ -13791,6 +15369,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bitti mi? XP, jeton ve mola hakkı kazanırsın."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klaar? Je krijgt XP, munten en pauzetegoed."
           }
         }
       }
@@ -13838,6 +15422,12 @@
             "state": "translated",
             "value": "Jetonlarınla başka bir vurgu rengi al."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koop een andere accentkleur met je munten."
+          }
         }
       }
     },
@@ -13883,6 +15473,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kısaca"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kort gezegd"
           }
         }
       }
@@ -13930,6 +15526,12 @@
             "state": "translated",
             "value": "Efsane"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legende"
+          }
         }
       }
     },
@@ -13975,6 +15577,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Efsane %lld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legende %lld"
           }
         }
       }
@@ -14022,6 +15630,12 @@
             "state": "translated",
             "value": "Dikkat: iOS uygulamaları App Store kategorisine göre gruplar. Instagram, YouTube ve TikTok Sosyal Ağ değil, Fotoğraf ve Video veya Eğlence altındadır. Onları tek tek işaretle ya da bu kategorileri de seç."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let op: iOS deelt apps in op App Store-categorie. Instagram, YouTube en TikTok vallen onder Foto en video of Entertainment, niet onder Sociale netwerken. Vink ze daarom los aan of kies ook die categorieën."
+          }
         }
       }
     },
@@ -14067,6 +15681,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seviye %lld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %lld"
           }
         }
       }
@@ -14114,6 +15734,12 @@
             "state": "translated",
             "value": "Seviye %lld: %@"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %lld: %@"
+          }
         }
       }
     },
@@ -14159,6 +15785,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seviye, başarılar ve renkler"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level, prestaties en kleuren"
           }
         }
       }
@@ -14206,6 +15838,12 @@
             "state": "translated",
             "value": "Açık"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licht"
+          }
         }
       }
     },
@@ -14252,6 +15890,12 @@
             "state": "translated",
             "value": "Liste ekle"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lijst toevoegen"
+          }
         }
       }
     },
@@ -14297,6 +15941,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sınır"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limiet"
           }
         }
       }
@@ -14345,6 +15995,12 @@
             "state": "translated",
             "value": "Kaynak ara"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Literatuur zoeken"
+          }
         }
       }
     },
@@ -14390,6 +16046,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ertesi güne kadar sürer."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loopt door tot de volgende dag."
           }
         }
       }
@@ -14437,6 +16099,12 @@
             "state": "translated",
             "value": "Pzt–Cum"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ma t/m vr"
+          }
         }
       }
     },
@@ -14482,6 +16150,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Davet oluştur"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak een uitnodiging"
           }
         }
       }
@@ -14529,6 +16203,12 @@
             "state": "translated",
             "value": "iPhone'unu iCloud'a veya bilgisayarına yedeklersen iOS, diğer uygulamalarda olduğu gibi Outstudy verilerini de dahil eder. Bu yedek kendi Apple Hesabına aittir; Outstudy ve yapımcıları erişemez. Uygulama seçimlerin yeni bir telefona geri yüklendikten sonra çalışmaz: orada yeniden seç."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak je een iPhone-back-up in iCloud of op je computer, dan neemt iOS de gegevens van Outstudy daarin mee, net als bij andere apps. Die back-up valt onder jouw eigen Apple-account; Outstudy en de makers kunnen er niet bij. Je appkeuzes werken na het terugzetten op een nieuwe telefoon niet meer: die kies je daar opnieuw."
+          }
         }
       }
     },
@@ -14574,6 +16254,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arkadaş hesabı oluşturursan arkadaş sunucusu kullanıcı adını, e-posta adresini (girersen), şifrenin şifrelenmiş halini (asla şifrenin kendisini değil) ve yalnızca paylaştığın toplamları saklar: tamamlanan bloklardan günlük odak dakikaları, odak XP (odaklanılan dakika başına 1) ve serin. Outstudy normal XP'ni, seviyeni ve denemelerini asla paylaşmaz."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak je een vriendenaccount, dan bewaart de vriendenserver je gebruikersnaam, je e-mailadres (als je dat invult), een versleutelde vorm van je wachtwoord (nooit het wachtwoord zelf) en alleen de totalen die jij deelt: focusminuten per dag van afgeronde blokken, focus-XP (1 per gefocuste minuut) en je streak. Je gewone XP, level en pogingen deelt Outstudy nooit."
           }
         }
       }
@@ -14621,6 +16307,12 @@
             "state": "translated",
             "value": "Ay"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maand"
+          }
         }
       }
     },
@@ -14666,6 +16358,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ay canavarı"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maandmonster"
           }
         }
       }
@@ -14714,6 +16412,12 @@
             "state": "translated",
             "value": "Hocaya teslim tarihi için e-posta at"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail docent over deadline"
+          }
         }
       }
     },
@@ -14759,6 +16463,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diğer"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meer"
           }
         }
       }
@@ -14806,6 +16516,12 @@
             "state": "translated",
             "value": "Dâhi"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meesterbrein"
+          }
         }
       }
     },
@@ -14851,6 +16567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bildirimler ve engelleme ekranı"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldingen en blokkeerscherm"
           }
         }
       }
@@ -14898,6 +16620,12 @@
             "state": "translated",
             "value": "Bildirimler kilit ekranında görünebilir ve başkaları engelleme ekranını görebilir. Bu kapalıyken orada yalnızca “2. tur başlıyor” gibi genel metinler görürsün."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldingen kunnen op je vergrendelscherm staan en anderen kunnen meekijken op je blokkeerscherm. Staat dit uit, dan zie je daar alleen algemene teksten zoals \"Ronde 2 begint\"."
+          }
         }
       }
     },
@@ -14943,6 +16671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bildirimler kilit ekranında görünebilir. Bu yüzden görevin varsayılan olarak bildirimlerde ve engelleme ekranında gösterilmez. Bunu Ayarlar > Gizlilik bölümünden açabilirsin."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldingen kunnen op je vergrendelscherm verschijnen. Daarom staat je taak standaard niet in meldingen en op het blokkeerscherm. Je kunt dat aanzetten in Instellingen > Privacy."
           }
         }
       }
@@ -14990,6 +16724,12 @@
             "state": "translated",
             "value": "Bildirimlere izin ver"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldingen toestaan"
+          }
         }
       }
     },
@@ -15035,6 +16775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bildirimler: molalar ve bloğunun sonu için. İsteğe bağlı."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldingen: voor pauzes en het einde van je blok. Optioneel."
           }
         }
       }
@@ -15082,6 +16828,12 @@
             "state": "translated",
             "value": "Görüşmelerimize ve beyin fırtınası oturumumuza katılan herkese teşekkürler."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met dank aan iedereen die meedeed aan onze interviews en brainstormsessie."
+          }
         }
       }
     },
@@ -15127,6 +16879,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bir arkadaşının koduyla hemen arkadaş olursunuz."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met een code van een vriend zijn jullie meteen vrienden."
           }
         }
       }
@@ -15174,6 +16932,12 @@
             "state": "translated",
             "value": "Davet koduyla"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met een uitnodigingscode"
+          }
         }
       }
     },
@@ -15219,6 +16983,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dakika"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minuten"
           }
         }
       }
@@ -15266,6 +17036,12 @@
             "state": "translated",
             "value": "Günlük dakika"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minuten per dag"
+          }
         }
       }
     },
@@ -15311,6 +17087,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tamamlanan bloklardan günlük dakika ve toplamın"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minuten per dag van afgeronde blokken, en je totaal"
           }
         }
       }
@@ -15358,6 +17140,12 @@
             "state": "translated",
             "value": "Jetonlar"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Munten"
+          }
         }
       }
     },
@@ -15403,6 +17191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sınırdan sonra iOS seçilen uygulamaları gece yarısına kadar engeller."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na de limiet blokkeert iOS de gekozen apps tot middernacht."
           }
         }
       }
@@ -15450,6 +17244,12 @@
             "state": "translated",
             "value": "Ad"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naam"
+          }
         }
       }
     },
@@ -15495,6 +17295,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adı kaydet"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naam opslaan"
           }
         }
       }
@@ -15542,6 +17348,12 @@
             "state": "translated",
             "value": "Her şey silinemedi: %@. Tekrar dene veya uygulamayı sil."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet alles kon worden gewist: %@. Probeer het opnieuw of verwijder de app."
+          }
         }
       }
     },
@@ -15587,6 +17399,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bulunamadı. Kullanıcı adını veya kodu kontrol et."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet gevonden. Controleer de gebruikersnaam of code."
           }
         }
       }
@@ -15634,6 +17452,12 @@
             "state": "translated",
             "value": "Hiçbiri"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niets"
+          }
         }
       }
     },
@@ -15679,6 +17503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bırakılan bir şey yok"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niets geparkeerd"
           }
         }
       }
@@ -15726,6 +17556,12 @@
             "state": "translated",
             "value": "Yeni çalışma bloğu"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw studieblok"
+          }
         }
       }
     },
@@ -15771,6 +17607,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeni şifre"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw wachtwoord"
           }
         }
       }
@@ -15818,6 +17660,12 @@
             "state": "translated",
             "value": "Yeni düşünce"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe gedachte"
+          }
         }
       }
     },
@@ -15863,6 +17711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeni liste"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe lijst"
           }
         }
       }
@@ -15910,6 +17764,12 @@
             "state": "translated",
             "value": "Yeni sınır"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe limiet"
+          }
         }
       }
     },
@@ -15955,6 +17815,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeni başarılar"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe prestaties"
           }
         }
       }
@@ -16002,6 +17868,12 @@
             "state": "translated",
             "value": "Birini davet et"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nodig iemand uit"
+          }
         }
       }
     },
@@ -16047,6 +17919,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%2$@ için %1$@ kaldı"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog %@ tot %@"
           }
         }
       }
@@ -16094,6 +17972,12 @@
             "state": "translated",
             "value": "%@ kaldı, bitiş: %@"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog %@, klaar om %@"
+          }
         }
       }
     },
@@ -16139,6 +18023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seviye %lld için %lld XP kaldı"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog %lld XP tot level %lld"
           }
         }
       }
@@ -16186,6 +18076,12 @@
             "state": "translated",
             "value": "Bitişe %lld dk kaldı."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog %lld min tot het einde."
+          }
         }
       }
     },
@@ -16231,6 +18127,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Molana %lld dk kaldı."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog %lld min tot je pauze."
           }
         }
       }
@@ -16426,6 +18328,12 @@
             "state": "translated",
             "value": "Hesabın yok mu? Oluştur"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog geen account? Maak er een"
+          }
         }
       }
     },
@@ -16471,6 +18379,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz blok yok"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog geen blokken"
           }
         }
       }
@@ -16518,6 +18432,12 @@
             "state": "translated",
             "value": "Sıralamada henüz kimse yok."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog niemand op de ranglijst."
+          }
         }
       }
     },
@@ -16563,6 +18483,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz kazanılmadı"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog niet behaald"
           }
         }
       }
@@ -16610,6 +18536,12 @@
             "state": "translated",
             "value": "Henüz sorulmadı"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog niet gevraagd"
+          }
         }
       }
     },
@@ -16655,6 +18587,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz seçilmedi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog niets gekozen"
           }
         }
       }
@@ -16702,6 +18640,12 @@
             "state": "translated",
             "value": "Acil durum düğmesi: tüm sınırları ve sabit çalışma saatlerini durdurur, engellerini kaldırır."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noodknop: stopt alle limieten en vaste studietijden en heft hun blokkades op."
+          }
         }
       }
     },
@@ -16747,6 +18691,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Asla paylaşılmaz"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nooit gedeeld"
           }
         }
       }
@@ -16794,6 +18744,12 @@
             "state": "translated",
             "value": "Asla sunucuya gitmez: hangi uygulamaları engellediğin, ekran süren, görevlerin, derslerin, sonra bakılacakların ve tam olarak ne zaman çalıştığın. Giriş bilgilerin bu telefondaki güvenli Anahtar Zinciri'nde durur."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nooit naar de server: welke apps je blokkeert, je schermtijd, taken, vakken, je parkeerlijst en wanneer je precies studeert. Je inloggegevens staan op deze telefoon in de beveiligde Keychain."
+          }
         }
       }
     },
@@ -16840,6 +18796,12 @@
             "state": "translated",
             "value": "Şu an engelli"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu geblokkeerd"
+          }
         }
       }
     },
@@ -16885,6 +18847,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tamam"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
           }
         }
       }
@@ -16933,6 +18901,12 @@
             "state": "translated",
             "value": "Deneme sınavı çöz"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oefentoets maken"
+          }
         }
       }
     },
@@ -16978,6 +18952,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bilinmiyor"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onbekend"
           }
         }
       }
@@ -17026,6 +19006,12 @@
             "state": "translated",
             "value": "Araştırma"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onderzoek"
+          }
         }
       }
     },
@@ -17071,6 +19057,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uygunsuz kullanıcı adı"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ongepaste gebruikersnaam"
           }
         }
       }
@@ -17118,6 +19110,12 @@
             "state": "translated",
             "value": "Rahatsız edilmez"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ongestoord"
+          }
         }
       }
     },
@@ -17163,6 +19161,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gelen"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ontvangen"
           }
         }
       }
@@ -17210,6 +19214,12 @@
             "state": "translated",
             "value": "Tasarım sorumuz"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onze ontwerpvraag"
+          }
         }
       }
     },
@@ -17256,6 +19266,12 @@
             "state": "translated",
             "value": "Isındın"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Op gang"
+          }
         }
       }
     },
@@ -17301,6 +19317,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kullanıcı adıyla"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Op gebruikersnaam"
           }
         }
       }
@@ -17349,6 +19371,12 @@
             "state": "translated",
             "value": "Kilitli: %@"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Op slot: %@"
+          }
         }
       }
     },
@@ -17394,6 +19422,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaydetme başarısız (%@): %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opslaan is mislukt (%@): %@"
           }
         }
       }
@@ -17441,6 +19475,12 @@
             "state": "translated",
             "value": "Turuncu"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oranje"
+          }
         }
       }
     },
@@ -17483,6 +19523,12 @@
           }
         },
         "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy"
+          }
+        },
+        "nl": {
           "stringUnit": {
             "state": "translated",
             "value": "Outstudy"
@@ -17533,6 +19579,12 @@
             "state": "translated",
             "value": "Outstudy uygulamaları engellemek için iOS Ekran Süresi'ni kullanır. Hangi uygulamalar olacağını sen seçersin. Her şey iPhone'unda kalır."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy gebruikt Schermtijd van iOS om apps te blokkeren. Je kiest zelf welke apps. Alles blijft op je iPhone."
+          }
         }
       }
     },
@@ -17578,6 +19630,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Outstudy hesap veya internet bağlantısı gerektirmez. Blokların, notların ve ödüllerin yalnızca bu telefonda. Arkadaş hesabı isteğe bağlıdır."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy heeft geen account en geen internetverbinding nodig. Je blokken, notities en beloningen staan alleen op deze telefoon. Een vriendenaccount is optioneel."
           }
         }
       }
@@ -17625,6 +19683,12 @@
             "state": "translated",
             "value": "Outstudy'un çalışma bloğun sırasında uygulamaları engellemek için izne ihtiyacı var."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy heeft toestemming nodig om apps te blokkeren tijdens je studieblok."
+          }
         }
       }
     },
@@ -17670,6 +19734,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Outstudy'un uygulama seçmek ve engellemek için izne ihtiyacı var."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy heeft toestemming nodig om apps te kiezen en te blokkeren."
           }
         }
       }
@@ -17717,6 +19787,12 @@
             "state": "translated",
             "value": "Outstudy, Saxion Deventer'de bir okul projesi olarak Alessio, Isabelle ve Ties tarafından yapıldı. Gizlilikle ilgili sorularını gizlilik politikasındaki iletişim bilgileri üzerinden sorabilirsin."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je stellen via de contactgegevens in de privacyverklaring."
+          }
         }
       }
     },
@@ -17762,6 +19838,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Outstudy, kişiliğimiz Sam gibi öğrenciler için tasarlandı: stratejileri bilen ama her zaman uygulamayanlar. Tek bir net görevle telefonsuz bloklar, aklını kurcalayanlar için sonra bakılacaklar listesi ve sonunda bir ödül."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy is ontworpen voor studenten zoals onze persona Sam: wie de strategieën wel kent, maar ze niet altijd toepast. Telefoonvrije blokken met één duidelijke taak, een parkeerlijst voor lastige vragen en een beloning na afloop."
           }
         }
       }
@@ -17809,6 +19891,12 @@
             "state": "translated",
             "value": "Outstudy hesap, reklam veya analiz olmadan çalışır. Girdiğin her şey bu telefonda kalır. Arkadaş hesabı olmadan Outstudy internete, yapımcılarına bile, hiçbir şey göndermez."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy werkt zonder account, zonder advertenties en zonder analytics. Alles wat je invult blijft op deze telefoon. Zonder vriendenaccount stuurt Outstudy niets naar internet, ook niet naar de makers."
+          }
         }
       }
     },
@@ -17854,6 +19942,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hakkında"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Over"
           }
         }
       }
@@ -17901,6 +19995,12 @@
             "state": "translated",
             "value": "Outstudy hakkında"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Over Outstudy"
+          }
         }
       }
     },
@@ -17946,6 +20046,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Her yerden çıkış yapılsın mı?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overal uitloggen?"
           }
         }
       }
@@ -17993,6 +20099,12 @@
             "state": "translated",
             "value": "Diğer"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overig"
+          }
         }
       }
     },
@@ -18038,6 +20150,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sonraya bıraktıklarına bloğundan sonra bak."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pak je geparkeerde gedachten op na je blok."
           }
         }
       }
@@ -18085,6 +20203,12 @@
             "state": "translated",
             "value": "Bırak"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parkeer"
+          }
         }
       }
     },
@@ -18130,6 +20254,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Düşüncelerini sonraya bırak"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parkeer je gedachten"
           }
         }
       }
@@ -18177,6 +20307,12 @@
             "state": "translated",
             "value": "Sonra bakılacaklar"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parkeerlijst"
+          }
         }
       }
     },
@@ -18222,6 +20358,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mola"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauze"
           }
         }
       }
@@ -18269,6 +20411,12 @@
             "state": "translated",
             "value": "Mola!"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauze!"
+          }
         }
       }
     },
@@ -18314,6 +20462,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mola: %lld dk"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauze: %lld min"
           }
         }
       }
@@ -18361,6 +20515,12 @@
             "state": "translated",
             "value": "Mola hakkı"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauzetegoed"
+          }
         }
       }
     },
@@ -18406,6 +20566,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mola hakkını Outstudy'ta kullanabilirsin."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauzetegoed gebruiken kan in Outstudy."
           }
         }
       }
@@ -18453,6 +20619,12 @@
             "state": "translated",
             "value": "Derse göre"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per vak"
+          }
         }
       }
     },
@@ -18498,6 +20670,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dönem"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periode"
           }
         }
       }
@@ -18546,6 +20724,12 @@
             "state": "translated",
             "value": "Persona oluştur"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Persona uitwerken"
+          }
         }
       }
     },
@@ -18591,6 +20775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zorbalık veya taciz"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesten of lastigvallen"
           }
         }
       }
@@ -18638,6 +20828,12 @@
             "state": "translated",
             "value": "%lld. sıra"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plaats %lld"
+          }
         }
       }
     },
@@ -18684,6 +20880,12 @@
             "state": "translated",
             "value": "Tek bir somut görevle telefonsuz bir çalışma bloğu planla. Serbest ya da Pomodoro turlarıyla."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan een telefoonvrij studieblok met één concrete taak. Vrij of met Pomodoro-rondes."
+          }
         }
       }
     },
@@ -18726,6 +20928,12 @@
           }
         },
         "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomodoro"
+          }
+        },
+        "nl": {
           "stringUnit": {
             "state": "translated",
             "value": "Pomodoro"
@@ -18776,6 +20984,12 @@
             "state": "translated",
             "value": "Başarılar"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prestaties"
+          }
         }
       }
     },
@@ -18821,6 +21035,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gizlilik"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
           }
         }
       }
@@ -18868,6 +21088,12 @@
             "state": "translated",
             "value": "Gizlilik ve verilerin"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy en je gegevens"
+          }
         }
       }
     },
@@ -18914,6 +21140,12 @@
             "state": "translated",
             "value": "Gizlilik politikası"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacyverklaring"
+          }
         }
       }
     },
@@ -18959,6 +21191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gizlilik politikası (web sitesi)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacyverklaring (website)"
           }
         }
       }
@@ -19007,6 +21245,12 @@
             "state": "translated",
             "value": "Psikoloji"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Psychologie"
+          }
         }
       }
     },
@@ -19052,6 +21296,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sıralama"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ranglijst"
           }
         }
       }
@@ -19099,6 +21349,12 @@
             "state": "translated",
             "value": "Bildir"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapporteer"
+          }
         }
       }
     },
@@ -19144,6 +21400,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "İzinler"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechten"
           }
         }
       }
@@ -19191,6 +21453,12 @@
             "state": "translated",
             "value": "Neden"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reden"
+          }
         }
       }
     },
@@ -19236,6 +21504,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kural etkin"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regel actief"
           }
         }
       }
@@ -19283,6 +21557,12 @@
             "state": "translated",
             "value": "Sonuç"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resultaat"
+          }
         }
       }
     },
@@ -19328,6 +21608,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hiç denemeden 10 blok tamamla"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rond 10 blokken af zonder poging"
           }
         }
       }
@@ -19375,6 +21661,12 @@
             "state": "translated",
             "value": "100 çalışma bloğu tamamla"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rond 100 studieblokken af"
+          }
         }
       }
     },
@@ -19420,6 +21712,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "25 çalışma bloğu tamamla"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rond 25 studieblokken af"
           }
         }
       }
@@ -19467,6 +21765,12 @@
             "state": "translated",
             "value": "5 çalışma bloğu tamamla"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rond 5 studieblokken af"
+          }
         }
       }
     },
@@ -19512,6 +21816,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Katı modda bir blok tamamla"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rond een blok af in strikte modus"
           }
         }
       }
@@ -19559,6 +21869,12 @@
             "state": "translated",
             "value": "Engellenen bir uygulamayı denemeden bir blok tamamla"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rond een blok af zonder een geblokkeerde app te proberen"
+          }
         }
       }
     },
@@ -19604,6 +21920,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "İlk çalışma bloğunu tamamla"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rond je eerste studieblok af"
           }
         }
       }
@@ -19651,6 +21973,12 @@
             "state": "translated",
             "value": "%lld. tur başlıyor. Odaklanma zamanı."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ronde %lld begint. Tijd om te focussen."
+          }
         }
       }
     },
@@ -19696,6 +22024,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld. tur başlıyor: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ronde %lld begint: %@"
           }
         }
       }
@@ -19743,6 +22077,12 @@
             "state": "translated",
             "value": "Tur %lld/%lld"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ronde %lld van %lld"
+          }
         }
       }
     },
@@ -19788,6 +22128,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld. tur bitti. %lld dk mola."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ronde %lld zit erop. Even %lld min pauze."
           }
         }
       }
@@ -19835,6 +22181,12 @@
             "state": "translated",
             "value": "Turlar: %lld"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rondes: %lld"
+          }
         }
       }
     },
@@ -19880,6 +22232,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pembe"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roze"
           }
         }
       }
@@ -19927,6 +22285,12 @@
             "state": "translated",
             "value": "Birlikte odaklan"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samen focussen"
+          }
         }
       }
     },
@@ -19969,6 +22333,12 @@
           }
         },
         "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saxion Deventer, Design Challenge"
+          }
+        },
+        "nl": {
           "stringUnit": {
             "state": "translated",
             "value": "Saxion Deventer, Design Challenge"
@@ -20019,6 +22389,12 @@
             "state": "translated",
             "value": "Ekran Süresi"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schermtijd"
+          }
         }
       }
     },
@@ -20064,6 +22440,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uygulama başına ekran süresini iOS Ayarlar > Ekran Süresi'nde görürsün. Apple bu sayıları doğrudan uygulamalara vermez."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schermtijd per app zie je in iOS-instellingen > Schermtijd. Apple geeft die cijfers niet direct aan apps."
           }
         }
       }
@@ -20111,6 +22493,12 @@
             "state": "translated",
             "value": "Ekran Süresi erişimi gerekli"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schermtijd-toegang nodig"
+          }
         }
       }
     },
@@ -20156,6 +22544,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bloğun sırasında Ekran Süresi izni kapatıldı, bu yüzden bu blok ödüllere sayılmaz."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schermtijd-toestemming is tijdens je blok uitgezet. Dit blok telt daarom niet voor beloningen."
           }
         }
       }
@@ -20203,6 +22597,12 @@
             "state": "translated",
             "value": "Ekran Süresi izni gerekli"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schermtijd-toestemming nodig"
+          }
         }
       }
     },
@@ -20248,6 +22648,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ekran Süresi: uygulamaları engellemek için gerekli. Bunu her zaman iOS Ayarlar'dan kapatabilirsin; o zaman süren blok ödüllere sayılmaz."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schermtijd: nodig om apps te blokkeren. Je kunt dit altijd uitzetten in de iOS-instellingen; een lopend blok telt dan niet meer voor beloningen."
           }
         }
       }
@@ -20295,6 +22701,12 @@
             "state": "translated",
             "value": "Aklına bir şey mi geldi? Sonraya bırak ve devam et."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schiet je iets te binnen? Parkeer het en ga door."
+          }
         }
       }
     },
@@ -20340,6 +22752,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aklına bir şey mi geldi? Buraya bırak ve devam et."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schiet je iets te binnen? Parkeer het hier en ga door."
           }
         }
       }
@@ -20387,6 +22805,12 @@
             "state": "translated",
             "value": "Aklına bir şey mi geldi? Sonra bakılacaklara ekle ve devam et."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schiet je iets te binnen? Zet het op je parkeerlijst en ga door."
+          }
         }
       }
     },
@@ -20432,6 +22856,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kusursuz"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smetteloos"
           }
         }
       }
@@ -20479,6 +22909,12 @@
             "state": "translated",
             "value": "Sosyal medya"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Social media"
+          }
         }
       }
     },
@@ -20524,6 +22960,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tür"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soort"
           }
         }
       }
@@ -20571,6 +23013,12 @@
             "state": "translated",
             "value": "Blok türü"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soort blok"
+          }
         }
       }
     },
@@ -20616,6 +23064,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uygulama varsayılan olarak iPhone'unun dilini kullanır. Burada başka bir dil seçersen bildirimler ve engelleme ekranı da o dilde olur."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standaard gebruikt de app de taal van je iPhone. Kies je hier een andere taal, dan geldt die ook voor meldingen en het blokkeerscherm."
           }
         }
       }
@@ -20663,6 +23117,12 @@
             "state": "translated",
             "value": "Başlat"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
         }
       }
     },
@@ -20708,6 +23168,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bloğu başlat"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start studieblok"
           }
         }
       }
@@ -20755,6 +23221,12 @@
             "state": "translated",
             "value": "Outstudy kapalıyken bile seçilen gün ve saatlerde kendiliğinden başlar. Bir zaman aralığı en az 15 dakikadır."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start vanzelf op de gekozen dagen en tijden, ook als Outstudy dicht is. Een tijdvak duurt minstens 15 minuten."
+          }
         }
       }
     },
@@ -20800,6 +23272,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Başlangıç"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starter"
           }
         }
       }
@@ -20848,6 +23326,12 @@
             "state": "translated",
             "value": "İstatistik"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistiek"
+          }
         }
       }
     },
@@ -20893,6 +23377,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kesikli çizgi: günde %lld dakikalık seri hedefi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stippellijn: streakdoel van %lld minuten per dag."
           }
         }
       }
@@ -20940,6 +23430,12 @@
             "state": "translated",
             "value": "Bloğu durdur"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop blok"
+          }
         }
       }
     },
@@ -20985,6 +23481,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Durdur"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stoppen"
           }
         }
       }
@@ -21032,6 +23534,12 @@
             "state": "translated",
             "value": "Durdurmak için 30 saniye beklemen ve bir cümle yazman gerekir. Mola hakkı kapalıdır ve engellenen uygulamaları silemezsin."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stoppen kost 30 seconden wachten en een zin overtypen. Pauzetegoed is uit en geblokkeerde apps kun je niet verwijderen."
+          }
         }
       }
     },
@@ -21077,6 +23585,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ödülsüz durdur"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stoppen zonder beloning"
           }
         }
       }
@@ -21124,6 +23638,12 @@
             "state": "translated",
             "value": "Seri"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Streak"
+          }
         }
       }
     },
@@ -21169,6 +23689,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seri koruma"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Streak-freeze"
           }
         }
       }
@@ -21216,6 +23742,12 @@
             "state": "translated",
             "value": "Seri korumaları"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Streak-freezes"
+          }
         }
       }
     },
@@ -21261,6 +23793,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seri hedefi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Streakdoel"
           }
         }
       }
@@ -21308,6 +23846,12 @@
             "state": "translated",
             "value": "Zirve için yarış"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strijd om de top"
+          }
         }
       }
     },
@@ -21353,6 +23897,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Katı mod"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strikte modus"
           }
         }
       }
@@ -21400,6 +23950,12 @@
             "state": "translated",
             "value": "Toplam 10 saat odaklanarak çalış"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studeer in totaal 10 uur gefocust"
+          }
         }
       }
     },
@@ -21445,6 +24001,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toplam 50 saat odaklanarak çalış"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studeer in totaal 50 uur gefocust"
           }
         }
       }
@@ -21492,6 +24054,12 @@
             "state": "translated",
             "value": "Çalışma bloğu"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studieblok"
+          }
         }
       }
     },
@@ -21537,6 +24105,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Çalışma bloğu bitti"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studieblok klaar"
           }
         }
       }
@@ -21584,6 +24158,12 @@
             "state": "translated",
             "value": "Çalışma bloğu başlamadı: Ekran Süresi iznini ver ve engelleme listende uygulama seç."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studieblok niet gestart: geef Schermtijd-toestemming en kies apps in je blokkeerlijst."
+          }
         }
       }
     },
@@ -21629,6 +24209,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Çalışma bloğu durdurulsun mu?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studieblok stoppen?"
           }
         }
       }
@@ -21676,6 +24262,12 @@
             "state": "translated",
             "value": "Ders kahramanı"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studieheld"
+          }
         }
       }
     },
@@ -21721,6 +24313,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bağlantıyı tekrar gönder"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stuur de link opnieuw"
           }
         }
       }
@@ -21768,6 +24366,12 @@
             "state": "translated",
             "value": "İstek gönder"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stuur verzoek"
+          }
         }
       }
     },
@@ -21813,6 +24417,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sistem"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systeem"
           }
         }
       }
@@ -21860,6 +24470,12 @@
             "state": "translated",
             "value": "Görev (isteğe bağlı)"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taak (optioneel)"
+          }
         }
       }
     },
@@ -21905,6 +24521,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Görevi bildirimlerde ve engelleme ekranında göster"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taak tonen in meldingen en blokkeerscherm"
           }
         }
       }
@@ -21952,6 +24574,12 @@
             "state": "translated",
             "value": "Görev: %@"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taak: %@"
+          }
         }
       }
     },
@@ -21997,6 +24625,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dil"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taal"
           }
         }
       }
@@ -22044,6 +24678,12 @@
             "state": "translated",
             "value": "Dili iOS Ayarlar'da seç"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taal kiezen in iOS-instellingen"
+          }
         }
       }
     },
@@ -22089,6 +24729,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Görevler, dersler ve sonra bakılacakların"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taken, vakken en je parkeerlijst"
           }
         }
       }
@@ -22136,6 +24782,12 @@
             "state": "translated",
             "value": "Teknoloji"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Techniek"
+          }
         }
       }
     },
@@ -22181,6 +24833,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Çalışmaya dön"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terug naar studeren"
           }
         }
       }
@@ -22228,6 +24886,12 @@
             "state": "translated",
             "value": "Tema"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thema"
+          }
         }
       }
     },
@@ -22274,6 +24938,12 @@
             "state": "translated",
             "value": "On saat"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tien uur"
+          }
         }
       }
     },
@@ -22316,6 +24986,12 @@
           }
         },
         "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ties"
+          }
+        },
+        "nl": {
           "stringUnit": {
             "state": "translated",
             "value": "Ties"
@@ -22366,6 +25042,12 @@
             "state": "translated",
             "value": "Zaman aralığı"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tijdvak"
+          }
         }
       }
     },
@@ -22411,6 +25093,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "İzin verildi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toegestaan"
           }
         }
       }
@@ -22458,6 +25146,12 @@
             "state": "translated",
             "value": "Açıklama (isteğe bağlı)"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toelichting (optioneel)"
+          }
         }
       }
     },
@@ -22503,6 +25197,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "İzin verildi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toestemming gegeven"
           }
         }
       }
@@ -22550,6 +25250,12 @@
             "state": "translated",
             "value": "İzin ver"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toestemming geven"
+          }
         }
       }
     },
@@ -22595,6 +25301,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "İzin alınamadı: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toestemming mislukt: %@"
           }
         }
       }
@@ -22642,6 +25354,12 @@
             "state": "translated",
             "value": "İzin iste"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toestemming vragen"
+          }
         }
       }
     },
@@ -22687,6 +25405,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "İzinler"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toestemmingen"
           }
         }
       }
@@ -22734,6 +25458,12 @@
             "state": "translated",
             "value": "Ekle"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toevoegen"
+          }
         }
       }
     },
@@ -22779,6 +25509,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bitiş"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tot"
           }
         }
       }
@@ -22826,6 +25562,12 @@
             "state": "translated",
             "value": "Adresi onaylayana kadar şifreni sıfırlamak için kullanamazsın."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tot je het adres bevestigt, kun je er je wachtwoord niet mee herstellen."
+          }
         }
       }
     },
@@ -22871,6 +25613,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toplam %@, bunun %lld dk'sı odak."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totaal %@, waarvan %lld min focus."
           }
         }
       }
@@ -22918,6 +25666,12 @@
             "state": "translated",
             "value": "Kullanıcı adının tamamını yaz. Kimse isim toplayamasın diye adın bir kısmıyla arama yapılamaz."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typ de volledige gebruikersnaam. Zoeken op een deel van een naam kan niet, zodat niemand zomaar namen kan verzamelen."
+          }
         }
       }
     },
@@ -22963,6 +25717,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yaz: “%@”"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typ over: \"%@\""
           }
         }
       }
@@ -23010,6 +25770,12 @@
             "state": "translated",
             "value": "Tanıtımı tekrar gör"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitleg opnieuw bekijken"
+          }
         }
       }
     },
@@ -23055,6 +25821,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Çıkış yap"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitloggen"
           }
         }
       }
@@ -23102,6 +25874,12 @@
             "state": "translated",
             "value": "Tüm cihazlarda çıkış yap"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitloggen op alle apparaten"
+          }
         }
       }
     },
@@ -23147,6 +25925,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Çıkış yapılsın mı?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitloggen?"
           }
         }
       }
@@ -23194,6 +25978,12 @@
             "state": "translated",
             "value": "Davet kabul edildi."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitnodiging geaccepteerd."
+          }
         }
       }
     },
@@ -23239,6 +26029,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kapat"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitzetten"
           }
         }
       }
@@ -23286,6 +26082,12 @@
             "state": "translated",
             "value": "Ders (isteğe bağlı)"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vak (optioneel)"
+          }
         }
       }
     },
@@ -23331,6 +26133,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sayılarda hile"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valsspelen met de cijfers"
           }
         }
       }
@@ -23378,6 +26186,12 @@
             "state": "translated",
             "value": "Başlangıç"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Van"
+          }
         }
       }
     },
@@ -23423,6 +26237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bugün"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vandaag"
           }
         }
       }
@@ -23470,6 +26290,12 @@
             "state": "translated",
             "value": "Sabit çalışma saati"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaste studietijd"
+          }
         }
       }
     },
@@ -23515,6 +26341,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sabit çalışma saatleri"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaste studietijden"
           }
         }
       }
@@ -23562,6 +26394,12 @@
             "state": "translated",
             "value": "Bir isteği geri çekmek için sola kaydır."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veeg naar links om een verzoek in te trekken."
+          }
         }
       }
     },
@@ -23607,6 +26445,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "XP kazan, serini koru ve arkadaşlarınla sıralamada yüksel."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verdien XP, houd je streak vast en klim op de ranglijst met je vrienden."
           }
         }
       }
@@ -23654,6 +26498,12 @@
             "state": "translated",
             "value": "Odak süreni sıralamada arkadaşlarınla karşılaştır. Hesap isteğe bağlı."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergelijk je focustijd met vrienden op de ranglijst. Een account is optioneel."
+          }
         }
       }
     },
@@ -23700,6 +26550,12 @@
             "state": "translated",
             "value": "Odak süreni, XP'ni veya serini haftalık, aylık ya da tüm zamanlar için karşılaştır."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergelijk je focustijd, XP of streak per week, maand of altijd."
+          }
         }
       }
     },
@@ -23745,6 +26601,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sürüm %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versie %@"
           }
         }
       }
@@ -23793,6 +26655,12 @@
             "state": "translated",
             "value": "Rapor yaz"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verslag schrijven"
+          }
         }
       }
     },
@@ -23838,6 +26706,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gönder"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verstuur"
           }
         }
       }
@@ -23885,6 +26759,12 @@
             "state": "translated",
             "value": "Gönderilen"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verstuurd"
+          }
         }
       }
     },
@@ -23930,6 +26810,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gönderildi: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verstuurd %@"
           }
         }
       }
@@ -23977,6 +26863,12 @@
             "state": "translated",
             "value": "Sil"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijder"
+          }
         }
       }
     },
@@ -24022,6 +26914,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ kişisini çıkar"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijder %@"
           }
         }
       }
@@ -24069,6 +26967,12 @@
             "state": "translated",
             "value": "Arkadaşlıktan çıkar"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijder als vriend"
+          }
         }
       }
     },
@@ -24114,6 +27018,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hesabımı sil"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijder mijn account"
           }
         }
       }
@@ -24161,6 +27071,12 @@
             "state": "translated",
             "value": "Silme işlemi hemen gerçekleşir ve geri alınamaz. Başkaları hakkında yaptığın bildirimler, diğer kullanıcıların güvenliği için gerektiği sürece adın olmadan saklanır."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijderen gebeurt direct en kan niet ongedaan worden gemaakt. Meldingen die je over anderen deed, bewaren we zonder je naam zolang dat nodig is voor de veiligheid van andere gebruikers."
+          }
         }
       }
     },
@@ -24206,6 +27122,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hesabını ve arkadaş sunucusunun senin hakkında bildiği her şeyi siler. Bu telefondaki çalışma blokların, XP'n ve ayarların kalır."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijdert je account en alles wat de vriendenserver over je weet. Je studieblokken, XP en instellingen op deze telefoon blijven staan."
           }
         }
       }
@@ -24253,6 +27175,12 @@
             "state": "translated",
             "value": "İstek %@ kişisine gönderildi."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verzoek verstuurd naar %@."
+          }
         }
       }
     },
@@ -24298,6 +27226,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "İstekler"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verzoeken"
           }
         }
       }
@@ -24345,6 +27279,12 @@
             "state": "translated",
             "value": "Ayarlar > Veriler bölümünden profilini, bloklarını, görevlerini ve sonra bakılacaklarını içeren bir JSON dosyası oluşturursun. Kiminle veya nerede paylaşacağını sen seçersin. Geçici dosya ekrandan çıktığında ve tüm verileri sildiğinde de silinir."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Via Instellingen > Gegevens maak je een JSON-bestand met je profiel, blokken, taken en parkeerlijst. Jij kiest met wie of waar je het deelt. Het tijdelijke bestand wordt verwijderd zodra je het scherm verlaat, en ook bij het wissen van al je gegevens."
+          }
         }
       }
     },
@@ -24390,6 +27330,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kullanıcı adınla veya davet bağlantısıyla."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Via je gebruikersnaam of een uitnodigingslink."
           }
         }
       }
@@ -24437,6 +27383,12 @@
             "state": "translated",
             "value": "Elli saat"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vijftig uur"
+          }
         }
       }
     },
@@ -24482,6 +27434,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "İlk arkadaşını ekle"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voeg je eerste vriend toe"
           }
         }
       }
@@ -24529,6 +27487,12 @@
             "state": "translated",
             "value": "Arkadaş ekle, kim daha çok odaklanıyor gör."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voeg vrienden toe en kijk wie het meest focust."
+          }
         }
       }
     },
@@ -24574,6 +27538,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gizlilik politikasının tamamı"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volledige privacyverklaring"
           }
         }
       }
@@ -24621,6 +27591,12 @@
             "state": "translated",
             "value": "Seviye %lld ilerlemesi"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voortgang naar level %lld"
+          }
         }
       }
     },
@@ -24666,6 +27642,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Koşullar"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voorwaarden"
           }
         }
       }
@@ -24713,6 +27695,12 @@
             "state": "translated",
             "value": "Sorular"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vragen"
+          }
         }
       }
     },
@@ -24758,6 +27746,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arkadaş ekle"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vriend toevoegen"
           }
         }
       }
@@ -24805,6 +27799,12 @@
             "state": "translated",
             "value": "Arkadaş çıkarılsın mı?"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vriend verwijderen?"
+          }
         }
       }
     },
@@ -24850,6 +27850,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arkadaşlar"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrienden"
           }
         }
       }
@@ -24897,6 +27903,12 @@
             "state": "translated",
             "value": "Arkadaşlar (%lld)"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrienden (%lld)"
+          }
         }
       }
     },
@@ -24942,6 +27954,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arkadaşlar (isteğe bağlı)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrienden (optioneel)"
           }
         }
       }
@@ -24989,6 +28007,12 @@
             "state": "translated",
             "value": "%@ tarihinden beri arkadaş"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrienden sinds %@"
+          }
         }
       }
     },
@@ -25034,6 +28058,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arkadaş ekle"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrienden toevoegen"
           }
         }
       }
@@ -25081,6 +28111,12 @@
             "state": "translated",
             "value": "Arkadaşların yalnızca kullanıcı adını görür, e-posta adresini asla görmez. Kullanıcı adını 30 günde bir değiştirebilirsin."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrienden zien alleen je gebruikersnaam, nooit je e-mailadres. Je gebruikersnaam kun je één keer per 30 dagen wijzigen."
+          }
         }
       }
     },
@@ -25126,6 +28162,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arkadaşların yeni adını hemen görür."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrienden zien je nieuwe naam meteen."
           }
         }
       }
@@ -25173,6 +28215,12 @@
             "state": "translated",
             "value": "Arkadaşlık istekleri"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vriendschapsverzoeken"
+          }
         }
       }
     },
@@ -25218,6 +28266,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Serbest"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrij"
           }
         }
       }
@@ -25265,6 +28319,12 @@
             "state": "translated",
             "value": "Geçerli bir e-posta adresi gir."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vul een geldig e-mailadres in."
+          }
         }
       }
     },
@@ -25310,6 +28370,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yukarıya hesabın için onayladığın e-posta adresini gir. Bağlı bir e-posta yoksa şifren maalesef sıfırlanamaz; yeni bir hesap oluştur."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vul hierboven het e-mailadres in dat je bij je account hebt bevestigd. Heb je geen e-mailadres gekoppeld, dan kan je wachtwoord helaas niet worden hersteld; maak dan een nieuw account."
           }
         }
       }
@@ -25357,6 +28423,12 @@
             "state": "translated",
             "value": "E-posta adresini veya kullanıcı adını gir."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vul je e-mailadres of gebruikersnaam in."
+          }
         }
       }
     },
@@ -25402,6 +28474,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Şifreni gir."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vul je wachtwoord in."
           }
         }
       }
@@ -25449,6 +28527,12 @@
             "state": "translated",
             "value": "Nerede durur"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waar het staat"
+          }
         }
       }
     },
@@ -25494,6 +28578,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Şifre"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wachtwoord"
           }
         }
       }
@@ -25541,6 +28631,12 @@
             "state": "translated",
             "value": "Şifreni mi unuttun?"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wachtwoord vergeten?"
+          }
         }
       }
     },
@@ -25586,6 +28682,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Şifreyi değiştir"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wachtwoord wijzigen"
           }
         }
       }
@@ -25633,6 +28735,12 @@
             "state": "translated",
             "value": "Tam olarak ne zaman çalıştığın"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wanneer je precies studeert"
+          }
         }
       }
     },
@@ -25678,6 +28786,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ne"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat"
           }
         }
       }
@@ -25725,6 +28839,12 @@
             "state": "translated",
             "value": "Outstudy'un sakladıkları"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat Outstudy bewaart"
+          }
         }
       }
     },
@@ -25770,6 +28890,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ne yapacaksın?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat ga je doen?"
           }
         }
       }
@@ -25817,6 +28943,12 @@
             "state": "translated",
             "value": "Ne kilitlenecek?"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat gaat op slot?"
+          }
         }
       }
     },
@@ -25862,6 +28994,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ ile ilgili sorun ne?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat is er aan de hand met %@?"
           }
         }
       }
@@ -25909,6 +29047,12 @@
             "state": "translated",
             "value": "Paylaştıkların"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat je deelt"
+          }
         }
       }
     },
@@ -25954,6 +29098,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu telefonda neler var?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat staat er op deze telefoon?"
           }
         }
       }
@@ -26001,6 +29151,12 @@
             "state": "translated",
             "value": "Yeni bir bağlantı gönderdik."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We hebben een nieuwe link gestuurd."
+          }
         }
       }
     },
@@ -26046,6 +29202,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "İnceleyeceğiz."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We kijken ernaar."
           }
         }
       }
@@ -26093,6 +29255,12 @@
             "state": "translated",
             "value": "İnceleyeceğiz. %@ engellendi."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We kijken ernaar. %@ is geblokkeerd."
+          }
         }
       }
     },
@@ -26138,6 +29306,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hafta"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week"
           }
         }
       }
@@ -26185,6 +29359,12 @@
             "state": "translated",
             "value": "Hafta sonu"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekend"
+          }
         }
       }
     },
@@ -26230,6 +29410,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hafta savaşçısı"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekstrijder"
           }
         }
       }
@@ -26277,6 +29463,12 @@
             "state": "translated",
             "value": "Yeniden odaklan"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weer focussen"
+          }
         }
       }
     },
@@ -26322,6 +29514,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Görünüm"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weergave"
           }
         }
       }
@@ -26369,6 +29567,12 @@
             "state": "translated",
             "value": "Emin misin? Biraz bekle ve aşağıdaki cümleyi yaz."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weet je het zeker? Wacht even en typ de zin hieronder over."
+          }
         }
       }
     },
@@ -26414,6 +29618,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ isteğini reddet"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiger verzoek van %@"
           }
         }
       }
@@ -26461,6 +29671,12 @@
             "state": "translated",
             "value": "Hangi uygulama ve siteleri engellediğin"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welke apps en websites je blokkeert"
+          }
         }
       }
     },
@@ -26506,6 +29722,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Outstudy hangi uygulamaları seçtiğini görmez: iOS yalnızca şifrelenmiş referanslar (token) iletir. Outstudy uygulama başına ekran süreni okumaz."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welke apps je kiest, ziet Outstudy zelf niet: iOS geeft alleen versleutelde verwijzingen (tokens) door. Je schermtijd per app leest Outstudy niet uit."
           }
         }
       }
@@ -26605,6 +29827,12 @@
             "state": "translated",
             "value": "Engellediğin kişiler"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie je blokkeerde"
+          }
         }
       }
     },
@@ -26650,6 +29878,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Engellediğin kişiler seni bulamaz, istek gönderemez ve sıralamada göremez. Engeli kaldırınca arkadaş olmazsınız; istersen yeni bir istek gönder."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie je blokkeert, kan je niet vinden, geen verzoek sturen en ziet je niet in de ranglijst. Na deblokkeren zijn jullie geen vrienden; stuur zo nodig een nieuw verzoek."
           }
         }
       }
@@ -26697,6 +29931,12 @@
             "state": "translated",
             "value": "Her bildirimi 24 saat içinde inceleriz. %@ bunu senin bildirdiğini görmez."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wij bekijken elke melding binnen 24 uur. %@ ziet niet dat jij dit gemeld hebt."
+          }
         }
       }
     },
@@ -26743,6 +29983,12 @@
             "state": "translated",
             "value": "Sil"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wissen"
+          }
         }
       }
     },
@@ -26785,6 +30031,12 @@
           }
         },
         "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "XP"
+          }
+        },
+        "nl": {
           "stringUnit": {
             "state": "translated",
             "value": "XP"
@@ -26835,6 +30087,12 @@
             "state": "translated",
             "value": "XP, jetonlar, seri, başarılar, tema ve görünüm ayarları"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "XP, munten, streak, prestaties, thema en weergave-instellingen"
+          }
         }
       }
     },
@@ -26880,6 +30138,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deniz yeşili"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeegroen"
           }
         }
       }
@@ -26927,6 +30191,12 @@
             "state": "translated",
             "value": "Sonraya 5 düşünce bırak"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet 5 gedachten op je parkeerlijst"
+          }
         }
       }
     },
@@ -26972,6 +30242,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nasıl kazanılır"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zo verdien je"
           }
         }
       }
@@ -27019,6 +30295,12 @@
             "state": "translated",
             "value": "Nasıl çalışır"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zo werkt het"
+          }
         }
       }
     },
@@ -27064,6 +30346,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "iPhone ile aynı"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoals iPhone"
           }
         }
       }
@@ -27111,6 +30399,12 @@
             "state": "translated",
             "value": "Bu izin olmadan iOS uygulamaları kilitleyemez. Çalışma bloğu ancak Outstudy gerçekten engelleyebildiğinde başlar."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zonder deze toestemming kan iOS geen apps op slot zetten. Een studieblok start pas als Outstudy echt kan blokkeren."
+          }
         }
       }
     },
@@ -27156,6 +30450,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "biten blok"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "blokken af"
           }
         }
       }
@@ -27203,6 +30503,12 @@
             "state": "translated",
             "value": "günlük seri"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dag streak"
+          }
         }
       }
     },
@@ -27248,6 +30554,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "günlük seri"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dagen streak"
           }
         }
       }
@@ -27295,6 +30607,12 @@
             "state": "translated",
             "value": "bu hafta"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "deze week"
+          }
         }
       }
     },
@@ -27340,6 +30658,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "odak XP"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "focus-XP"
           }
         }
       }
@@ -27387,6 +30711,12 @@
             "state": "translated",
             "value": "odak süresi"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "focustijd"
+          }
         }
       }
     },
@@ -27432,6 +30762,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "koruma"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "freezes"
           }
         }
       }
@@ -27479,6 +30815,12 @@
             "state": "translated",
             "value": "dk odak"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "min gefocust"
+          }
         }
       }
     },
@@ -27524,6 +30866,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "dk mola"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "min pauze"
           }
         }
       }
@@ -27571,6 +30919,12 @@
             "state": "translated",
             "value": "dk bugün"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "min vandaag"
+          }
         }
       }
     },
@@ -27616,6 +30970,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "jeton"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "munten"
           }
         }
       }
@@ -27663,6 +31023,12 @@
             "state": "translated",
             "value": "deneme"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "poging"
+          }
         }
       }
     },
@@ -27708,6 +31074,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "deneme"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pogingen"
           }
         }
       }
@@ -27755,6 +31127,12 @@
             "state": "translated",
             "value": "seri"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "streak"
+          }
         }
       }
     },
@@ -27800,6 +31178,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "sabit saat"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vaste tijd"
           }
         }
       }
@@ -27850,6 +31234,12 @@
             "state": "translated",
             "value": "Bu hesap yönetici tarafından engellendi."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit account is geblokkeerd door de beheerder."
+          }
         }
       }
     },
@@ -27895,6 +31285,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Outstudy'ta benimle odaklanır mısın? Outstudy > Arkadaşlar > Arkadaş ekle'yi aç ve kodumu gir: %@. Ya da şuna dokun: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus je met me mee in Outstudy? Open Outstudy > Vrienden > Vriend toevoegen en vul mijn code in: %@. Of tik op %@"
           }
         }
       }
@@ -27942,6 +31338,12 @@
             "state": "translated",
             "value": "En az 4 farklı karakter kullan."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruik minstens 4 verschillende tekens."
+          }
         }
       }
     },
@@ -27987,6 +31389,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kullanıcı adı veya şifre yanlış."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruikersnaam of wachtwoord klopt niet."
           }
         }
       }
@@ -28034,6 +31442,12 @@
             "state": "translated",
             "value": "Hesabın, kullanıcı adın ve şifren"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je account, gebruikersnaam en wachtwoord"
+          }
         }
       }
     },
@@ -28079,6 +31493,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "İstatistiklerin güncellenemedi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je cijfers konden niet worden bijgewerkt."
           }
         }
       }
@@ -28126,6 +31546,12 @@
             "state": "translated",
             "value": "Arkadaşlarının senden gördüğü tek şey kullanıcı adın; tam adını kullanmamaya çalış. Şifre: en az 12 karakter, örneğin kısa bir cümle. E-posta adresi olmadığı için unutulan şifre kurtarılamaz. iCloud Anahtar Zinciri'nin kaydetmesine izin ver."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je gebruikersnaam is het enige wat vrienden van je zien; gebruik liever niet je volledige naam. Wachtwoord: minstens 12 tekens, bijvoorbeeld een korte zin. Er is geen e-mailadres, dus een vergeten wachtwoord kan niet worden hersteld. Laat iCloud-sleutelhanger het bewaren."
+          }
         }
       }
     },
@@ -28171,6 +31597,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kullanıcı adını 30 günde yalnızca bir kez değiştirebilirsin."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je kunt je gebruikersnaam maar één keer per 30 dagen wijzigen."
           }
         }
       }
@@ -28218,6 +31650,12 @@
             "state": "translated",
             "value": "Şifren kullanıcı adını içeremez."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je wachtwoord mag je gebruikersnaam niet bevatten."
+          }
         }
       }
     },
@@ -28263,6 +31701,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Her yerde oturumun kapanır ve burada hemen yeniden açılır. E-postayla kurtarma yok: yeni şifreyi iCloud Anahtar Zinciri kaydetsin."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je wordt overal uitgelogd en hier meteen weer ingelogd. Er is geen e-mailherstel: laat iCloud-sleutelhanger het nieuwe wachtwoord bewaren."
           }
         }
       }
@@ -28310,6 +31754,12 @@
             "state": "translated",
             "value": "Bir diziden daha zor tahmin edilecek bir şey seç."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies iets dat minder makkelijk te raden is dan een reeks."
+          }
         }
       }
     },
@@ -28355,6 +31805,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Üyelik başlangıcı: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lid sinds %@"
           }
         }
       }
@@ -28402,6 +31858,12 @@
             "state": "translated",
             "value": "Bir arkadaş hesabı oluşturursan arkadaş sunucusu (Supabase, AB'de) kullanıcı adını, şifrenin şifrelenmiş bir biçimini (asla şifrenin kendisini değil) ve yalnızca paylaştığın toplamları saklar: tamamlanan bloklardan günlük odak dakikaları, odak XP (odaklanılan her dakika için 1) ve serin. Outstudy normal XP'ni, seviyeni ve denemelerini asla paylaşmaz."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak je een vriendenaccount, dan bewaart de vriendenserver (Supabase, in de EU) je gebruikersnaam, een versleutelde vorm van je wachtwoord (nooit het wachtwoord zelf) en alleen de totalen die jij deelt: focusminuten per dag van afgeronde blokken, focus-XP (1 per gefocuste minuut) en je streak. Je gewone XP, level en pogingen deelt Outstudy nooit."
+          }
         }
       }
     },
@@ -28447,6 +31909,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arkadaşların yalnızca kullanıcı adını görür. Onu 30 günde bir değiştirebilirsin."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrienden zien alleen je gebruikersnaam. Die kun je één keer per 30 dagen wijzigen."
           }
         }
       }
@@ -28494,6 +31962,12 @@
             "state": "translated",
             "value": "Kullanıcı adını gir."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vul je gebruikersnaam in."
+          }
         }
       }
     },
@@ -28539,6 +32013,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Şifreni mi unuttun? Outstudy'ta e-posta adresin olmadığı için şimdilik kurtarılamıyor. Bu telefondaki çalışma verilerin olduğu gibi kalır."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wachtwoord vergeten? Dat kan nog niet worden hersteld, omdat Outstudy geen e-mailadres van je heeft. Je studiegegevens op deze telefoon blijven gewoon staan."
           }
         }
       }
@@ -28587,6 +32067,12 @@
             "state": "translated",
             "value": "Antrasit"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antraciet"
+          }
         }
       }
     },
@@ -28633,6 +32119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Grafit"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafiet"
           }
         }
       }
@@ -28681,6 +32173,12 @@
             "state": "translated",
             "value": "Düğmeler ve ilerleme için tonu seç. Yeni tonları jetonlarla satın al."
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies de tint van knoppen en voortgang. Nieuwe tinten koop je met munten."
+          }
         }
       }
     },
@@ -28727,6 +32225,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Çelik"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Staal"
           }
         }
       }
@@ -28775,6 +32279,12 @@
             "state": "translated",
             "value": "Ton"
           }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tint"
+          }
         }
       }
     },
@@ -28821,6 +32331,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gümüş"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zilver"
           }
         }
       }
