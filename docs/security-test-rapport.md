@@ -18,9 +18,9 @@ serverkant). Drie liggen bij de bouwthread of bij Alessio (S-3 iOS-kant, S-6, S-
 | S-1 | Zonder account uitzoeken welke gebruikersnamen bestaan (`resolve_login`) | Middel | Opgelost |
 | S-2 | Scores vrij te kiezen: 100 miljoen minuten, morgen al gefocust, XP hoger dan minuten | Hoog (integriteit leaderboard) | Opgelost |
 | S-3 | Tijdzone wordt verstuurd en opgeslagen terwijl delen volledig uit staat | Middel (AVG, dataminimalisatie) | Server opgelost, iOS open |
-| S-4 | Bewaartermijn wist actieve gebruikers na 24 maanden | Middel (dataverlies) | Opgelost |
+| S-4 | Bewaartermijn wist actieve gebruikers na 24 maanden | Middel (dataverlies) | Opgelost (in PR 10) |
 | S-5 | Registratielimiet per IP te omzeilen met een zelfgekozen `X-Forwarded-For` | Middel | Opgelost (vangnet), header nog verifiëren |
-| S-6 | Migratie met weigerpolicies staat op het project maar niet in de repo | Laag | Open (bouwthread) |
+| S-6 | Migratie met weigerpolicies staat op het project maar niet in de repo | Laag | Opgelost (in PR 10) |
 | S-7 | Geen wachtwoordherstel: wie het wachtwoord kwijt is, kan het account ook niet verwijderen | Middel (AVG art. 17) | Open (keuze Alessio) |
 | S-8 | `functions`-blok in `config.jsonc` stond binnen `storage` (lokaal golden de functie-instellingen niet) | Laag | Opgelost |
 
@@ -136,7 +136,7 @@ minuten in één week, en "morgen" stond al in de database.
 **Bevinding S-2.** De server controleerde alleen ruime absolute grenzen. Een gemanipuleerde client (of iemand met
 `curl` en zijn eigen token) kon elke score kiezen. De `rank` zelf komt wel altijd van de server.
 
-**Fix (in deze PR, migratie `20261205210000_security_hardening.sql`).**
+**Fix (in deze PR, migratie `20261206040000_security_hardening.sql`).**
 - Dagen liggen niet in de toekomst, gemeten in de lokale tijdzone van de gebruiker, en hooguit 61 dagen terug.
 - Vandaag kan niet meer minuten hebben dan er sinds middernacht lokaal voorbij zijn (5 minuten marge).
 - Absolute grenzen volgen uit de startdatum van de app (1 januari 2026): niet meer minuten of XP dan er sindsdien
@@ -184,8 +184,9 @@ blijkt uit de broncode: `RefreshTokenGrant` zet alleen `session.refreshed_at`, e
 (inloggen) roept `UpdateLastSignInAt` aan. De app blijft ingelogd via refresh. Een trouwe dagelijkse gebruiker zou
 dus na 24 maanden volledig gewist worden.
 
-**Fix (in deze PR).** "Gebruikt" betekent nu: inloggen, een token verversen (`auth.sessions.refreshed_at` of
-`updated_at`) of cijfers uploaden. Getest in `security.test.sql`.
+**Fix.** De bouwthread heeft dit inmiddels in PR 10 opgelost (`20261205231000_retention_sessions.sql`, met
+`account_settings.last_active_at`). Mijn eigen fix is daarom vervallen; de test in `security.test.sql` controleert
+nu hun versie en slaagt.
 
 **Bevinding S-7 (geen wachtwoordherstel).** Accounts hebben geen e-mail, dus "wachtwoord vergeten" bestaat niet.
 Wie het wachtwoord kwijt is, kan het account ook niet meer verwijderen, want `delete-account` vraagt het
