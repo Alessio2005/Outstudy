@@ -1,6 +1,6 @@
-# App Store-compliance FocusBlok
+# App Store-compliance Outstudy
 
-*Bijgewerkt: 5 december 2026 · geldt voor FocusBlok 1.x mét de geplande uitbreidingen (account, vriendenleaderboard, nieuw design).*
+*Bijgewerkt: 5 december 2026 · geldt voor Outstudy 1.x mét de geplande uitbreidingen (account, vriendenleaderboard, nieuw design).*
 
 Deze checklist loopt de [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) (versie oktober 2026),
 de Apple-documentatie en de AVG na. Per eis staat de **status**, **wat er gedaan is** en **wat Alessio zelf moet doen**
@@ -50,7 +50,7 @@ Bouwt voort op PR 5 (privacy manifest, wissen, export, privacyverklaring). Dat w
 
 ### A-1 Account is optioneel · ⏳
 **Regel.** 5.1.1(v): *"If your app doesn't include significant account-based features, let people use it without a login."*
-FocusBlok blokkeert apps lokaal; alleen het leaderboard heeft een account nodig.
+Outstudy blokkeert apps lokaal; alleen het leaderboard heeft een account nodig.
 **Eis.** Alle bestaande functies (blokken, blokkeerlijsten, statistieken, beloningen) blijven werken zonder account.
 De app vraagt pas om een account als iemand het leaderboard opent. Geen inlogscherm bij de eerste start.
 Persoonsgegevens alleen vragen als ze nodig zijn: e-mail en wachtwoord voor het account, gebruikersnaam voor vrienden.
@@ -93,7 +93,7 @@ geldt: wie na een melding van Apple niet opruimt, kan de Developer Code of Condu
 
 ### U-1 Filteren · ⏳
 Gebruikersnamen: 3–20 tekens, alleen letters, cijfers, `_` en `.`; filter op scheldwoorden en beledigende termen
-(NL + EN), op namen die op "FocusBlok", "Apple", "admin" of "support" lijken, en op e-mailadressen/telefoonnummers.
+(NL + EN), op namen die op "Outstudy", "Apple", "admin" of "support" lijken, en op e-mailadressen/telefoonnummers.
 Controle **op de server** (de app mag het ook vooraf tonen). Geen vrije tekst anders dan de gebruikersnaam: geen bio,
 geen chat, geen profielfoto. Dat houdt het risico en de leeftijdsclassificatie laag.
 
@@ -130,7 +130,7 @@ individual device management. You and Your Application may not share device or u
 Controls Framework … beyond the family controls You provide, or the individual and their device."*
 Een leaderboard met vrienden is geen schermtijdbeheer, dus daarvoor mag niets uit Family Controls mee.
 
-**Wat telt als Family Controls-data in FocusBlok:**
+**Wat telt als Family Controls-data in Outstudy:**
 - Gekozen apps/categorieën/websites (`FamilyActivitySelection`, tokens).
 - Pogingen om een geblokkeerde app te openen (komen uit de ShieldAction-extensie).
 - Alles wat van DeviceActivity afkomt (limieten bereikt, gebeurtenissen).
@@ -138,7 +138,7 @@ Een leaderboard met vrienden is geen schermtijdbeheer, dus daarvoor mag niets ui
 
 **Gedaan.** `Sources/FocusApp/Domain/LeaderboardStats.swift` bouwt de body van `PUT /v1/me/stats` uit het
 backend-contract (`/mnt/project-files/backend/api-contract-v1.md`): `timeZone`, `days` (minuten per dag, max. 62 dagen),
-`totalFocusMinutes`, `xp` en `streak`. Alles komt uit FocusBlok's eigen timer en alleen uit afgeronde blokken.
+`totalFocusMinutes`, `xp` en `streak`. Alles komt uit Outstudy's eigen timer en alleen uit afgeronde blokken.
 **`xp` is daarin bewust níet de profiel-XP**: de profiel-XP bevat de bonus van 20% voor blokken zonder pogingen, en die
 pogingen zijn Family Controls-data. Voor het leaderboard telt 1 XP per gefocuste minuut. De streak is gebaseerd op minuten
 per dag en mag mee. Tests in `LeaderboardStatsTests` falen als er een veld bijkomt of pogingen de cijfers beïnvloeden.
@@ -197,7 +197,7 @@ Privacy Policy URL*).
 ## G. AVG (Nederlandse gebruikers)
 
 ### G-1 Minimumleeftijd · ⏳
-Nederland: digitale toestemmingsleeftijd **16 jaar** (UAVG art. 5). FocusBlok is bedoeld voor studenten.
+Nederland: digitale toestemmingsleeftijd **16 jaar** (UAVG art. 5). Outstudy is bedoeld voor studenten.
 **Besluit-advies.** Account en leaderboard vanaf 16 jaar: bij registratie een verplicht vinkje *"Ik ben 16 jaar of ouder"*
 (geen geboortedatum opslaan, dataminimalisatie). Jonger? Dan de app zonder account gebruiken. Opnemen in voorwaarden en
 privacyverklaring. De grondslag voor het account is *uitvoering van de overeenkomst* (art. 6 lid 1b), niet toestemming;
@@ -237,12 +237,12 @@ Wie is verwerkingsverantwoordelijke? Nu de drie makers als studieproject; noem d
 ## L. Leeftijdsclassificatie · 👤
 
 Apple's vragenlijst is vernieuwd (klassen 4+, 9+, 13+, 16+, 18+; antwoorden verplicht sinds 31 januari 2026).
-Advies voor FocusBlok **met** vriendenleaderboard:
+Advies voor Outstudy **met** vriendenleaderboard:
 
 | Vraag | Antwoord |
 |---|---|
 | Alle inhoudscategorieën (geweld, seks, drugs, gokken, angst, grof taalgebruik, medisch) | Geen |
-| Parental Controls (in-app controls) | Nee (FocusBlok is zelfbeheer, geen ouderfunctie) |
+| Parental Controls (in-app controls) | Nee (Outstudy is zelfbeheer, geen ouderfunctie) |
 | Age Assurance | Nee (alleen een vinkje 16+, geen leeftijdscontrole) |
 | Unrestricted Web Access | Nee |
 | User-Generated Content | **Ja** (gebruikersnamen zichtbaar voor vrienden) |
@@ -270,10 +270,10 @@ Alleen als de app zelf eigen encryptie gaat doen (bijv. end-to-end met een eigen
 ## M. Metadata en productpagina · 👤
 
 ### M-1 Teksten
-- **Naam** (max. 30): `FocusBlok – studeer zonder afleiding` is te lang; bijvoorbeeld `FocusBlok`.
+- **Naam** (max. 30): `Outstudy – studeer zonder afleiding` is te lang; bijvoorbeeld `Outstudy`.
 - **Ondertitel** (max. 30): `Telefoonvrij studeren` .
 - **Beschrijving**: noem dat Schermtijd-toestemming nodig is, dat blokken lokaal werken, dat een account **optioneel** is
-  (alleen voor het vriendenleaderboard) en dat FocusBlok geen schermtijd met vrienden deelt.
+  (alleen voor het vriendenleaderboard) en dat Outstudy geen schermtijd met vrienden deelt.
 - **Trefwoorden** (max. 100 tekens, komma's, geen spaties nodig, geen merknamen van anderen zoals Instagram/TikTok).
 - Geen prijzen, "gratis" of "#1" in afbeeldingen (2.3.14, sinds oktober 2026). Geen Apple-logo's of iPhone-frames met
   Apple-merk zonder hun richtlijnen.
@@ -295,6 +295,20 @@ Idem: `https://alessio2005.github.io/focus-ios/privacy`.
 - Echte schermen van de **nieuwe** versie (na het design-werk), geen mock-ups van functies die er niet zijn (2.3.3).
 - Leaderboard-screenshot met **verzonnen** gebruikersnamen (geen echte vrienden zonder toestemming).
 - Geen prijzen of acties in de afbeeldingen (2.3.14).
+
+### M-6 Talen / Languages · 🟡 👤
+**NL.** De app is vertaald in 8 talen: Nederlands, Engels, Duits, Frans, Spaans, Italiaans, Portugees (Brazilië) en
+Turks. Dat staat in `CFBundleLocalizations`, dus de App Store toont die talen op de productpagina. Apple eist dan
+**geen** vertaalde productpagina, maar het helpt wel: zet in App Store Connect per taal een naam, ondertitel, beschrijving
+en trefwoorden (voorstellen in [localization.md](localization.md#app-store-teksten--app-store-metadata)). De
+privacyverklaring is Nederlands en Engels; voor de andere talen is de Engelse versie de officiële. Screenshots per taal
+zijn optioneel (zonder eigen set gebruikt Apple de primaire taal).
+**Alessio.** Pas na akkoord: talen toevoegen in App Store Connect en teksten invullen. Claude verandert daar niets zonder toestemming.
+
+**EN.** The app ships in 8 languages (nl, en, de, fr, es, it, pt-BR, tr), declared in `CFBundleLocalizations`, so the
+App Store lists them. Apple does **not** require a localized product page, but adding name, subtitle, description and
+keywords per language (proposals in [localization.md](localization.md)) improves search. The privacy policy is available
+in Dutch and English; English is the reference version for all other languages. Per-language screenshots are optional.
 
 ### M-5 Geen verborgen functies · ✅
 2.5.19 (nieuw, oktober 2026): geen verborgen, slapende of ongedocumenteerde functies. De debug-/testfuncties mogen niet in

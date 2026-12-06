@@ -1,4 +1,4 @@
-# FocusBlok op Supabase: API- en datacontract (v2)
+# Outstudy op Supabase: API- en datacontract (v2)
 
 Vervangt het REST-contract van de eigen FastAPI-backend (PR 8, `backend/docs/api.md`). De iOS-app praat
 rechtstreeks met Supabase: **Auth** voor inloggen, **PostgREST-RPC** voor alles wat met vrienden en cijfers te maken

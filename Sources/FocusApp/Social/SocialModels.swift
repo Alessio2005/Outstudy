@@ -106,10 +106,10 @@ enum LeaderboardMetric: String, Codable, CaseIterable, Identifiable {
         switch self {
         case .focusMinutes:
             let hours = value / 60, minutes = value % 60
-            if hours == 0 { return "\(minutes) min" }
-            return minutes == 0 ? "\(hours) u" : "\(hours) u \(minutes) min"
-        case .xp: return "\(value) focus-XP"
-        case .streak: return value == 1 ? "1 dag" : "\(value) dagen"
+            if hours == 0 { return L("\(minutes) min") }
+            return minutes == 0 ? L("\(hours) u", comment: "Uren, kort") : L("\(hours) u \(minutes) min", comment: "Uren en minuten, kort")
+        case .xp: return L("\(value) focus-XP")
+        case .streak: return L("\(value) dagen", comment: "Streak in dagen (meervoud)")
         }
     }
 }
@@ -143,10 +143,10 @@ enum ReportReason: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .username: return "Ongepaste gebruikersnaam"
-        case .cheating: return "Valsspelen met de cijfers"
-        case .harassment: return "Pesten of lastigvallen"
-        case .other: return "Iets anders"
+        case .username: return L("Ongepaste gebruikersnaam")
+        case .cheating: return L("Valsspelen met de cijfers")
+        case .harassment: return L("Pesten of lastigvallen")
+        case .other: return L("Iets anders")
         }
     }
 }
@@ -216,13 +216,13 @@ enum SocialValidation {
 
     static func usernameProblem(_ text: String) -> String? {
         let name = normalizedUsername(text)
-        guard usernameRange.contains(name.count) else { return "Kies een gebruikersnaam van 3 tot 20 tekens." }
+        guard usernameRange.contains(name.count) else { return L("Kies een gebruikersnaam van 3 tot 20 tekens.") }
         let allowed = Set("abcdefghijklmnopqrstuvwxyz0123456789_.")
         guard name.allSatisfy({ allowed.contains($0) }) else {
-            return "Gebruik alleen letters (a–z), cijfers, punt en liggend streepje."
+            return L("Gebruik alleen letters (a–z), cijfers, punt en liggend streepje.")
         }
         if name.hasPrefix(".") || name.hasPrefix("_") || name.hasSuffix(".") || name.contains("..") {
-            return "Begin met een letter of cijfer, eindig niet op een punt en gebruik geen twee punten achter elkaar."
+            return L("Begin met een letter of cijfer, eindig niet op een punt en gebruik geen twee punten achter elkaar.")
         }
         return nil
     }
@@ -231,7 +231,7 @@ enum SocialValidation {
     /// Niet gebruiken bij vrienden zoeken: bestaande namen (zoals demo_lisa) moeten vindbaar blijven.
     static func newUsernameProblem(_ text: String) -> String? {
         if let problem = usernameProblem(text) { return problem }
-        if UsernameFilter.problem(text) != nil { return "Deze gebruikersnaam is niet toegestaan. Kies een andere." }
+        if UsernameFilter.problem(text) != nil { return L("Deze gebruikersnaam is niet toegestaan. Kies een andere.") }
         return nil
     }
 
@@ -239,18 +239,18 @@ enum SocialValidation {
     /// 12-128 tekens, geen samenstellingseisen, minstens 4 verschillende tekens, niet je gebruikersnaam
     /// en geen simpele reeks zoals "123456789012" of "qwertyuiopas".
     static func passwordProblem(_ text: String, username: String = "") -> String? {
-        if text.count < passwordRange.lowerBound { return "Je wachtwoord moet minstens \(passwordRange.lowerBound) tekens hebben." }
-        if text.count > passwordRange.upperBound { return "Je wachtwoord mag hooguit \(passwordRange.upperBound) tekens hebben." }
+        if text.count < passwordRange.lowerBound { return L("Je wachtwoord moet minstens \(passwordRange.lowerBound) tekens hebben.") }
+        if text.count > passwordRange.upperBound { return L("Je wachtwoord mag hooguit \(passwordRange.upperBound) tekens hebben.") }
         let lower = text.lowercased()
-        if Set(lower).count < 4 { return "Gebruik minstens 4 verschillende tekens." }
+        if Set(lower).count < 4 { return L("Gebruik minstens 4 verschillende tekens.") }
         let name = normalizedUsername(username)
-        if name.count >= 3, lower.contains(name) { return "Je wachtwoord mag je gebruikersnaam niet bevatten." }
+        if name.count >= 3, lower.contains(name) { return L("Je wachtwoord mag je gebruikersnaam niet bevatten.") }
         let compact = lower.filter { !$0.isWhitespace }
         let runs = ["abcdefghijklmnopqrstuvwxyz", "qwertyuiopasdfghjklzxcvbnm", "azertyuiopqsdfghjklmwxcvbn", "0123456789"]
         for run in runs {
             let looped = run + run + run
             let reversed = String(looped.reversed())
-            if looped.contains(compact) || reversed.contains(compact) { return "Kies iets dat minder makkelijk te raden is dan een reeks." }
+            if looped.contains(compact) || reversed.contains(compact) { return L("Kies iets dat minder makkelijk te raden is dan een reeks.") }
         }
         return nil
     }

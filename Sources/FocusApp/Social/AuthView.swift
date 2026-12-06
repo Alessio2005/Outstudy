@@ -31,8 +31,8 @@ struct AuthView: View {
             if let p = SocialValidation.newUsernameProblem(username) { list.append(p) }
             if let p = SocialValidation.passwordProblem(password, username: username) { list.append(p) }
         case .login:
-            if username.trimmingCharacters(in: .whitespaces).isEmpty { list.append("Vul je gebruikersnaam in.") }
-            if password.isEmpty { list.append("Vul je wachtwoord in.") }
+            if username.trimmingCharacters(in: .whitespaces).isEmpty { list.append(L("Vul je gebruikersnaam in.")) }
+            if password.isEmpty { list.append(L("Vul je wachtwoord in.")) }
         }
         return list
     }
@@ -50,6 +50,7 @@ struct AuthView: View {
             }
         }
         .interactiveDismissDisabled(busy)
+        .monochromeToggles()
     }
 
     private var form: some View {
@@ -78,7 +79,7 @@ struct AuthView: View {
                     Link(destination: AppLinks.terms) { Label("Voorwaarden", systemImage: "doc.text") }
                     Link(destination: AppLinks.privacyPolicy) { Label("Privacyverklaring", systemImage: "hand.raised") }
                 } footer: {
-                    Text("Jonger dan 16? Gebruik FocusBlok dan gewoon zonder account; alles behalve Vrienden werkt hetzelfde. Welke apps je blokkeert, je schermtijd, taken en je parkeerlijst gaan nooit naar de server. Je account verwijder je altijd zelf in de app.")
+                    Text("Jonger dan 16? Gebruik Outstudy dan gewoon zonder account; alles behalve Vrienden werkt hetzelfde. Welke apps je blokkeert, je schermtijd, taken en je parkeerlijst gaan nooit naar de server. Je account verwijder je altijd zelf in de app.")
                 }
             } else {
                 Section {
@@ -95,7 +96,7 @@ struct AuthView: View {
                         .submitLabel(.go)
                         .onSubmit { if canSubmit { submit() } }
                 } footer: {
-                    Text("Wachtwoord vergeten? Dat kan nog niet worden hersteld, omdat FocusBlok geen e-mailadres van je heeft. Je studiegegevens op deze telefoon blijven gewoon staan.")
+                    Text("Wachtwoord vergeten? Dat kan nog niet worden hersteld, omdat Outstudy geen e-mailadres van je heeft. Je studiegegevens op deze telefoon blijven gewoon staan.")
                 }
             }
 
@@ -110,23 +111,33 @@ struct AuthView: View {
                 }
             }
 
+            // Hoofdactie: één massieve inktknop (HIG Buttons › Style), los van de rijen.
             Section {
                 Button(action: submit) {
-                    HStack {
-                        Spacer()
-                        if busy { ProgressView() } else { Text(mode == .register ? "Account maken" : "Inloggen").fontWeight(.semibold) }
-                        Spacer()
+                    Group {
+                        if busy {
+                            ProgressView().tint(Theme.Colors.onAccent)
+                        } else {
+                            Text(mode == .register ? "Account maken" : "Inloggen")
+                        }
                     }
+                    .font(.body.weight(.semibold))
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.primaryButtonHeight - 14)
                 }
+                .primaryButtonStyle()
                 .disabled(!canSubmit)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+            }
 
+            Section {
                 Button(mode == .register ? "Ik heb al een account" : "Nog geen account? Maak er een") {
                     mode = mode == .register ? .login : .register
                     error = nil
                 }
             }
         }
-        .navigationTitle(mode == .register ? "Account maken" : "Inloggen")
+        .navigationTitle(mode == .register ? L("Account maken") : L("Inloggen"))
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
         .toolbar {
@@ -225,16 +236,23 @@ struct SharingSettingsView: View {
                 Button {
                     save()
                 } label: {
-                    HStack {
-                        Spacer()
-                        if busy { ProgressView() } else { Text(isOnboarding ? "Klaar" : "Bewaar").fontWeight(.semibold) }
-                        Spacer()
+                    Group {
+                        if busy {
+                            ProgressView().tint(Theme.Colors.onAccent)
+                        } else {
+                            Text(isOnboarding ? "Klaar" : "Bewaar")
+                        }
                     }
+                    .font(.body.weight(.semibold))
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.primaryButtonHeight - 14)
                 }
+                .primaryButtonStyle()
                 .disabled(busy || (!isOnboarding && sharing == social.sharing))
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
             }
         }
-        .navigationTitle("Wat je deelt")
+        .navigationTitle(L("Wat je deelt"))
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(isOnboarding)
         .onAppear { sharing = social.sharing }

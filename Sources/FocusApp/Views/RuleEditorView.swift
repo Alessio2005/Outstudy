@@ -33,7 +33,7 @@ struct RuleEditorView: View {
                     } header: {
                         Text("Taak (optioneel)")
                     } footer: {
-                        Text("Een vaste studietijd start vanzelf, ook als FocusBlok dicht is. Na afloop krijg je je beloning zodra je de app opent.")
+                        Text("Een vaste studietijd start vanzelf, ook als Outstudy dicht is. Na afloop krijg je je beloning zodra je de app opent.")
                     }
                 }
 
@@ -83,7 +83,7 @@ struct RuleEditorView: View {
                     Toggle("Regel actief", isOn: $rule.isEnabled)
                 }
             }
-            .navigationTitle(rule.kind == .dailyLimit ? "Limiet" : "Vaste studietijd")
+            .navigationTitle(rule.kind == .dailyLimit ? L("Limiet") : L("Vaste studietijd"))
             .navigationBarTitleDisplayMode(.inline)
             .familyActivityPicker(isPresented: $showPicker, selection: $rule.selection)
             .toolbar {
@@ -99,6 +99,7 @@ struct RuleEditorView: View {
                         dismiss()
                     }
                     .disabled(!isValid)
+                    .confirmationTint()
                 }
             }
         }
@@ -132,7 +133,7 @@ private struct WeekdayPicker: View {
                         .font(.subheadline.weight(.semibold))
                         .frame(maxWidth: .infinity, minHeight: Theme.Size.minTapTarget)
                         .background(isOn ? AnyShapeStyle(.tint) : AnyShapeStyle(Theme.Colors.fill), in: Circle())
-                        .foregroundStyle(isOn ? .white : .primary)
+                        .foregroundStyle(isOn ? Theme.Colors.onAccent : .primary)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(day.shortName)

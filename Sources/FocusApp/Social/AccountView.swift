@@ -18,7 +18,7 @@ struct AccountView: View {
                         AvatarView(name: me.username, size: Theme.Size.avatarLarge, highlighted: true)
                         VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                             Text(me.username).font(.title3.weight(.semibold))
-                            Text("Lid sinds \(me.createdAt.formatted(date: .abbreviated, time: .omitted))")
+                            Text("Lid sinds \(me.createdAt.appFormatted(date: .abbreviated, time: .omitted))")
                                 .font(.subheadline).foregroundStyle(.secondary)
                         }
                     }
@@ -66,7 +66,7 @@ struct AccountView: View {
             }
         }
         .listStyle(.insetGrouped)
-        .navigationTitle("Account")
+        .navigationTitle(L("Account"))
         .navigationBarTitleDisplayMode(.inline)
         .confirmationDialog("Uitloggen?", isPresented: $confirmLogout, titleVisibility: .visible) {
             Button("Uitloggen", role: .destructive) {
@@ -113,10 +113,10 @@ struct AccountView: View {
 
     private func summary(_ sharing: SharingSettings) -> String {
         var parts: [String] = []
-        if sharing.focusMinutes { parts.append("focustijd") }
-        if sharing.xp { parts.append("focus-XP") }
-        if sharing.streak { parts.append("streak") }
-        return parts.isEmpty ? "Niets" : parts.joined(separator: ", ")
+        if sharing.focusMinutes { parts.append(L("focustijd")) }
+        if sharing.xp { parts.append(L("focus-XP")) }
+        if sharing.streak { parts.append(L("streak")) }
+        return parts.isEmpty ? L("Niets") : parts.joined(separator: ", ")
     }
 }
 
@@ -136,19 +136,20 @@ struct UsernameView: View {
                     .autocorrectionDisabled()
                     .limitText($username, to: SocialValidation.usernameRange.upperBound)
             } footer: {
-                Text(SocialValidation.newUsernameProblem(username) ?? "Vrienden zien je nieuwe naam meteen.")
+                Text(SocialValidation.newUsernameProblem(username) ?? L("Vrienden zien je nieuwe naam meteen."))
             }
             if let error {
                 Section { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.Colors.critical) }
             }
         }
-        .navigationTitle("Gebruikersnaam")
+        .navigationTitle(L("Gebruikersnaam"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Bewaar", action: save)
                     .disabled(busy || SocialValidation.newUsernameProblem(username) != nil
                               || SocialValidation.normalizedUsername(username) == social.me?.username)
+                    .confirmationTint()
             }
         }
         .onAppear { username = social.me?.username ?? "" }
@@ -194,7 +195,7 @@ struct BlockedUsersView: View {
             }
         }
         .listStyle(.insetGrouped)
-        .navigationTitle("Geblokkeerd")
+        .navigationTitle(L("Geblokkeerd"))
         .task { await social.loadBlocked() }
     }
 }
@@ -213,18 +214,19 @@ struct ChangePasswordView: View {
                 SecureField("Huidig wachtwoord", text: $current).textContentType(.password)
                 SecureField("Nieuw wachtwoord", text: $new).textContentType(.newPassword)
             } footer: {
-                Text(SocialValidation.passwordProblem(new, username: social.me?.username ?? "") ?? "Je wordt overal uitgelogd en hier meteen weer ingelogd. Er is geen e-mailherstel: laat iCloud-sleutelhanger het nieuwe wachtwoord bewaren.")
+                Text(SocialValidation.passwordProblem(new, username: social.me?.username ?? "") ?? L("Je wordt overal uitgelogd en hier meteen weer ingelogd. Er is geen e-mailherstel: laat iCloud-sleutelhanger het nieuwe wachtwoord bewaren."))
             }
             if let error {
                 Section { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.Colors.critical) }
             }
         }
-        .navigationTitle("Wachtwoord")
+        .navigationTitle(L("Wachtwoord"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Bewaar", action: save)
                     .disabled(busy || current.isEmpty || SocialValidation.passwordProblem(new, username: social.me?.username ?? "") != nil)
+                    .confirmationTint()
             }
         }
     }
@@ -284,7 +286,7 @@ struct DeleteAccountView: View {
                 .disabled(password.isEmpty || busy)
             }
         }
-        .navigationTitle("Account verwijderen")
+        .navigationTitle(L("Account verwijderen"))
         .navigationBarTitleDisplayMode(.inline)
         .confirmationDialog("Account definitief verwijderen?", isPresented: $confirm, titleVisibility: .visible) {
             Button("Verwijder", role: .destructive, action: delete)

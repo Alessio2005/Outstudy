@@ -23,19 +23,20 @@ final class AppStore: ObservableObject {
         let fm = FileManager.default
         let base = fm.containerURL(forSecurityApplicationGroupIdentifier: FocusShared.appGroup)
             ?? fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        let dir = base.appendingPathComponent("FocusBlok", isDirectory: true)
+        let dir = base.appendingPathComponent("FocusBlok", isDirectory: true) // l10n-ok: oude mapnaam blijft, anders zijn gegevens weg
         folder = dir
 
         profile = Self.read(Profile.self, "profile.json", in: dir) ?? Profile()
         sessions = Self.read([StudySession].self, "sessions.json", in: dir) ?? []
         notes = Self.read([ParkedNote].self, "notes.json", in: dir) ?? []
-        lists = Self.read([BlockList].self, "lists.json", in: dir) ?? [BlockList(name: "Social media")]
+        lists = Self.read([BlockList].self, "lists.json", in: dir) ?? [BlockList(name: L("Social media", comment: "Naam van de eerste blokkeerlijst"))]
         active = FocusShared.activeSession()
+        migrateThemes()
 
         do {
             try LocalFiles.prepareFolder(dir)
         } catch {
-            lastError = "De opslagmap kon niet worden beveiligd (\(error.localizedDescription))."
+            lastError = L("De opslagmap kon niet worden beveiligd (\(error.localizedDescription)).")
         }
         // Een export is alleen bedoeld om direct te delen; restanten van een vorige keer gaan weg.
         try? LocalFiles.removeExports()
@@ -53,7 +54,7 @@ final class AppStore: ObservableObject {
             let data = try JSONEncoder().encode(value)
             try LocalFiles.write(data, to: folder.appendingPathComponent(name))
         } catch {
-            lastError = "Opslaan is mislukt (\(name)): \(error.localizedDescription)"
+            lastError = L("Opslaan is mislukt (\(name)): \(error.localizedDescription)")
         }
     }
 
@@ -74,13 +75,9 @@ final class AppStore: ObservableObject {
     var currentStreak: Int { Streaks.current(profile.streakState, today: Day.number(Date())) }
     var attempts: Int { FocusShared.sessionAttempts }
 
-    var colorScheme: ColorScheme? {
-        switch profile.darkMode {
-        case 1: return .light
-        case 2: return .dark
-        default: return nil
-        }
-    }
+    /// De app volgt altijd licht/donker van iOS (HIG: geen eigen weergave-instelling in de app).
+    /// `profile.darkMode` blijft bestaan zodat oude exports en back-ups blijven werken.
+    var colorScheme: ColorScheme? { nil }
 
     func minutes(on day: Date) -> Int {
         let cal = Calendar.current
@@ -143,7 +140,7 @@ final class AppStore: ObservableObject {
         // Een studieblok belooft echte blokkade (en beloningen). Zonder toestemming of zonder
         // gekozen apps start het daarom niet; het startscherm legt uit wat er nog nodig is.
         guard Self.canBlock, list.hasSelection else {
-            lastError = "Studieblok niet gestart: geef Schermtijd-toestemming en kies apps in je blokkeerlijst."
+            lastError = L("Studieblok niet gestart: geef Schermtijd-toestemming en kies apps in je blokkeerlijst.")
             return
         }
         let session = ActiveSession(
@@ -176,7 +173,7 @@ final class AppStore: ObservableObject {
             do {
                 try center.startMonitoring(ActivityNaming.name(.session, id: session.id, index: window.round), during: schedule)
             } catch {
-                lastError = "Achtergrondbewaking lukte niet (\(error.localizedDescription)). Open FocusBlok na je blok om de apps vrij te geven."
+                lastError = L("Achtergrondbewaking lukte niet (\(error.localizedDescription)). Open Outstudy na je blok om de apps vrij te geven.")
             }
         }
     }
@@ -204,14 +201,16 @@ final class AppStore: ObservableObject {
         }
         let windows = session.plan.focusWindows(from: session.startedAt)
         for window in windows where window.round < session.plan.rounds {
-            add("break.\(window.round)", "Pauze!", "Ronde \(window.round) zit erop. Even \(session.plan.breakMinutes) minuten pauze.", at: window.end)
+            add("break.\(window.round)", L("Pauze!", comment: "Titel van melding"),
+                L("Ronde \(window.round) zit erop. Even \(session.plan.breakMinutes) min pauze.", comment: "Melding"), at: window.end)
             if let next = windows.first(where: { $0.round == window.round + 1 }) {
-                add("focus.\(next.round)", "Weer focussen",
+                add("focus.\(next.round)", L("Weer focussen", comment: "Titel van melding"),
                     PrivacyText.focusRoundBody(round: next.round, task: session.task, showTask: FocusShared.showTaskName),
                     at: next.start)
             }
         }
-        add("done", "Studieblok klaar", "Goed gedaan! Open FocusBlok voor je beloning.", at: session.endsAt)
+        add("done", L("Studieblok klaar", comment: "Titel van melding"),
+            L("Goed gedaan! Open Outstudy voor je beloning.", comment: "Melding"), at: session.endsAt)
     }
 
     static func requestNotificationPermission() {
@@ -246,7 +245,7 @@ final class AppStore: ObservableObject {
         do {
             try center.startMonitoring(name, during: schedule)
         } catch {
-            lastError = "De pauze kon niet automatisch eindigen. Open FocusBlok om weer te blokkeren."
+            lastError = L("De pauze kon niet automatisch eindigen. Open Outstudy om weer te blokkeren.")
         }
         return true
     }
@@ -280,7 +279,7 @@ final class AppStore: ObservableObject {
         var completed = completed
         if completed && !Self.canBlock {
             completed = false
-            lastError = "Schermtijd-toestemming is tijdens je blok uitgezet. Dit blok telt daarom niet voor beloningen."
+            lastError = L("Schermtijd-toestemming is tijdens je blok uitgezet. Dit blok telt daarom niet voor beloningen.")
         }
         let attempts = FocusShared.sessionAttempts
         FocusShared.setActiveSession(nil)
@@ -359,6 +358,20 @@ final class AppStore: ObservableObject {
 
     // MARK: Winkel
 
+    /// Sinds het monochrome ontwerp bestaan de kleurthema's Groen en Roze niet meer. Wie ze had
+    /// gekocht krijgt de munten terug; wie ze gebruikte gaat terug naar Grafiet.
+    private func migrateThemes() {
+        let retired = profile.ownedThemes.filter { AppTheme.retired[$0] != nil }
+        let inUseRetired = AppTheme.all.contains { $0.id == profile.themeID } == false
+        guard !retired.isEmpty || inUseRetired else { return }
+        var p = profile
+        p.coins += retired.reduce(0) { $0 + (AppTheme.retired[$1] ?? 0) }
+        p.ownedThemes.subtract(retired)
+        if inUseRetired { p.themeID = AppTheme.all[0].id }
+        profile = p
+        saveProfile()
+    }
+
     func buy(_ theme: AppTheme) {
         guard !profile.ownedThemes.contains(theme.id), profile.coins >= theme.price else { return }
         updateProfile { p in
@@ -392,14 +405,14 @@ final class AppStore: ObservableObject {
         do {
             try LocalFiles.removeExports()
         } catch {
-            lastError = "De tijdelijke export kon niet worden verwijderd: \(error.localizedDescription)"
+            lastError = L("De tijdelijke export kon niet worden verwijderd: \(error.localizedDescription)")
         }
     }
 
     struct WipeError: LocalizedError {
         var leftovers: [String]
         var errorDescription: String? {
-            "Niet alles kon worden gewist: \(leftovers.joined(separator: ", ")). Probeer het opnieuw of verwijder de app."
+            L("Niet alles kon worden gewist: \(ListFormatter.localizedString(byJoining: leftovers)). Probeer het opnieuw of verwijder de app.")
         }
     }
 
@@ -425,7 +438,7 @@ final class AppStore: ObservableObject {
         profile = Profile()
         sessions = []
         notes = []
-        lists = [BlockList(name: "Social media")]
+        lists = [BlockList(name: L("Social media", comment: "Naam van de eerste blokkeerlijst"))]
         active = nil
         lastResult = nil
         lastError = nil
@@ -454,13 +467,13 @@ extension AppStore {
                                 reward: completed ? SessionReward(xp: minutes, coins: minutes / 10, freeMinutes: minutes >= 50 ? 10 : 0) : .none)
         }
         sessions = [
-            session(daysAgo: 0, minutes: 50, task: "Hoofdstuk 3 samenvatten", subject: "Statistiek"),
-            session(daysAgo: 0, minutes: 25, task: "Oefentoets maken", subject: "Statistiek"),
-            session(daysAgo: 1, minutes: 45, task: "Literatuur zoeken", subject: "Onderzoek"),
-            session(daysAgo: 2, minutes: 60, task: "Verslag schrijven", subject: "Design Challenge"),
-            session(daysAgo: 3, minutes: 30, task: "Flashcards herhalen", subject: "Psychologie", completed: false),
-            session(daysAgo: 4, minutes: 90, task: "Persona uitwerken", subject: "Design Challenge"),
-            session(daysAgo: 6, minutes: 40, task: "College terugkijken", subject: "Onderzoek"),
+            session(daysAgo: 0, minutes: 50, task: L("Hoofdstuk 3 samenvatten", comment: "Voorbeeldtekst voor screenshots"), subject: L("Statistiek", comment: "Voorbeeldvak voor screenshots")),
+            session(daysAgo: 0, minutes: 25, task: L("Oefentoets maken", comment: "Voorbeeldtekst voor screenshots"), subject: L("Statistiek", comment: "Voorbeeldvak voor screenshots")),
+            session(daysAgo: 1, minutes: 45, task: L("Literatuur zoeken", comment: "Voorbeeldtekst voor screenshots"), subject: L("Onderzoek", comment: "Voorbeeldvak voor screenshots")),
+            session(daysAgo: 2, minutes: 60, task: L("Verslag schrijven", comment: "Voorbeeldtekst voor screenshots"), subject: L("Design Challenge", comment: "Voorbeeldvak voor screenshots")),
+            session(daysAgo: 3, minutes: 30, task: L("Flashcards herhalen", comment: "Voorbeeldtekst voor screenshots"), subject: L("Psychologie", comment: "Voorbeeldvak voor screenshots"), completed: false),
+            session(daysAgo: 4, minutes: 90, task: L("Persona uitwerken", comment: "Voorbeeldtekst voor screenshots"), subject: L("Design Challenge", comment: "Voorbeeldvak voor screenshots")),
+            session(daysAgo: 6, minutes: 40, task: L("College terugkijken", comment: "Voorbeeldtekst voor screenshots"), subject: L("Onderzoek", comment: "Voorbeeldvak voor screenshots")),
         ]
         var p = Profile()
         p.xp = 620
@@ -473,18 +486,18 @@ extension AppStore {
         p.achievements = ["first", "five", "streak3", "clean", "hours10"]
         p.nickname = "Sam"
         profile = p
-        notes = [ParkedNote(sessionStart: nil, text: "Mail docent over deadline"),
-                 ParkedNote(sessionStart: nil, text: "Boodschappen bestellen", done: true)]
+        notes = [ParkedNote(sessionStart: nil, text: L("Mail docent over deadline", comment: "Voorbeeldtekst voor screenshots")),
+                 ParkedNote(sessionStart: nil, text: L("Boodschappen bestellen", comment: "Voorbeeldtekst voor screenshots"), done: true)]
 
         let list = lists.first ?? BlockList(name: "Social media")
         switch screen {
         case "active":
             active = ActiveSession(startedAt: now.addingTimeInterval(-11 * 60 - 23), plan: SessionPlan(focusMinutes: 25, breakMinutes: 5, rounds: 4),
-                                   task: "Hoofdstuk 3 samenvatten", subject: "Statistiek", listName: list.name,
+                                   task: L("Hoofdstuk 3 samenvatten", comment: "Voorbeeldtekst voor screenshots"), subject: L("Statistiek", comment: "Voorbeeldvak voor screenshots"), listName: list.name,
                                    selection: list.selection, strict: false)
-            notes.append(ParkedNote(sessionStart: active?.startedAt, text: "Mail docent over deadline"))
+            notes.append(ParkedNote(sessionStart: active?.startedAt, text: L("Mail docent over deadline", comment: "Voorbeeldtekst voor screenshots")))
         case "result":
-            lastResult = SessionResult(completed: true, task: "Hoofdstuk 3 samenvatten", focusedMinutes: 50, attempts: 0,
+            lastResult = SessionResult(completed: true, task: L("Hoofdstuk 3 samenvatten", comment: "Voorbeeldtekst voor screenshots"), focusedMinutes: 50, attempts: 0,
                                        reward: SessionReward(xp: 60, coins: 5, freeMinutes: 10), streak: 5,
                                        usedFreeze: false, earnedFreeze: false, newAchievements: [.five],
                                        levelBefore: 3, levelAfter: 3)

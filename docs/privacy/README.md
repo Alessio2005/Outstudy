@@ -15,7 +15,7 @@ Loket).*
 | [verwerkingsregister.md](verwerkingsregister.md) | Register van verwerkingen (art. 30) | Register |
 | [datalekprocedure.md](datalekprocedure.md) | 72-uursprocedure, risicotabel, datalekregister | Datalekprocedure |
 
-**Naam en talen.** Overal staat nu "FocusBlok". Verandert de naam, vervang die in alle bestanden hierboven, in
+**Naam en talen.** Overal staat nu "Outstudy". Verandert de naam, vervang die in alle bestanden hierboven, in
 `AppLinks.swift` en in het interne inlogdomein `users.focusblok.invalid` (dat laatste alleen in nieuwe accounts; het
 is niet zichtbaar voor gebruikers). Komen er meer talen, dan is de Nederlandse tekst leidend en volgen vertalingen
 dezelfde paragraafnummers.

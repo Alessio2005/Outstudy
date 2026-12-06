@@ -5,9 +5,10 @@ S=1024; SS=4; N=S*SS
 out=sys.argv[1]
 def icon(variant):
     if variant=='light':
-        top=(0x16,0x92,0x84); bot=(0x0A,0x6E,0x63); fg=(255,255,255,255); track=(255,255,255,70)
+        # Monochroom: witte ring op een donkergrijs-naar-zwart vlak (zelfde inkt als de app).
+        top=(0x3A,0x3A,0x3C); bot=(0x0B,0x0B,0x0C); fg=(255,255,255,255); track=(255,255,255,60)
     elif variant=='dark':
-        top=(0x1C,0x1C,0x1E); bot=(0x0B,0x0B,0x0C); fg=(0x3C,0xCF,0xBC,255); track=(0x3C,0xCF,0xBC,60)
+        top=(0x1C,0x1C,0x1E); bot=(0x00,0x00,0x00); fg=(0xF2,0xF2,0xF7,255); track=(0xF2,0xF2,0xF7,50)
     else: # tinted: grayscale on black
         top=(0,0,0); bot=(0,0,0); fg=(255,255,255,255); track=(255,255,255,70)
     img=Image.new('RGBA',(N,N))

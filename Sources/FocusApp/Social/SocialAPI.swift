@@ -79,30 +79,30 @@ enum SocialError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .invalidCredentials: return "Gebruikersnaam of wachtwoord klopt niet."
-        case .unauthorized: return "Je bent uitgelogd. Log opnieuw in om je vrienden te zien."
-        case let .validation(_, message): return message ?? "Controleer wat je hebt ingevuld."
-        case .usernameTaken: return "Deze gebruikersnaam is al bezet."
-        case .usernameChangeLimit: return "Je kunt je gebruikersnaam maar één keer per 30 dagen wijzigen."
-        case .accountUnavailable: return "Dit account is geblokkeerd door de beheerder."
-        case .usernameNotAllowed: return "Deze gebruikersnaam is niet toegestaan. Kies een andere."
-        case .usernameRequired: return "Kies eerst een gebruikersnaam."
-        case .ageRequirement: return "Een account kan vanaf 16 jaar. Jonger? Dan gebruik je FocusBlok gewoon zonder account."
-        case .alreadyFriends: return "Jullie zijn al vrienden."
-        case .requestExists: return "Er staat al een vriendschapsverzoek open."
-        case .friendLimit: return "Je hebt het maximum van 200 vrienden bereikt."
-        case .requestLimit: return "Je hebt al 50 verzoeken openstaan. Wacht tot er een paar beantwoord zijn."
-        case .payloadTooLarge: return "Dat is te veel tekst in één keer."
-        case .implausibleStats: return "Je cijfers konden niet worden bijgewerkt."
-        case .appleUnavailable: return "Apple is even niet bereikbaar. Probeer het later opnieuw."
-        case .notFound: return "Niet gevonden. Controleer de gebruikersnaam of code."
-        case .forbidden: return "Dat kan niet."
+        case .invalidCredentials: return L("Gebruikersnaam of wachtwoord klopt niet.")
+        case .unauthorized: return L("Je bent uitgelogd. Log opnieuw in om je vrienden te zien.")
+        case let .validation(_, message): return message ?? L("Controleer wat je hebt ingevuld.")
+        case .usernameTaken: return L("Deze gebruikersnaam is al bezet.")
+        case .usernameChangeLimit: return L("Je kunt je gebruikersnaam maar één keer per 30 dagen wijzigen.")
+        case .accountUnavailable: return L("Dit account is geblokkeerd door de beheerder.")
+        case .usernameNotAllowed: return L("Deze gebruikersnaam is niet toegestaan. Kies een andere.")
+        case .usernameRequired: return L("Kies eerst een gebruikersnaam.")
+        case .ageRequirement: return L("Een account kan vanaf 16 jaar. Jonger? Dan gebruik je Outstudy gewoon zonder account.")
+        case .alreadyFriends: return L("Jullie zijn al vrienden.")
+        case .requestExists: return L("Er staat al een vriendschapsverzoek open.")
+        case .friendLimit: return L("Je hebt het maximum van 200 vrienden bereikt.")
+        case .requestLimit: return L("Je hebt al 50 verzoeken openstaan. Wacht tot er een paar beantwoord zijn.")
+        case .payloadTooLarge: return L("Dat is te veel tekst in één keer.")
+        case .implausibleStats: return L("Je cijfers konden niet worden bijgewerkt.")
+        case .appleUnavailable: return L("Apple is even niet bereikbaar. Probeer het later opnieuw.")
+        case .notFound: return L("Niet gevonden. Controleer de gebruikersnaam of code.")
+        case .forbidden: return L("Dat kan niet.")
         case let .rateLimited(seconds):
-            if let seconds, seconds > 0 { return "Even te veel pogingen. Probeer het over \(max(seconds / 60, 1)) minuten opnieuw." }
-            return "Even te veel pogingen. Probeer het later opnieuw."
-        case .offline: return "Geen verbinding met internet. De rest van FocusBlok werkt gewoon."
-        case .server: return "De vriendenserver doet het even niet. Probeer het later opnieuw."
-        case .unexpectedResponse: return "Er ging iets mis met de verbinding. Probeer het opnieuw."
+            if let seconds, seconds > 0 { return L("Even te veel pogingen. Probeer het over \(max(seconds / 60, 1)) minuten opnieuw.") }
+            return L("Even te veel pogingen. Probeer het later opnieuw.")
+        case .offline: return L("Geen verbinding met internet. De rest van Outstudy werkt gewoon.")
+        case .server: return L("De vriendenserver doet het even niet. Probeer het later opnieuw.")
+        case .unexpectedResponse: return L("Er ging iets mis met de verbinding. Probeer het opnieuw.")
         }
     }
 

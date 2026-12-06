@@ -7,6 +7,7 @@ struct InsightsView: View {
     private struct DayMinutes: Identifiable {
         let date: Date
         let minutes: Int
+        let isToday: Bool
         var id: Date { date }
     }
 
@@ -15,7 +16,7 @@ struct InsightsView: View {
         let today = cal.startOfDay(for: Date())
         return (0..<7).reversed().compactMap { offset in
             guard let day = cal.date(byAdding: .day, value: -offset, to: today) else { return nil }
-            return DayMinutes(date: day, minutes: store.minutes(on: day))
+            return DayMinutes(date: day, minutes: store.minutes(on: day), isToday: offset == 0)
         }
     }
 
@@ -28,7 +29,7 @@ struct InsightsView: View {
     private var perSubject: [SubjectMinutes] {
         var totals: [String: Int] = [:]
         for s in store.sessions {
-            totals[s.subject.isEmpty ? "Overig" : s.subject, default: 0] += s.focusedMinutes
+            totals[s.subject.isEmpty ? L("Overig") : s.subject, default: 0] += s.focusedMinutes
         }
         return totals.map { SubjectMinutes(subject: $0.key, minutes: $0.value) }.sorted { $0.minutes > $1.minutes }
     }
@@ -40,21 +41,32 @@ struct InsightsView: View {
         NavigationStack {
             ScrollScreen {
                 MetricRow(metrics: [
-                    Metric(value: formatMinutes(weekMinutes), label: "deze week"),
-                    Metric(value: "\(store.completedCount)", label: "blokken af"),
-                    Metric(value: "\(totalAttempts)", label: "pogingen"),
+                    Metric(value: formatMinutes(weekMinutes), label: L("deze week")),
+                    Metric(value: "\(store.completedCount)", label: L("blokken af")),
+                    Metric(value: "\(totalAttempts)", label: L("pogingen")),
                 ])
 
-                Card(title: "Minuten per dag") {
+                Card(title: L("Minuten per dag")) {
                     Chart(lastSevenDays) { day in
                         BarMark(
                             x: .value("Dag", day.date, unit: .day),
                             y: .value("Minuten", day.minutes)
                         )
-                        .foregroundStyle(Color.accentColor)
+                        // Monochroom: vandaag in inkt, de andere dagen in grijs (secondaryLabel,
+                        // minstens 3:1 tegen de kaart). Vandaag krijgt ook een waardelabel, zodat de
+                        // betekenis niet alleen van kleur afhangt (HIG › Charts › Color).
+                        .foregroundStyle(day.isToday ? AnyShapeStyle(.tint) : AnyShapeStyle(Color(uiColor: .secondaryLabel)))
                         .cornerRadius(Theme.Radius.small / 2)
+                        .annotation(position: .top, alignment: .center) {
+                            Text(day.isToday ? String(day.minutes) : "")
+                                .font(.caption2.weight(.semibold))
+                                .monospacedDigit()
+                                .foregroundStyle(.primary)
+                        }
+                        .accessibilityLabel(day.date.formatted(Date.FormatStyle().weekday(.wide).locale(AppLanguage.locale)))
+                        .accessibilityValue(L("\(day.minutes) min", comment: "Duur in minuten, kort"))
                         RuleMark(y: .value("Streakdoel", Streaks.dailyMinutes))
-                            .foregroundStyle(Color.secondary.opacity(0.6))
+                            .foregroundStyle(Color(uiColor: .secondaryLabel))
                             .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
                     }
                     .chartXAxis {
@@ -75,7 +87,7 @@ struct InsightsView: View {
                 }
 
                 if !perSubject.isEmpty {
-                    Card(title: "Per vak") {
+                    Card(title: L("Per vak")) {
                         ForEach(Array(perSubject.enumerated()), id: \.element.id) { index, item in
                             if index > 0 { Divider() }
                             LabeledContent(item.subject) {
@@ -86,11 +98,11 @@ struct InsightsView: View {
                     }
                 }
 
-                Card(title: "Geschiedenis") {
+                Card(title: L("Geschiedenis")) {
                     if store.sessions.isEmpty {
                         EmptyStateView(systemImage: "clock",
-                                       title: "Nog geen blokken",
-                                       message: "Je afgeronde studieblokken verschijnen hier.")
+                                       title: L("Nog geen blokken"),
+                                       message: L("Je afgeronde studieblokken verschijnen hier."))
                     } else {
                         ForEach(Array(store.sessions.prefix(30).enumerated()), id: \.element.id) { index, s in
                             if index > 0 { Divider() }
@@ -103,18 +115,26 @@ struct InsightsView: View {
                     .font(.footnote).foregroundStyle(.secondary)
                     .padding(.horizontal, Theme.Spacing.xs)
             }
-            .navigationTitle("Inzicht")
+            .navigationTitle(L("Inzicht"))
         }
+    }
+
+    private func historyDetail(_ s: StudySession) -> String {
+        let date = s.startedAt.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(AppLanguage.locale))
+        var parts = [date, L("\(s.focusedMinutes) min", comment: "Duur in minuten, kort")]
+        if !s.subject.isEmpty { parts.append(s.subject) }
+        if s.scheduled { parts.append(L("vaste tijd", comment: "Blok dat vanzelf startte door een vaste studietijd")) }
+        return parts.joined(separator: " · ")
     }
 
     private func historyRow(_ s: StudySession) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.m) {
-            Image(systemName: s.completed ? "checkmark.circle.fill" : "minus.circle")
-                .foregroundStyle(s.completed ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
-                .accessibilityLabel(s.completed ? "Afgerond" : "Gestopt")
+            Image(systemName: s.completed ? "checkmark.circle.fill" : "xmark.circle")
+                .foregroundStyle(s.completed ? .primary : .secondary)
+                .accessibilityLabel(s.completed ? L("Afgerond") : L("Gestopt"))
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(s.task).font(.subheadline.weight(.medium))
-                Text("\(s.startedAt.formatted(date: .abbreviated, time: .shortened)) · \(s.focusedMinutes) min\(s.subject.isEmpty ? "" : " · \(s.subject)")\(s.scheduled ? " · vaste tijd" : "")")
+                Text(historyDetail(s))
                     .font(.footnote).foregroundStyle(.secondary)
             }
             Spacer(minLength: Theme.Spacing.s)

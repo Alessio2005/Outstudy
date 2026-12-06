@@ -1,4 +1,4 @@
-# Securitytest FocusBlok-backend (fase 2)
+# Securitytest Outstudy-backend (fase 2)
 
 Datum: 5 december 2026. Getest: de Supabase-backend uit PR 10 (branch `claude/project-thread-mtdfh0`) en de
 iOS-kant van de vriendenfunctie uit PR 7. Fixes staan in de PR van deze branch (`claude/project-thread-134e4b`).

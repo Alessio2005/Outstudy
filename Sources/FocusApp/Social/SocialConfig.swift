@@ -8,7 +8,7 @@ import Foundation
 /// - `FOCUSBLOK_SOCIAL_DEMO`: `YES` toont zonder server een demo met nepvrienden (alleen in het geheugen).
 ///
 /// Zonder server en zonder demo is de vriendenfunctie onzichtbaar. Zo komt er nooit een halve functie
-/// in de App Store (richtlijn 2.1) en blijft FocusBlok volledig bruikbaar zonder account.
+/// in de App Store (richtlijn 2.1) en blijft Outstudy volledig bruikbaar zonder account.
 enum SocialConfig {
     enum Mode: Equatable {
         case live(url: URL, key: String)
@@ -52,7 +52,7 @@ enum SocialConfig {
         let info = Bundle.main.infoDictionary ?? [:]
         let version = info["CFBundleShortVersionString"] as? String ?? "?"
         let build = info["CFBundleVersion"] as? String ?? "?"
-        return "\(version) (\(build))"
+        return "\(version) (\(build))" // l10n-ok
     }
 
     /// Maakt de juiste API voor deze build.

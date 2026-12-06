@@ -9,6 +9,7 @@ struct StartSessionView: View {
         case free = "Vrij"
         case pomodoro = "Pomodoro"
         var id: String { rawValue }
+        var title: String { self == .free ? L("Vrij", comment: "Soort studieblok: zonder rondes") : L("Pomodoro") }
     }
 
     @State private var task = ""
@@ -70,7 +71,7 @@ struct StartSessionView: View {
 
                 Section("Soort blok") {
                     Picker("Soort", selection: $mode) {
-                        ForEach(Mode.allCases) { Text($0.rawValue).tag($0) }
+                        ForEach(Mode.allCases) { Text($0.title).tag($0) }
                     }
                     .pickerStyle(.segmented)
 
@@ -113,6 +114,7 @@ struct StartSessionView: View {
 
                 Section {
                     Toggle("Strikte modus", isOn: $strict)
+                        .monochromeToggles()
                 } footer: {
                     Text("Stoppen kost 30 seconden wachten en een zin overtypen. Pauzetegoed is uit en geblokkeerde apps kun je niet verwijderen.")
                 }
@@ -122,7 +124,7 @@ struct StartSessionView: View {
                         Label("Schermtijd-toestemming nodig", systemImage: "lock.shield")
                             .font(.headline)
                             .foregroundStyle(.primary)
-                        Text("Zonder deze toestemming kan iOS geen apps op slot zetten. Een studieblok start pas als FocusBlok echt kan blokkeren.")
+                        Text("Zonder deze toestemming kan iOS geen apps op slot zetten. Een studieblok start pas als Outstudy echt kan blokkeren.")
                             .font(.footnote).foregroundStyle(.secondary)
                         Button("Toestemming geven") { Task { await screenTime.requestAuthorization() } }
                         if let error = screenTime.lastError {
@@ -131,24 +133,34 @@ struct StartSessionView: View {
                     }
                 }
             }
-            .navigationTitle("Nieuw studieblok")
+            .navigationTitle(L("Nieuw studieblok"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Annuleer") { dismiss() }
                 }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Start") {
-                        guard let list = selectedList else { return }
-                        AppStore.requestNotificationPermission()
-                        Haptics.success()
-                        store.start(task: task, subject: subject, plan: plan, list: list, strict: strict)
-                        dismiss()
-                    }
-                    .disabled(!canStart)
-                    .bold()
+            }
+            // Eén hoofdactie onderaan in inkt, binnen duimbereik (HIG Buttons › Style). Niet in de
+            // toolbar als bevestigingsknop: op iOS 26 wordt die een getint glasvlak met wit label,
+            // en met een bijna witte inkttint in donker is dat onleesbaar.
+            .floatingBottomBar {
+                Button(action: startSession) {
+                    PrimaryButtonLabel(L("Start studieblok"), systemImage: "play.fill")
                 }
+                .primaryButtonStyle()
+                .disabled(!canStart)
+                .padding(.horizontal, Theme.Spacing.screen)
+                .padding(.bottom, Theme.Spacing.s)
+                .frame(maxWidth: 600)
             }
         }
+    }
+
+    private func startSession() {
+        guard let list = selectedList else { return }
+        AppStore.requestNotificationPermission()
+        Haptics.success()
+        store.start(task: task, subject: subject, plan: plan, list: list, strict: strict)
+        dismiss()
     }
 }

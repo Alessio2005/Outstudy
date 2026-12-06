@@ -1,6 +1,6 @@
 import SwiftUI
 
-// Herbruikbare bouwstenen van het FocusBlok-designsysteem. Zie Theme.swift voor kleuren,
+// Herbruikbare bouwstenen van het Outstudy-designsysteem. Zie Theme.swift voor kleuren,
 // ruimte en typografie. Gebruik waar het kan gewoon List/Form; deze componenten zijn voor
 // schermen met kaarten (zoals Vandaag, Inzicht en Beloningen) en voor het leaderboard.
 
@@ -83,18 +83,22 @@ struct MetricRow: View {
 // MARK: - Knoppen
 
 extension View {
-    /// Grote hoofdknop over de volle breedte (één per scherm).
+    /// Grote hoofdknop over de volle breedte (één per scherm): massief inkt, omgekeerde tekst.
     func primaryButtonStyle() -> some View {
-        buttonStyle(.borderedProminent)
+        buttonStyle(InkButtonStyle())
+    }
+
+    /// Tweede knop naast of onder een hoofdknop: Liquid Glass (iOS 26) of grijs omrand vlak.
+    func secondaryButtonStyle() -> some View {
+        glassButtonStyle()
             .controlSize(.large)
             .buttonBorderShape(.capsule)
     }
 
-    /// Tweede knop naast of onder een hoofdknop.
-    func secondaryButtonStyle() -> some View {
-        buttonStyle(.bordered)
-            .controlSize(.large)
-            .buttonBorderShape(.capsule)
+    /// Kleine hoofdknop in een kaart (bijv. "Geef toegang"). Zelfde inkt als de grote hoofdknop.
+    func compactPrimaryButtonStyle() -> some View {
+        buttonStyle(InkButtonStyle())
+            .font(.subheadline.weight(.semibold))
     }
 }
 
@@ -123,7 +127,7 @@ struct PrimaryButtonLabel: View {
 
 // MARK: - Lijstrijen
 
-/// Rij met een SF Symbol in de accentkleur, een titel en een uitleg. Voor onboarding en uitleg.
+/// Rij met een SF Symbol in inkt, een titel en een uitleg. Voor onboarding en uitleg.
 struct FeatureRow: View {
     let systemImage: String
     let title: String
@@ -161,8 +165,8 @@ struct NoticeCard: View {
                 .fixedSize(horizontal: false, vertical: true)
             if let actionTitle, let action {
                 Button(actionTitle, action: action)
-                    .buttonStyle(.borderedProminent)
-                    .buttonBorderShape(.capsule)
+                    .compactPrimaryButtonStyle()
+                    .frame(minHeight: Theme.Size.minTapTarget)
                     .padding(.top, Theme.Spacing.xs)
             }
         }
@@ -188,7 +192,7 @@ struct EmptyStateView: View {
             Text(message).font(.subheadline).foregroundStyle(.secondary)
             if let actionTitle, let action {
                 Button(actionTitle, action: action)
-                    .buttonStyle(.bordered)
+                    .glassButtonStyle()
                     .buttonBorderShape(.capsule)
                     .padding(.top, Theme.Spacing.s)
             }
@@ -217,7 +221,7 @@ struct AvatarView: View {
     var body: some View {
         Text(initials)
             .font(.system(size: size * 0.38, weight: .semibold, design: .rounded))
-            .foregroundStyle(highlighted ? Color.white : Color.secondary)
+            .foregroundStyle(highlighted ? Theme.Colors.onAccent : Color.secondary)
             .frame(width: size, height: size)
             .background(highlighted ? AnyShapeStyle(.tint) : AnyShapeStyle(Theme.Colors.fill), in: Circle())
             .accessibilityHidden(true)
@@ -242,7 +246,7 @@ struct RankRow: View {
                 .frame(minWidth: 24, alignment: .trailing)
             AvatarView(name: name, size: Theme.Size.avatarSmall, highlighted: isCurrentUser)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                Text(isCurrentUser ? "\(name) (jij)" : name)
+                Text(isCurrentUser ? L("\(name) (jij)", comment: "Eigen regel in de ranglijst") : name)
                     .font(.body.weight(isCurrentUser ? .semibold : .regular))
                     .lineLimit(1)
                 if let detail {
@@ -257,7 +261,14 @@ struct RankRow: View {
         }
         .frame(minHeight: Theme.Size.minTapTarget)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Plaats \(rank), \(name)\(isCurrentUser ? ", jij" : ""), \(value)\(detail.map { ", \($0)" } ?? "")")
+        .accessibilityLabel(accessibilityText)
+    }
+
+    private var accessibilityText: String {
+        let who = isCurrentUser ? L("\(name) (jij)", comment: "Eigen regel in de ranglijst") : name
+        var parts = [L("Plaats \(rank)", comment: "VoiceOver, ranglijst"), who, value]
+        if let detail { parts.append(detail) }
+        return parts.joined(separator: ", ")
     }
 }
 
@@ -282,56 +293,24 @@ struct ProgressRing: View {
     }
 }
 
-/// Sobere plant die meegroeit met je level (fase 0 t/m 4): één kleur (de accentkleur),
-/// pot in neutraal grijs. Functioneel als voortgangsindicator, niet als decoratie.
-struct PlantView: View {
-    let stage: Int
+/// Level als getal in een voortgangsring (accentkleur). Vervangt de plant: sober en competitief.
+struct LevelBadge: View {
+    let level: Int
+    let progress: Double
 
     var body: some View {
-        Canvas { context, size in
-            let w = size.width, h = size.height
-            let potTop = h * 0.72
-            let neutral = GraphicsContext.Shading.color(Color(uiColor: .systemGray3))
-            let tint = GraphicsContext.Shading.style(TintShapeStyle())
-
-            var potPath = Path()
-            potPath.move(to: CGPoint(x: w * 0.30, y: potTop))
-            potPath.addLine(to: CGPoint(x: w * 0.70, y: potTop))
-            potPath.addLine(to: CGPoint(x: w * 0.64, y: h * 0.98))
-            potPath.addLine(to: CGPoint(x: w * 0.36, y: h * 0.98))
-            potPath.closeSubpath()
-            context.fill(potPath, with: neutral)
-
-            if stage == 0 {
-                context.fill(Path(ellipseIn: CGRect(x: w * 0.46, y: potTop - h * 0.06, width: w * 0.08, height: h * 0.05)),
-                             with: tint)
-                return
-            }
-
-            let heights: [CGFloat] = [0, 0.16, 0.28, 0.40, 0.50]
-            let stemTop = potTop - h * heights[min(stage, 4)]
-            var stemPath = Path()
-            stemPath.move(to: CGPoint(x: w / 2, y: potTop))
-            stemPath.addLine(to: CGPoint(x: w / 2, y: stemTop))
-            context.stroke(stemPath, with: tint, style: StrokeStyle(lineWidth: max(w * 0.03, 1.5), lineCap: .round))
-
-            let leafCount = min(stage * 2, 7)
-            for i in 0..<leafCount {
-                let t = CGFloat(i + 1) / CGFloat(leafCount + 1)
-                let y = potTop - (potTop - stemTop) * t
-                let scale = 0.7 + 0.3 * (1 - t)
-                let lw = w * 0.22 * scale, lh = h * 0.08 * scale
-                let left = i % 2 == 0
-                let rect = CGRect(x: left ? w / 2 - lw : w / 2, y: y - lh / 2, width: lw, height: lh)
-                context.fill(Path(ellipseIn: rect), with: tint)
-            }
-
-            let budSize = w * (stage >= 4 ? 0.14 : 0.08)
-            context.fill(Path(ellipseIn: CGRect(x: w / 2 - budSize / 2, y: stemTop - budSize * 0.8,
-                                                width: budSize, height: budSize)), with: tint)
+        ZStack {
+            Circle().stroke(Theme.Colors.fill, lineWidth: 6)
+            Circle()
+                .trim(from: 0, to: max(0.02, min(progress, 1)))
+                .stroke(.tint, style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+            Text("\(level)") // l10n-ok
+                .font(.title2.weight(.bold).monospacedDigit())
         }
         .accessibilityElement()
-        .accessibilityLabel("Plant, groeifase \(stage + 1) van 5")
+        .accessibilityLabel(L("Level \(level)"))
+        .accessibilityValue(L("\(Int((progress * 100).rounded())) procent naar het volgende level"))
     }
 }
 
@@ -344,5 +323,7 @@ func formatClock(_ seconds: TimeInterval) -> String {
 }
 
 func formatMinutes(_ minutes: Int) -> String {
-    minutes >= 60 ? "\(minutes / 60) u \(minutes % 60) m" : "\(minutes) min"
+    minutes >= 60
+        ? L("\(minutes / 60) u \(minutes % 60) m", comment: "Duur in uren en minuten, kort")
+        : L("\(minutes) min", comment: "Duur in minuten, kort")
 }

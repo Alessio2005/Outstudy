@@ -2,7 +2,7 @@ import Foundation
 import SwiftUI
 
 /// Toestand van de vriendenfunctie voor de schermen. Inloggen is optioneel: zonder account
-/// doet deze klasse niets en werkt de rest van FocusBlok gewoon.
+/// doet deze klasse niets en werkt de rest van Outstudy gewoon.
 @MainActor
 final class SocialStore: ObservableObject {
     @Published private(set) var me: Me?
@@ -117,13 +117,13 @@ final class SocialStore: ObservableObject {
     /// Schrijft de export van de server naar een tijdelijk bestand om te delen.
     func exportFile() async throws -> URL {
         let data = try await api.exportData()
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("FocusBlok-account-export.json")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Outstudy-account-export.json")
         try data.write(to: url, options: [.atomic, .completeFileProtection])
         return url
     }
 
     func removeExportFile() {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("FocusBlok-account-export.json")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Outstudy-account-export.json")
         try? FileManager.default.removeItem(at: url)
     }
 
@@ -255,14 +255,14 @@ final class SocialStore: ObservableObject {
                     let before = Set(friends.map(\.id))
                     try await redeemInvite(code)
                     let name = friends.first { !before.contains($0.id) }?.user.username
-                    notice = name.map { "Je bent nu vrienden met \($0)." } ?? "Uitnodiging geaccepteerd."
+                    notice = name.map { L("Je bent nu vrienden met \($0).") } ?? L("Uitnodiging geaccepteerd.")
                 } catch {
                     notice = error.localizedDescription
                 }
             }
         } else {
             pendingInviteCode = code
-            notice = "Je hebt een uitnodiging gekregen. Ga naar Meer > Vrienden en ranglijst om een account te maken of in te loggen."
+            notice = L("Je hebt een uitnodiging gekregen. Ga naar Meer > Vrienden en ranglijst om een account te maken of in te loggen.")
         }
         return true
     }

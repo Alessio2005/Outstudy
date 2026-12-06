@@ -32,7 +32,7 @@ struct BlockingView: View {
                         for i in offsets where items.count > 1 { store.delete(items[i]) }
                     }
                     Button {
-                        editingList = BlockList(name: "Nieuwe lijst")
+                        editingList = BlockList(name: L("Nieuwe lijst"))
                     } label: { Label("Lijst toevoegen", systemImage: "plus") }
                 } header: {
                     Text("Blokkeerlijsten")
@@ -40,19 +40,19 @@ struct BlockingView: View {
                     Text("Deze apps gaan op slot tijdens een studieblok.")
                 }
 
-                ruleSection(kind: .schedule, title: "Vaste studietijden",
-                            footer: "Start vanzelf op de gekozen dagen en tijden, ook als FocusBlok dicht is. Een tijdvak duurt minstens 15 minuten.",
-                            newRule: FocusRule(name: "Studieblok", kind: .schedule))
+                ruleSection(kind: .schedule, title: L("Vaste studietijden"),
+                            footer: L("Start vanzelf op de gekozen dagen en tijden, ook als Outstudy dicht is. Een tijdvak duurt minstens 15 minuten."),
+                            newRule: FocusRule(name: L("Studieblok"), kind: .schedule))
 
-                ruleSection(kind: .dailyLimit, title: "Dagelijkse limieten",
-                            footer: "Na de limiet blokkeert iOS de gekozen apps tot middernacht.",
-                            newRule: FocusRule(name: "Nieuwe limiet", kind: .dailyLimit))
+                ruleSection(kind: .dailyLimit, title: L("Dagelijkse limieten"),
+                            footer: L("Na de limiet blokkeert iOS de gekozen apps tot middernacht."),
+                            newRule: FocusRule(name: L("Nieuwe limiet"), kind: .dailyLimit))
 
                 if let error = screenTime.lastError {
                     Section { Text(error).font(.footnote).foregroundStyle(Theme.Colors.critical) }
                 }
             }
-            .navigationTitle("Blokkeren")
+            .navigationTitle(L("Blokkeren"))
             .sheet(item: $editingList) { list in
                 BlockListEditor(list: list)
             }
@@ -121,7 +121,7 @@ struct BlockListEditor: View {
                     }
                 }
             }
-            .navigationTitle("Blokkeerlijst")
+            .navigationTitle(L("Blokkeerlijst"))
             .navigationBarTitleDisplayMode(.inline)
             .familyActivityPicker(isPresented: $showPicker, selection: $list.selection)
             .toolbar {
@@ -132,6 +132,7 @@ struct BlockListEditor: View {
                         dismiss()
                     }
                     .disabled(list.name.trimmingCharacters(in: .whitespaces).isEmpty)
+                    .confirmationTint()
                 }
             }
         }
@@ -143,15 +144,14 @@ struct AuthorizationBanner: View {
     @EnvironmentObject private var screenTime: ScreenTimeManager
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.s) {
             Label("Schermtijd-toegang nodig", systemImage: "lock.shield").font(.headline)
-            Text("FocusBlok heeft toestemming nodig om apps te kiezen en te blokkeren.")
+            Text("Outstudy heeft toestemming nodig om apps te kiezen en te blokkeren.")
                 .font(.subheadline).foregroundStyle(.secondary)
             Button("Toestemming geven") {
                 Task { await screenTime.requestAuthorization() }
             }
-            .buttonStyle(.borderedProminent)
-            .buttonBorderShape(.capsule)
+            .compactPrimaryButtonStyle()
         }
         .padding(.vertical, 4)
     }

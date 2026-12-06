@@ -52,7 +52,7 @@ Interaction** (App Functionality, linked, geen tracking). Niet gepubliceerd; Pri
 | Privacy Policy URL | leeg | URL hierboven | Invullen na publicatie van de pagina |
 
 Ik heb dit niet in App Store Connect gecontroleerd of veranderd (geen toegang vanuit deze sessie en geen akkoord).
-De stand hierboven komt uit de projectnotities van die sessie. Controleer het zelf even in *App Store Connect > FocusBlok >
+De stand hierboven komt uit de projectnotities van die sessie. Controleer het zelf even in *App Store Connect > Outstudy >
 App Privacy* voordat je publiceert.
 
 **Belangrijk:** de labels gelden voor de hele app, ook voor de huidige versie zonder account. Publiceer ze dus pas

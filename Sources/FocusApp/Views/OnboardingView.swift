@@ -6,6 +6,7 @@ struct OnboardingView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .largeTitle) private var iconSize: CGFloat = 56
     @State private var step = 0
 
     var body: some View {
@@ -30,7 +31,7 @@ struct OnboardingView: View {
                         store.updateProfile { $0.onboardingDone = true }
                     }
                 } label: {
-                    PrimaryButtonLabel(step == 0 ? "Ga door" : "Aan de slag")
+                    PrimaryButtonLabel(step == 0 ? L("Ga door") : L("Aan de slag"))
                 }
                 .primaryButtonStyle()
 
@@ -48,21 +49,21 @@ struct OnboardingView: View {
 
     private var welcome: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xxl) {
-            Text("Welkom bij\nFocusBlok")
+            Text("Welkom bij\nOutstudy")
                 .font(.largeTitle.bold())
                 .frame(maxWidth: .infinity, alignment: .center)
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
 
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                FeatureRow(systemImage: "checklist", title: "Eén blok, één taak",
-                           text: "Plan een telefoonvrij studieblok met één concrete taak. Vrij of met Pomodoro-rondes.")
-                FeatureRow(systemImage: "lock", title: "Afleiding op slot",
-                           text: "De apps die jou afleiden gaan op slot. Bellen en berichten blijven werken.")
-                FeatureRow(systemImage: "tray", title: "Parkeer je gedachten",
-                           text: "Schiet je iets te binnen? Zet het op je parkeerlijst en ga door.")
-                FeatureRow(systemImage: "rosette", title: "Houd het vol",
-                           text: "Verdien XP en pauzetegoed, laat je plant groeien en houd je streak vast.")
+                FeatureRow(systemImage: "checklist", title: L("Eén blok, één taak"),
+                           text: L("Plan een telefoonvrij studieblok met één concrete taak. Vrij of met Pomodoro-rondes."))
+                FeatureRow(systemImage: "lock", title: L("Afleiding op slot"),
+                           text: L("De apps die jou afleiden gaan op slot. Bellen en berichten blijven werken."))
+                FeatureRow(systemImage: "tray", title: L("Parkeer je gedachten"),
+                           text: L("Schiet je iets te binnen? Zet het op je parkeerlijst en ga door."))
+                FeatureRow(systemImage: "trophy", title: L("Strijd om de top"),
+                           text: L("Verdien XP, houd je streak vast en klim op de ranglijst met je vrienden."))
             }
         }
     }
@@ -70,14 +71,14 @@ struct OnboardingView: View {
     private var permission: some View {
         VStack(spacing: Theme.Spacing.l) {
             Image(systemName: "hourglass")
-                .font(.system(size: 56, weight: .regular))
+                .font(.system(size: iconSize, weight: .regular))
                 .foregroundStyle(.tint)
                 .padding(.bottom, Theme.Spacing.s)
                 .accessibilityHidden(true)
             Text("Schermtijd")
                 .font(.largeTitle.bold())
                 .accessibilityAddTraits(.isHeader)
-            Text("FocusBlok gebruikt Schermtijd van iOS om apps te blokkeren. Je kiest zelf welke apps. Alles blijft op je iPhone.")
+            Text("Outstudy gebruikt Schermtijd van iOS om apps te blokkeren. Je kiest zelf welke apps. Alles blijft op je iPhone.")
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

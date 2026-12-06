@@ -1,22 +1,22 @@
-# Privacyverklaring FocusBlok (versie met account)
+# Privacyverklaring Outstudy (versie met account)
 
 *Versie 2026-12 · laatst bijgewerkt: [datum van publicatie] · [English version below](#privacy-policy-focusblok-version-with-account)*
 
 > **Status: concept, nog niet publiceren.** Deze tekst vervangt `docs/privacy.md` pas in de release waarin accounts,
 > vrienden en het leaderboard live gaan. Alles tussen **[vierkante haken]** moet nog ingevuld worden; zie
 > [README.md](README.md#invullijst). De versie (`2026-12`) moet gelijk zijn aan `acceptedPrivacyVersion` die de app bij
-> registreren meestuurt. Verandert de appnaam, vervang dan "FocusBlok" overal (ook in de Engelse tekst).
+> registreren meestuurt. Verandert de appnaam, vervang dan "Outstudy" overal (ook in de Engelse tekst).
 > Dit is conceptwerk en geen juridisch advies.
 
 ---
 
-FocusBlok is een iOS-app die afleidende apps blokkeert tijdens studieblokken. De app is gemaakt door Alessio, Isabelle
-en Ties als studieproject (Saxion Deventer, Design Challenge). In deze verklaring lees je welke gegevens FocusBlok
+Outstudy is een iOS-app die afleidende apps blokkeert tijdens studieblokken. De app is gemaakt door Alessio, Isabelle
+en Ties als studieproject (Saxion Deventer, Design Challenge). In deze verklaring lees je welke gegevens Outstudy
 gebruikt, waar die staan, hoe lang we ze bewaren en wat je rechten zijn.
 
 ## 1. In het kort
 
-- **Zonder account** blijft alles op je iPhone. FocusBlok stuurt dan niets naar internet.
+- **Zonder account** blijft alles op je iPhone. Outstudy stuurt dan niets naar internet.
 - **Een account is optioneel** en alleen nodig voor vrienden en het leaderboard. Je moet daarvoor **16 jaar of ouder** zijn.
 - Met een account bewaren we op onze server alleen wat daarvoor nodig is: je **gebruikersnaam**, een **beveiligde
   versie van je wachtwoord**, je **vrienden** en alleen de **cijfers die jij zelf deelt** (gefocuste minuten, focus-XP,
@@ -47,16 +47,16 @@ Gegevens die alleen op je iPhone staan, verwerken wij niet: daar heb je zelf de 
 | Voortgang en instellingen | XP, munten, streak, prestaties, thema | Beloningen en weergave |
 | Inlogsessie (alleen met account) | toegangs- en verversingstoken | Ingelogd blijven |
 
-**Welke apps je kiest**, ziet FocusBlok niet: Apple's Schermtijd geeft de app alleen versleutelde verwijzingen (tokens),
-geen namen. FocusBlok leest je schermtijd per app niet uit en heeft geen toegang tot je berichten, contacten,
+**Welke apps je kiest**, ziet Outstudy niet: Apple's Schermtijd geeft de app alleen versleutelde verwijzingen (tokens),
+geen namen. Outstudy leest je schermtijd per app niet uit en heeft geen toegang tot je berichten, contacten,
 locatie, foto's of gezondheidsgegevens.
 
-De gegevens staan in de afgeschermde opslag van FocusBlok (een App Group die alleen FocusBlok en de eigen
+De gegevens staan in de afgeschermde opslag van Outstudy (een App Group die alleen Outstudy en de eigen
 Schermtijd-extensies kunnen lezen). Je inlogsessie staat in de beveiligde iOS-sleutelhanger, alleen op dit toestel
 (niet in iCloud-sleutelhanger). Maak je een iPhone-back-up via iCloud of je computer, dan neemt iOS de appgegevens daarin
 mee; die back-up valt onder jouw eigen Apple-account.
 
-**Meldingen en blokkeerscherm.** FocusBlok stuurt alleen lokale meldingen. De naam van je taak staat standaard niet in
+**Meldingen en blokkeerscherm.** Outstudy stuurt alleen lokale meldingen. De naam van je taak staat standaard niet in
 meldingen en op het blokkeerscherm, omdat anderen die kunnen zien. Je kunt dat aanzetten in *Meer > Instellingen > Privacy*.
 
 **Toestemmingen.** *Schermtijd* (nodig om apps te blokkeren) en *Meldingen* (optioneel). Je kunt beide intrekken in de
@@ -123,7 +123,7 @@ besluiten over je op basis van alleen automatische verwerking; meldingen beoorde
 ## 7. Minimumleeftijd
 
 Een account kan vanaf **16 jaar**. Bij registreren vragen we je dat te bevestigen; we vragen geen geboortedatum. Ben je
-jonger, gebruik FocusBlok dan zonder account: alles behalve vrienden en het leaderboard werkt dan gewoon. Merken we dat
+jonger, gebruik Outstudy dan zonder account: alles behalve vrienden en het leaderboard werkt dan gewoon. Merken we dat
 een account van iemand jonger dan 16 is, dan verwijderen we het.
 
 ## 8. Je rechten
@@ -158,21 +158,21 @@ versienummer bovenaan deze pagina.
 
 ## 11. Contact
 
-**[naam verantwoordelijke]** · FocusBlok (studieproject van Alessio, Isabelle en Ties, Saxion Deventer)
+**[naam verantwoordelijke]** · Outstudy (studieproject van Alessio, Isabelle en Ties, Saxion Deventer)
 E-mail: **[privacy-e-mailadres]**
 
 ---
 
-# Privacy Policy FocusBlok (version with account)
+# Privacy Policy Outstudy (version with account)
 
 *Version 2026-12 · last updated: [date of publication]*
 
-FocusBlok is an iOS app that blocks distracting apps during study sessions, made by Alessio, Isabelle and Ties as a
+Outstudy is an iOS app that blocks distracting apps during study sessions, made by Alessio, Isabelle and Ties as a
 student project (Saxion University of Applied Sciences, Deventer, the Netherlands).
 
 ## 1. Summary
 
-- **Without an account** everything stays on your iPhone and FocusBlok sends nothing over the internet.
+- **Without an account** everything stays on your iPhone and Outstudy sends nothing over the internet.
 - **An account is optional** and only needed for friends and the leaderboard. You must be **16 or older**.
 - With an account our server stores only what that needs: your **username**, a **protected form of your password**,
   your **friends** and only the **numbers you choose to share** (focus minutes, focus XP, streak). Sharing is **off** by
@@ -192,7 +192,7 @@ on your iPhone is not processed by us.
 
 Your optional nickname; study sessions (task, subject, date, times, duration, completed or not); how often you tried to
 open a blocked app; parking list notes; block lists, scheduled study times and limits; progress and settings; and, with
-an account, your sign-in session (stored in the iOS Keychain on this device only, not synced to iCloud). FocusBlok
+an account, your sign-in session (stored in the iOS Keychain on this device only, not synced to iCloud). Outstudy
 cannot see which apps you select (Screen Time only provides encrypted tokens) and does not read your per-app screen time.
 Your task name is hidden in notifications and on the shield screen by default.
 
@@ -241,7 +241,7 @@ deleted in the meantime again.
 ## 7. Minimum age
 
 An account requires you to be **16 or older**; we ask you to confirm this and do not ask for your date of birth. If you
-are younger, use FocusBlok without an account. If we learn that an account belongs to someone under 16, we delete it.
+are younger, use Outstudy without an account. If we learn that an account belongs to someone under 16, we delete it.
 
 ## 8. Your rights
 
@@ -270,5 +270,5 @@ You will see important changes in the app before they take effect. Each version 
 
 ## 11. Contact
 
-**[name of controller]** · FocusBlok (student project by Alessio, Isabelle and Ties, Saxion Deventer)
+**[name of controller]** · Outstudy (student project by Alessio, Isabelle and Ties, Saxion Deventer)
 Email: **[privacy email]**

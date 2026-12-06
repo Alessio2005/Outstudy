@@ -1,6 +1,6 @@
 import Foundation
 
-/// Het ENIGE dat FocusBlok voor het vriendenleaderboard van het toestel mag sturen: de body van `PUT /v1/me/stats`
+/// Het ENIGE dat Outstudy voor het vriendenleaderboard van het toestel mag sturen: de body van `PUT /v1/me/stats`
 /// (API-contract v1, /mnt/project-files/backend/api-contract-v1.md).
 ///
 /// Waarom zo beperkt (zie docs/app-store-compliance.md, eis C-1):
@@ -37,7 +37,7 @@ struct LeaderboardStats: Codable, Equatable {
     static let maxXP = 10_000_000
     static let maxStreak = 10_000
 
-    /// Bouwt de upload uitsluitend uit FocusBlok's eigen timergegevens van afgeronde blokken.
+    /// Bouwt de upload uitsluitend uit Outstudy's eigen timergegevens van afgeronde blokken.
     static func make(from sessions: [StudySession], streak: Int, now: Date = Date(),
                      timeZone: TimeZone = .current) -> LeaderboardStats {
         var cal = Calendar(identifier: .gregorian)

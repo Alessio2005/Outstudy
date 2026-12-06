@@ -5,15 +5,15 @@ struct MoreView: View {
     var body: some View {
         NavigationStack {
             List {
-                FriendsMoreSection()
+                RewardsMoreSection()
                 Section {
                     NavigationLink { NotesView() } label: { Label("Parkeerlijst", systemImage: "tray") }
                     NavigationLink { SettingsView() } label: { Label("Instellingen", systemImage: "gearshape") }
                     NavigationLink { PrivacyView() } label: { Label("Privacy en je gegevens", systemImage: "hand.raised") }
-                    NavigationLink { CreditsView() } label: { Label("Over FocusBlok", systemImage: "info.circle") }
+                    NavigationLink { CreditsView() } label: { Label("Over Outstudy", systemImage: "info.circle") }
                 }
             }
-            .navigationTitle("Meer")
+            .navigationTitle(L("Meer"))
         }
     }
 }
@@ -43,29 +43,31 @@ struct NotesView: View {
             }
             Section {
                 if store.notes.isEmpty {
-                    EmptyStateView(systemImage: "tray", title: "Niets geparkeerd",
-                                   message: "Gedachten die je tijdens een blok parkeert, verschijnen hier.")
+                    EmptyStateView(systemImage: "tray", title: L("Niets geparkeerd"),
+                                   message: L("Gedachten die je tijdens een blok parkeert, verschijnen hier."))
                         .listRowBackground(Color.clear)
                 }
                 ForEach(store.notes.sorted { !$0.done && $1.done }) { note in
                     Button { store.toggle(note) } label: {
                         HStack {
                             Image(systemName: note.done ? "checkmark.circle.fill" : "circle")
-                                .foregroundStyle(note.done ? Color.accentColor : .secondary)
+                                .foregroundStyle(note.done ? Theme.Colors.accent : .secondary)
+                                .accessibilityHidden(true)
                             VStack(alignment: .leading) {
                                 Text(note.text).strikethrough(note.done).foregroundStyle(note.done ? .secondary : .primary)
-                                Text(note.createdAt.formatted(date: .abbreviated, time: .shortened))
+                                Text(note.createdAt.appFormatted(date: .abbreviated, time: .shortened))
                                     .font(.caption).foregroundStyle(.secondary)
                             }
                         }
                     }
+                    .accessibilityAddTraits(note.done ? .isSelected : [])
                     .swipeActions {
                         Button(role: .destructive) { store.delete(note) } label: { Label("Verwijder", systemImage: "trash") }
                     }
                 }
             }
         }
-        .navigationTitle("Parkeerlijst")
+        .navigationTitle(L("Parkeerlijst"))
     }
 
     private func add() {
@@ -87,10 +89,10 @@ struct SettingsView: View {
 
     private var statusText: String {
         switch screenTime.authorizationStatus {
-        case .approved: return "Toegestaan"
-        case .denied: return "Geweigerd"
-        case .notDetermined: return "Nog niet gevraagd"
-        default: return "Onbekend"
+        case .approved: return L("Toegestaan")
+        case .denied: return L("Geweigerd")
+        case .notDetermined: return L("Nog niet gevraagd")
+        default: return L("Onbekend")
         }
     }
 
@@ -104,15 +106,33 @@ struct SettingsView: View {
                 Button("Meldingen toestaan") { AppStore.requestNotificationPermission() }
             }
 
-            Section("Weergave") {
-                Picker("Thema", selection: Binding(
-                    get: { store.profile.darkMode },
-                    set: { value in store.updateProfile { $0.darkMode = value } }
+            Section {
+                Picker("Taal", selection: Binding(
+                    get: { AppLanguage.chosen ?? "" },
+                    set: { code in
+                        MainTabs.pendingTab = 4
+                        AppLanguage.set(code.isEmpty ? nil : code)
+                    }
                 )) {
-                    Text("Systeem").tag(0)
-                    Text("Licht").tag(1)
-                    Text("Donker").tag(2)
+                    Text("Zoals iPhone").tag("")
+                    ForEach(AppLanguage.supported, id: \.self) { code in
+                        Text(verbatim: AppLanguage.nativeName(code)).tag(code)
+                    }
                 }
+                Button("Taal kiezen in iOS-instellingen") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        UIApplication.shared.open(url)
+                    }
+                }
+            } header: {
+                Text("Taal")
+            } footer: {
+                Text("Standaard gebruikt de app de taal van je iPhone. Kies je hier een andere taal, dan geldt die ook voor meldingen en het blokkeerscherm.")
+            }
+
+            // Geen eigen licht/donker-keuze: de app volgt altijd de weergave van iOS
+            // (HIG, Dark Mode: "Avoid offering an app-specific appearance setting").
+            Section("Naam") {
                 TextField("Je naam (voor de begroeting)", text: $nickname)
                     .limitText($nickname, to: InputLimits.nickname)
                 Button("Naam opslaan") {
@@ -156,7 +176,7 @@ struct SettingsView: View {
                 Text("Alles staat alleen op deze telefoon. Alleen met een vriendenaccount gaan de totalen die jij kiest naar de vriendenserver. De export bevat je profiel, blokken, taken en parkeerlijst en wordt verwijderd zodra je dit scherm verlaat.")
             }
         }
-        .navigationTitle("Instellingen")
+        .navigationTitle(L("Instellingen"))
         .onAppear {
             nickname = store.profile.nickname
             showTaskName = FocusShared.showTaskName
@@ -186,7 +206,7 @@ struct SettingsView: View {
         do {
             exportURL = try store.makeExport()
         } catch {
-            wipeMessage = "Exporteren is mislukt: \(error.localizedDescription)"
+            wipeMessage = L("Exporteren is mislukt: \(error.localizedDescription)")
         }
     }
 
@@ -194,7 +214,7 @@ struct SettingsView: View {
         exportURL = nil
         do {
             try store.wipeAll()
-            wipeMessage = "Alle gegevens zijn gewist."
+            wipeMessage = L("Alle gegevens zijn gewist.")
         } catch {
             wipeMessage = error.localizedDescription
         }
@@ -215,7 +235,7 @@ struct CreditsView: View {
         List {
             Section {
                 VStack(spacing: Theme.Spacing.xs) {
-                    Text("FocusBlok").font(.title2.bold())
+                    Text("Outstudy").font(.title2.bold())
                     Text("Versie \(version)").font(.subheadline).foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity)
@@ -237,7 +257,7 @@ struct CreditsView: View {
             Section("Onze ontwerpvraag") {
                 VStack(alignment: .leading, spacing: Theme.Spacing.s) {
                     Text("Hoe kunnen we studenten helpen om tijdens het zelfstandig studeren praktische strategieën toe te passen, zodat hun telefoon hen minder afleidt?")
-                    Text("FocusBlok is ontworpen voor studenten zoals onze persona Sam: wie de strategieën wel kent, maar ze niet altijd toepast. Telefoonvrije blokken met één duidelijke taak, een parkeerlijst voor lastige vragen en een beloning na afloop.")
+                    Text("Outstudy is ontworpen voor studenten zoals onze persona Sam: wie de strategieën wel kent, maar ze niet altijd toepast. Telefoonvrije blokken met één duidelijke taak, een parkeerlijst voor lastige vragen en een beloning na afloop.")
                         .font(.subheadline).foregroundStyle(.secondary)
                     Text("Met dank aan iedereen die meedeed aan onze interviews en brainstormsessie.")
                         .font(.footnote).foregroundStyle(.secondary)
@@ -261,10 +281,10 @@ struct CreditsView: View {
                 Link("Privacyverklaring (website)", destination: AppLinks.privacyPolicy)
                 Link("Hulp en contact", destination: AppLinks.support)
             } footer: {
-                Text("FocusBlok heeft geen account en geen internetverbinding nodig. Je blokken, notities en beloningen staan alleen op deze telefoon. Een vriendenaccount is optioneel.")
+                Text("Outstudy heeft geen account en geen internetverbinding nodig. Je blokken, notities en beloningen staan alleen op deze telefoon. Een vriendenaccount is optioneel.")
             }
         }
-        .navigationTitle("Over")
+        .navigationTitle(L("Over"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
