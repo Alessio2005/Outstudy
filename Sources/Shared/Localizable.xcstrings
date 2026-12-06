@@ -27715,6 +27715,742 @@
     },
     "•": {
       "shouldTranslate": false
+    },
+    "Dit account is geblokkeerd door de beheerder.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This account has been blocked by the administrator."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Account wurde vom Administrator gesperrt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce compte a été bloqué par l'administrateur."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El administrador ha bloqueado esta cuenta."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo account è stato bloccato dall'amministratore."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta conta foi bloqueada pelo administrador."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu hesap yönetici tarafından engellendi."
+          }
+        }
+      }
+    },
+    "Focus je met me mee in FocusBlok? Open FocusBlok > Vrienden > Vriend toevoegen en vul mijn code in: %@. Of tik op %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Want to focus with me in FocusBlok? Open FocusBlok > Friends > Add friend and enter my code: %@. Or tap %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fokussierst du mit mir in FocusBlok? Öffne FocusBlok > Freunde > Freund hinzufügen und gib meinen Code ein: %@. Oder tippe auf %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu te concentres avec moi dans FocusBlok ? Ouvre FocusBlok > Amis > Ajouter un ami et saisis mon code : %@. Ou touche %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Te concentras conmigo en FocusBlok? Abre FocusBlok > Amigos > Añadir amigo e introduce mi código: %@. O toca %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ti concentri con me in FocusBlok? Apri FocusBlok > Amici > Aggiungi amico e inserisci il mio codice: %@. Oppure tocca %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bora focar comigo no FocusBlok? Abra FocusBlok > Amigos > Adicionar amigo e digite meu código: %@. Ou toque em %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FocusBlok'ta benimle odaklanır mısın? FocusBlok > Arkadaşlar > Arkadaş ekle'yi aç ve kodumu gir: %@. Ya da şuna dokun: %@"
+          }
+        }
+      }
+    },
+    "Gebruik minstens 4 verschillende tekens.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use at least 4 different characters."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwende mindestens 4 verschiedene Zeichen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilise au moins 4 caractères différents."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa al menos 4 caracteres distintos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa almeno 4 caratteri diversi."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use pelo menos 4 caracteres diferentes."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En az 4 farklı karakter kullan."
+          }
+        }
+      }
+    },
+    "Gebruikersnaam of wachtwoord klopt niet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Username or password is incorrect."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benutzername oder Passwort ist falsch."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom d'utilisateur ou mot de passe incorrect."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El nombre de usuario o la contraseña no son correctos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome utente o password non corretti."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome de usuário ou senha incorretos."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanıcı adı veya şifre yanlış."
+          }
+        }
+      }
+    },
+    "Je account, gebruikersnaam en wachtwoord": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account, username and password"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Account, dein Benutzername und dein Passwort"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton compte, ton nom d'utilisateur et ton mot de passe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu cuenta, nombre de usuario y contraseña"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo account, nome utente e password"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua conta, nome de usuário e senha"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabın, kullanıcı adın ve şifren"
+          }
+        }
+      }
+    },
+    "Je cijfers konden niet worden bijgewerkt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your stats couldn't be updated."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Zahlen konnten nicht aktualisiert werden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes statistiques n'ont pas pu être mises à jour."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han podido actualizar tus cifras."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è stato possibile aggiornare i tuoi dati."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível atualizar seus números."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstatistiklerin güncellenemedi."
+          }
+        }
+      }
+    },
+    "Je gebruikersnaam is het enige wat vrienden van je zien; gebruik liever niet je volledige naam. Wachtwoord: minstens 12 tekens, bijvoorbeeld een korte zin. Er is geen e-mailadres, dus een vergeten wachtwoord kan niet worden hersteld. Laat iCloud-sleutelhanger het bewaren.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your username is the only thing friends see about you; better not use your full name. Password: at least 12 characters, for example a short sentence. There's no email address, so a forgotten password can't be recovered. Let iCloud Keychain save it."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Benutzername ist das Einzige, was Freunde von dir sehen; verwende lieber nicht deinen vollen Namen. Passwort: mindestens 12 Zeichen, zum Beispiel ein kurzer Satz. Es gibt keine E-Mail-Adresse, ein vergessenes Passwort kann also nicht wiederhergestellt werden. Lass es im iCloud-Schlüsselbund sichern."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton nom d'utilisateur est la seule chose que tes amis voient de toi ; évite d'utiliser ton nom complet. Mot de passe : au moins 12 caractères, par exemple une courte phrase. Il n'y a pas d'adresse e-mail, donc un mot de passe oublié ne peut pas être récupéré. Laisse le trousseau iCloud l'enregistrer."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu nombre de usuario es lo único que tus amigos ven de ti; mejor no uses tu nombre completo. Contraseña: al menos 12 caracteres, por ejemplo una frase corta. No hay correo electrónico, así que una contraseña olvidada no se puede recuperar. Deja que el Llavero de iCloud la guarde."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il nome utente è l'unica cosa che gli amici vedono di te; meglio non usare il tuo nome completo. Password: almeno 12 caratteri, per esempio una breve frase. Non c'è un indirizzo email, quindi una password dimenticata non può essere recuperata. Lascia che la salvi il Portachiavi iCloud."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu nome de usuário é a única coisa que os amigos veem de você; é melhor não usar seu nome completo. Senha: pelo menos 12 caracteres, por exemplo uma frase curta. Não há e-mail, então uma senha esquecida não pode ser recuperada. Deixe as Chaves do iCloud guardá-la."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkadaşlarının senden gördüğü tek şey kullanıcı adın; tam adını kullanmamaya çalış. Şifre: en az 12 karakter, örneğin kısa bir cümle. E-posta adresi olmadığı için unutulan şifre kurtarılamaz. iCloud Anahtar Zinciri'nin kaydetmesine izin ver."
+          }
+        }
+      }
+    },
+    "Je kunt je gebruikersnaam maar één keer per 30 dagen wijzigen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can only change your username once every 30 days."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst deinen Benutzernamen nur einmal alle 30 Tage ändern."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu ne peux changer ton nom d'utilisateur qu'une fois tous les 30 jours."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo puedes cambiar tu nombre de usuario una vez cada 30 días."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puoi cambiare il nome utente solo una volta ogni 30 giorni."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você só pode mudar seu nome de usuário uma vez a cada 30 dias."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanıcı adını 30 günde yalnızca bir kez değiştirebilirsin."
+          }
+        }
+      }
+    },
+    "Je wachtwoord mag je gebruikersnaam niet bevatten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your password can't contain your username."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Passwort darf deinen Benutzernamen nicht enthalten."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton mot de passe ne doit pas contenir ton nom d'utilisateur."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu contraseña no puede contener tu nombre de usuario."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La password non può contenere il tuo nome utente."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua senha não pode conter seu nome de usuário."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şifren kullanıcı adını içeremez."
+          }
+        }
+      }
+    },
+    "Je wordt overal uitgelogd en hier meteen weer ingelogd. Er is geen e-mailherstel: laat iCloud-sleutelhanger het nieuwe wachtwoord bewaren.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You'll be signed out everywhere and signed right back in here. There's no email recovery: let iCloud Keychain save the new password."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du wirst überall abgemeldet und hier sofort wieder angemeldet. Es gibt keine Wiederherstellung per E-Mail: Lass das neue Passwort im iCloud-Schlüsselbund sichern."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu seras déconnecté partout et reconnecté ici aussitôt. Il n'y a pas de récupération par e-mail : laisse le trousseau iCloud enregistrer le nouveau mot de passe."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se cerrará tu sesión en todas partes y aquí volverás a entrar al momento. No hay recuperación por correo: deja que el Llavero de iCloud guarde la nueva contraseña."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verrai disconnesso ovunque e subito ricollegato qui. Non c'è recupero via email: lascia che il Portachiavi iCloud salvi la nuova password."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você sairá de todos os lugares e entrará de novo aqui na hora. Não há recuperação por e-mail: deixe as Chaves do iCloud guardarem a nova senha."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her yerde oturumun kapanır ve burada hemen yeniden açılır. E-postayla kurtarma yok: yeni şifreyi iCloud Anahtar Zinciri kaydetsin."
+          }
+        }
+      }
+    },
+    "Kies iets dat minder makkelijk te raden is dan een reeks.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose something harder to guess than a sequence."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle etwas, das schwerer zu erraten ist als eine Zeichenfolge."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisis quelque chose de plus difficile à deviner qu'une suite."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige algo más difícil de adivinar que una secuencia."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli qualcosa di più difficile da indovinare di una sequenza."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha algo mais difícil de adivinhar do que uma sequência."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir diziden daha zor tahmin edilecek bir şey seç."
+          }
+        }
+      }
+    },
+    "Lid sinds %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Member since %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitglied seit %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membre depuis %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miembro desde %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membro dal %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membro desde %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üyelik başlangıcı: %@"
+          }
+        }
+      }
+    },
+    "Maak je een vriendenaccount, dan bewaart de vriendenserver (Supabase, in de EU) je gebruikersnaam, een versleutelde vorm van je wachtwoord (nooit het wachtwoord zelf) en alleen de totalen die jij deelt: focusminuten per dag van afgeronde blokken, focus-XP (1 per gefocuste minuut) en je streak. Je gewone XP, level en pogingen deelt FocusBlok nooit.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you create a friends account, the friends server (Supabase, in the EU) stores your username, an encrypted form of your password (never the password itself) and only the totals you share: focus minutes per day from completed blocks, focus XP (1 per focused minute) and your streak. FocusBlok never shares your regular XP, level or attempts."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du einen Freunde-Account erstellst, speichert der Freunde-Server (Supabase, in der EU) deinen Benutzernamen, eine verschlüsselte Form deines Passworts (nie das Passwort selbst) und nur die Summen, die du teilst: Fokusminuten pro Tag aus abgeschlossenen Blöcken, Fokus-XP (1 pro fokussierter Minute) und deine Serie. Deine normalen XP, dein Level und deine Versuche teilt FocusBlok nie."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si tu crées un compte amis, le serveur des amis (Supabase, dans l'UE) enregistre ton nom d'utilisateur, une forme chiffrée de ton mot de passe (jamais le mot de passe lui-même) et uniquement les totaux que tu partages : minutes de concentration par jour issues des blocs terminés, XP focus (1 par minute de concentration) et ta série. FocusBlok ne partage jamais tes XP normaux, ton niveau ni tes tentatives."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si creas una cuenta de amigos, el servidor de amigos (Supabase, en la UE) guarda tu nombre de usuario, una forma cifrada de tu contraseña (nunca la contraseña en sí) y solo los totales que compartes: minutos de enfoque por día de bloques completados, XP de enfoque (1 por minuto de enfoque) y tu racha. FocusBlok nunca comparte tu XP normal, tu nivel ni tus intentos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se crei un account amici, il server amici (Supabase, nell'UE) conserva il tuo nome utente, una forma cifrata della password (mai la password stessa) e solo i totali che condividi: minuti di concentrazione al giorno dai blocchi completati, XP focus (1 per minuto di concentrazione) e la tua serie. FocusBlok non condivide mai i tuoi XP normali, il livello o i tentativi."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se você criar uma conta de amigos, o servidor de amigos (Supabase, na UE) guarda seu nome de usuário, uma forma criptografada da sua senha (nunca a senha em si) e só os totais que você compartilha: minutos de foco por dia de blocos concluídos, XP de foco (1 por minuto focado) e sua sequência. O FocusBlok nunca compartilha seu XP normal, nível ou tentativas."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir arkadaş hesabı oluşturursan arkadaş sunucusu (Supabase, AB'de) kullanıcı adını, şifrenin şifrelenmiş bir biçimini (asla şifrenin kendisini değil) ve yalnızca paylaştığın toplamları saklar: tamamlanan bloklardan günlük odak dakikaları, odak XP (odaklanılan her dakika için 1) ve serin. FocusBlok normal XP'ni, seviyeni ve denemelerini asla paylaşmaz."
+          }
+        }
+      }
+    },
+    "Vrienden zien alleen je gebruikersnaam. Die kun je één keer per 30 dagen wijzigen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Friends only see your username. You can change it once every 30 days."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freunde sehen nur deinen Benutzernamen. Du kannst ihn einmal alle 30 Tage ändern."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes amis ne voient que ton nom d'utilisateur. Tu peux le changer une fois tous les 30 jours."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus amigos solo ven tu nombre de usuario. Puedes cambiarlo una vez cada 30 días."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gli amici vedono solo il tuo nome utente. Puoi cambiarlo una volta ogni 30 giorni."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os amigos só veem seu nome de usuário. Você pode mudá-lo uma vez a cada 30 dias."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkadaşların yalnızca kullanıcı adını görür. Onu 30 günde bir değiştirebilirsin."
+          }
+        }
+      }
+    },
+    "Vul je gebruikersnaam in.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter your username."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib deinen Benutzernamen ein."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisis ton nom d'utilisateur."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce tu nombre de usuario."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inserisci il tuo nome utente."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digite seu nome de usuário."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanıcı adını gir."
+          }
+        }
+      }
+    },
+    "Wachtwoord vergeten? Dat kan nog niet worden hersteld, omdat FocusBlok geen e-mailadres van je heeft. Je studiegegevens op deze telefoon blijven gewoon staan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forgot your password? It can't be recovered yet, because FocusBlok doesn't have your email address. Your study data on this phone stays as it is."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort vergessen? Es kann noch nicht wiederhergestellt werden, weil FocusBlok keine E-Mail-Adresse von dir hat. Deine Lerndaten auf diesem Handy bleiben erhalten."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mot de passe oublié ? Il ne peut pas encore être récupéré, car FocusBlok n'a pas ton adresse e-mail. Tes données d'étude sur ce téléphone restent intactes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Has olvidado la contraseña? Todavía no se puede recuperar, porque FocusBlok no tiene tu correo electrónico. Tus datos de estudio en este teléfono se quedan como están."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Password dimenticata? Non è ancora possibile recuperarla, perché FocusBlok non ha il tuo indirizzo email. I tuoi dati di studio su questo telefono restano dove sono."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esqueceu a senha? Ainda não é possível recuperá-la, porque o FocusBlok não tem seu e-mail. Seus dados de estudo neste celular continuam aqui."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şifreni mi unuttun? FocusBlok'ta e-posta adresin olmadığı için şimdilik kurtarılamıyor. Bu telefondaki çalışma verilerin olduğu gibi kalır."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
