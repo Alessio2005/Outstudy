@@ -31,6 +31,7 @@ final class AppStore: ObservableObject {
         notes = Self.read([ParkedNote].self, "notes.json", in: dir) ?? []
         lists = Self.read([BlockList].self, "lists.json", in: dir) ?? [BlockList(name: L("Social media", comment: "Naam van de eerste blokkeerlijst"))]
         active = FocusShared.activeSession()
+        migrateThemes()
 
         do {
             try LocalFiles.prepareFolder(dir)
@@ -74,13 +75,9 @@ final class AppStore: ObservableObject {
     var currentStreak: Int { Streaks.current(profile.streakState, today: Day.number(Date())) }
     var attempts: Int { FocusShared.sessionAttempts }
 
-    var colorScheme: ColorScheme? {
-        switch profile.darkMode {
-        case 1: return .light
-        case 2: return .dark
-        default: return nil
-        }
-    }
+    /// De app volgt altijd licht/donker van iOS (HIG: geen eigen weergave-instelling in de app).
+    /// `profile.darkMode` blijft bestaan zodat oude exports en back-ups blijven werken.
+    var colorScheme: ColorScheme? { nil }
 
     func minutes(on day: Date) -> Int {
         let cal = Calendar.current
@@ -360,6 +357,20 @@ final class AppStore: ObservableObject {
     }
 
     // MARK: Winkel
+
+    /// Sinds het monochrome ontwerp bestaan de kleurthema's Groen en Roze niet meer. Wie ze had
+    /// gekocht krijgt de munten terug; wie ze gebruikte gaat terug naar Grafiet.
+    private func migrateThemes() {
+        let retired = profile.ownedThemes.filter { AppTheme.retired[$0] != nil }
+        let inUseRetired = AppTheme.all.contains { $0.id == profile.themeID } == false
+        guard !retired.isEmpty || inUseRetired else { return }
+        var p = profile
+        p.coins += retired.reduce(0) { $0 + (AppTheme.retired[$1] ?? 0) }
+        p.ownedThemes.subtract(retired)
+        if inUseRetired { p.themeID = AppTheme.all[0].id }
+        profile = p
+        saveProfile()
+    }
 
     func buy(_ theme: AppTheme) {
         guard !profile.ownedThemes.contains(theme.id), profile.coins >= theme.price else { return }

@@ -19,7 +19,7 @@ struct ActiveSessionView: View {
                     }
             }
         }
-        .background(Color(.systemGroupedBackground).ignoresSafeArea())
+        .background(Theme.Colors.background.ignoresSafeArea())
         .confirmationDialog("Studieblok stoppen?", isPresented: $confirmStop, titleVisibility: .visible) {
             Button("Stoppen zonder beloning", role: .destructive) { store.finish(completed: false) }
             Button("Doorgaan", role: .cancel) {}
@@ -137,21 +137,35 @@ struct ActiveSessionView: View {
                             .padding(.top, Theme.Spacing.xxs)
                     }
                 }
-
-                Button(role: .destructive) {
-                    Haptics.warning()
-                    if session.strict { showStrictStop = true } else { confirmStop = true }
-                } label: {
-                    Text("Stop blok").frame(maxWidth: .infinity)
-                }
-                .secondaryButtonStyle()
-                .padding(.top, Theme.Spacing.s)
-                .padding(.bottom, Theme.Spacing.xl)
             }
             .padding(.horizontal, Theme.Spacing.screen)
+            .padding(.bottom, Theme.Spacing.l)
             .frame(maxWidth: 600)
             .frame(maxWidth: .infinity)
         }
+        .safeAreaInset(edge: .bottom) {
+            stopControl(session)
+        }
+    }
+
+    /// Zwevende bediening onderaan: de enige eigen Liquid Glass-laag op dit scherm (HIG Liquid
+    /// Glass › Where the material belongs). Neutraal, want de knop zelf vernietigt niets: pas de
+    /// bevestiging erna is destructief en daar staat het systeemrood (HIG Buttons › Role).
+    private func stopControl(_ session: ActiveSession) -> some View {
+        Button {
+            Haptics.warning()
+            if session.strict { showStrictStop = true } else { confirmStop = true }
+        } label: {
+            Label("Stop blok", systemImage: "stop.fill")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(.primary)
+                .padding(.horizontal, Theme.Spacing.xl)
+                .frame(minHeight: Theme.Size.primaryButtonHeight)
+                .contentShape(Capsule())
+                .glassSurface(in: Capsule(), interactive: true)
+        }
+        .buttonStyle(.plain)
+        .padding(.bottom, Theme.Spacing.s)
     }
 
     private func infoRow(_ text: String, systemImage: String, primary: Bool = false) -> some View {
@@ -216,15 +230,17 @@ struct StrictStopView: View {
 
 struct ResultView: View {
     @EnvironmentObject private var store: AppStore
+    @ScaledMetric(relativeTo: .largeTitle) private var iconSize: CGFloat = 56
     let result: SessionResult
 
     var body: some View {
         NavigationStack {
             ScrollScreen {
                 VStack(spacing: Theme.Spacing.s) {
+                    // Monochroom: het symbool (vinkje of stop) draagt de betekenis, niet de kleur.
                     Image(systemName: result.completed ? "checkmark.circle" : "stop.circle")
-                        .font(.system(size: 56, weight: .light))
-                        .foregroundStyle(result.completed ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+                        .font(.system(size: iconSize, weight: .light))
+                        .foregroundStyle(result.completed ? Theme.Colors.positive : Theme.Colors.secondaryText)
                         .accessibilityHidden(true)
                     Text(result.completed ? L("Blok afgerond") : L("Blok gestopt"))
                         .font(.title.bold())
@@ -288,13 +304,17 @@ struct ResultView: View {
                     }
                 }
 
+            }
+            .safeAreaInset(edge: .bottom) {
                 Button {
                     store.lastResult = nil
                 } label: {
                     PrimaryButtonLabel(L("Klaar"))
                 }
                 .primaryButtonStyle()
-                .padding(.top, Theme.Spacing.s)
+                .padding(.horizontal, Theme.Spacing.screen)
+                .padding(.bottom, Theme.Spacing.s)
+                .frame(maxWidth: 600)
             }
             .navigationTitle(L("Resultaat"))
             .navigationBarTitleDisplayMode(.inline)

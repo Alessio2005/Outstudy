@@ -50,6 +50,7 @@ struct AuthView: View {
             }
         }
         .interactiveDismissDisabled(busy)
+        .monochromeToggles()
     }
 
     private var form: some View {
@@ -110,16 +111,26 @@ struct AuthView: View {
                 }
             }
 
+            // Hoofdactie: één massieve inktknop (HIG Buttons › Style), los van de rijen.
             Section {
                 Button(action: submit) {
-                    HStack {
-                        Spacer()
-                        if busy { ProgressView() } else { Text(mode == .register ? "Account maken" : "Inloggen").fontWeight(.semibold) }
-                        Spacer()
+                    Group {
+                        if busy {
+                            ProgressView().tint(Theme.Colors.onAccent)
+                        } else {
+                            Text(mode == .register ? "Account maken" : "Inloggen")
+                        }
                     }
+                    .font(.body.weight(.semibold))
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.primaryButtonHeight - 14)
                 }
+                .primaryButtonStyle()
                 .disabled(!canSubmit)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+            }
 
+            Section {
                 Button(mode == .register ? "Ik heb al een account" : "Nog geen account? Maak er een") {
                     mode = mode == .register ? .login : .register
                     error = nil
@@ -225,13 +236,20 @@ struct SharingSettingsView: View {
                 Button {
                     save()
                 } label: {
-                    HStack {
-                        Spacer()
-                        if busy { ProgressView() } else { Text(isOnboarding ? "Klaar" : "Bewaar").fontWeight(.semibold) }
-                        Spacer()
+                    Group {
+                        if busy {
+                            ProgressView().tint(Theme.Colors.onAccent)
+                        } else {
+                            Text(isOnboarding ? "Klaar" : "Bewaar")
+                        }
                     }
+                    .font(.body.weight(.semibold))
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.primaryButtonHeight - 14)
                 }
+                .primaryButtonStyle()
                 .disabled(busy || (!isOnboarding && sharing == social.sharing))
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
             }
         }
         .navigationTitle(L("Wat je deelt"))

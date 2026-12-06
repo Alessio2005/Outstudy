@@ -6,6 +6,7 @@ struct OnboardingView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .largeTitle) private var iconSize: CGFloat = 56
     @State private var step = 0
 
     var body: some View {
@@ -70,7 +71,7 @@ struct OnboardingView: View {
     private var permission: some View {
         VStack(spacing: Theme.Spacing.l) {
             Image(systemName: "hourglass")
-                .font(.system(size: 56, weight: .regular))
+                .font(.system(size: iconSize, weight: .regular))
                 .foregroundStyle(.tint)
                 .padding(.bottom, Theme.Spacing.s)
                 .accessibilityHidden(true)

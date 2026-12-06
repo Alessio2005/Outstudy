@@ -16,6 +16,7 @@ struct RootView: View {
         }
         .tint(store.theme.color)
         .accentColor(store.theme.color)
+        .monochromeToggles()
         .preferredColorScheme(store.colorScheme)
         .onAppear {
             #if DEBUG
@@ -111,6 +112,7 @@ struct MainTabs: View {
                 .environmentObject(store)
                 .tint(store.theme.color)
                 .accentColor(store.theme.color)
+                .monochromeToggles()
                 .preferredColorScheme(store.colorScheme)
         }
     }

@@ -114,6 +114,7 @@ struct StartSessionView: View {
 
                 Section {
                     Toggle("Strikte modus", isOn: $strict)
+                        .monochromeToggles()
                 } footer: {
                     Text("Stoppen kost 30 seconden wachten en een zin overtypen. Pauzetegoed is uit en geblokkeerde apps kun je niet verwijderen.")
                 }
@@ -138,18 +139,28 @@ struct StartSessionView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Annuleer") { dismiss() }
                 }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Start") {
-                        guard let list = selectedList else { return }
-                        AppStore.requestNotificationPermission()
-                        Haptics.success()
-                        store.start(task: task, subject: subject, plan: plan, list: list, strict: strict)
-                        dismiss()
-                    }
-                    .disabled(!canStart)
-                    .bold()
+            }
+            // Eén hoofdactie onderaan in inkt, binnen duimbereik (HIG Buttons › Style). Niet in de
+            // toolbar als bevestigingsknop: op iOS 26 wordt die een getint glasvlak met wit label,
+            // en met een bijna witte inkttint in donker is dat onleesbaar.
+            .safeAreaInset(edge: .bottom) {
+                Button(action: startSession) {
+                    PrimaryButtonLabel(L("Start studieblok"), systemImage: "play.fill")
                 }
+                .primaryButtonStyle()
+                .disabled(!canStart)
+                .padding(.horizontal, Theme.Spacing.screen)
+                .padding(.bottom, Theme.Spacing.s)
+                .frame(maxWidth: 600)
             }
         }
+    }
+
+    private func startSession() {
+        guard let list = selectedList else { return }
+        AppStore.requestNotificationPermission()
+        Haptics.success()
+        store.start(task: task, subject: subject, plan: plan, list: list, strict: strict)
+        dismiss()
     }
 }

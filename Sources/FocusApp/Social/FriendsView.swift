@@ -92,8 +92,17 @@ struct SocialWelcomeView: View {
                 }
             }
 
+            // Eén hoofdactie in inkt; inloggen als gewone tweede actie (HIG Buttons › Style).
             Section {
-                Button("Account maken") { authMode = .register }
+                Button { authMode = .register } label: {
+                    PrimaryButtonLabel(L("Account maken"))
+                }
+                .primaryButtonStyle()
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+            }
+
+            Section {
                 Button("Inloggen") { authMode = .login }
             }
 
