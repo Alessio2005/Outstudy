@@ -28,7 +28,7 @@ struct AuthView: View {
         var list: [String] = []
         switch mode {
         case .register:
-            if let p = SocialValidation.usernameProblem(username) { list.append(p) }
+            if let p = SocialValidation.newUsernameProblem(username) { list.append(p) }
             if let p = SocialValidation.passwordProblem(password, username: username) { list.append(p) }
         case .login:
             if username.trimmingCharacters(in: .whitespaces).isEmpty { list.append("Vul je gebruikersnaam in.") }

@@ -1,12 +1,26 @@
-# App Review-notities (sjabloon)
+# App Review-notities
 
-Plak de Engelse tekst in App Store Connect > je versie > *App Review Information > Notes*.
-Vul bij *Sign-In Information* het demo-account in (alleen nodig zodra het leaderboard erin zit).
+Plak de Engelse tekst in App Store Connect → je versie → *App Review Information → Notes*.
+Vul bij *Sign-In Information* het demo-account in. **Het wachtwoord staat nooit in deze repository**: Alessio kiest
+het, zet het in de seed (zie hieronder) en vult het alleen in App Store Connect in.
 
-## Demo-account (aanmaken op de productie-backend, mag niet verlopen)
-- Gebruikersnaam/e-mail: `review@[jullie-domein]` · wachtwoord: sterk en uniek, alleen in App Store Connect bewaren
-- Twee demovrienden (`demo_lisa`, `demo_ruben`) met scores in de huidige week, zodat het leaderboard niet leeg is.
-- Backend moet tijdens de review aan staan (richtlijn 2.1(a)).
+## Demo-accounts klaarzetten (👤 Alessio, eenmalig, nadat PR 10 op het Supabase-project staat)
+
+1. Kies een sterk, uniek wachtwoord (minstens 12 tekens) en bewaar het in je wachtwoordmanager.
+2. Supabase → *SQL Editor*: open `supabase/scripts/seed_demo.sql`, vervang `:'demo_password'` door je wachtwoord
+   tussen enkele aanhalingstekens, voer uit, en **sluit het tabblad zonder op te slaan** (zo blijft het wachtwoord
+   niet in de opgeslagen queries staan). Of via de terminal:
+   `psql "$DB_URL" -v demo_password='…' -f supabase/scripts/seed_demo.sql`.
+3. Dit maakt `review_demo` met twee vrienden, `demo_lisa` en `demo_noah`, met cijfers voor de afgelopen 14 dagen.
+   De job `focusblok-review-demo` (elke nacht 03:07 UTC) zet de demo terug in de beginstand: cijfers bijgewerkt,
+   blokkades tussen demo-accounts weg, vriendschappen terug. Zo is het leaderboard ook weken na indienen gevuld.
+4. Test zelf in TestFlight: inloggen met `review_demo`, leaderboard toont drie namen, melden en blokkeren werkt.
+5. Demo-accounts worden nooit automatisch opgeruimd (`private.protected_usernames`), en gewone gebruikers kunnen geen
+   naam die met `demo_` of `review_` begint aanmaken.
+6. Supabase Free pauzeert een project na 7 dagen zonder verkeer. Controleer vlak vóór het indienen dat het project
+   aan staat (richtlijn 2.1: de backend moet tijdens de review werken).
+
+**Sign-In Information** in App Store Connect: *User name* `review_demo`, *Password* het gekozen wachtwoord.
 
 ## Notes (English)
 
@@ -20,17 +34,37 @@ HOW TO TEST BLOCKING
 4. On Home, start a study block (set 1 minute for a quick test). Opening a blocked app shows the FocusBlok shield.
 A block can only start after Screen Time permission is granted and the list contains at least one app.
 
-ACCOUNT (OPTIONAL)
-All core features work without an account. An account is only used for the friends leaderboard (16+).
-Demo account: see Sign-In Information. It has two demo friends with scores.
-- Delete account: Account > Delete account (deletes the account and all server data immediately).
-- Report / block a user: tap a name in the leaderboard or friends list.
-- Usernames are filtered server-side; reports are reviewed within 24 hours; contact address on the support page.
+FRIENDS LEADERBOARD (OPTIONAL ACCOUNT, 16+)
+The app is in Dutch; Dutch button labels are given in quotes.
+All core features work without an account. An account is only used for a leaderboard with friends.
+Open it via Rewards ("Beloningen") > "Vrienden" (top right) or More ("Meer") > "Vrienden en ranglijst", then sign in with the demo account
+(username review_demo, password in Sign-In Information). The demo account already has two friends,
+demo_lisa and demo_noah, with scores for this week.
+- Report a user: in the friends list, swipe left on a name or touch and hold it, then "Rapporteer".
+  On the leaderboard, touch and hold a name. You can also block the user in the same sheet.
+- Block a user: touch and hold a name > "Blokkeer". Blocked users disappear from your leaderboard and friends
+  list immediately and can no longer find or add you. Unblock: Account > "Geblokkeerd".
+- Delete account: Account > "Account verwijderen" (deletes the account and all server data immediately).
+- Usernames are filtered on the server (offensive words in several languages, look-alike spellings,
+  impersonation of staff or Apple). Reports reach a moderator immediately and are handled within 24 hours.
+  Contact address: see the support URL.
+Feel free to report or block the demo users; the demo is reset automatically every night.
+
+There is no chat, no photos and no free text visible to other users. Friends only see each other's username
+and, if each user opts in, focus minutes, focus XP and streak.
 
 SCREEN TIME DATA
 No data obtained through the Family Controls / DeviceActivity / ManagedSettings frameworks ever leaves the device.
-The leaderboard only uses the app's own timer: focus minutes and number of completed blocks per week. Selected apps,
+The leaderboard only uses the app's own study timer (minutes of completed study blocks). Selected apps,
 blocked-app attempts and screen time are never uploaded or shared. The extensions make no network requests.
 
 No ads, no tracking, no third-party analytics. Encryption: HTTPS only (exempt).
 ```
+
+## Controle vóór indienen
+
+- [ ] Versie met `FOCUSBLOK_API_BASE_URL` ingevuld (anders is Vrienden in Release verborgen en klopt deze tekst niet)
+- [ ] Inloggen met `review_demo` werkt in de TestFlight-build
+- [ ] Leaderboard toont drie namen bij *Deze week*
+- [ ] Menupaden in de tekst kloppen met het definitieve design (PR 9)
+- [ ] Moderatie-seintje werkt (zie `docs/moderatie.md` §9)

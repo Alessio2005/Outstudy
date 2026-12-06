@@ -136,7 +136,7 @@ struct UsernameView: View {
                     .autocorrectionDisabled()
                     .limitText($username, to: SocialValidation.usernameRange.upperBound)
             } footer: {
-                Text(SocialValidation.usernameProblem(username) ?? "Vrienden zien je nieuwe naam meteen.")
+                Text(SocialValidation.newUsernameProblem(username) ?? "Vrienden zien je nieuwe naam meteen.")
             }
             if let error {
                 Section { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.Colors.critical) }
@@ -147,7 +147,7 @@ struct UsernameView: View {
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Bewaar", action: save)
-                    .disabled(busy || SocialValidation.usernameProblem(username) != nil
+                    .disabled(busy || SocialValidation.newUsernameProblem(username) != nil
                               || SocialValidation.normalizedUsername(username) == social.me?.username)
             }
         }
