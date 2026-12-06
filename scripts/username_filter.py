@@ -28,7 +28,7 @@ CASES = ROOT / "supabase/filters/username-cases.tsv"
 SWIFT_OUT = ROOT / "Sources/FocusApp/Social/UsernameFilterData.swift"
 SQL_TEST_OUT = ROOT / "supabase/tests/database/username_filter.test.sql"
 SWIFT_TEST_OUT = ROOT / "Tests/FocusTests/UsernameCases.generated.swift"
-DEFAULT_MIGRATION = ROOT / "supabase/migrations/20261205200000_username_filter_v2.sql"
+DEFAULT_MIGRATION = ROOT / "supabase/migrations/20261206050000_username_filter_v2.sql"
 
 FORMAT = re.compile(r"^[a-z0-9][a-z0-9_.]{1,18}[a-z0-9_]$")
 PROTECTED = re.compile(r"^(demo|review)[._]")
