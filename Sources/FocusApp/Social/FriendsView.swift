@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Vrienden en ranglijst. Zonder account zie je uitleg en de keuze om er een te maken;
-/// de rest van FocusBlok werkt ook zonder.
+/// de rest van Outstudy werkt ook zonder.
 struct FriendsView: View {
     @EnvironmentObject private var social: SocialStore
     @EnvironmentObject private var store: AppStore
@@ -73,7 +73,7 @@ struct SocialWelcomeView: View {
                 }
                 .padding(.vertical, Theme.Spacing.s)
             } footer: {
-                Text("Een account is optioneel. Zonder account werkt FocusBlok precies hetzelfde en blijft alles op deze telefoon.")
+                Text("Een account is optioneel. Zonder account werkt Outstudy precies hetzelfde en blijft alles op deze telefoon.")
             }
 
             if let code = social.pendingInviteCode {

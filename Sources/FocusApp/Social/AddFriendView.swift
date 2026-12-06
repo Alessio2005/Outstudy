@@ -51,7 +51,7 @@ struct AddFriendView: View {
                             .textSelection(.enabled)
                         LabeledContent("Geldig tot", value: invite.expiresAt.appFormatted(date: .abbreviated, time: .omitted))
                         ShareLink(item: invite.url,
-                                  message: Text("Focus je met me mee in FocusBlok? Mijn code is \(formatted(invite.code)).")) {
+                                  message: Text("Focus je met me mee in Outstudy? Mijn code is \(formatted(invite.code)).")) {
                             Label("Deel uitnodiging", systemImage: "square.and.arrow.up")
                         }
                     } else {

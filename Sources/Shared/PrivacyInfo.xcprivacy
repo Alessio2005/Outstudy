@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  Privacy manifest van FocusBlok. Dit bestand staat in Sources/Shared en komt daardoor in de
+  Privacy manifest van Outstudy. Dit bestand staat in Sources/Shared en komt daardoor in de
   bundel van de app én van alle drie de extensies (ActivityMonitor, ShieldConfiguration, ShieldAction).
 
   - Geen tracking, geen tracking-domeinen en geen verzamelde gegevens: alles blijft op het toestel.
   - Required Reason API UserDefaults (FocusShared.swift):
       1C8F.1  gedeelde UserDefaults van de App Group group.nl.focusapp.focus (app + extensies)
       CA92.1  terugval op UserDefaults.standard als de App Group niet beschikbaar is
-  Andere Required Reason API's (bestandsdatums, schijfruimte, opstarttijd, toetsenborden) gebruikt FocusBlok niet.
+  Andere Required Reason API's (bestandsdatums, schijfruimte, opstarttijd, toetsenborden) gebruikt Outstudy niet.
   Voeg ze hier toe als dat ooit verandert.
 -->
 <plist version="1.0">

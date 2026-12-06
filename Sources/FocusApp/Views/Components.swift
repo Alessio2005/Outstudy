@@ -1,6 +1,6 @@
 import SwiftUI
 
-// Herbruikbare bouwstenen van het FocusBlok-designsysteem. Zie Theme.swift voor kleuren,
+// Herbruikbare bouwstenen van het Outstudy-designsysteem. Zie Theme.swift voor kleuren,
 // ruimte en typografie. Gebruik waar het kan gewoon List/Form; deze componenten zijn voor
 // schermen met kaarten (zoals Vandaag, Inzicht en Beloningen) en voor het leaderboard.
 

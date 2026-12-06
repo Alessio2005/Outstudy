@@ -96,7 +96,7 @@ struct AuthView: View {
                     Link(destination: AppLinks.terms) { Label("Voorwaarden", systemImage: "doc.text") }
                     Link(destination: AppLinks.privacyPolicy) { Label("Privacyverklaring", systemImage: "hand.raised") }
                 } footer: {
-                    Text("Jonger dan 16? Gebruik FocusBlok dan gewoon zonder account; alles behalve Vrienden werkt hetzelfde. Welke apps je blokkeert, je schermtijd, taken en je parkeerlijst gaan nooit naar de server. Je account verwijder je altijd zelf in de app.")
+                    Text("Jonger dan 16? Gebruik Outstudy dan gewoon zonder account; alles behalve Vrienden werkt hetzelfde. Welke apps je blokkeert, je schermtijd, taken en je parkeerlijst gaan nooit naar de server. Je account verwijder je altijd zelf in de app.")
                 }
             } else {
                 Section {

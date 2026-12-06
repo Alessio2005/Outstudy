@@ -3,7 +3,7 @@ import Foundation
 /// Taal van de app.
 ///
 /// Standaard volgt de app de taal van iOS (Apple-conventie). De gebruiker kan per app een andere
-/// taal kiezen, in iOS (Instellingen > FocusBlok > Taal) of in de app zelf. Beide schrijven
+/// taal kiezen, in iOS (Instellingen > Outstudy > Taal) of in de app zelf. Beide schrijven
 /// dezelfde instelling (`AppleLanguages` in de app), dus ze spreken elkaar nooit tegen.
 ///
 /// Extensies (blokkeerscherm, blokkeeractie, bewaking) draaien in een eigen proces en zien de

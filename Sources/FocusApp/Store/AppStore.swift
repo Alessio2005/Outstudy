@@ -23,7 +23,7 @@ final class AppStore: ObservableObject {
         let fm = FileManager.default
         let base = fm.containerURL(forSecurityApplicationGroupIdentifier: FocusShared.appGroup)
             ?? fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        let dir = base.appendingPathComponent("FocusBlok", isDirectory: true)
+        let dir = base.appendingPathComponent("FocusBlok", isDirectory: true) // l10n-ok: oude mapnaam blijft, anders zijn gegevens weg
         folder = dir
 
         profile = Self.read(Profile.self, "profile.json", in: dir) ?? Profile()
@@ -176,7 +176,7 @@ final class AppStore: ObservableObject {
             do {
                 try center.startMonitoring(ActivityNaming.name(.session, id: session.id, index: window.round), during: schedule)
             } catch {
-                lastError = L("Achtergrondbewaking lukte niet (\(error.localizedDescription)). Open FocusBlok na je blok om de apps vrij te geven.")
+                lastError = L("Achtergrondbewaking lukte niet (\(error.localizedDescription)). Open Outstudy na je blok om de apps vrij te geven.")
             }
         }
     }
@@ -213,7 +213,7 @@ final class AppStore: ObservableObject {
             }
         }
         add("done", L("Studieblok klaar", comment: "Titel van melding"),
-            L("Goed gedaan! Open FocusBlok voor je beloning.", comment: "Melding"), at: session.endsAt)
+            L("Goed gedaan! Open Outstudy voor je beloning.", comment: "Melding"), at: session.endsAt)
     }
 
     static func requestNotificationPermission() {
@@ -248,7 +248,7 @@ final class AppStore: ObservableObject {
         do {
             try center.startMonitoring(name, during: schedule)
         } catch {
-            lastError = L("De pauze kon niet automatisch eindigen. Open FocusBlok om weer te blokkeren.")
+            lastError = L("De pauze kon niet automatisch eindigen. Open Outstudy om weer te blokkeren.")
         }
         return true
     }

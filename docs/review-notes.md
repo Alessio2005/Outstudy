@@ -11,13 +11,13 @@ Vul bij *Sign-In Information* het demo-account in (alleen nodig zodra het leader
 ## Notes (English)
 
 ```
-FocusBlok helps students study without phone distractions by blocking chosen apps during a study block.
+Outstudy helps students study without phone distractions by blocking chosen apps during a study block.
 
 HOW TO TEST BLOCKING
 1. Complete the short onboarding.
 2. Tap "Give Screen Time permission" and approve the system prompt (Family Controls, individual authorization).
 3. Go to Blocking > New list, choose any apps (e.g. Safari or a category) and save.
-4. On Home, start a study block (set 1 minute for a quick test). Opening a blocked app shows the FocusBlok shield.
+4. On Home, start a study block (set 1 minute for a quick test). Opening a blocked app shows the Outstudy shield.
 A block can only start after Screen Time permission is granted and the list contains at least one app.
 
 ACCOUNT (OPTIONAL)

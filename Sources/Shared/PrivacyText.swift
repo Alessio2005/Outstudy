@@ -16,7 +16,7 @@ enum PrivacyText {
         lines.append(isPomodoro
             ? L("Nog \(minutesLeft) min tot je pauze.", comment: "Blokkeerscherm")
             : L("Nog \(minutesLeft) min tot het einde.", comment: "Blokkeerscherm"))
-        if !strict { lines.append(L("Pauzetegoed gebruiken kan in FocusBlok.", comment: "Blokkeerscherm")) }
+        if !strict { lines.append(L("Pauzetegoed gebruiken kan in Outstudy.", comment: "Blokkeerscherm")) }
         return lines
     }
 }

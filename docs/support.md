@@ -1,4 +1,4 @@
-# Hulp en contact · FocusBlok
+# Hulp en contact · Outstudy
 
 *[English below](#help-and-contact-focusblok)*
 
@@ -7,12 +7,12 @@
 E-mail: **[e-mailadres invullen vóór publicatie]**
 We reageren binnen 2 werkdagen. Meldingen over aanstootgevende gebruikersnamen of intimidatie behandelen we binnen 24 uur.
 
-FocusBlok is gemaakt door Alessio, Isabelle en Ties (studieproject, Saxion Deventer).
+Outstudy is gemaakt door Alessio, Isabelle en Ties (studieproject, Saxion Deventer).
 
 ## Veelgestelde vragen
 
-**Waarom vraagt FocusBlok om Schermtijd-toestemming?**
-Alleen daarmee kan iOS apps blokkeren tijdens een studieblok. FocusBlok ziet niet welke apps je kiest en leest je
+**Waarom vraagt Outstudy om Schermtijd-toestemming?**
+Alleen daarmee kan iOS apps blokkeren tijdens een studieblok. Outstudy ziet niet welke apps je kiest en leest je
 schermtijd niet uit. Je kunt de toestemming intrekken in *Instellingen > Schermtijd*.
 
 **Ik heb een app geblokkeerd, maar hij opent toch.**
@@ -40,12 +40,12 @@ Lees de [privacyverklaring](privacy) en de [gebruiksvoorwaarden](voorwaarden).
 
 ---
 
-# Help and contact · FocusBlok
+# Help and contact · Outstudy
 
 Email: **[add email address before publishing]** · We reply within 2 working days; reports of offensive usernames or
 harassment are handled within 24 hours.
 
-- **Screen Time permission** is needed to block apps. FocusBlok cannot see which apps you select and does not read your
+- **Screen Time permission** is needed to block apps. Outstudy cannot see which apps you select and does not read your
   screen time. You can revoke it in *Settings > Screen Time*.
 - **No account needed.** An account (16+) is only used for the friends leaderboard.
 - **Friends only see** your username, focus minutes and completed blocks for this week.

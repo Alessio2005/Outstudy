@@ -41,7 +41,7 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
             ).joined(separator: "\n")
         } else {
             title = L("Even niet", comment: "Blokkeerscherm, titel buiten een studieblok")
-            subtitle = L("Deze app is nu geblokkeerd door FocusBlok.", comment: "Blokkeerscherm")
+            subtitle = L("Deze app is nu geblokkeerd door Outstudy.", comment: "Blokkeerscherm")
         }
 
         return ShieldConfiguration(

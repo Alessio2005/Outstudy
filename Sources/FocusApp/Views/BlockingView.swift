@@ -41,7 +41,7 @@ struct BlockingView: View {
                 }
 
                 ruleSection(kind: .schedule, title: L("Vaste studietijden"),
-                            footer: L("Start vanzelf op de gekozen dagen en tijden, ook als FocusBlok dicht is. Een tijdvak duurt minstens 15 minuten."),
+                            footer: L("Start vanzelf op de gekozen dagen en tijden, ook als Outstudy dicht is. Een tijdvak duurt minstens 15 minuten."),
                             newRule: FocusRule(name: L("Studieblok"), kind: .schedule))
 
                 ruleSection(kind: .dailyLimit, title: L("Dagelijkse limieten"),
@@ -145,7 +145,7 @@ struct AuthorizationBanner: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Label("Schermtijd-toegang nodig", systemImage: "lock.shield").font(.headline)
-            Text("FocusBlok heeft toestemming nodig om apps te kiezen en te blokkeren.")
+            Text("Outstudy heeft toestemming nodig om apps te kiezen en te blokkeren.")
                 .font(.subheadline).foregroundStyle(.secondary)
             Button("Toestemming geven") {
                 Task { await screenTime.requestAuthorization() }

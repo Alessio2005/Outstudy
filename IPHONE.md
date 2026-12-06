@@ -1,4 +1,4 @@
-# FocusBlok op je iPhone zetten (zonder Mac)
+# Outstudy op je iPhone zetten (zonder Mac)
 
 Alles wat een Mac normaal doet, doet GitHub Actions. Jij hebt alleen een browser, je Windows-pc en je iPhone nodig.
 
@@ -38,11 +38,11 @@ Er zijn twee manieren:
    Het UDID staat bij de toestelgegevens (lange code van 25 of 40 tekens).
 2. **Build starten**: ga naar https://github.com/Alessio2005/focus-ios/actions, kies **iPhone-build (ondertekend)** > *Run workflow*.
    Kies `development`, plak je UDID en klik op *Run workflow*. Het UDID hoeft alleen de eerste keer.
-3. Na ongeveer 5 minuten staat onderaan de run het artifact **FocusBlok-iPhone**. Download en unzip het.
+3. Na ongeveer 5 minuten staat onderaan de run het artifact **Outstudy-iPhone**. Download en unzip het.
 4. **Installeren**: sleep de `.ipa` in iMazing (*Apps beheren* > *Installeren*) of 3uTools (*Apps* > *IPA installeren*).
 5. **Ontwikkelaarsmodus** op je iPhone: *Instellingen > Privacy en beveiliging > Ontwikkelaarsmodus* aan en herstarten.
    Dit staat er pas nadat de app één keer geïnstalleerd is.
-6. Open FocusBlok en geef Schermtijd-toestemming. Klaar: apps worden nu echt geblokkeerd.
+6. Open Outstudy en geef Schermtijd-toestemming. Klaar: apps worden nu echt geblokkeerd.
 
 ## 3. TestFlight voor je team en testpersonen
 
@@ -51,7 +51,7 @@ Er zijn twee manieren:
    `nl.focusapp.focus`, `nl.focusapp.focus.ActivityMonitor`, `nl.focusapp.focus.ShieldConfiguration`, `nl.focusapp.focus.ShieldAction`.
    Leg uit dat het een studieproject is om studenten te helpen hun telefoon minder te gebruiken tijdens het studeren.
    Apple beoordeelt dit zelf; dat kan dagen tot weken duren.
-2. **App aanmaken** in https://appstoreconnect.apple.com/apps > *+* > *Nieuwe app*: platform iOS, naam FocusBlok,
+2. **App aanmaken** in https://appstoreconnect.apple.com/apps > *+* > *Nieuwe app*: platform iOS, naam Outstudy,
    bundle-ID `nl.focusapp.focus` (die staat erin na je eerste ontwikkel-build).
 3. Start de workflow met `testflight`. De build komt na 10 tot 30 minuten in TestFlight.
 4. Voeg testers toe onder *TestFlight* in App Store Connect. Zij installeren de app via de TestFlight-app.

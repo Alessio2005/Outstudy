@@ -1,6 +1,6 @@
 # App Store Connect: privacygegevens invullen
 
-Gebaseerd op de code van FocusBlok (december 2026): geen netwerkverkeer, geen SDK's van derden, geen account.
+Gebaseerd op de code van Outstudy (december 2026): geen netwerkverkeer, geen SDK's van derden, geen account.
 Controleer dit opnieuw zodra er een SDK, analytics, crashrapportage van derden of een netwerkfunctie bijkomt.
 
 ## App Privacy (App Store Connect > je app > App Privacy)
@@ -8,7 +8,7 @@ Controleer dit opnieuw zodra er een SDK, analytics, crashrapportage van derden o
 1. **Privacy Policy URL**: de openbare URL van [privacy.md](privacy.md) (bijvoorbeeld via GitHub Pages).
 2. **Data Collection**: *"Do you or your third-party partners collect data from this app?"* → **No, we do not collect data from this app.**
    - Reden: Apple telt gegevens die alleen op het toestel worden verwerkt en niet van het toestel worden verstuurd,
-     niet als *collected*. FocusBlok verstuurt niets.
+     niet als *collected*. Outstudy verstuurt niets.
    - Het label in de App Store wordt dan **Data Not Collected**.
 3. **Tracking**: geen. De privacy manifest (`Sources/Shared/PrivacyInfo.xcprivacy`) zegt `NSPrivacyTracking = false`.
 

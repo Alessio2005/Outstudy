@@ -1,4 +1,4 @@
-# Privacyverklaring FocusBlok: versie met account (CONCEPT)
+# Privacyverklaring Outstudy: versie met account (CONCEPT)
 
 *Concept, 5 december 2026. Vervangt `privacy.md` pas in de release waarin accounts en het vriendenleaderboard live gaan.
 Vul de punten tussen [vierkante haken] in. De delen over lokale gegevens, meldingen, Schermtijd, export en wissen uit de
@@ -6,12 +6,12 @@ huidige `privacy.md` blijven gelden en worden hieronder samengevoegd.*
 
 ---
 
-FocusBlok is een iOS-app die afleidende apps blokkeert tijdens studieblokken, gemaakt door Alessio, Isabelle en Ties als
+Outstudy is een iOS-app die afleidende apps blokkeert tijdens studieblokken, gemaakt door Alessio, Isabelle en Ties als
 studieproject (Saxion Deventer). Zij zijn samen verantwoordelijk voor de verwerking van je gegevens
 ("verwerkingsverantwoordelijke").
 
 ## In het kort
-- **Zonder account** blijft alles op je iPhone, zoals altijd. FocusBlok stuurt dan niets naar internet.
+- **Zonder account** blijft alles op je iPhone, zoals altijd. Outstudy stuurt dan niets naar internet.
 - **Met een account** (optioneel, vanaf 16 jaar) bewaren we op onze server alleen wat nodig is voor het vriendenleaderboard:
   je gebruikersnaam, wachtwoord-hash, vrienden, je e-mailadres als je dat opgeeft, en alleen de cijfers die jij kiest te
   delen: gefocuste minuten per dag, je totaal, je focus-XP en je streak.
@@ -39,7 +39,7 @@ Je vrienden zien alleen je **gebruikersnaam** en de cijfers die jij deelt. Delen
 cijfer aan of uit in je account. Zet je het uit, dan wissen we die cijfers direct. Je e-mailadres ziet niemand behalve wij.
 
 ## Minimumleeftijd
-Een account kan vanaf **16 jaar**. Ben je jonger, gebruik FocusBlok dan zonder account. We vragen geen geboortedatum.
+Een account kan vanaf **16 jaar**. Ben je jonger, gebruik Outstudy dan zonder account. We vragen geen geboortedatum.
 Merken we dat een account van iemand jonger dan 16 is, dan verwijderen we het.
 
 ## Waar staan de gegevens en wie helpt ons?
@@ -63,7 +63,7 @@ Merken we dat een account van iemand jonger dan 16 is, dan verwijderen we het.
 - We reageren binnen een maand. Je kunt ook een klacht indienen bij de **Autoriteit Persoonsgegevens**.
 
 ## Gegevens op je telefoon
-[Neem hier de secties "Welke gegevens bewaart FocusBlok op je iPhone?", "Waar staan de gegevens?", "Meldingen en
+[Neem hier de secties "Welke gegevens bewaart Outstudy op je iPhone?", "Waar staan de gegevens?", "Meldingen en
 blokkeerscherm", "Toestemmingen" en "Exporteren en wissen" over uit de huidige privacy.md.]
 
 ## Beveiliging en datalekken
@@ -75,7 +75,7 @@ waar nodig, aan jou.
 Grote wijzigingen melden we in de app voordat ze ingaan.
 
 ## Contact
-FocusBlok · Alessio, Isabelle en Ties · Saxion Deventer
+Outstudy · Alessio, Isabelle en Ties · Saxion Deventer
 E-mail: **[e-mailadres invullen vóór publicatie]**
 
 *Een Engelse vertaling volgt in dezelfde vorm als in de huidige privacy.md.*

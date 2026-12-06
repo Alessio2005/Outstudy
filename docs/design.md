@@ -1,6 +1,6 @@
-# Design van FocusBlok
+# Design van Outstudy
 
-FocusBlok moet aanvoelen als een app van Apple zelf: rustig, duidelijk en zonder versiering.
+Outstudy moet aanvoelen als een app van Apple zelf: rustig, duidelijk en zonder versiering.
 Dit document beschrijft de regels. De code staat in `Sources/FocusApp/Views/Theme.swift`
 (kleuren, ruimte, typografie, haptics) en `Sources/FocusApp/Views/Components.swift`
 (herbruikbare onderdelen).

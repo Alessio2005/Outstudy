@@ -6,7 +6,7 @@ import Foundation
 /// - `FOCUSBLOK_SOCIAL_DEMO`: `YES` toont zonder server een demo met nepvrienden (alleen in het geheugen).
 ///
 /// Zonder server en zonder demo is de vriendenfunctie onzichtbaar. Zo komt er nooit een halve functie
-/// in de App Store (richtlijn 2.1) en blijft FocusBlok volledig bruikbaar zonder account.
+/// in de App Store (richtlijn 2.1) en blijft Outstudy volledig bruikbaar zonder account.
 enum SocialConfig {
     enum Mode: Equatable {
         case live(URL)

@@ -24,7 +24,7 @@ struct HomeView: View {
                 if !screenTime.isAuthorized {
                     NoticeCard(systemImage: "lock.shield",
                                title: L("Schermtijd-toegang nodig"),
-                               message: L("FocusBlok heeft toestemming nodig om apps te blokkeren tijdens je studieblok."),
+                               message: L("Outstudy heeft toestemming nodig om apps te blokkeren tijdens je studieblok."),
                                actionTitle: L("Toestemming geven")) {
                         Task { await screenTime.requestAuthorization() }
                     }

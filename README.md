@@ -1,7 +1,7 @@
-# FocusBlok (iOS)
+# Outstudy (iOS)
 
-FocusBlok helpt studenten om tijdens zelfstandig studeren minder afgeleid te worden door hun telefoon. Je plant een
-telefoonvrij studieblok met één concrete taak; FocusBlok zet de apps die jou afleiden op slot met Apple's Schermtijd en
+Outstudy helpt studenten om tijdens zelfstandig studeren minder afgeleid te worden door hun telefoon. Je plant een
+telefoonvrij studieblok met één concrete taak; Outstudy zet de apps die jou afleiden op slot met Apple's Schermtijd en
 beloont je als je het blok afmaakt.
 
 Gemaakt door Alessio, Isabelle en Ties (Saxion Deventer, Design Challenge). Gebouwd met Swift en SwiftUI op Windows en
@@ -12,7 +12,7 @@ gecompileerd door GitHub Actions op macOS: er is geen Mac nodig.
 **Studeren**
 - **Studieblok** met één taak en optioneel een vak: vrij (15 tot 180 minuten) of Pomodoro (focus, pauze en rondes instelbaar)
 - **Echte blokkade** via Apple's Schermtijd (Family Controls, ManagedSettings, DeviceActivity). De blokkade loopt door als
-  FocusBlok dicht is en gaat in Pomodoro-pauzes vanzelf open en dicht
+  Outstudy dicht is en gaat in Pomodoro-pauzes vanzelf open en dicht
 - **Blokkeerlijsten**: kies apps, categorieën en websites met Apple's appkiezer
 - **Eigen blokkeerscherm** met de resterende tijd. Elke tik op het blokkeerscherm telt als poging
 - **Parkeerlijst** voor gedachten tijdens je blok
@@ -80,7 +80,7 @@ de bundle-ID's.
 ## Privacy
 
 Zie [docs/privacy.md](docs/privacy.md) en in de app *Meer > Privacy en je gegevens*. Voor App Store Connect:
-[docs/app-store-privacy.md](docs/app-store-privacy.md) (FocusBlok verzamelt geen gegevens: *Data Not Collected*).
+[docs/app-store-privacy.md](docs/app-store-privacy.md) (Outstudy verzamelt geen gegevens: *Data Not Collected*).
 
 ## Wat (nog) niet kan
 

@@ -82,7 +82,7 @@ enum SocialError: LocalizedError, Equatable {
         case .usernameTaken: return L("Deze gebruikersnaam is al bezet.")
         case .usernameNotAllowed: return L("Deze gebruikersnaam is niet toegestaan. Kies een andere.")
         case .usernameRequired: return L("Kies eerst een gebruikersnaam.")
-        case .ageRequirement: return L("Een account kan vanaf 16 jaar. Jonger? Dan gebruik je FocusBlok gewoon zonder account.")
+        case .ageRequirement: return L("Een account kan vanaf 16 jaar. Jonger? Dan gebruik je Outstudy gewoon zonder account.")
         case .alreadyFriends: return L("Jullie zijn al vrienden.")
         case .requestExists: return L("Er staat al een vriendschapsverzoek open.")
         case .friendLimit: return L("Je hebt het maximum van 200 vrienden bereikt.")
@@ -94,7 +94,7 @@ enum SocialError: LocalizedError, Equatable {
         case let .rateLimited(seconds):
             if let seconds, seconds > 0 { return L("Even te veel pogingen. Probeer het over \(max(seconds / 60, 1)) minuten opnieuw.") }
             return L("Even te veel pogingen. Probeer het later opnieuw.")
-        case .offline: return L("Geen verbinding met internet. De rest van FocusBlok werkt gewoon.")
+        case .offline: return L("Geen verbinding met internet. De rest van Outstudy werkt gewoon.")
         case .server: return L("De vriendenserver doet het even niet. Probeer het later opnieuw.")
         case .unexpectedResponse: return L("Er ging iets mis met de verbinding. Probeer het opnieuw.")
         }

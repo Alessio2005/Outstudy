@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
   SJABLOON: privacy manifest voor de app-target ZODRA accounts en het vriendenleaderboard live gaan.
-  Niet eerder gebruiken: nu verzamelt FocusBlok niets en moet het manifest leeg blijven.
+  Niet eerder gebruiken: nu verzamelt Outstudy niets en moet het manifest leeg blijven.
   Overstap (zie docs/app-store-compliance.md, P-1):
     1. Kopieer dit bestand naar Sources/FocusApp/PrivacyInfo.xcprivacy.
     2. Zorg dat Sources/Shared/PrivacyInfo.xcprivacy niet ook in de app-target komt (alleen in de extensies),

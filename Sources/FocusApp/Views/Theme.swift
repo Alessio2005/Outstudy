@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Het designsysteem van FocusBlok.
+/// Het designsysteem van Outstudy.
 ///
 /// Uitgangspunten (Apple Human Interface Guidelines, iOS 26):
 /// - Standaardcomponenten (NavigationStack, TabView, List, Form, toolbars) zodat iOS zelf

@@ -48,7 +48,7 @@ struct OnboardingView: View {
 
     private var welcome: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xxl) {
-            Text("Welkom bij\nFocusBlok")
+            Text("Welkom bij\nOutstudy")
                 .font(.largeTitle.bold())
                 .frame(maxWidth: .infinity, alignment: .center)
                 .multilineTextAlignment(.center)
@@ -77,7 +77,7 @@ struct OnboardingView: View {
             Text("Schermtijd")
                 .font(.largeTitle.bold())
                 .accessibilityAddTraits(.isHeader)
-            Text("FocusBlok gebruikt Schermtijd van iOS om apps te blokkeren. Je kiest zelf welke apps. Alles blijft op je iPhone.")
+            Text("Outstudy gebruikt Schermtijd van iOS om apps te blokkeren. Je kiest zelf welke apps. Alles blijft op je iPhone.")
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

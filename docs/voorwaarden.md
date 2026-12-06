@@ -1,20 +1,20 @@
-# Gebruiksvoorwaarden FocusBlok (concept)
+# Gebruiksvoorwaarden Outstudy (concept)
 
 *Concept, 5 december 2026. Geldt pas zodra accounts en het vriendenleaderboard live zijn. [English below](#terms-of-use-focusblok-draft)*
 
-FocusBlok is gemaakt door Alessio, Isabelle en Ties (studieproject, Saxion Deventer). Voor het gebruik van de app zelf geldt
+Outstudy is gemaakt door Alessio, Isabelle en Ties (studieproject, Saxion Deventer). Voor het gebruik van de app zelf geldt
 de standaard licentieovereenkomst van Apple (Licensed Application End User License Agreement). Deze voorwaarden gaan over
 het **account** en het **vriendenleaderboard**.
 
 ## 1. Account
-- Je hebt geen account nodig om FocusBlok te gebruiken. Een account is alleen nodig voor het vriendenleaderboard.
+- Je hebt geen account nodig om Outstudy te gebruiken. Een account is alleen nodig voor het vriendenleaderboard.
 - Je moet **16 jaar of ouder** zijn om een account te maken.
 - Je bent zelf verantwoordelijk voor je wachtwoord. Eén account per persoon.
 
 ## 2. Gedragsregels: nultolerantie
 Je gebruikersnaam en je gedrag richting anderen mogen niet:
 - beledigend, discriminerend, seksueel, bedreigend of intimiderend zijn;
-- iemand anders nadoen (ook niet FocusBlok, Apple of een docent);
+- iemand anders nadoen (ook niet Outstudy, Apple of een docent);
 - persoonsgegevens bevatten, zoals een e-mailadres of telefoonnummer;
 - reclame of links bevatten.
 We tolereren geen aanstootgevende content en geen misbruik. Bij overtreding passen we je gebruikersnaam aan of verwijderen
@@ -33,7 +33,7 @@ Je kunt je account altijd verwijderen in de app (*Account > Account verwijderen*
 we laten dat dan vooraf in de app weten en verwijderen de accountgegevens.
 
 ## 6. Aansprakelijkheid
-FocusBlok is een studieproject en wordt aangeboden zoals hij is. We doen ons best om de dienst beschikbaar en veilig te
+Outstudy is een studieproject en wordt aangeboden zoals hij is. We doen ons best om de dienst beschikbaar en veilig te
 houden, maar geven geen garanties, voor zover de wet dat toestaat.
 
 ## 7. Privacy
@@ -44,12 +44,12 @@ E-mail: **[e-mailadres invullen vóór publicatie]**
 
 ---
 
-# Terms of use FocusBlok (draft)
+# Terms of use Outstudy (draft)
 
-You don't need an account to use FocusBlok; an account is only needed for the friends leaderboard and you must be **16 or
+You don't need an account to use Outstudy; an account is only needed for the friends leaderboard and you must be **16 or
 older**. Apple's standard EULA applies to the app itself. **Zero tolerance:** usernames and behaviour may not be offensive,
 discriminatory, sexual, threatening or harassing, may not impersonate others and may not contain personal data, ads or
 links. We may change offending usernames or delete accounts without notice. You can report and block any user in the app;
 we review reports within 24 hours. Friends see only your username and this week's focus minutes and completed blocks; there
-are no prizes. You can delete your account at any time in the app. FocusBlok is a student project provided as is.
+are no prizes. You can delete your account at any time in the app. Outstudy is a student project provided as is.
 See the [privacy policy](privacy). Contact: **[add email address before publishing]**

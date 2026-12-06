@@ -1,4 +1,4 @@
-# FocusBlok API v1: definitief contract
+# Outstudy API v1: definitief contract
 
 Machine-leesbaar: [`openapi.json`](openapi.json) (kopie van de backend; de backend genereert het uit de code). Bron: de backendthread, `/mnt/project-files/backend/`.
 Dit document volgt het voorstel van de iOS-kant (`docs/api-contract.md` op de iOS-branch) en noemt
