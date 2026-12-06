@@ -143,7 +143,7 @@ struct ActiveSessionView: View {
             .frame(maxWidth: 600)
             .frame(maxWidth: .infinity)
         }
-        .safeAreaInset(edge: .bottom) {
+        .floatingBottomBar {
             stopControl(session)
         }
     }
@@ -305,7 +305,7 @@ struct ResultView: View {
                 }
 
             }
-            .safeAreaInset(edge: .bottom) {
+            .floatingBottomBar {
                 Button {
                     store.lastResult = nil
                 } label: {
