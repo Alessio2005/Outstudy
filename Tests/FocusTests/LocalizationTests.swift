@@ -136,6 +136,8 @@ final class LocalizationTests: XCTestCase {
 
         AppLanguage.set("nl")
         XCTAssertEqual(L("Studieblok klaar"), "Studieblok klaar")
+        // Teksten met een regelafbreking moeten ook in de brontaal bestaan (anders valt iOS terug op Engels).
+        XCTAssertEqual(L("Welkom bij\nOutstudy"), "Welkom bij\nOutstudy")
 
         AppLanguage.set(nil)
         XCTAssertNil(AppLanguage.chosen)
