@@ -10473,52 +10473,6 @@
         }
       }
     },
-    "Houd het vol": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bleib dran"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keep it up"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mantén el ritmo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tiens bon"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Non mollare"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mantenha o ritmo"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Devam et"
-          }
-        }
-      }
-    },
     "Huidig wachtwoord": {
       "localizations": {
         "de": {
@@ -17444,52 +17398,6 @@
         }
       }
     },
-    "Optioneel, met een account. Je kiest zelf welke totalen je deelt.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Optional, mit Account. Du wählst selbst, welche Summen du teilst."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Optional, with an account. You choose which totals you share."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opcional, con cuenta. Tú eliges qué totales compartes."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Facultatif, avec un compte. Tu choisis les totaux que tu partages."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Facoltativo, con un account. Scegli tu quali totali condividere."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opcional, com conta. Você escolhe quais totais compartilhar."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İsteğe bağlı, hesapla. Hangi toplamları paylaşacağını sen seçersin."
-          }
-        }
-      }
-    },
     "Oranje": {
       "localizations": {
         "de": {
@@ -18775,52 +18683,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tek bir somut görevle telefonsuz bir çalışma bloğu planla. Serbest ya da Pomodoro turlarıyla."
-          }
-        }
-      }
-    },
-    "Plant, groeifase %lld van 5": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pflanze, Wachstumsstufe %lld von 5"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plant, growth stage %lld of 5"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Planta, fase de crecimiento %lld de 5"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plante, stade de croissance %lld sur 5"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pianta, fase di crescita %lld di 5"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Planta, fase de crescimento %lld de 5"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bitki, büyüme aşaması %lld/5"
           }
         }
       }
@@ -23703,52 +23565,6 @@
         }
       }
     },
-    "Verdien XP en pauzetegoed, laat je plant groeien en houd je streak vast.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verdiene XP und Pausenguthaben, lass deine Pflanze wachsen und halte deine Serie."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Earn XP and break credit, grow your plant and keep your streak going."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gana XP y saldo de descanso, haz crecer tu planta y mantén tu racha."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gagne des XP et du crédit de pause, fais pousser ta plante et garde ta série."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guadagna XP e credito pausa, fai crescere la tua pianta e mantieni la serie."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ganhe XP e saldo de pausa, faça sua planta crescer e mantenha sua sequência."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "XP ve mola hakkı kazan, bitkini büyüt ve serini koru."
-          }
-        }
-      }
-    },
     "Verdien XP, houd je streak vast en klim op de ranglijst met je vrienden.": {
       "localizations": {
         "de": {
@@ -25130,52 +24946,6 @@
         }
       }
     },
-    "Vrienden en ranglijst": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Freunde und Rangliste"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Friends and leaderboard"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amigos y clasificación"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amis et classement"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amici e classifica"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amigos e ranking"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arkadaşlar ve sıralama"
-          }
-        }
-      }
-    },
     "Vrienden sinds %@": {
       "localizations": {
         "de": {
@@ -25356,154 +25126,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arkadaşların yeni adını hemen görür."
-          }
-        }
-      }
-    },
-    "Vrienden, %lld nieuwe verzoeken": {
-      "localizations": {
-        "de": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Freunde, %lld neue Anfrage"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Freunde, %lld neue Anfragen"
-                }
-              }
-            }
-          }
-        },
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Friends, %lld new request"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Friends, %lld new requests"
-                }
-              }
-            }
-          }
-        },
-        "es": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Amigos, %lld solicitud nueva"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Amigos, %lld solicitudes nuevas"
-                }
-              }
-            }
-          }
-        },
-        "fr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Amis, %lld nouvelle demande"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Amis, %lld nouvelles demandes"
-                }
-              }
-            }
-          }
-        },
-        "it": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Amici, %lld nuova richiesta"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Amici, %lld nuove richieste"
-                }
-              }
-            }
-          }
-        },
-        "nl": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Vrienden, %lld nieuw verzoek"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Vrienden, %lld nieuwe verzoeken"
-                }
-              }
-            }
-          }
-        },
-        "pt-BR": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Amigos, %lld novo pedido"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Amigos, %lld novos pedidos"
-                }
-              }
-            }
-          }
-        },
-        "tr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Arkadaşlar, %lld yeni istek"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Arkadaşlar, %lld yeni istek"
-                }
-              }
-            }
           }
         }
       }
@@ -26918,6 +26540,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Benvenuto in\nOutstudy"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welkom bij\nOutstudy"
           }
         },
         "pt-BR": {
