@@ -58,7 +58,10 @@ enum SocialConfig {
     /// Maakt de juiste API voor deze build.
     static func makeAPI() -> SocialAPI {
         switch mode {
-        case let .live(url, key): return SupabaseSocialAPI(projectURL: url, publishableKey: key, tokens: KeychainTokenStore())
+        case let .live(url, key):
+            let tokens = KeychainTokenStore()
+            tokens.clearIfFreshInstall()
+            return SupabaseSocialAPI(projectURL: url, publishableKey: key, tokens: tokens)
         case .demo, .disabled: return MockSocialAPI.demo()
         }
     }

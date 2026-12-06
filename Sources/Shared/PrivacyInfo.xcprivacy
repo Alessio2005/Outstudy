@@ -7,7 +7,7 @@
   - Geen tracking, geen tracking-domeinen en geen verzamelde gegevens: alles blijft op het toestel.
   - Required Reason API UserDefaults (FocusShared.swift):
       1C8F.1  gedeelde UserDefaults van de App Group group.nl.focusapp.focus (app + extensies)
-      CA92.1  terugval op UserDefaults.standard als de App Group niet beschikbaar is
+      CA92.1  UserDefaults.standard: terugval als de App Group ontbreekt, en het merkteken waarmee de app na een herinstallatie een oude vriendensessie uit de Keychain wist (TokenStore.swift)
   Andere Required Reason API's (bestandsdatums, schijfruimte, opstarttijd, toetsenborden) gebruikt FocusBlok niet.
   Voeg ze hier toe als dat ooit verandert.
 -->

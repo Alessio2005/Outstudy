@@ -64,6 +64,15 @@ final class SocialConfigTests: XCTestCase {
         XCTAssertEqual(SocialConfig.mode(info: ["FocusBlokSupabaseURL": url, "FocusBlokSupabaseKey": "sb_secret_abc123"]), .disabled)
     }
 
+    func testSessionIsClearedOnlyOnFirstLaunchAfterInstall() {
+        let suite = "focusblok.tests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = KeychainTokenStore(service: "nl.focusapp.focus.tests.\(UUID().uuidString)")
+        XCTAssertTrue(store.clearIfFreshInstall(defaults: defaults), "eerste start: oude sessie weg")
+        XCTAssertFalse(store.clearIfFreshInstall(defaults: defaults), "daarna blijft de sessie staan")
+    }
+
     func testDisabledWithoutServerOrDemo() {
         XCTAssertEqual(SocialConfig.mode(info: [:]), .disabled)
         XCTAssertEqual(SocialConfig.mode(info: ["FocusBlokSocialDemo": "NO"]), .disabled)

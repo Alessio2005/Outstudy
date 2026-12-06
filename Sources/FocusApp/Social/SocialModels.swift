@@ -238,7 +238,7 @@ enum SocialValidation {
         let name = normalizedUsername(username)
         if name.count >= 3, lower.contains(name) { return "Je wachtwoord mag je gebruikersnaam niet bevatten." }
         let compact = lower.filter { !$0.isWhitespace }
-        let runs = ["abcdefghijklmnopqrstuvwxyz", "qwertyuiopasdfghjklzxcvbnm", "azertyuiopqsdfghjklmwxcvbn", "01234567890"]
+        let runs = ["abcdefghijklmnopqrstuvwxyz", "qwertyuiopasdfghjklzxcvbnm", "azertyuiopqsdfghjklmwxcvbn", "0123456789"]
         for run in runs {
             let looped = run + run + run
             let reversed = String(looped.reversed())
