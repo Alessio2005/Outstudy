@@ -47,11 +47,10 @@ struct AddFriendView: View {
 
                 Section {
                     if let invite {
-                        LabeledContent("Jouw code", value: formatted(invite.code))
+                        LabeledContent("Jouw code", value: invite.code)
                             .textSelection(.enabled)
                         LabeledContent("Geldig tot", value: invite.expiresAt.formatted(date: .abbreviated, time: .omitted))
-                        ShareLink(item: invite.url,
-                                  message: Text("Focus je met me mee in FocusBlok? Mijn code is \(formatted(invite.code)).")) {
+                        ShareLink(item: "Focus je met me mee in FocusBlok? Open FocusBlok > Vrienden > Vriend toevoegen en vul mijn code in: \(invite.code). Of tik op \(invite.appLink.absoluteString)") {
                             Label("Deel uitnodiging", systemImage: "square.and.arrow.up")
                         }
                     } else {

@@ -63,6 +63,18 @@ final class KeychainTokenStore: TokenStore {
         SecItemDelete(baseQuery as CFDictionary)
     }
 
+    /// De Keychain blijft bestaan als je de app verwijdert; UserDefaults niet. Staat het merkteken er niet,
+    /// dan is dit de eerste start na (her)installatie en hoort een oude sessie niet meer bij deze installatie.
+    /// Zo ben je na verwijderen en opnieuw installeren altijd uitgelogd.
+    @discardableResult
+    func clearIfFreshInstall(defaults: UserDefaults = .standard) -> Bool {
+        let marker = "nl.focusapp.focus.social.installed"
+        guard !defaults.bool(forKey: marker) else { return false }
+        clear()
+        defaults.set(true, forKey: marker)
+        return true
+    }
+
     struct KeychainError: LocalizedError {
         var status: OSStatus
         var errorDescription: String? { "Je inloggegevens konden niet veilig worden bewaard (code \(status))." }
