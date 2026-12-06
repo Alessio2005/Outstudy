@@ -6,8 +6,8 @@
 --      dagen liggen niet in de toekomst (lokale datum), vandaag kan niet meer minuten hebben dan er voorbij zijn,
 --      en absolute grenzen volgen uit de startdatum van de app.
 -- S-3  Tijdzone: niet opslaan als de gebruiker niets deelt, en terugzetten naar de standaard zodra alle delen uit gaat.
--- S-4  Bewaartermijn: actieve gebruikers loggen zelden opnieuw in (de app ververst alleen tokens), dus
---      last_sign_in_at is geen goede maat voor "inactief". Kijk ook naar de laatste tokenverversing.
+-- S-4  (Bewaartermijn en tokenverversing) is al opgelost in 20261205231000_retention_sessions.sql.
+-- Deze migratie moet ná die migratie draaien, omdat beide account_settings_before_update vervangen.
 
 -- ---------------------------------------------------------------------------------------------
 -- S-1  resolve_login: nep-adres heeft hetzelfde formaat als een echte UUID v4
@@ -199,53 +199,13 @@ begin
   elsif new.time_zone is distinct from old.time_zone and not private.is_valid_time_zone(new.time_zone) then
     perform private.fail(400, 'validation_failed', 'Onbekende tijdzone.');
   end if;
-  new.updated_at := now();
+  -- Het bijwerken van last_active_at door de opruimtaak telt niet als wijziging van de instellingen.
+  if (to_jsonb(new) - 'last_active_at' - 'updated_at') is distinct from (to_jsonb(old) - 'last_active_at' - 'updated_at') then
+    new.updated_at := now();
+  end if;
   return new;
-end;
-$$;
-
--- ---------------------------------------------------------------------------------------------
--- S-4  Inactief = geen login én geen tokenverversing
--- ---------------------------------------------------------------------------------------------
-create or replace function private.run_retention()
-returns jsonb
-language plpgsql
-security definer
-set search_path = ''
-as $$
-declare
-  v_daily integer;
-  v_rates integer;
-  v_invites integer;
-  v_reports integer;
-  v_inactive integer;
-begin
-  delete from public.daily_focus where day < current_date - 62;
-  get diagnostics v_daily = row_count;
-  delete from private.rate_limits where window_start < now() - interval '2 days';
-  get diagnostics v_rates = row_count;
-  delete from private.invites where expires_at < now();
-  get diagnostics v_invites = row_count;
-  delete from private.reports where resolved_at < now() - interval '180 days';
-  get diagnostics v_reports = row_count;
-  -- Accounts die 24 maanden niet zijn gebruikt: volledig verwijderen (cascade wist alles). "Gebruikt" is
-  -- inloggen, een token verversen (zo blijft de app ingelogd) of cijfers uploaden.
-  delete from auth.users a
-  where greatest(
-          coalesce(a.last_sign_in_at, a.created_at),
-          (select max(greatest(s.updated_at, s.refreshed_at::timestamptz)) from auth.sessions s where s.user_id = a.id),
-          (select u.updated_at from public.user_stats u where u.user_id = a.id)
-        ) < now() - interval '24 months'
-    and not exists (
-      select 1 from public.profiles p
-      join private.protected_usernames x on x.username = p.username
-      where p.id = a.id);
-  get diagnostics v_inactive = row_count;
-  return jsonb_build_object('dailyFocus', v_daily, 'rateLimits', v_rates, 'invites', v_invites,
-                            'reports', v_reports, 'inactiveAccounts', v_inactive);
 end;
 $$;
 
 -- Rechten blijven zoals ze waren (create or replace behoudt grants); expliciet voor de duidelijkheid.
 revoke execute on function private.app_epoch() from public;
-revoke execute on function private.run_retention() from public, anon, authenticated, service_role;
