@@ -83,18 +83,22 @@ struct MetricRow: View {
 // MARK: - Knoppen
 
 extension View {
-    /// Grote hoofdknop over de volle breedte (één per scherm).
+    /// Grote hoofdknop over de volle breedte (één per scherm): massief inkt, omgekeerde tekst.
     func primaryButtonStyle() -> some View {
-        buttonStyle(.borderedProminent)
+        buttonStyle(InkButtonStyle())
+    }
+
+    /// Tweede knop naast of onder een hoofdknop: Liquid Glass (iOS 26) of grijs omrand vlak.
+    func secondaryButtonStyle() -> some View {
+        glassButtonStyle()
             .controlSize(.large)
             .buttonBorderShape(.capsule)
     }
 
-    /// Tweede knop naast of onder een hoofdknop.
-    func secondaryButtonStyle() -> some View {
-        buttonStyle(.bordered)
-            .controlSize(.large)
-            .buttonBorderShape(.capsule)
+    /// Kleine hoofdknop in een kaart (bijv. "Geef toegang"). Zelfde inkt als de grote hoofdknop.
+    func compactPrimaryButtonStyle() -> some View {
+        buttonStyle(InkButtonStyle())
+            .font(.subheadline.weight(.semibold))
     }
 }
 
@@ -123,7 +127,7 @@ struct PrimaryButtonLabel: View {
 
 // MARK: - Lijstrijen
 
-/// Rij met een SF Symbol in de accentkleur, een titel en een uitleg. Voor onboarding en uitleg.
+/// Rij met een SF Symbol in inkt, een titel en een uitleg. Voor onboarding en uitleg.
 struct FeatureRow: View {
     let systemImage: String
     let title: String
@@ -161,8 +165,8 @@ struct NoticeCard: View {
                 .fixedSize(horizontal: false, vertical: true)
             if let actionTitle, let action {
                 Button(actionTitle, action: action)
-                    .buttonStyle(.borderedProminent)
-                    .buttonBorderShape(.capsule)
+                    .compactPrimaryButtonStyle()
+                    .frame(minHeight: Theme.Size.minTapTarget)
                     .padding(.top, Theme.Spacing.xs)
             }
         }
@@ -188,7 +192,7 @@ struct EmptyStateView: View {
             Text(message).font(.subheadline).foregroundStyle(.secondary)
             if let actionTitle, let action {
                 Button(actionTitle, action: action)
-                    .buttonStyle(.bordered)
+                    .glassButtonStyle()
                     .buttonBorderShape(.capsule)
                     .padding(.top, Theme.Spacing.s)
             }
@@ -217,7 +221,7 @@ struct AvatarView: View {
     var body: some View {
         Text(initials)
             .font(.system(size: size * 0.38, weight: .semibold, design: .rounded))
-            .foregroundStyle(highlighted ? Color.white : Color.secondary)
+            .foregroundStyle(highlighted ? Theme.Colors.onAccent : Color.secondary)
             .frame(width: size, height: size)
             .background(highlighted ? AnyShapeStyle(.tint) : AnyShapeStyle(Theme.Colors.fill), in: Circle())
             .accessibilityHidden(true)
@@ -289,7 +293,7 @@ struct ProgressRing: View {
     }
 }
 
-/// Sobere plant die meegroeit met je level (fase 0 t/m 4): één kleur (de accentkleur),
+/// Sobere plant die meegroeit met je level (fase 0 t/m 4): één kleur (inkt),
 /// pot in neutraal grijs. Functioneel als voortgangsindicator, niet als decoratie.
 struct PlantView: View {
     let stage: Int

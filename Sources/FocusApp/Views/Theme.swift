@@ -7,8 +7,12 @@ import UIKit
 /// - Standaardcomponenten (NavigationStack, TabView, List, Form, toolbars) zodat iOS zelf
 ///   Liquid Glass, Dynamic Type, dark mode en toegankelijkheid regelt. Geen eigen achtergrond
 ///   achter tab- of navigatiebalken.
-/// - Eén accentkleur (`AccentColor` in de asset catalog, ook in dark mode afgestemd). Verder
-///   alleen semantische systeemkleuren. Rood/oranje/groen alleen voor betekenis, nooit als decoratie.
+/// - Monochroom: zwart, wit en donkergrijs. De accentkleur (`AccentColor`) is inkt: bijna zwart
+///   in licht, bijna wit in donker. Geen groen of andere kleuren; alleen systeemrood voor fouten
+///   en destructieve acties.
+/// - Liquid Glass alleen op de zwevende laag (tab- en navigatiebalk doen dat zelf, plus
+///   `.glassSurface()` en `.glassButtonStyle()` voor eigen zwevende bediening). Nooit op kaarten
+///   of lijstrijen.
 /// - Systeemtypografie (SF Pro) via tekststijlen, zodat Dynamic Type werkt. Geen vaste puntgroottes
 ///   voor tekst, behalve de grote timer (die schaalt mee via `@ScaledMetric`).
 /// - SF Symbols in plaats van eigen illustraties, emoji of plaatjes.
@@ -17,16 +21,20 @@ enum Theme {
 
     // MARK: Kleuren
 
+    /// Monochroom palet: zwart, wit en donkergrijs, met Liquid Glass op de zwevende laag.
+    /// Er is geen merkkleur meer. De accentkleur is "inkt": bijna zwart in licht, bijna wit in donker.
+    /// Contrast (WCAG): inkt #1C1C1E op wit 17,0:1; #F2F2F7 op zwart 18,6:1 en op #1C1C1E 15,4:1.
     enum Colors {
-        /// De enige merkkleur. Gebruik bij voorkeur `.tint` / `Color.accentColor` zodat
-        /// de door de gebruiker gekozen accentkleur ook meekomt.
+        /// Inkt: hoofdacties, geselecteerde tab, voortgang. Volgt het gekozen monochrome thema.
         static let accent = Color.accentColor
+        /// Tekst en symbolen bovenop een vlak in de accentkleur (wit op zwart, zwart op wit).
+        static let onAccent = Color(uiColor: .systemBackground)
 
-        /// Achtergrond van een scherm met gegroepeerde inhoud (zoals Instellingen).
+        /// Achtergrond van een scherm: lichtgrijs (#F2F2F7) in licht, zwart in donker.
         static let background = Color(uiColor: .systemGroupedBackground)
-        /// Vlak van een kaart of rij bovenop `background`.
+        /// Vlak van een kaart of rij: wit in licht, donkergrijs (#1C1C1E) in donker.
         static let surface = Color(uiColor: .secondarySystemGroupedBackground)
-        /// Vlak binnen een kaart (bijv. een spoor van een voortgangsring of een tag).
+        /// Vlak binnen een kaart (spoor van een ring, tegel, tag).
         static let fill = Color(uiColor: .tertiarySystemFill)
         static let separator = Color(uiColor: .separator)
 
@@ -34,9 +42,20 @@ enum Theme {
         static let secondaryText = Color.secondary
         static let tertiaryText = Color(uiColor: .tertiaryLabel)
 
-        /// Alleen voor betekenis: gelukt, waarschuwing, fout of destructief.
-        static let positive = Color(uiColor: .systemGreen)
-        static let warning = Color(uiColor: .systemOrange)
+        /// Aan-stand van een schakelaar. In donker grijs (#636366) in plaats van wit, zodat de
+        /// witte knop zichtbaar blijft (knop op spoor 3,6:1). In licht inkt.
+        static let toggleOn = Color(uiColor: UIColor { traits in
+            traits.userInterfaceStyle == .dark
+                ? UIColor(red: 0x63 / 255, green: 0x63 / 255, blue: 0x66 / 255, alpha: 1)
+                : UIColor(red: 0x1C / 255, green: 0x1C / 255, blue: 0x1E / 255, alpha: 1)
+        })
+
+        /// Gelukt: geen groen meer. Gebruik inkt met een symbool (`checkmark.circle.fill`), zodat
+        /// betekenis nooit alleen van kleur afhangt.
+        static let positive = Color.primary
+        /// Waarschuwing: ook monochroom, altijd met een symbool (`exclamationmark.triangle`).
+        static let warning = Color.primary
+        /// Alleen voor fouten en destructieve acties (systeemrood, zoals in elke Apple-app).
         static let critical = Color(uiColor: .systemRed)
     }
 
@@ -122,5 +141,62 @@ enum Haptics {
 
     static func tap() {
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
+    }
+}
+
+// MARK: - Liquid Glass
+
+extension View {
+    /// Glas achter een zwevend bedieningselement (bijv. de knoppen onderaan een lopend blok).
+    /// iOS 26: echte Liquid Glass (past zich zelf aan bij Reduce Transparency en Increase Contrast).
+    /// Ouder: het dunne systeemmateriaal. Alleen voor de functionele laag, nooit voor inhoud.
+    @ViewBuilder
+    func glassSurface<S: Shape>(in shape: S, interactive: Bool = false) -> some View {
+        if #available(iOS 26.0, *) {
+            glassEffect(interactive ? .regular.interactive() : .regular, in: shape)
+        } else {
+            background(.ultraThinMaterial, in: shape)
+        }
+    }
+
+    /// Glazen knop (tweede actie, of een knop die boven inhoud zweeft).
+    /// iOS 26: `.glass`. Ouder: `.bordered` met een neutrale tint.
+    @ViewBuilder
+    func glassButtonStyle() -> some View {
+        if #available(iOS 26.0, *) {
+            buttonStyle(.glass)
+        } else {
+            buttonStyle(.bordered).tint(.primary)
+        }
+    }
+
+    /// Schakelaars in het monochrome palet (iOS maakt ze anders groen).
+    func monochromeToggles() -> some View {
+        toggleStyle(MonochromeToggleStyle())
+    }
+}
+
+/// Standaard iOS-schakelaar, maar met `Theme.Colors.toggleOn` in plaats van groen.
+struct MonochromeToggleStyle: ToggleStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        Toggle(configuration)
+            .toggleStyle(.switch)
+            .tint(Theme.Colors.toggleOn)
+    }
+}
+
+/// Hoofdknop: een massief vlak in inkt met tekst in de omgekeerde kleur (zwart met wit, of
+/// wit met zwart). Volgens de HIG kleur je bij een hoofdactie het vlak, niet het label.
+struct InkButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundStyle(Theme.Colors.onAccent)
+            .padding(.horizontal, Theme.Spacing.l)
+            .padding(.vertical, Theme.Spacing.s)
+            .background(Theme.Colors.accent, in: Capsule())
+            .opacity(isEnabled ? (configuration.isPressed ? 0.75 : 1) : 0.35)
+            .contentShape(Capsule())
     }
 }
