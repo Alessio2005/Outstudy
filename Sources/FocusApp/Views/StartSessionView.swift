@@ -101,9 +101,15 @@ struct StartSessionView: View {
 
                     switch mode {
                     case .free:
-                        ChoiceChips(options: Self.durationChips.map { ChoiceChips<Int>.Option(value: $0, title: L("\($0) min", comment: "Duur van een blok")) },
-                                    selection: Binding<Int?>(get: { minutes }, set: { if let m = $0 { minutes = m } }))
-                            .listRowSeparator(.hidden)
+                        // Standaard segmented control (HIG Segmented controls): vaste keuzes met één tik.
+                        // Een andere duur via de stepper; dan is geen segment gekozen.
+                        Picker("Duur", selection: Binding<Int?>(get: { minutes }, set: { if let m = $0 { minutes = m } })) {
+                            ForEach(Self.durationChips, id: \.self) { m in
+                                Text(L("\(m) min", comment: "Duur van een blok")).tag(Optional(m))
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                        .listRowSeparator(.hidden)
                         Stepper(value: $minutes, in: 15...180, step: 5) {
                             Text("\(minutes) minuten")
                         }

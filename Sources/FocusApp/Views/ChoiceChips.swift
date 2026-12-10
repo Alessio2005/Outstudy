@@ -14,7 +14,15 @@ struct ChoiceChips<Value: Hashable>: View {
 
     let options: [Option]
     @Binding var selection: Value?
-    @ScaledMetric(relativeTo: .subheadline) private var minWidth: CGFloat = 76
+    @ScaledMetric private var minWidth: CGFloat
+
+    /// `minWidth` bepaalt hoeveel chips naast elkaar passen; kies hem zo dat het langste label
+    /// op één regel past. Hij schaalt mee met Dynamic Type.
+    init(options: [Option], selection: Binding<Value?>, minWidth: CGFloat = 100) {
+        self.options = options
+        _selection = selection
+        _minWidth = ScaledMetric(wrappedValue: minWidth, relativeTo: .subheadline)
+    }
 
     var body: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: minWidth), spacing: Theme.Spacing.s)],

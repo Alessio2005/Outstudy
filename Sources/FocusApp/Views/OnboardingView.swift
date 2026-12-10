@@ -167,15 +167,15 @@ struct OnboardingView: View {
 
             question(L("Wat leidt je het meest af?")) {
                 ChoiceChips(options: Distraction.allCases.map { ChoiceChips<Distraction>.Option(value: $0, title: $0.title, systemImage: $0.systemImage) },
-                            selection: $distraction)
+                            selection: $distraction, minWidth: 140)
             }
             question(L("Wanneer studeer je meestal?")) {
                 ChoiceChips(options: StudyMoment.allCases.map { ChoiceChips<StudyMoment>.Option(value: $0, title: $0.title) },
-                            selection: $moment)
+                            selection: $moment, minWidth: 140)
             }
             question(L("Hoeveel uur per week wil je halen?")) {
                 ChoiceChips(options: WeeklyGoal.options.map { ChoiceChips<Int>.Option(value: $0, title: L("\($0) uur", comment: "Weekdoel in uren")) },
-                            selection: $goal)
+                            selection: $goal, minWidth: 88)
             }
         }
     }
