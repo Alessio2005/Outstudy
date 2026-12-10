@@ -458,8 +458,8 @@ extension MockSocialAPI {
         guard groups.isEmpty else { return }
         let friendIDs = friendships[me, default: [:]].keys.sorted { (publicUser($0)?.username ?? "") < (publicUser($1)?.username ?? "") }
         var group = MockGroup(name: "Bieb-crew", goal: StudyGroup.defaultGoalMinutes)
-        group.members.append((me, .owner, .active, nil, true))
-        for id in friendIDs.prefix(2) { group.members.append((id, .member, .active, me, true)) }
+        group.members.append((id: me, role: .owner, status: .active, invitedBy: nil, shareLive: true))
+        for id in friendIDs.prefix(2) { group.members.append((id: id, role: .member, status: .active, invitedBy: me, shareLive: true)) }
         groups[group.id] = group
         if let first = friendIDs.first { studyingUntil[first] = Date().addingTimeInterval(25 * 60) }
     }
@@ -486,7 +486,7 @@ extension MockSocialAPI {
         guard StudyGroup.goalRange.contains(weeklyGoalMinutes) else { throw SocialError.validation(field: "goal", message: nil) }
         guard activeGroupCount(me) < 3 else { throw SocialError.groupLimit }
         var group = MockGroup(name: clean, goal: weeklyGoalMinutes)
-        group.members.append((me, .owner, .active, nil, shareLive))
+        group.members.append((id: me, role: .owner, status: .active, invitedBy: nil, shareLive: shareLive))
         groups[group.id] = group
         return view(group, for: me)
     }
@@ -517,7 +517,7 @@ extension MockSocialAPI {
         }
         guard !group.members.contains(where: { $0.id == userID }) else { throw SocialError.alreadyMember }
         guard group.members.count < StudyGroup.maxSeats else { throw SocialError.groupFull }
-        group.members.append((userID, .member, .invited, me, false))
+        group.members.append((id: userID, role: .member, status: .invited, invitedBy: me, shareLive: false))
         groups[groupID] = group
         return view(group, for: me)
     }

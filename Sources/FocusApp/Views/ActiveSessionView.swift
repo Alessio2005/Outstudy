@@ -232,6 +232,8 @@ struct ResultView: View {
     @EnvironmentObject private var store: AppStore
     @ScaledMetric(relativeTo: .largeTitle) private var iconSize: CGFloat = 56
     let result: SessionResult
+    /// Eén keer bepaald bij het openen, zodat de kaart niet verdwijnt zodra hij als getoond is gemarkeerd.
+    @State private var showInviteCard = false
 
     var body: some View {
         NavigationStack {
@@ -287,6 +289,11 @@ struct ResultView: View {
                     }
                 }
 
+                // Na het derde afgeronde blok: samen studeren voorstellen (strategie sectie 7, Resultaat).
+                if result.completed && showInviteCard {
+                    SamenInviteCard(moment: .thirdBlock)
+                }
+
                 if !result.newAchievements.isEmpty {
                     Card(title: L("Nieuwe prestaties")) {
                         ForEach(result.newAchievements) { a in
@@ -316,6 +323,7 @@ struct ResultView: View {
                 .padding(.bottom, Theme.Spacing.s)
                 .frame(maxWidth: 600)
             }
+            .onAppear { showInviteCard = SamenInviteMoment.shouldShowAfterBlock(completedCount: store.completedCount) }
             .navigationTitle(L("Resultaat"))
             .navigationBarTitleDisplayMode(.inline)
         }

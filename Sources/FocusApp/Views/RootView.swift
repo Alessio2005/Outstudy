@@ -40,6 +40,18 @@ struct RootView: View {
         }
         // Na een afgerond blok de gedeelde cijfers meteen bijwerken (alleen met account en als je iets deelt).
         .onChange(of: store.sessions.count) { _ in syncSocialStats(force: true) }
+        // Samen: "nu aan het studeren" alleen voor groepjes waar je dat aanzette (anders bewaart de server niets).
+        .onChange(of: store.active?.id) { id in
+            guard social.isEnabled, !ScreenshotMode.isOn else { return }
+            let minutes = store.active.map { Int(($0.endsAt.timeIntervalSinceNow / 60).rounded(.up)) }
+            Task {
+                if id != nil, let minutes, minutes > 0 {
+                    await social.blockStarted(minutes: minutes)
+                } else {
+                    await social.blockEnded()
+                }
+            }
+        }
         .alert("Vrienden", isPresented: Binding(
             get: { social.notice != nil },
             set: { if !$0 { social.notice = nil } }
@@ -88,9 +100,9 @@ struct MainTabs: View {
                 .tag(1)
             Group {
                 if social.isEnabled {
-                    LeaderboardTab()
-                        .tabItem { Label(L("Ranglijst"), systemImage: "trophy") }
-                        .badge(social.incomingCount)
+                    SamenTab()
+                        .tabItem { Label(L("Samen"), systemImage: "person.2") }
+                        .badge(social.incomingCount + social.samen.invites.count)
                 } else {
                     NavigationStack { RewardsView() }
                         .tabItem { Label(L("Beloningen"), systemImage: "rosette") }
@@ -110,6 +122,7 @@ struct MainTabs: View {
         )) {
             SessionFlowView()
                 .environmentObject(store)
+                .environmentObject(social)
                 .tint(store.theme.color)
                 .accentColor(store.theme.color)
                 .monochromeToggles()

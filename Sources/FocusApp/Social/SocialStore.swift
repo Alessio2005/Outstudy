@@ -10,6 +10,8 @@ final class SocialStore: ObservableObject {
     @Published private(set) var requests = FriendRequests()
     @Published private(set) var blocked: [PublicUser] = []
     @Published private(set) var leaderboard: Leaderboard?
+    /// Samen: je studiegroepjes en openstaande groepsuitnodigingen.
+    @Published var samen = SamenOverview()
     @Published var period: LeaderboardPeriod = .week
     @Published var metric: LeaderboardMetric = .focusMinutes
     @Published private(set) var isLoading = false
@@ -21,7 +23,7 @@ final class SocialStore: ObservableObject {
     @Published var notice: String?
 
     let mode: SocialConfig.Mode
-    private let api: SocialAPI
+    let api: SocialAPI
     private var lastSync: Date?
     private var started = false
 
@@ -71,6 +73,7 @@ final class SocialStore: ObservableObject {
             return
         }
         await loadLeaderboard()
+        await loadSamen()
         if let code = pendingInviteCode {
             pendingInviteCode = nil
             try? await redeemInvite(code)
@@ -285,6 +288,7 @@ final class SocialStore: ObservableObject {
         requests = FriendRequests()
         blocked = []
         leaderboard = nil
+        samen = SamenOverview()
         lastSync = nil
     }
 }
