@@ -522,8 +522,8 @@ extension AppStore {
                  ParkedNote(sessionStart: nil, text: L("Boodschappen bestellen", comment: "Voorbeeldtekst voor screenshots"), done: true)]
 
         exams = [
-            Exam(subject: L("Statistiek", comment: "Voorbeeldvak voor screenshots"), date: cal.date(byAdding: .day, value: 9, to: now)!),
-            Exam(subject: L("Psychologie", comment: "Voorbeeldvak voor screenshots"), date: cal.date(byAdding: .day, value: 23, to: now)!),
+            Exam(subject: L("Statistiek", comment: "Voorbeeldvak voor screenshots"), date: cal.date(bySettingHour: 9, minute: 0, second: 0, of: cal.date(byAdding: .day, value: 9, to: now)!)!),
+            Exam(subject: L("Psychologie", comment: "Voorbeeldvak voor screenshots"), date: cal.date(bySettingHour: 9, minute: 0, second: 0, of: cal.date(byAdding: .day, value: 23, to: now)!)!),
         ]
 
         let list = lists.first ?? BlockList(name: "Social media")
