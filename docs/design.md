@@ -51,6 +51,13 @@ Dit document beschrijft de regels. De code staat in `Sources/FocusApp/Views/Them
 | `RankRow` | Regel in een ranglijst, in een `List` |
 | `ProgressRing`, `LevelBadge` | Voortgang |
 
+## Widget en Live Activity
+
+Zie [widget-live-activity.md](widget-live-activity.md). Kort: dezelfde regels buiten de app. Inkt op
+systeemachtergrond, `WeekRing` (7 dagsegmenten, `widgetAccentable`) als enige grafisch element, één
+startknop, tijden met `.monospacedDigit()`. In het Dynamic Island wit op zwart. Taaknaam alleen als de
+gebruiker dat aanzet.
+
 ## Tabbladen
 
 Vandaag (`timer`), Inzicht (`chart.bar`), Ranglijst (`trophy`), Blokkeren (`lock`),
