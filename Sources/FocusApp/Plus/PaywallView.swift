@@ -50,10 +50,13 @@ struct PaywallView: View {
             // grootste toegankelijkheidsgroottes staan ze in de scroll, zodat niets wordt afgedekt.
             .floatingBottomBar {
                 if !plus.isPlus && !inlineAction {
+                    // Eigen achtergrond: de prijsregel mag nooit over een optie heen vallen.
                     purchaseArea
                         .padding(.horizontal, Theme.Spacing.screen)
                         .padding(.vertical, Theme.Spacing.s)
                         .frame(maxWidth: 600)
+                        .frame(maxWidth: .infinity)
+                        .background(Theme.Colors.background)
                 }
             }
             .navigationBarTitleDisplayMode(.inline)
@@ -356,13 +359,15 @@ struct OwnDataPreview: View {
                     .foregroundStyle(.secondary)
             } else {
                 Chart(slots) { slot in
-                    BarMark(x: .value("Dagdeel", slot.part.name), y: .value("Minuten", slot.averageMinutes))
-                        .foregroundStyle(.tint)
+                    BarMark(x: .value("Dagdeel", slot.part.name), y: .value("Minuten", slot.averageMinutes),
+                            width: .ratio(0.5))
+                        .foregroundStyle(Color(uiColor: .secondaryLabel))
                         .cornerRadius(Theme.Radius.small / 2)
                 }
                 .chartYAxis(.hidden)
+                .chartXAxis(.hidden)
                 .padding(Theme.Spacing.l)
-                .blur(radius: 7)
+                .blur(radius: 5)
             }
             Label("Uit jouw eigen blokken", systemImage: "lock.fill")
                 .font(.footnote.weight(.semibold))
