@@ -71,8 +71,9 @@ koppelen aan conversie. Met weinig gebruikers is een voor/na-vergelijking per on
   Nederlandse storefront. Het Xcode-schema gebruikt dit bestand bij Run; je kunt dan kopen zonder App Store Connect.
 - In Xcode: Debug > StoreKit > Manage Transactions om aankopen te wissen, proef te laten aflopen of te verlengen.
 - `-plusDemo YES` (Debug) doet alsof Plus aan staat; `-plusVariant b` forceert variant B.
-- Tests: `PlusTests.swift` (teksten, planner, inzichten, opslag) en `PlusStoreKitTests` (laden en kopen met
-  `SKTestSession` en hetzelfde .storekit-bestand).
+- Tests: `PlusTests.swift` (teksten, planner, inzichten, opslag). Kopen zelf is niet in CI te testen:
+  `SKTestSession` werkt niet op de simulators van GitHub Actions (SKInternalErrorDomain Code=3). Test kopen,
+  herstellen, opzeggen en het aflopen van de proef dus handmatig in Xcode en daarna in TestFlight (Sandbox).
 
 ## Voor Alessio: aanmaken in App Store Connect
 
