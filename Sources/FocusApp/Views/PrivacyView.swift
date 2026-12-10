@@ -85,7 +85,7 @@ struct PrivacyView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func bullet(_ text: String) -> some View {
+    private func bullet(_ text: LocalizedStringKey) -> some View {
         Label(text, systemImage: "circle.fill")
             .labelStyle(BulletLabelStyle())
     }
