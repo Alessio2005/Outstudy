@@ -147,6 +147,9 @@ targets:
     platform: iOS
     sources:
       - Tests/FocusTests
+      # StoreKit-configuratie als resource, zodat SKTestSession hem in de testbundel vindt.
+      - path: StoreKit/Outstudy.storekit
+        buildPhase: resources
     dependencies:
       - target: Focus
     settings:

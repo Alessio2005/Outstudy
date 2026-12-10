@@ -235,14 +235,11 @@ final class PersonalInsightsTests: XCTestCase {
 
 @MainActor
 final class PlusStoreKitTests: XCTestCase {
-    private static let configURL = URL(fileURLWithPath: #filePath)
-        .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        .appendingPathComponent("StoreKit/Outstudy.storekit")
-
     private var session: SKTestSession!
 
     override func setUp() async throws {
-        session = try SKTestSession(contentsOf: Self.configURL)
+        // Het bestand zit als resource in de testbundel (project.yml).
+        session = try SKTestSession(configurationFileNamed: "Outstudy")
         session.resetToDefaultState()
         session.disableDialogs = true
         session.clearTransactions()

@@ -1,4 +1,14 @@
 {
+  "appPolicies": {
+    "eula": "",
+    "policies": [
+      {
+        "locale": "en_US",
+        "policyText": "",
+        "policyURL": ""
+      }
+    ]
+  },
   "identifier": "0A1B2C3D",
   "nonRenewingSubscriptions": [],
   "products": [],
@@ -53,7 +63,8 @@
           "recurringSubscriptionPeriod": "P1Y",
           "referenceName": "Outstudy Plus jaar (A, 24,99)",
           "subscriptionGroupID": "6F3A1B20",
-          "type": "RecurringSubscription"
+          "type": "RecurringSubscription",
+          "winbackOffers": []
         },
         {
           "adHocOffers": [],
@@ -83,7 +94,8 @@
           "recurringSubscriptionPeriod": "P1Y",
           "referenceName": "Outstudy Plus jaar (B, 34,99)",
           "subscriptionGroupID": "6F3A1B20",
-          "type": "RecurringSubscription"
+          "type": "RecurringSubscription",
+          "winbackOffers": []
         },
         {
           "adHocOffers": [],
@@ -109,13 +121,14 @@
           "recurringSubscriptionPeriod": "P1M",
           "referenceName": "Outstudy Plus maand",
           "subscriptionGroupID": "6F3A1B20",
-          "type": "RecurringSubscription"
+          "type": "RecurringSubscription",
+          "winbackOffers": []
         }
       ]
     }
   ],
   "version": {
-    "major": 3,
+    "major": 4,
     "minor": 0
   }
 }
