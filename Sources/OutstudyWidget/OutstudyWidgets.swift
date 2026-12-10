@@ -58,12 +58,13 @@ struct WeekWidget: Widget {
 }
 
 private extension View {
+    /// Wit in licht, #1C1C1E in donker (zoals de kaarten in de app).
     /// iOS 17+: systeemachtergrond die iOS kan weghalen (StandBy, getinte en heldere weergave).
     /// iOS 16: zelf de standaardmarge van 16 punten.
     @ViewBuilder
     func widgetBackground() -> some View {
         if #available(iOS 17.0, *) {
-            containerBackground(for: .widget) { Color(uiColor: .systemBackground) }
+            containerBackground(for: .widget) { Color(uiColor: .secondarySystemGroupedBackground) }
         } else {
             modifier(LegacyWidgetPadding())
         }
@@ -75,7 +76,7 @@ private struct LegacyWidgetPadding: ViewModifier {
     func body(content: Content) -> some View {
         switch family {
         case .systemSmall, .systemMedium, .systemLarge, .systemExtraLarge:
-            content.padding(16).background(Color(uiColor: .systemBackground))
+            content.padding(16).background(Color(uiColor: .secondarySystemGroupedBackground))
         default:
             content
         }

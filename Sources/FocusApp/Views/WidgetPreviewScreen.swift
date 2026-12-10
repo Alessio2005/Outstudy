@@ -45,7 +45,7 @@ struct WidgetPreviewScreen: View {
         WeekWidgetView(entry: entry, previewFamily: family)
             .padding(padding)
             .frame(width: size.width, height: size.height)
-            .background(family.isAccessory ? Color.black.opacity(0.75) : Color(uiColor: .systemBackground),
+            .background(family.isAccessory ? Color.black.opacity(0.75) : Color(uiColor: .secondarySystemGroupedBackground),
                         in: RoundedRectangle(cornerRadius: family.isAccessory ? 12 : 22, style: .continuous))
             .modifier(AccessoryScheme(isAccessory: family.isAccessory))
     }

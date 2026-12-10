@@ -80,16 +80,15 @@ struct FocusActivityLockScreenView: View {
                 EmptyView()
             }
             .tint(.primary)
-            HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 4) {
                 Label(model.taskText, systemImage: "checklist")
                     .lineLimit(1)
-                Spacer(minLength: 0)
                 if let attempts = model.attemptsText {
                     Label(attempts, systemImage: "arrow.uturn.backward")
                         .lineLimit(1)
-                        .layoutPriority(1)
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .font(.subheadline.weight(.medium))
             .foregroundStyle(.secondary)
         }
