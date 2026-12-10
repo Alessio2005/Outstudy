@@ -26,8 +26,15 @@ struct FocusApp: App {
                 .environmentObject(social)
                 .environment(\.locale, AppLanguage.locale)
                 .id(language)
-                // Uitnodigingslinks: focusblok://invite/CODE
-                .onOpenURL { url in social.handle(url: url) }
+                // Uitnodigingslinks: focusblok://invite/CODE. Widget en Live Activity: focusblok://today,
+                // focusblok://session (het lopende blok opent vanzelf) en focusblok://repeat (iOS 16-widget).
+                .onOpenURL { url in
+                    if WidgetLinks.isWidgetLink(url) {
+                        if url.host == "repeat" { store.repeatLastBlock() } // l10n-ok
+                    } else {
+                        _ = social.handle(url: url)
+                    }
+                }
         }
     }
 }

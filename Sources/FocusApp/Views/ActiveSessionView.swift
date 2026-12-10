@@ -17,6 +17,10 @@ struct ActiveSessionView: View {
                             store.finish(completed: true)
                         }
                     }
+                    // Live Activity bijwerken bij een nieuwe ronde, pauze of poging (niet elke seconde).
+                    .onChange(of: liveActivityKey(session, now: context.date)) { _ in
+                        store.publishWidgets()
+                    }
             }
         }
         .background(Theme.Colors.background.ignoresSafeArea())
@@ -29,6 +33,11 @@ struct ActiveSessionView: View {
         .sheet(isPresented: $showStrictStop) {
             StrictStopView { store.finish(completed: false) }
         }
+    }
+
+    private func liveActivityKey(_ session: ActiveSession, now: Date) -> String {
+        let phase = session.phase(at: now)
+        return "\(phase.isFocus)-\(phase.round)-\(store.attempts)-\(now < session.unlockedUntil)" // l10n-ok
     }
 
     @ViewBuilder
@@ -82,6 +91,16 @@ struct ActiveSessionView: View {
                         Label(L("\(attempts) keer een geblokkeerde app geprobeerd"),
                               systemImage: "hand.raised")
                             .font(.subheadline).foregroundStyle(Theme.Colors.warning)
+                    }
+                    if LiveActivityController.isAvailable {
+                        Toggle(isOn: Binding(
+                            get: { WidgetBridge.liveActivityEnabled },
+                            set: { store.setLiveActivityEnabled($0) }
+                        )) {
+                            Label(L("Toon op toegangsscherm"), systemImage: "lock.rectangle.on.rectangle")
+                                .font(.subheadline)
+                        }
+                        .accessibilityHint(L("Timer op het toegangsscherm en in het Dynamic Island", comment: "Uitleg bij schakelaar Live Activity"))
                     }
                 }
 

@@ -38,6 +38,9 @@ struct RootView: View {
         .onChange(of: scenePhase) { phase in
             if phase == .active && !ScreenshotMode.isOn { refresh() }
         }
+        .onReceive(NotificationCenter.default.publisher(for: .outstudyRepeatRequested)) { _ in
+            if !ScreenshotMode.isOn { store.handleRepeatRequest() }
+        }
         // Na een afgerond blok de gedeelde cijfers meteen bijwerken (alleen met account en als je iets deelt).
         .onChange(of: store.sessions.count) { _ in syncSocialStats(force: true) }
         .alert("Vrienden", isPresented: Binding(
@@ -52,6 +55,8 @@ struct RootView: View {
 
     private func refresh() {
         store.refresh()
+        // Startknop op de widget of Siri: "Herhaal laatste blok" (zie RepeatLastBlockIntent).
+        store.handleRepeatRequest()
         screenTime.refresh()
         syncSocialStats(force: false)
     }
