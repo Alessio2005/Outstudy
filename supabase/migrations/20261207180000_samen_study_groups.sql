@@ -27,6 +27,7 @@ create table public.study_groups (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+create index study_groups_created_by_idx on public.study_groups (created_by);
 comment on table public.study_groups is
   'Studiegroepje (max 4 plekken). Alleen zichtbaar voor leden en genodigden, via get_samen.';
 
@@ -43,6 +44,7 @@ create table public.study_group_members (
   constraint owner_is_active check (role = 'member' or status = 'active')
 );
 create index study_group_members_user_idx on public.study_group_members (user_id);
+create index study_group_members_invited_by_idx on public.study_group_members (invited_by);
 comment on table public.study_group_members is
   'Leden en openstaande uitnodigingen. share_live = dit groepje mag zien dat je nu een blok doet.';
 comment on column public.study_group_members.share_live is
