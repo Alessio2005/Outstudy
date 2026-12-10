@@ -251,7 +251,7 @@ Advies voor Outstudy **met** vriendenleaderboard:
 | Advertising | Nee |
 | Contests | **Infrequent** (vriendenleaderboard = wedstrijd om ranglijst volgens Apple's definitie) |
 | Loot boxes / gambling / simulated gambling | Nee |
-| Health or Wellness Topics | Nee |
+| Health or Wellness Topics | Nee. **Met Apple Health (energiewoord uit slaap) opnieuw bekijken**: waarschijnlijk *Infrequent*; controleer bij het indienen welke leeftijdsklasse daaruit komt |
 
 Uitkomst naar verwachting **4+** (UGC valt in de 4+-klasse volgens Apple's tabel). Wil je het voorzichtiger, dan mag je
 handmatig een hogere klasse kiezen; dat is niet verplicht. Komt er chat of een openbare feed bij, dan opnieuw invullen

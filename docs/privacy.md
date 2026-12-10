@@ -1,6 +1,6 @@
 # Privacyverklaring Outstudy (versie met account)
 
-*Versie 2026-12 · laatst bijgewerkt: 6 december 2026 · [English version below](#privacy-policy-outstudy-version-with-account)*
+*Versie 2026-12 · laatst bijgewerkt: 10 december 2026 · [English version below](#privacy-policy-outstudy-version-with-account)*
 
 
 ---
@@ -19,6 +19,8 @@ gebruikt, waar die staan, hoe lang we ze bewaren en wat je rechten zijn.
 - We vragen **geen e-mailadres, geen echte naam, geen geboortedatum en geen telefoonnummer**.
 - **Nooit** naar de server: welke apps je blokkeert, je schermtijd, hoe vaak je een geblokkeerde app probeerde te
   openen, je taken, vakken en parkeerlijst. Die gegevens komen deels van Apple's Schermtijd en blijven op je telefoon.
+- **Apple Health is optioneel.** Sta je het toe, dan leest Outstudy alleen je slaap en stappen, op je iPhone. Die
+  gegevens gaan nooit naar onze server of naar vrienden (zie 3a).
 - **Geen advertenties, geen tracking, geen analytics** en we verkopen niets.
 - Je kunt je gegevens in de app **downloaden**, **aanpassen** en je account **verwijderen**.
 
@@ -43,7 +45,7 @@ Gegevens die alleen op je iPhone staan, verwerken wij niet: daar heb je zelf de 
 
 **Welke apps je kiest**, ziet Outstudy niet: Apple's Schermtijd geeft de app alleen versleutelde verwijzingen (tokens),
 geen namen. Outstudy leest je schermtijd per app niet uit en heeft geen toegang tot je berichten, contacten,
-locatie, foto's of gezondheidsgegevens.
+locatie of foto's. Gezondheidsgegevens alleen als jij dat toestaat, zie 3a.
 
 De gegevens staan in de afgeschermde opslag van Outstudy (een App Group die alleen Outstudy en de eigen
 Schermtijd-extensies kunnen lezen). Je inlogsessie staat in de beveiligde iOS-sleutelhanger, alleen op dit toestel
@@ -53,8 +55,27 @@ mee; die back-up valt onder jouw eigen Apple-account.
 **Meldingen en blokkeerscherm.** Outstudy stuurt alleen lokale meldingen. De naam van je taak staat standaard niet in
 meldingen en op het blokkeerscherm, omdat anderen die kunnen zien. Je kunt dat aanzetten in *Meer > Instellingen > Privacy*.
 
-**Toestemmingen.** *Schermtijd* (nodig om apps te blokkeren) en *Meldingen* (optioneel). Je kunt beide intrekken in de
-iOS-instellingen.
+**Toestemmingen.** *Schermtijd* (nodig om apps te blokkeren), *Meldingen* (optioneel) en *Gezondheid* (optioneel,
+alleen lezen). Je kunt ze allemaal intrekken in de iOS-instellingen.
+
+### 3a. Apple Health (slaap en stappen)
+
+Als jij dat toestaat, leest Outstudy uit Apple Health (de Gezondheid-app van je iPhone) **alleen je slaap
+(slaapanalyse) en je stappen**. Daarmee toont de app op *Vandaag* één woord voor je energie (uitgerust, normaal of kort
+geslapen), met een tip zoals kortere blokken na een korte nacht. Outstudy vraagt dit pas nadat je je eerste studieblok
+hebt afgerond.
+
+- We **lezen alleen**; we schrijven niets naar Apple Health. Andere gezondheidsgegevens (hartslag, gewicht, cyclus,
+  voeding, workouts) vragen we niet.
+- Alles gebeurt **op je iPhone**, op het moment dat je het scherm opent. Outstudy **bewaart** je slaap en stappen niet:
+  niet in een bestand, niet in een back-up en niet in iCloud.
+- Gezondheidsgegevens gaan **niet naar onze server**, niet naar vrienden of groepen en niet naar anderen. Ze tellen niet
+  mee voor XP, beloningen of het leaderboard. We gebruiken ze niet voor reclame, marketing of analyse, en we verkopen ze
+  nooit.
+- Toestemming geven is vrijwillig. Zonder toestemming werkt alles behalve het energiewoord. Zet Energie uit in
+  *Meer > Energie*, of trek toegang in via *Instellingen > Privacy en beveiliging > Gezondheid > Outstudy*.
+- Outstudy is geen medisch hulpmiddel en geeft geen medisch advies. Maak je je zorgen over je slaap of gezondheid,
+  praat dan met je huisarts.
 
 ## 4. Gegevens op de server (alleen met account)
 
@@ -154,7 +175,7 @@ Handelskade 75, Deventer · E-mail: **582906@student.saxion.nl**
 
 # Privacy Policy Outstudy (version with account)
 
-*Version 2026-12 · last updated: 6 December 2026*
+*Version 2026-12 · last updated: 10 December 2026*
 
 Outstudy is an iOS app that blocks distracting apps during study sessions, made by Alessio, Isabelle and Ties as a
 student project (Saxion University of Applied Sciences, Deventer, the Netherlands).
@@ -169,6 +190,8 @@ student project (Saxion University of Applied Sciences, Deventer, the Netherland
 - We do **not** ask for an email address, real name, date of birth or phone number.
 - **Never** sent to the server: which apps you block, your screen time, how often you tried to open a blocked app, your
   tasks, subjects and parking list.
+- **Apple Health is optional.** If you allow it, Outstudy reads only your sleep and steps, on your iPhone. That data
+  never goes to our server or to friends (see 3a).
 - **No ads, no tracking, no analytics**, and we sell nothing.
 - You can **download** and **correct** your data and **delete** your account in the app.
 
@@ -184,6 +207,17 @@ open a blocked app; parking list notes; block lists, scheduled study times and l
 an account, your sign-in session (stored in the iOS Keychain on this device only, not synced to iCloud). Outstudy
 cannot see which apps you select (Screen Time only provides encrypted tokens) and does not read your per-app screen time.
 Your task name is hidden in notifications and on the shield screen by default.
+
+### 3a. Apple Health (sleep and steps)
+
+If you allow it (Outstudy only asks after you finish your first study block), Outstudy reads **only your sleep (sleep
+analysis) and your steps** from Apple Health, to show one word for your energy on *Today* (well rested, normal or short
+night). We **only read**, never write. Everything happens **on your iPhone** when you open the screen: Outstudy does
+**not store** your sleep or steps, not in a file, a backup or iCloud. Health data is **never sent to our server**, to
+friends, groups or anyone else, never counts towards XP, rewards or the leaderboard, is never used for ads, marketing
+or analytics, and is never sold. It is optional: turn Energy off in *More > Energy*, or withdraw access in *Settings >
+Privacy & Security > Health > Outstudy*. Outstudy is not a medical device and gives no medical advice; if you're worried
+about your sleep or health, talk to your doctor.
 
 ## 4. Data on the server (account only)
 
