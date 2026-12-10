@@ -36,6 +36,9 @@ struct HomeView: View {
                     Metric(value: "\(store.profile.coins)", label: L("munten")),
                 ])
 
+                // Energie uit Apple Health; verschijnt alleen als het gekoppeld is en er slaap is.
+                EnergyCard()
+
                 RankSummaryCard(openLeaderboard: openLeaderboard)
 
                 NavigationLink { RewardsView() } label: {

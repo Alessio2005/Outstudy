@@ -4,6 +4,7 @@ struct RootView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
     @EnvironmentObject private var social: SocialStore
+    @EnvironmentObject private var energy: EnergyStore
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -22,6 +23,7 @@ struct RootView: View {
             #if DEBUG
             if let screen = ScreenshotMode.screen {
                 store.loadScreenshotDemo(screen: screen)
+                Task { await energy.refresh() }
                 // Voor screenshots van de ranglijst: inloggen bij de nepserver en alles delen.
                 if social.isDemo {
                     Task {
@@ -54,6 +56,7 @@ struct RootView: View {
         store.refresh()
         screenTime.refresh()
         syncSocialStats(force: false)
+        Task { await energy.refresh() }
     }
 
     private func syncSocialStats(force: Bool) {
@@ -68,6 +71,7 @@ struct RootView: View {
 struct MainTabs: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var social: SocialStore
+    @EnvironmentObject private var energy: EnergyStore
     @State private var tab = MainTabs.takeStartTab()
 
     /// Tabblad om te openen na het opnieuw opbouwen van de interface (bijv. na een taalwissel).
@@ -110,6 +114,7 @@ struct MainTabs: View {
         )) {
             SessionFlowView()
                 .environmentObject(store)
+                .environmentObject(energy)
                 .tint(store.theme.color)
                 .accentColor(store.theme.color)
                 .monochromeToggles()
