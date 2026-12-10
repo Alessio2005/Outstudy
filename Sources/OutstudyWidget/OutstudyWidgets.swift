@@ -111,7 +111,9 @@ struct FocusLiveActivity: Widget {
     }
 
     private static func model(_ context: ActivityViewContext<FocusActivityAttributes>) -> FocusActivityModel {
-        FocusActivityModel(attributes: context.attributes, state: context.state, isStale: context.isStale)
+        var stale = false
+        if #available(iOS 16.2, *) { stale = context.isStale }
+        return FocusActivityModel(attributes: context.attributes, state: context.state, isStale: stale)
     }
 }
 #endif
