@@ -127,7 +127,7 @@ struct SeasonCard: View {
                 Text(L("van \(formatHours(map.goalMinutes))", comment: "Seizoensdoel, bijv. van 100 u"))
                     .font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
                 Spacer()
-                Text(L("\(map.studiedDays) dagen", comment: "Aantal studiedagen in dit seizoen"))
+                Text(L("\(map.studiedDays) dagen", comment: "Aantal studiedagen"))
                     .font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
             }
             .accessibilityElement(children: .combine)
@@ -156,90 +156,163 @@ extension Season {
     var displayName: String { name.isEmpty ? L("Seizoen \(id)", comment: "Standaardnaam, bijv. Seizoen 2") : name }
 }
 
-/// Seizoenskaart: één vakje per dag, één rij per week; de laatste rij is de toetsweek.
-/// De stijl is verwisselbaar (`SeasonMapStyle`); het datamodel (`SeasonMapData`) blijft gelijk.
+/// Seizoenskaart: elke dag een vakje. De stijl is verwisselbaar (`SeasonMapStyle`); het datamodel
+/// (`SeasonMapData`) blijft gelijk. Maten en tinten volgen de mockups (artboard Seizoenskaart).
 struct SeasonMapView: View {
     let data: SeasonMapData
     var style: SeasonMapStyle = .mosaic
-    @ScaledMetric(relativeTo: .caption2) private var labelWidth: CGFloat = 18
+    /// Laat het vakje van vandaag inkleuren (resultaatscherm). Met Reduce Motion direct.
+    var animateToday = false
 
     var body: some View {
-        Grid(horizontalSpacing: 4, verticalSpacing: 4) {
+        switch style {
+        case .mosaic: MosaicSeasonMap(data: data, animateToday: animateToday)
+        case .rings: RingSeasonMap(data: data)
+        }
+    }
+}
+
+/// Inkt-tint per intensiteit: 0 = leeg vlak, 1 tot 4 = 30, 55, 80 en 100 procent inkt.
+private func intensityStyle(_ intensity: Int) -> AnyShapeStyle {
+    switch intensity {
+    case 0: return AnyShapeStyle(Color(uiColor: .tertiarySystemFill))
+    case 1: return AnyShapeStyle(Color.accentColor.opacity(0.30))
+    case 2: return AnyShapeStyle(Color.accentColor.opacity(0.55))
+    case 3: return AnyShapeStyle(Color.accentColor.opacity(0.80))
+    default: return AnyShapeStyle(Color.accentColor)
+    }
+}
+
+private func weekAccessibility(_ data: SeasonMapData, index: Int, week: [ProgressDay]) -> String {
+    let minutes = week.reduce(0) { $0 + $1.minutes }
+    let studied = week.filter(\.studied).count
+    let name = index == data.examWeekIndex ? L("Toetsweek") : L("Week \(index + 1)", comment: "Week in het seizoen")
+    let days = L("\(studied) dagen", comment: "Aantal studiedagen")
+    return L("\(name): \(days), \(formatMinutes(minutes))", comment: "VoiceOver per week op de seizoenskaart: naam, dagen, tijd")
+}
+
+/// Raster: een kolom per week (toetsweek als laatste), een rij per dag van maandag tot zondag.
+private struct MosaicSeasonMap: View {
+    let data: SeasonMapData
+    var animateToday = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var todayShown = true
+
+    private let spacing: CGFloat = 5
+    private let maxCell: CGFloat = 26
+
+    var body: some View {
+        Grid(horizontalSpacing: spacing, verticalSpacing: spacing) {
             GridRow {
-                Color.clear.frame(width: labelWidth, height: 1)
-                ForEach(data.weeks.first ?? []) { day in
-                    Text(weekdayName(day.date))
-                        .font(.caption2).foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity)
-                }
-            }
-            .accessibilityHidden(true)
-            ForEach(Array(data.weeks.enumerated()), id: \.offset) { index, week in
-                GridRow {
+                Color.clear.frame(width: 1, height: 1)
+                ForEach(data.weeks.indices, id: \.self) { index in
                     Group {
                         if index == data.examWeekIndex {
-                            Image(systemName: "flag.fill").font(.caption2)
+                            Image(systemName: "flag.fill")
                         } else {
-                            Text("\(index + 1)").font(.caption2).monospacedDigit() // l10n-ok
+                            Text(verbatim: "\(index + 1)").monospacedDigit()
                         }
                     }
-                    .foregroundStyle(.secondary)
-                    .frame(width: labelWidth)
-                    ForEach(week) { day in
-                        cell(day)
-                            .aspectRatio(1, contentMode: .fit)
-                            .frame(maxWidth: .infinity)
+                    .font(.caption2).foregroundStyle(.secondary)
+                }
+            }
+            ForEach(0..<7, id: \.self) { weekday in
+                GridRow {
+                    if let first = data.weeks.first, weekday < first.count {
+                        Text(weekdayName(first[weekday].date))
+                            .font(.caption2).foregroundStyle(.secondary)
+                            .gridColumnAlignment(.leading)
+                    }
+                    ForEach(data.weeks.indices, id: \.self) { index in
+                        if weekday < data.weeks[index].count {
+                            cell(data.weeks[index][weekday], exam: index == data.examWeekIndex)
+                                .aspectRatio(1, contentMode: .fit)
+                                .frame(maxWidth: maxCell)
+                        }
                     }
                 }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(weekLabel(index: index, week: week))
             }
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(L("Seizoenskaart"))
+        .accessibilityValue(data.weeks.enumerated().map { weekAccessibility(data, index: $0.offset, week: $0.element) }.joined(separator: ". "))
+        .onAppear {
+            guard animateToday, !reduceMotion else { return }
+            todayShown = false
+            withAnimation(.easeOut(duration: 0.4).delay(0.2)) { todayShown = true }
         }
     }
 
-    /// Tekent één dag in de gekozen stijl. Een nieuwe stijl krijgt hier zijn eigen tak.
-    @ViewBuilder
-    private func cell(_ day: ProgressDay) -> some View {
-        switch style {
-        case .mosaic:
-            RoundedRectangle(cornerRadius: 4, style: .continuous)
-                .fill(fill(day))
-                .overlay { restOrToday(day, shape: RoundedRectangle(cornerRadius: 4, style: .continuous)) }
-        case .dots:
-            ZStack {
-                Circle().fill(Theme.Colors.fill).scaleEffect(0.35)
-                if day.intensity > 0 {
-                    Circle().fill(.tint).scaleEffect(0.35 + 0.65 * Double(day.intensity) / 4)
+    private func cell(_ day: ProgressDay, exam: Bool) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 7, style: .continuous)
+        return ZStack {
+            if day.isFuture {
+                if exam {
+                    shape.strokeBorder(Color(uiColor: .secondaryLabel), style: StrokeStyle(lineWidth: 1.5, dash: [2, 2]))
+                } else {
+                    shape.strokeBorder(Color(uiColor: .tertiarySystemFill), lineWidth: 1.5)
                 }
-                restOrToday(day, shape: Circle())
+            } else {
+                shape.fill(intensityStyle(day.isToday && !todayShown ? 0 : day.intensity))
+                if day.isRestDay && !day.studied {
+                    shape.strokeBorder(Color(uiColor: .secondaryLabel), style: StrokeStyle(lineWidth: 1, dash: [2, 2]))
+                }
+            }
+            if day.isToday {
+                // Ring van 2 pt inkt met 2 pt witruimte eromheen.
+                shape.inset(by: -4).strokeBorder(Color.primary, lineWidth: 2)
             }
         }
     }
+}
 
-    private func fill(_ day: ProgressDay) -> AnyShapeStyle {
-        switch day.intensity {
-        case 0: return AnyShapeStyle(Theme.Colors.fill.opacity(day.isFuture ? 0.5 : 1))
-        case 1: return AnyShapeStyle(Color.accentColor.opacity(0.3))
-        case 2: return AnyShapeStyle(Color.accentColor.opacity(0.5))
-        case 3: return AnyShapeStyle(Color.accentColor.opacity(0.75))
-        default: return AnyShapeStyle(Color.accentColor)
+/// Ringen: elke week een ring (binnen week 1, buiten de toetsweek), 7 bogen per ring vanaf
+/// 12 uur met de klok mee. In het midden de uren van dit seizoen.
+private struct RingSeasonMap: View {
+    let data: SeasonMapData
+
+    var body: some View {
+        ZStack {
+            Canvas { context, size in
+                let side = min(size.width, size.height)
+                let scale = side / 240
+                let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                let gap = 2.2
+                for (w, week) in data.weeks.enumerated() {
+                    let radius = (34 + 9.4 * Double(w)) * scale
+                    let exam = w == data.examWeekIndex
+                    for (d, day) in week.enumerated() {
+                        let start = -90 + Double(d) * (360 / 7) + gap
+                        let end = -90 + Double(d + 1) * (360 / 7) - gap
+                        var path = Path()
+                        path.addArc(center: center, radius: radius, startAngle: .degrees(start), endAngle: .degrees(end), clockwise: false)
+                        let width = 7 * scale
+                        if day.isFuture {
+                            let style = StrokeStyle(lineWidth: width, lineCap: .butt, dash: exam ? [2 * scale, 2 * scale] : [])
+                            context.stroke(path, with: .color(Color(uiColor: exam ? .secondaryLabel : .tertiarySystemFill)), style: style)
+                        } else {
+                            context.stroke(path, with: .style(intensityStyle(day.intensity)), style: StrokeStyle(lineWidth: width, lineCap: .butt))
+                        }
+                        if day.isToday {
+                            context.stroke(path, with: .color(.primary), style: StrokeStyle(lineWidth: 1.5 * scale, lineCap: .round))
+                        }
+                    }
+                }
+            }
+            VStack(spacing: 0) {
+                Text(formatHours(data.minutes))
+                    .font(.system(.title3, design: .rounded).weight(.semibold)).monospacedDigit()
+                Text(L("van \(formatHours(data.goalMinutes))", comment: "Seizoensdoel, bijv. van 100 u"))
+                    .font(.caption2).foregroundStyle(.secondary)
+            }
         }
-    }
-
-    @ViewBuilder
-    private func restOrToday<S: InsettableShape>(_ day: ProgressDay, shape: S) -> some View {
-        if day.isToday {
-            shape.strokeBorder(Color.primary, lineWidth: 1.5)
-        } else if day.isRestDay && !day.studied {
-            shape.strokeBorder(Theme.Colors.secondaryText, style: StrokeStyle(lineWidth: 1, dash: [2, 2]))
-        }
-    }
-
-    private func weekLabel(index: Int, week: [ProgressDay]) -> String {
-        let minutes = week.reduce(0) { $0 + $1.minutes }
-        let studied = week.filter(\.studied).count
-        let name = index == data.examWeekIndex ? L("Toetsweek") : L("Week \(index + 1)", comment: "Week in het seizoen")
-        return L("\(name): \(studied) dagen gestudeerd, \(formatMinutes(minutes))", comment: "VoiceOver per week op de seizoenskaart")
+        .aspectRatio(1, contentMode: .fit)
+        .frame(maxWidth: 280)
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(L("Seizoenskaart"))
+        .accessibilityValue(data.weeks.enumerated().map { weekAccessibility(data, index: $0.offset, week: $0.element) }.joined(separator: ". "))
     }
 }
 
@@ -284,9 +357,7 @@ func attributeBandName(_ value: Int) -> String {
 struct AttributesCard: View {
     @EnvironmentObject private var store: AppStore
 
-    private var kinds: [AttributeKind] {
-        AttributeKind.allCases.filter { $0 != .energy || store.profile.progress.showEnergy }
-    }
+    private var kinds: [AttributeKind] { AttributeKind.allCases }
 
     var body: some View {
         Card(title: L("Attributen")) {

@@ -192,7 +192,7 @@ struct SettingsView: View {
         .confirmationDialog("Alles wissen?", isPresented: $confirmWipe, titleVisibility: .visible) {
             Button("Wissen", role: .destructive) { wipe() }
         } message: {
-            Text("Je blokken, taken, XP, munten, streak, lijsten, vaste studietijden, parkeerlijst, meldingen en exports worden verwijderd en je wordt uitgelogd bij Vrienden. Dit kan niet ongedaan worden. Je vriendenaccount verwijder je bij Vrienden > Account.")
+            Text("Je blokken, taken, XP, seizoenen, doelen, lijsten, vaste studietijden, parkeerlijst, meldingen en exports worden verwijderd en je wordt uitgelogd bij Vrienden. Dit kan niet ongedaan worden. Je vriendenaccount verwijder je bij Vrienden > Account.")
         }
         .alert(wipeMessage ?? "", isPresented: Binding(
             get: { wipeMessage != nil },

@@ -31,8 +31,6 @@ final class AppStore: ObservableObject {
         notes = Self.read([ParkedNote].self, "notes.json", in: dir) ?? []
         lists = Self.read([BlockList].self, "lists.json", in: dir) ?? [BlockList(name: L("Social media", comment: "Naam van de eerste blokkeerlijst"))]
         active = FocusShared.activeSession()
-        migrateProgression()
-        rollOverSeason()
 
         do {
             try LocalFiles.prepareFolder(dir)
@@ -41,6 +39,9 @@ final class AppStore: ObservableObject {
         }
         // Een export is alleen bedoeld om direct te delen; restanten van een vorige keer gaan weg.
         try? LocalFiles.removeExports()
+        // Na de map: eenmalige overstap naar weekritme en seizoenen, en een afgelopen seizoen afsluiten.
+        migrateProgression()
+        rollOverSeason()
     }
 
     // MARK: Opslag
@@ -102,7 +103,7 @@ final class AppStore: ObservableObject {
         switch kind {
         case .focus: return Attributes.focus(sessions, settings: profile.progress, now: now)
         case .rhythm: return Attributes.rhythm(sessions, settings: profile.progress, now: now)
-        case .energy: return profile.progress.showEnergy ? energySource?.energyScore(now: now) : nil
+        case .energy: return energySource?.energyScore(now: now)
         }
     }
 

@@ -4,6 +4,7 @@ struct HomeView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
     @State private var showStart = ScreenshotMode.screen == "start"
+    @State private var showProgress = ScreenshotMode.screen == "progress"
     var openLeaderboard: () -> Void = {}
 
     private var greeting: String {
@@ -30,49 +31,50 @@ struct HomeView: View {
                     }
                 }
 
+                if store.currentSeason.isExamWeek(Date()) {
+                    // Toetsweek: rustiger scherm, alleen wat je nu nodig hebt.
+                    Card {
+                        Label {
+                            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                                Text("Toetsweek").font(.headline)
+                                Text(L("Nog \(store.currentSeason.daysLeft(Date())) dagen in dit seizoen. Rust telt ook mee.", comment: "Toetsweek op Vandaag"))
+                                    .font(.subheadline).foregroundStyle(.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: "flag")
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+
                 MetricRow(metrics: [
                     Metric(value: "\(store.minutesToday)", label: L("min vandaag")),
-                    Metric(value: "\(store.currentStreak)", label: store.currentStreak == 1 ? L("dag streak") : L("dagen streak")),
-                    Metric(value: "\(store.profile.coins)", label: L("munten")),
+                    Metric(value: "\(store.thisWeek.rhythmDays)/\(store.thisWeek.rhythmTarget)", label: L("weekritme")),
+                    Metric(value: formatHours(store.thisWeek.minutes), label: L("deze week")),
                 ])
 
-                RankSummaryCard(openLeaderboard: openLeaderboard)
+                if !store.currentSeason.isExamWeek(Date()) {
+                    RankSummaryCard(openLeaderboard: openLeaderboard)
+                }
 
-                NavigationLink { RewardsView() } label: {
-                    Card {
-                        HStack(spacing: Theme.Spacing.l) {
-                            LevelBadge(level: store.level, progress: Rewards.levelProgress(xp: store.profile.xp))
-                                .frame(width: 56, height: 56)
-                            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                                Text("Level \(store.level)").font(.headline)
-                                Text(Rewards.levelName(store.level)).font(.subheadline).foregroundStyle(.secondary)
-                                Text("\(store.profile.xp) XP").font(.caption).foregroundStyle(.secondary)
-                            }
-                            Spacer(minLength: 0)
+                NavigationLink { ProgressScreen() } label: {
+                    WeekRhythmCard(week: store.thisWeek)
+                        .overlay(alignment: .topTrailing) {
                             Image(systemName: "chevron.right")
                                 .font(.footnote.weight(.semibold))
                                 .foregroundStyle(.tertiary)
+                                .padding(Theme.Spacing.l)
                                 .accessibilityHidden(true)
                         }
-                    }
                 }
                 .buttonStyle(.plain)
 
-                if store.profile.pauseBank > 0 || store.profile.freezes > 0 {
+                if store.profile.pauseBank > 0 {
                     Card {
-                        if store.profile.pauseBank > 0 {
-                            LabeledContent {
-                                Text("\(store.profile.pauseBank) min").monospacedDigit()
-                            } label: {
-                                Label("Pauzetegoed", systemImage: "cup.and.saucer")
-                            }
-                        }
-                        if store.profile.freezes > 0 {
-                            LabeledContent {
-                                Text("\(store.profile.freezes)").monospacedDigit()
-                            } label: {
-                                Label("Streak-freezes", systemImage: "snowflake")
-                            }
+                        LabeledContent {
+                            Text("\(store.profile.pauseBank) min").monospacedDigit()
+                        } label: {
+                            Label("Pauzetegoed", systemImage: "cup.and.saucer")
                         }
                     }
                     .font(.subheadline)
@@ -86,8 +88,8 @@ struct HomeView: View {
                                    text: L("Gekozen apps gaan op slot tot het blok klaar is."))
                         FeatureRow(systemImage: "tray", title: L("Parkeerlijst"),
                                    text: L("Schiet je iets te binnen? Parkeer het en ga door."))
-                        FeatureRow(systemImage: "rosette", title: L("Beloning"),
-                                   text: L("Klaar? Je krijgt XP, munten en pauzetegoed."))
+                        FeatureRow(systemImage: "calendar", title: L("Weekritme"),
+                                   text: L("Elke gefocuste minuut telt voor je weekdoel en seizoen. Rustdagen tellen mee."))
                     }
                     .padding(.top, Theme.Spacing.xs)
                 }
@@ -111,6 +113,7 @@ struct HomeView: View {
                 .frame(maxWidth: 600)
             }
             .navigationTitle(L("Vandaag"))
+            .navigationDestination(isPresented: $showProgress) { ProgressScreen() }
             .sheet(isPresented: $showStart) {
                 StartSessionView()
             }

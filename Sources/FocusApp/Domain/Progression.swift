@@ -48,8 +48,6 @@ struct ProgressSettings: Codable, Equatable {
     var restWeekdays: Set<Int> = []
     /// Stijl van de seizoenskaart (`SeasonMapStyle.rawValue`).
     var seasonMapStyle = SeasonMapStyle.mosaic.rawValue
-    /// Energie tonen (alleen zinvol met Apple Health). Kan altijd uit.
-    var showEnergy = true
 
     static let weeklyGoalRange = 60...(40 * 60)
     static let rhythmRange = 1...7
@@ -63,11 +61,7 @@ struct ProgressSettings: Codable, Equatable {
         rhythmTargetDays = try c.decodeIfPresent(Int.self, forKey: .rhythmTargetDays) ?? d.rhythmTargetDays
         restWeekdays = try c.decodeIfPresent(Set<Int>.self, forKey: .restWeekdays) ?? d.restWeekdays
         seasonMapStyle = try c.decodeIfPresent(String.self, forKey: .seasonMapStyle) ?? d.seasonMapStyle
-        showEnergy = try c.decodeIfPresent(Bool.self, forKey: .showEnergy) ?? d.showEnergy
     }
-
-    /// Per studiedag ongeveer zoveel minuten, om de seizoenskaart in te kleuren.
-    var dailyTargetMinutes: Int { max(weeklyGoalMinutes / max(rhythmTargetDays, 1), 15) }
 }
 
 // MARK: - Dagen en weken
@@ -116,10 +110,16 @@ enum WeekRhythm {
         return result
     }
 
-    static func intensity(minutes: Int, dailyTarget: Int) -> Int {
+    /// Intensiteit van een dag op de seizoenskaart (drempels uit de mockups):
+    /// minder dan 35, 60 of 85 minuten = 1, 2 of 3; vanaf 85 minuten = 4.
+    static func intensity(minutes: Int) -> Int {
         guard minutes >= studyDayMinutes else { return 0 }
-        let ratio = Double(minutes) / Double(max(dailyTarget, 1))
-        return min(max(Int((ratio * 4).rounded(.up)), 1), 4)
+        switch minutes {
+        case ..<35: return 1
+        case ..<60: return 2
+        case ..<85: return 3
+        default: return 4
+        }
     }
 
     static func day(_ date: Date, perDay: [Date: Int], settings: ProgressSettings, now: Date,
@@ -131,7 +131,7 @@ enum WeekRhythm {
             date: start, minutes: minutes,
             isRestDay: settings.restWeekdays.contains(cal.component(.weekday, from: start)),
             isToday: start == today, isFuture: start > today,
-            intensity: intensity(minutes: minutes, dailyTarget: settings.dailyTargetMinutes)
+            intensity: intensity(minutes: minutes)
         )
     }
 
@@ -323,8 +323,8 @@ enum Seasons {
 enum SeasonMapStyle: String, CaseIterable, Identifiable, Codable {
     /// Mozaïek: één afgerond vakje per dag, inkt naar intensiteit.
     case mosaic
-    /// Stippen: één stip per dag, groter naarmate je meer studeerde.
-    case dots
+    /// Ringen: elke week een ring (binnen week 1, buiten de toetsweek), 7 bogen per ring.
+    case rings
 
     var id: String { rawValue }
 }

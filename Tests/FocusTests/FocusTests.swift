@@ -136,13 +136,14 @@ final class LocalFilesTests: XCTestCase {
 }
 
 final class RewardsAndPlanTests: XCTestCase {
-    func testStoppedSessionEarnsNothing() {
-        XCTAssertEqual(Rewards.sessionReward(focusedMinutes: 45, blockedAttempts: 0, completed: false), SessionReward.none)
+    func testOneXPPerFocusedMinute() {
+        XCTAssertEqual(Rewards.sessionReward(focusedMinutes: 50, completed: true), SessionReward(xp: 50, freeMinutes: 10))
+        XCTAssertEqual(Rewards.sessionReward(focusedMinutes: 50, completed: true).coins, 0, "Munten zijn geschrapt")
     }
 
-    func testCleanBonus() {
-        XCTAssertEqual(Rewards.sessionReward(focusedMinutes: 50, blockedAttempts: 0, completed: true).xp, 60)
-        XCTAssertEqual(Rewards.sessionReward(focusedMinutes: 50, blockedAttempts: 1, completed: true).xp, 50)
+    func testStoppedSessionKeepsItsMinutesButNoPauseCredit() {
+        XCTAssertEqual(Rewards.sessionReward(focusedMinutes: 45, completed: false), SessionReward(xp: 45, freeMinutes: 0))
+        XCTAssertEqual(Rewards.sessionReward(focusedMinutes: 0, completed: false), SessionReward.none)
     }
 
     func testPomodoroPhases() {
@@ -172,7 +173,7 @@ final class LeaderboardStatsTests: XCTestCase {
                      plannedFocusMinutes: minutes, focusedMinutes: minutes,
                      task: "Geheime taak", subject: "Statistiek", listName: "Sociale media",
                      strict: false, attempts: attempts, completed: completed,
-                     reward: Rewards.sessionReward(focusedMinutes: minutes, blockedAttempts: attempts, completed: completed))
+                     reward: Rewards.sessionReward(focusedMinutes: minutes, completed: completed))
     }
 
     func testDaysTotalsAndXPUseOnlyCompletedSessions() {
@@ -197,7 +198,7 @@ final class LeaderboardStatsTests: XCTestCase {
         let clean = LeaderboardStats.make(from: [session(date(2026, 12, 1), minutes: 50, attempts: 0)], streak: 1, now: now, timeZone: tz)
         let tried = LeaderboardStats.make(from: [session(date(2026, 12, 1), minutes: 50, attempts: 12)], streak: 1, now: now, timeZone: tz)
         XCTAssertEqual(clean, tried, "Schermtijd-pogingen (Family Controls) mogen het leaderboard niet beïnvloeden")
-        XCTAssertEqual(clean.xp, 50, "Leaderboard-XP zonder bonus voor blokken zonder pogingen")
+        XCTAssertEqual(clean.xp, 50, "Leaderboard-XP: 1 per gefocuste minuut")
     }
 
     func testLimitsFromAPIContract() {

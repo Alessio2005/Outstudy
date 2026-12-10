@@ -21,10 +21,10 @@ struct ActiveSessionView: View {
         }
         .background(Theme.Colors.background.ignoresSafeArea())
         .confirmationDialog("Studieblok stoppen?", isPresented: $confirmStop, titleVisibility: .visible) {
-            Button("Stoppen zonder beloning", role: .destructive) { store.finish(completed: false) }
+            Button("Blok stoppen", role: .destructive) { store.finish(completed: false) }
             Button("Doorgaan", role: .cancel) {}
         } message: {
-            Text("Als je nu stopt, krijg je geen XP, munten of pauzetegoed.")
+            Text("Je gefocuste minuten tellen mee voor XP en je weekdoel. Pauzetegoed krijg je alleen als je het blok afmaakt.")
         }
         .sheet(isPresented: $showStrictStop) {
             StrictStopView { store.finish(completed: false) }
@@ -207,7 +207,7 @@ struct StrictStopView: View {
                             .textInputAutocapitalization(.never)
                     }
                     Section {
-                        Button("Stoppen zonder beloning", role: .destructive) {
+                        Button("Blok stoppen", role: .destructive) {
                             dismiss()
                             onStop()
                         }
@@ -224,6 +224,19 @@ struct StrictStopView: View {
                     Button("Doorgaan met studeren") { dismiss() }
                 }
             }
+        }
+    }
+}
+
+/// Het seizoen in het klein op het resultaatscherm; het vakje van vandaag kleurt in.
+private struct SeasonMapCompact: View {
+    @EnvironmentObject private var store: AppStore
+
+    var body: some View {
+        Card(title: store.currentSeason.displayName) {
+            SeasonMapView(data: store.seasonMap,
+                          style: SeasonMapStyle(rawValue: store.profile.progress.seasonMapStyle) ?? .mosaic,
+                          animateToday: true)
         }
     }
 }
@@ -253,37 +266,51 @@ struct ResultView: View {
                 MetricRow(metrics: [
                     Metric(value: "\(result.focusedMinutes)", label: L("min gefocust")),
                     Metric(value: "\(result.attempts)", label: result.attempts == 1 ? L("poging") : L("pogingen")),
-                    Metric(value: "\(result.streak)", label: result.streak == 1 ? L("dag streak") : L("dagen streak")),
+                    Metric(value: "\(result.week.rhythmDays)/\(result.week.rhythmTarget)", label: L("weekritme")),
                 ])
 
-                if result.completed {
-                    Card(title: L("Je beloning")) {
+                if result.reward.xp > 0 || result.weekBonusXP > 0 || result.reward.freeMinutes > 0 {
+                    Card(title: L("Je voortgang")) {
                         rewardRow(L("XP"), value: "+\(result.reward.xp)",
-                                  note: result.attempts == 0 ? L("Inclusief 20% bonus: geen pogingen") : nil)
-                        Divider()
-                        rewardRow(L("Munten"), value: "+\(result.reward.coins)")
+                                  note: result.xpCapped ? L("Boven 6 uur per dag tellen minuten niet meer voor XP. Rust is ook studeren.") : nil)
+                        if result.weekBonusXP > 0 {
+                            Divider()
+                            rewardRow(L("Weekdoel gehaald"), value: "+\(result.weekBonusXP)")
+                        }
                         if result.reward.freeMinutes > 0 {
                             Divider()
-                            rewardRow(L("Pauzetegoed"), value: "+\(result.reward.freeMinutes) min")
+                            rewardRow(L("Pauzetegoed"), value: L("+\(result.reward.freeMinutes) min", comment: "Extra pauzetegoed"))
                         }
                         if result.levelAfter > result.levelBefore {
                             Divider()
                             Label("Level \(result.levelAfter): \(Rewards.levelName(result.levelAfter))", systemImage: "arrow.up.circle")
                                 .font(.subheadline.weight(.semibold))
                         }
-                        if result.usedFreeze {
-                            Divider()
-                            Label("Een streak-freeze heeft je streak gered", systemImage: "snowflake").font(.subheadline)
-                        }
-                        if result.earnedFreeze {
-                            Divider()
-                            Label("Je verdiende een streak-freeze", systemImage: "snowflake").font(.subheadline)
-                        }
                     }
-                } else {
+                }
+
+                if !result.completed {
                     Card {
-                        Text("Je bent vroeg gestopt, dus dit blok levert geen beloning op. Kies volgende keer gerust een korter blok.")
+                        Text(result.focusedMinutes > 0
+                             ? L("Vroeg gestopt. Je gefocuste minuten tellen gewoon mee. Pauzetegoed krijg je alleen voor een afgerond blok.")
+                             : L("Dit blok had geen gefocuste minuten. Kies volgende keer gerust een korter blok."))
                             .font(.subheadline).foregroundStyle(.secondary)
+                    }
+                }
+
+                if result.suggestBreak {
+                    BreakSuggestionCard()
+                }
+
+                WeekRhythmCard(week: result.week)
+
+                SeasonMapCompact()
+
+                if !result.newRecords.isEmpty {
+                    Card(title: L("Nieuw record")) {
+                        ForEach(result.newRecords) { kind in
+                            Label(kind.title, systemImage: kind.symbol).font(.subheadline.weight(.semibold))
+                        }
                     }
                 }
 
@@ -299,8 +326,6 @@ struct ResultView: View {
                                 Image(systemName: a.symbol).foregroundStyle(.tint)
                             }
                         }
-                        Text("+\(Rewards.achievementCoins) munten per prestatie")
-                            .font(.footnote).foregroundStyle(.secondary)
                     }
                 }
 

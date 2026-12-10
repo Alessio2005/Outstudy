@@ -92,8 +92,8 @@ struct MainTabs: View {
                         .tabItem { Label(L("Ranglijst"), systemImage: "trophy") }
                         .badge(social.incomingCount)
                 } else {
-                    NavigationStack { RewardsView() }
-                        .tabItem { Label(L("Beloningen"), systemImage: "rosette") }
+                    NavigationStack { ProgressScreen() }
+                        .tabItem { Label(L("Voortgang"), systemImage: "chart.bar.xaxis") }
                 }
             }
             .tag(2)

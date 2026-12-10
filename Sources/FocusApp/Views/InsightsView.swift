@@ -65,9 +65,6 @@ struct InsightsView: View {
                         }
                         .accessibilityLabel(day.date.formatted(Date.FormatStyle().weekday(.wide).locale(AppLanguage.locale)))
                         .accessibilityValue(L("\(day.minutes) min", comment: "Duur in minuten, kort"))
-                        RuleMark(y: .value("Streakdoel", Streaks.dailyMinutes))
-                            .foregroundStyle(Color(uiColor: .secondaryLabel))
-                            .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
                     }
                     .chartXAxis {
                         AxisMarks(values: .stride(by: .day)) { _ in
@@ -82,7 +79,7 @@ struct InsightsView: View {
                     }
                     .frame(height: 180)
                     .padding(.top, Theme.Spacing.xs)
-                    Text("Stippellijn: streakdoel van \(Streaks.dailyMinutes) minuten per dag.")
+                    Text("Elke dag met minstens \(WeekRhythm.studyDayMinutes) minuten telt voor je weekritme.")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
 

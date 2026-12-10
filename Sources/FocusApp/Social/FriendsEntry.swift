@@ -11,15 +11,15 @@ struct LeaderboardTab: View {
     }
 }
 
-/// Rij bovenaan Meer: Beloningen, als die niet meer een eigen tab hebben.
+/// Rij bovenaan Meer: Voortgang, als die niet een eigen tab heeft.
 struct RewardsMoreSection: View {
     @EnvironmentObject private var social: SocialStore
 
     var body: some View {
         if social.isEnabled {
             Section {
-                NavigationLink { RewardsView() } label: {
-                    Label("Level, prestaties en kleuren", systemImage: "rosette")
+                NavigationLink { ProgressScreen() } label: {
+                    Label("Seizoen, level en prestaties", systemImage: "chart.bar.xaxis")
                 }
             }
         }
