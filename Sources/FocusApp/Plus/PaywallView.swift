@@ -293,7 +293,7 @@ private struct PlanOption: View {
     private var savings: String? {
         guard plan == .yearly, let monthly else { return nil }
         let percent = PaywallText.savingsPercent(yearly: offer.price, monthly: monthly.price)
-        return percent >= 5 ? L("\(percent)% voordeliger", comment: "Jaar t.o.v. 12 x de maandprijs") : nil
+        return percent >= 5 ? L("\(PaywallText.percent(percent)) voordeliger", comment: "Jaar t.o.v. 12 x de maandprijs") : nil
     }
 
     var body: some View {

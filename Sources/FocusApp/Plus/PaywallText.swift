@@ -102,6 +102,11 @@ enum PaywallText {
         return calendar.date(byAdding: component, value: period.value, to: start) ?? start
     }
 
+    /// "48%" (of "48 %" in het Frans), opgemaakt in de taal van de app.
+    static func percent(_ value: Int) -> String {
+        (Double(value) / 100).formatted(.percent.precision(.fractionLength(0)).locale(AppLanguage.locale))
+    }
+
     static func date(_ date: Date) -> String {
         date.formatted(Date.FormatStyle(date: .long, time: .omitted).locale(AppLanguage.locale))
     }

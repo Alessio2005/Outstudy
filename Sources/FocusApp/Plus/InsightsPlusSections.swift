@@ -128,7 +128,7 @@ private struct InsightContent: View {
         let best = PersonalInsights.bestTime(sessions)
         VStack(alignment: .leading, spacing: Theme.Spacing.m) {
             if let best {
-                Text("Je beste dagdeel: \(best.best.part.name) (\(best.best.part.hours) uur). Gemiddeld \(best.best.averageMinutes) min per blok, \(best.percentAboveAverage)% langer dan je gemiddelde.")
+                Text("Je beste dagdeel: \(best.best.part.name) (\(best.best.part.hours) uur). Gemiddeld \(best.best.averageMinutes) min per blok, \(PaywallText.percent(best.percentAboveAverage)) langer dan je gemiddelde.")
                     .font(.body)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
@@ -192,8 +192,8 @@ private struct TrendContent: View {
         VStack(alignment: .leading, spacing: Theme.Spacing.m) {
             if let trend = PersonalInsights.monthTrend(totals) {
                 Text(trend >= 0
-                     ? L("De laatste 4 weken studeerde je \(trend)% meer dan de 4 weken daarvoor.")
-                     : L("De laatste 4 weken studeerde je \(-trend)% minder dan de 4 weken daarvoor."))
+                     ? L("De laatste 4 weken studeerde je \(PaywallText.percent(trend)) meer dan de 4 weken daarvoor.")
+                     : L("De laatste 4 weken studeerde je \(PaywallText.percent(-trend)) minder dan de 4 weken daarvoor."))
                     .font(.body)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
@@ -247,15 +247,22 @@ struct GoalsInsightCard: View {
 struct FullHistoryView: View {
     @EnvironmentObject private var store: AppStore
 
-    private var months: [(start: Date, sessions: [StudySession])] {
+    private struct Month: Identifiable {
+        let start: Date
+        let sessions: [StudySession]
+        var id: Date { start }
+    }
+
+    private var months: [Month] {
         let cal = Calendar.current
         let groups = Dictionary(grouping: store.sessions) { cal.dateInterval(of: .month, for: $0.startedAt)?.start ?? $0.startedAt }
-        return groups.map { ($0.key, $0.value.sorted { $0.startedAt > $1.startedAt }) }.sorted { $0.start > $1.start }
+        return groups.map { Month(start: $0.key, sessions: $0.value.sorted { $0.startedAt > $1.startedAt }) }
+            .sorted { $0.start > $1.start }
     }
 
     var body: some View {
         List {
-            ForEach(months, id: \.start) { month in
+            ForEach(months) { month in
                 Section {
                     ForEach(month.sessions) { s in
                         HistoryRow(session: s)
@@ -263,7 +270,7 @@ struct FullHistoryView: View {
                 } header: {
                     Text(verbatim: month.start.formatted(Date.FormatStyle().month(.wide).year().locale(AppLanguage.locale)))
                 } footer: {
-                    Text("\(month.sessions.count) blokken, \(formatMinutes(month.sessions.reduce(0) { $0 + $1.focusedMinutes }))")
+                    Text("Blokken: \(month.sessions.count) · \(formatMinutes(month.sessions.reduce(0) { $0 + $1.focusedMinutes }))")
                 }
             }
         }
