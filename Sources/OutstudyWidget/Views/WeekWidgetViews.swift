@@ -23,7 +23,11 @@ struct WeekEntry: TimelineEntry {
 /// (iOS kiest licht, donker, getint of helder).
 struct WeekWidgetView: View {
     let entry: WeekEntry
-    @Environment(\.widgetFamily) private var family
+    /// Alleen voor voorbeelden in de app (screenshots); in de widget bepaalt iOS de grootte.
+    var previewFamily: WidgetFamily?
+    @Environment(\.widgetFamily) private var environmentFamily
+
+    private var family: WidgetFamily { previewFamily ?? environmentFamily }
 
     var body: some View {
         Group {

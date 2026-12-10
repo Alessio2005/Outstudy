@@ -1,0 +1,158 @@
+{
+  "sourceLanguage": "nl",
+  "strings": {
+    "Herhaal laatste blok in ${applicationName}": {
+      "localizations": {
+        "nl": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Herhaal laatste blok in ${applicationName}",
+              "Herhaal mijn blok in ${applicationName}"
+            ]
+          }
+        },
+        "en": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Repeat last block in ${applicationName}",
+              "Repeat my study block in ${applicationName}"
+            ]
+          }
+        },
+        "de": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Letzten Block in ${applicationName} wiederholen",
+              "Wiederhole meinen Lernblock in ${applicationName}"
+            ]
+          }
+        },
+        "fr": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Répéter le dernier bloc dans ${applicationName}",
+              "Relancer mon bloc dans ${applicationName}"
+            ]
+          }
+        },
+        "es": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Repetir el último bloque en ${applicationName}",
+              "Repetir mi bloque en ${applicationName}"
+            ]
+          }
+        },
+        "it": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Ripeti l'ultimo blocco in ${applicationName}",
+              "Ripeti il mio blocco in ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Repetir último bloco no ${applicationName}",
+              "Repetir meu bloco no ${applicationName}"
+            ]
+          }
+        },
+        "tr": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} uygulamasında son bloğu tekrarla",
+              "${applicationName} ile son bloğumu tekrarla"
+            ]
+          }
+        }
+      }
+    },
+    "Start mijn studieblok in ${applicationName}": {
+      "localizations": {
+        "nl": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Start mijn studieblok in ${applicationName}",
+              "Start studieblok in ${applicationName}"
+            ]
+          }
+        },
+        "en": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Start my study block in ${applicationName}",
+              "Start a study block in ${applicationName}"
+            ]
+          }
+        },
+        "de": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Starte meinen Lernblock in ${applicationName}",
+              "Lernblock in ${applicationName} starten"
+            ]
+          }
+        },
+        "fr": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Lancer mon bloc d'étude dans ${applicationName}",
+              "Démarrer un bloc dans ${applicationName}"
+            ]
+          }
+        },
+        "es": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Empezar mi bloque de estudio en ${applicationName}",
+              "Iniciar un bloque en ${applicationName}"
+            ]
+          }
+        },
+        "it": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Avvia il mio blocco di studio in ${applicationName}",
+              "Inizia un blocco in ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Iniciar meu bloco de estudo no ${applicationName}",
+              "Começar um bloco no ${applicationName}"
+            ]
+          }
+        },
+        "tr": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} ile çalışma bloğumu başlat",
+              "${applicationName} uygulamasında çalışma bloğu başlat"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

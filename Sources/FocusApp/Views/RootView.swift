@@ -8,7 +8,11 @@ struct RootView: View {
 
     var body: some View {
         Group {
-            if store.profile.onboardingDone {
+            if ScreenshotMode.screen == "widgets" { // l10n-ok
+                #if DEBUG
+                WidgetPreviewScreen()
+                #endif
+            } else if store.profile.onboardingDone {
                 MainTabs()
             } else {
                 OnboardingView()
