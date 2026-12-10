@@ -72,6 +72,7 @@ struct WeekWidgetView: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
+                            .minimumScaleFactor(0.85)
                     }
                 }
                 .accessibilityElement(children: .combine)
@@ -250,7 +251,8 @@ struct RepeatButton: View {
         let content = Label(title, systemImage: symbol)
             .font(.subheadline.weight(.semibold))
             .lineLimit(1)
-            .minimumScaleFactor(0.8)
+            .minimumScaleFactor(0.7)
+            .padding(.horizontal, 12)
             .frame(maxWidth: .infinity, minHeight: 34)
         if renderingMode == .fullColor {
             content
