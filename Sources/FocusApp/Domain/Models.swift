@@ -72,6 +72,8 @@ struct SessionResult: Equatable, Identifiable {
     var newAchievements: [Achievement]
     var levelBefore: Int
     var levelAfter: Int
+    /// Begin van het blok, om de geparkeerde gedachten van dit blok te tonen.
+    var sessionStart: Date? = nil
 }
 
 struct AppTheme: Identifiable, Equatable {

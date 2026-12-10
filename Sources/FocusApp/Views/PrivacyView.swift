@@ -24,10 +24,23 @@ struct PrivacyView: View {
                 bullet("Je studieblokken: taak, vak, datum, tijd, duur en of je het blok afrondde")
                 bullet("Hoe vaak je tijdens een blok een geblokkeerde app probeerde te openen")
                 bullet("Je parkeerlijst")
+                bullet("Je antwoorden uit de introductie (wat je afleidt, wanneer je studeert, je weekdoel) en je laatste en volgende geplande blok")
+                bullet("Of en wanneer je de eerste stappen zette, zoals je eerste afgeronde blok")
                 bullet("Je blokkeerlijsten, vaste studietijden en limieten")
                 bullet("XP, munten, streak, prestaties, thema en weergave-instellingen")
                 Text("Welke apps je kiest, ziet Outstudy zelf niet: iOS geeft alleen versleutelde verwijzingen (tokens) door. Je schermtijd per app leest Outstudy niet uit.")
                     .font(.footnote).foregroundStyle(.secondary)
+            }
+
+            Card(title: L("Eerste stappen")) {
+                Text("Om de app te verbeteren houdt Outstudy alleen op deze iPhone bij of je de eerste stappen zet: vragen beantwoord, apps gekozen, eerste blok gestart en afgerond, volgend blok gepland, en of je op dag 1 en 7 terugkwam. Zonder inhoud. Er gaat niets automatisch naar de makers.")
+                NavigationLink {
+                    FunnelView()
+                } label: {
+                    Label("Bekijk en deel zelf", systemImage: "chevron.right")
+                        .labelStyle(.titleOnly)
+                        .frame(minHeight: Theme.Size.minTapTarget)
+                }
             }
 
             Card(title: L("Waar het staat")) {

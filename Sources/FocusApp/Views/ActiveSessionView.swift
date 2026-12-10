@@ -231,7 +231,20 @@ struct StrictStopView: View {
 struct ResultView: View {
     @EnvironmentObject private var store: AppStore
     @ScaledMetric(relativeTo: .largeTitle) private var iconSize: CGFloat = 56
+    @State private var showPlanner = false
     let result: SessionResult
+
+    /// Gedachten die je tijdens dit blok parkeerde.
+    private var parkedNotes: [ParkedNote] {
+        guard let start = result.sessionStart else { return [] }
+        return store.notes.filter { $0.sessionStart == start }
+    }
+
+    /// Is er een volgend blok gepland dat nog moet komen?
+    private var plannedNext: Date? {
+        guard let date = store.prefs.nextPlanned, date > Date() else { return nil }
+        return date
+    }
 
     var body: some View {
         NavigationStack {
@@ -249,6 +262,8 @@ struct ResultView: View {
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, Theme.Spacing.xl)
+
+                weekGoalCard
 
                 MetricRow(metrics: [
                     Metric(value: "\(result.focusedMinutes)", label: L("min gefocust")),
@@ -287,6 +302,37 @@ struct ResultView: View {
                     }
                 }
 
+                if !parkedNotes.isEmpty {
+                    Card(title: L("Geparkeerd tijdens dit blok")) {
+                        ForEach(parkedNotes) { note in
+                            Button {
+                                Haptics.selection()
+                                store.toggle(note)
+                            } label: {
+                                Label {
+                                    Text(note.text)
+                                        .strikethrough(note.done)
+                                        .foregroundStyle(note.done ? Color.secondary : Color.primary)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                } icon: {
+                                    Image(systemName: note.done ? "checkmark.circle.fill" : "circle")
+                                        .foregroundStyle(note.done ? Color.secondary : Color.primary)
+                                }
+                                .font(.subheadline)
+                                .frame(minHeight: Theme.Size.minTapTarget)
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(note.done ? .isSelected : [])
+                            .accessibilityHint(Text("Vinkt deze gedachte af."))
+                        }
+                        Text("Afvinken wat je meteen kunt doen. De rest staat bij Meer > Parkeerlijst.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
+                }
+
+                nextBlockCard
+
                 if !result.newAchievements.isEmpty {
                     Card(title: L("Nieuwe prestaties")) {
                         ForEach(result.newAchievements) { a in
@@ -305,19 +351,72 @@ struct ResultView: View {
                 }
 
             }
+            // Eén hoofdactie: de vervolgstap. Zolang er niets gepland is, is dat "Plan volgend blok";
+            // daarna "Klaar". Afsluiten kan altijd met de knop eronder (HIG Buttons › Style).
             .floatingBottomBar {
-                Button {
-                    store.lastResult = nil
-                } label: {
-                    PrimaryButtonLabel(L("Klaar"))
+                VStack(spacing: Theme.Spacing.xs) {
+                    if plannedNext == nil {
+                        Button {
+                            Haptics.tap()
+                            showPlanner = true
+                        } label: {
+                            PrimaryButtonLabel(L("Plan volgend blok"), systemImage: "calendar.badge.plus")
+                        }
+                        .primaryButtonStyle()
+                        Button("Niet nu") { store.lastResult = nil }
+                            .font(.subheadline)
+                            .frame(minHeight: Theme.Size.minTapTarget)
+                    } else {
+                        Button {
+                            store.lastResult = nil
+                        } label: {
+                            PrimaryButtonLabel(L("Klaar"))
+                        }
+                        .primaryButtonStyle()
+                    }
                 }
-                .primaryButtonStyle()
                 .padding(.horizontal, Theme.Spacing.screen)
                 .padding(.bottom, Theme.Spacing.s)
                 .frame(maxWidth: 600)
             }
             .navigationTitle(L("Resultaat"))
             .navigationBarTitleDisplayMode(.inline)
+            .sheet(isPresented: $showPlanner) {
+                PlanNextBlockView(initial: plannedNext ?? store.prefs.suggestedNextBlock(after: Date()))
+                    .presentationDetents([.medium, .large])
+            }
+        }
+    }
+
+    /// Voortgang naar het weekdoel uit de onboarding.
+    private var weekGoalCard: some View {
+        let goalMinutes = max(store.prefs.weeklyGoal * 60, 1)
+        let week = store.minutesThisWeek
+        return Card(title: L("Deze week")) {
+            ProgressView(value: Double(min(week, goalMinutes)), total: Double(goalMinutes))
+                .tint(Theme.Colors.accent)
+                .accessibilityHidden(true)
+            Text("\(formatMinutes(week)) van je weekdoel van \(store.prefs.weeklyGoal) uur")
+                .font(.subheadline).foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder
+    private var nextBlockCard: some View {
+        if let date = plannedNext {
+            Card(title: L("Volgend blok")) {
+                HStack {
+                    Label(date.appFormatted(date: .abbreviated, time: .shortened), systemImage: "calendar")
+                        .font(.subheadline.weight(.semibold))
+                    Spacer(minLength: Theme.Spacing.s)
+                    Button("Wijzig") { showPlanner = true }
+                        .font(.subheadline)
+                        .frame(minHeight: Theme.Size.minTapTarget)
+                }
+                Text("Je krijgt op dat moment één melding, zonder je taak erin.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
         }
     }
 
@@ -331,5 +430,52 @@ struct ResultView: View {
             Text(value).font(.body.weight(.semibold)).monospacedDigit()
         }
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// Het volgende blok plannen vanaf het resultaatscherm: één datum en tijd, één melding.
+struct PlanNextBlockView: View {
+    @EnvironmentObject private var store: AppStore
+    @Environment(\.dismiss) private var dismiss
+    @State private var date: Date
+
+    init(initial: Date) {
+        _date = State(initialValue: initial)
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    DatePicker("Wanneer", selection: $date, in: Date()..., displayedComponents: [.date, .hourAndMinute])
+                } footer: {
+                    Text("Je krijgt op dat moment één melding, zonder je taak erin.")
+                }
+                if store.prefs.nextPlanned != nil {
+                    Section {
+                        Button("Niet meer plannen", role: .destructive) {
+                            store.cancelPlannedBlock()
+                            dismiss()
+                        }
+                    }
+                }
+            }
+            .navigationTitle(L("Plan volgend blok"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Annuleer") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Plan") {
+                        AppStore.requestNotificationPermission()
+                        Haptics.success()
+                        store.planNextBlock(at: date)
+                        dismiss()
+                    }
+                    .confirmationTint()
+                }
+            }
+        }
     }
 }

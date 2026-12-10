@@ -15,12 +15,17 @@ struct StartSessionView: View {
     @State private var task = ""
     @State private var subject = ""
     @State private var mode: Mode = .free
-    @State private var minutes = 45
+    @State private var minutes = 25
     @State private var focusMinutes = 25
     @State private var breakMinutes = 5
     @State private var rounds = 4
     @State private var listID: UUID?
     @State private var strict = false
+    /// Wanneer dit scherm openging, om de tijd tot de start te meten (doel: onder 10 seconden).
+    @State private var openedAt = Date()
+
+    /// Vaste duurkeuzes voor een vrij blok. Andere duur: met de stepper eronder.
+    static let durationChips = [25, 45, 60, 90]
 
     private var plan: SessionPlan {
         mode == .free ? .single(minutes) : SessionPlan(focusMinutes: focusMinutes, breakMinutes: breakMinutes, rounds: rounds)
@@ -44,6 +49,25 @@ struct StartSessionView: View {
     var body: some View {
         NavigationStack {
             Form {
+                if let last = store.prefs.lastBlock {
+                    Section {
+                        Button { repeatLast(last) } label: {
+                            Label {
+                                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                                    Text("Herhaal laatste blok").font(.body.weight(.semibold))
+                                    Text(lastSummary(last))
+                                        .font(.footnote).foregroundStyle(.secondary)
+                                        .lineLimit(2)
+                                }
+                            } icon: {
+                                Image(systemName: "arrow.counterclockwise")
+                            }
+                        }
+                        .foregroundStyle(.primary)
+                        .accessibilityHint(Text("Vult taak, vak, duur en blokkeerlijst in zoals de vorige keer."))
+                    }
+                }
+
                 Section {
                     TextField("Bijv. hoofdstuk 3 samenvatten", text: $task, axis: .vertical)
                         .limitText($task, to: InputLimits.task)
@@ -77,6 +101,9 @@ struct StartSessionView: View {
 
                     switch mode {
                     case .free:
+                        ChoiceChips(options: Self.durationChips.map { ChoiceChips<Int>.Option(value: $0, title: L("\($0) min", comment: "Duur van een blok")) },
+                                    selection: Binding<Int?>(get: { minutes }, set: { if let m = $0 { minutes = m } }))
+                            .listRowSeparator(.hidden)
                         Stepper(value: $minutes, in: 15...180, step: 5) {
                             Text("\(minutes) minuten")
                         }
@@ -160,7 +187,33 @@ struct StartSessionView: View {
         guard let list = selectedList else { return }
         AppStore.requestNotificationPermission()
         Haptics.success()
-        store.start(task: task, subject: subject, plan: plan, list: list, strict: strict)
+        store.start(task: task, subject: subject, plan: plan, list: list, strict: strict,
+                    secondsToStart: Int(Date().timeIntervalSince(openedAt)))
         dismiss()
+    }
+
+    /// Vult alles in zoals het vorige blok. Starten blijft een bewuste tik op de hoofdknop.
+    private func repeatLast(_ last: LastBlock) {
+        Haptics.selection()
+        task = last.task
+        subject = last.subject
+        strict = last.strict
+        if store.lists.contains(where: { $0.id == last.listID }) { listID = last.listID }
+        if last.plan.isPomodoro {
+            mode = .pomodoro
+            focusMinutes = last.plan.focusMinutes
+            breakMinutes = last.plan.breakMinutes
+            rounds = last.plan.rounds
+        } else {
+            mode = .free
+            minutes = last.plan.focusMinutes
+        }
+    }
+
+    private func lastSummary(_ last: LastBlock) -> String {
+        let duration = last.plan.isPomodoro
+            ? L("\(last.plan.rounds) × \(last.plan.focusMinutes) min", comment: "Pomodoro: rondes × minuten")
+            : L("\(last.plan.focusMinutes) min", comment: "Duur van een blok")
+        return [last.task, last.subject, duration].filter { !$0.isEmpty }.joined(separator: " · ")
     }
 }
