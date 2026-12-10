@@ -47,7 +47,8 @@ zelf toont (de appkiezer van Schermtijd, systeemmeldingen over toestemming) blij
 staat in de voettekst bij de taalkeuze.
 
 De zinnen voor Siri en Opdrachten ("Herhaal laatste blok in Outstudy") staan apart in
-`Sources/FocusApp/AppShortcuts.xcstrings` (Apple vereist daar `${applicationName}` en meerdere varianten per taal).
+`Sources/FocusApp/Shortcuts/<taal>.lproj/AppShortcuts.strings` (Apple vereist daar `${applicationName}`; een
+catalogus kan pas vanaf iOS 17).
 
 ## Teksten toevoegen of wijzigen
 

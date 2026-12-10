@@ -1,0 +1,3 @@
+/* Zinnen voor Siri en Opdrachten (iOS 16 vereist .strings in plaats van een catalogus). */
+"Herhaal laatste blok in ${applicationName}" = "Répéter le dernier bloc dans ${applicationName}";
+"Start mijn studieblok in ${applicationName}" = "Lancer mon bloc d'étude dans ${applicationName}";
