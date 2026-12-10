@@ -142,9 +142,9 @@ struct PaywallView: View {
             case .loaded:
                 VStack(spacing: Theme.Spacing.m) {
                     ForEach(PlusPlan.allCases) { plan in
-                        if let product = plus.products[plan] {
-                            PlanOption(plan: plan, product: product, monthly: plus.products[.monthly],
-                                       trialDays: trialDays(for: plan), isSelected: selected == plan) {
+                        if let offer = plus.offers[plan] {
+                            PlanOption(plan: plan, offer: offer, monthly: plus.offers[.monthly],
+                                       isSelected: selected == plan) {
                                 Haptics.selection()
                                 selected = plan
                             }
@@ -166,24 +166,16 @@ struct PaywallView: View {
         }
     }
 
-    private func trialDays(for plan: PlusPlan) -> Int? {
-        guard plus.trialEligible, let offer = plus.products[plan]?.subscription?.introductoryOffer,
-              offer.paymentMode == .freeTrial else { return nil }
-        return PaywallText.trialDays(offer.period)
-    }
-
-    private var selectedProduct: Product? { plus.products[selected] }
+    private var selectedOffer: PlanOffer? { plus.offers[selected] }
 
     private var firstCharge: Date? {
-        guard plus.trialEligible, let offer = selectedProduct?.subscription?.introductoryOffer,
-              offer.paymentMode == .freeTrial else { return nil }
-        return PaywallText.firstChargeDate(trial: offer.period)
+        selectedOffer?.trial.map { PaywallText.firstChargeDate(trial: $0) }
     }
 
     private var finePrint: [String] {
-        guard let product = selectedProduct else { return [] }
+        guard let offer = selectedOffer else { return [] }
         return PaywallText.finePrint(
-            pricePerPeriod: PaywallText.pricePerPeriod(product.displayPrice, product.subscription?.subscriptionPeriod),
+            pricePerPeriod: offer.pricePerPeriod,
             firstCharge: firstCharge,
             remindDaysBefore: notificationsDenied ? nil : PlusConfig.trialReminderDaysBefore)
     }
@@ -215,15 +207,13 @@ struct PaywallView: View {
                 .frame(maxWidth: .infinity, minHeight: Theme.Size.primaryButtonHeight - 14)
             }
             .primaryButtonStyle()
-            .disabled(selectedProduct == nil || !plus.canMakePayments || plus.purchasing)
+            .disabled(selectedOffer == nil || !plus.canMakePayments || plus.purchasing)
         }
     }
 
     private var buttonTitle: String {
-        guard let product = selectedProduct else { return L("Probeer Plus") }
-        return PaywallText.buttonTitle(
-            trialDays: firstCharge == nil ? nil : trialDays(for: selected),
-            pricePerPeriod: PaywallText.pricePerPeriod(product.displayPrice, product.subscription?.subscriptionPeriod))
+        guard let offer = selectedOffer else { return L("Probeer Plus") }
+        return PaywallText.buttonTitle(trialDays: offer.trialDays, pricePerPeriod: offer.pricePerPeriod)
     }
 
     // MARK: Kleine tekst en links
@@ -279,24 +269,21 @@ struct PaywallView: View {
 /// gevuld vinkje, dus nooit alleen kleur (HIG Accessibility).
 private struct PlanOption: View {
     let plan: PlusPlan
-    let product: Product
-    let monthly: Product?
-    let trialDays: Int?
+    let offer: PlanOffer
+    let monthly: PlanOffer?
     let isSelected: Bool
     let select: () -> Void
 
     private var name: String { plan == .yearly ? L("Jaar", comment: "Abonnementsoptie") : L("Maand", comment: "Abonnementsoptie") }
 
-    private var price: String {
-        PaywallText.pricePerPeriod(product.displayPrice, product.subscription?.subscriptionPeriod)
-    }
+    private var price: String { offer.pricePerPeriod }
 
     private var details: [String] {
         var parts: [String] = []
-        if plan == .yearly {
-            parts.append(L("\(PaywallText.monthlyEquivalent(yearly: product)) per maand", comment: "Jaarprijs omgerekend per maand"))
+        if let perMonth = offer.monthlyEquivalent {
+            parts.append(L("\(perMonth) per maand", comment: "Jaarprijs omgerekend per maand"))
         }
-        if let trialDays {
+        if let trialDays = offer.trialDays {
             parts.append(L("\(trialDays) dagen gratis", comment: "Proefperiode bij een optie"))
         }
         return parts
@@ -305,7 +292,7 @@ private struct PlanOption: View {
     /// "48% voordeliger" ten opzichte van twaalf keer de maandprijs (echte vergelijking, geen "van"-prijs).
     private var savings: String? {
         guard plan == .yearly, let monthly else { return nil }
-        let percent = PaywallText.savingsPercent(yearly: product.price, monthly: monthly.price)
+        let percent = PaywallText.savingsPercent(yearly: offer.price, monthly: monthly.price)
         return percent >= 5 ? L("\(percent)% voordeliger", comment: "Jaar t.o.v. 12 x de maandprijs") : nil
     }
 

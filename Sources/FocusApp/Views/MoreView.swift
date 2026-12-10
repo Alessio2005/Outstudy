@@ -6,6 +6,7 @@ struct MoreView: View {
         NavigationStack {
             List {
                 RewardsMoreSection()
+                PlusMoreSection()
                 Section {
                     NavigationLink { NotesView() } label: { Label("Parkeerlijst", systemImage: "tray") }
                     NavigationLink { SettingsView() } label: { Label("Instellingen", systemImage: "gearshape") }
@@ -80,6 +81,7 @@ struct SettingsView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
     @EnvironmentObject private var social: SocialStore
+    @EnvironmentObject private var studyPlan: StudyPlanStore
     @State private var nickname = ""
     @State private var confirmWipe = false
     @State private var confirmStop = false
@@ -219,6 +221,7 @@ struct SettingsView: View {
             wipeMessage = error.localizedDescription
         }
         nickname = ""
+        studyPlan.reload()
         showTaskName = FocusShared.showTaskName
         screenTime.reload()
         // Inloggegevens uit de Keychain halen. Het account op de server blijft bestaan.

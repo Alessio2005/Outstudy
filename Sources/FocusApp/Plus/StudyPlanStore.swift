@@ -75,4 +75,20 @@ final class StudyPlanStore: ObservableObject {
     func goal(for subject: String) -> SubjectGoal? {
         data.goals.first { SubjectKey.matches($0.subject, subject) }
     }
+
+    #if DEBUG
+    /// Voorbeeldtentamens voor screenshots (alleen Debug, wordt nooit opgeslagen).
+    func loadScreenshotDemo() {
+        let cal = Calendar.current
+        let start = cal.date(byAdding: .day, value: -6, to: Date()) ?? Date()
+        data = StudyPlanData(
+            exams: [
+                Exam(subject: L("Statistiek", comment: "Voorbeeldvak voor screenshots"),
+                     date: cal.date(byAdding: .day, value: 12, to: Date()) ?? Date(), goalMinutes: 15 * 60, countFrom: start),
+                Exam(subject: L("Onderzoek", comment: "Voorbeeldvak voor screenshots"),
+                     date: cal.date(byAdding: .day, value: 19, to: Date()) ?? Date(), goalMinutes: 10 * 60, countFrom: start),
+            ],
+            goals: [SubjectGoal(subject: L("Design Challenge", comment: "Voorbeeldvak voor screenshots"), weeklyMinutes: 4 * 60)])
+    }
+    #endif
 }

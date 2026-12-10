@@ -1,13 +1,74 @@
 import Foundation
 import StoreKit
 
+/// Looptijd los van StoreKit, zodat teksten testbaar zijn en screenshots zonder App Store kunnen.
+struct PlanPeriod: Equatable {
+    enum Unit: Equatable { case day, week, month, year }
+    let unit: Unit
+    let value: Int
+
+    init(unit: Unit, value: Int) {
+        self.unit = unit
+        self.value = value
+    }
+
+    init(_ period: Product.SubscriptionPeriod) {
+        switch period.unit {
+        case .day: unit = .day
+        case .week: unit = .week
+        case .month: unit = .month
+        default: unit = .year
+        }
+        value = period.value
+    }
+}
+
+/// Wat de betaalmuur over één optie laat zien. Komt uit `Product` (StoreKit) of, in Debug-screenshots,
+/// uit voorbeeldwaarden.
+struct PlanOffer: Equatable {
+    let productID: String
+    /// Prijs zoals de App Store hem opmaakt, bijv. "€ 24,99".
+    let displayPrice: String
+    let price: Decimal
+    let period: PlanPeriod
+    /// Gratis proefperiode (alleen als de gebruiker er recht op heeft), anders nil.
+    let trial: PlanPeriod?
+    /// Bij een jaarabonnement: het bedrag per maand, in dezelfde opmaak.
+    let monthlyEquivalent: String?
+
+    init(productID: String, displayPrice: String, price: Decimal, period: PlanPeriod,
+         trial: PlanPeriod?, monthlyEquivalent: String?) {
+        self.productID = productID
+        self.displayPrice = displayPrice
+        self.price = price
+        self.period = period
+        self.trial = trial
+        self.monthlyEquivalent = monthlyEquivalent
+    }
+
+    init?(product: Product, trialEligible: Bool) {
+        guard let subscription = product.subscription else { return nil }
+        let period = PlanPeriod(subscription.subscriptionPeriod)
+        var trial: PlanPeriod?
+        if trialEligible, let intro = subscription.introductoryOffer, intro.paymentMode == .freeTrial {
+            trial = PlanPeriod(intro.period)
+        }
+        self.init(productID: product.id, displayPrice: product.displayPrice, price: product.price, period: period,
+                  trial: trial,
+                  monthlyEquivalent: period.unit == .year ? (product.price / Decimal(12 * period.value)).formatted(product.priceFormatStyle) : nil)
+    }
+
+    var pricePerPeriod: String { PaywallText.pricePerPeriod(displayPrice, period) }
+    var trialDays: Int? { trial.flatMap(PaywallText.trialDays) }
+}
+
 /// Teksten van de betaalmuur. Apart, zodat de tests kunnen controleren dat prijs, looptijd en de
 /// datum van de eerste afschrijving altijd letterlijk in beeld staan (App Review 3.1.2, HIG
 /// Apple In-App Purchase › Making signup effortless).
 enum PaywallText {
 
     /// "€ 24,99 per jaar", "€ 3,99 per maand".
-    static func pricePerPeriod(_ price: String, _ period: Product.SubscriptionPeriod?) -> String {
+    static func pricePerPeriod(_ price: String, _ period: PlanPeriod?) -> String {
         guard let period else { return price }
         switch (period.unit, period.value) {
         case (.year, 1): return L("\(price) per jaar", comment: "Prijs van een abonnement")
@@ -20,7 +81,7 @@ enum PaywallText {
 
     /// Lengte van een proefperiode in dagen (2 weken = 14 dagen). Maanden en jaren tellen niet als
     /// vast aantal dagen; daarvoor is `nil` het antwoord.
-    static func trialDays(_ period: Product.SubscriptionPeriod) -> Int? {
+    static func trialDays(_ period: PlanPeriod) -> Int? {
         switch period.unit {
         case .day: return period.value
         case .week: return period.value * 7
@@ -29,7 +90,7 @@ enum PaywallText {
     }
 
     /// Datum van de eerste betaling als de proef vandaag begint.
-    static func firstChargeDate(start: Date = Date(), trial period: Product.SubscriptionPeriod,
+    static func firstChargeDate(start: Date = Date(), trial period: PlanPeriod,
                                 calendar: Calendar = .current) -> Date {
         let component: Calendar.Component
         switch period.unit {
@@ -71,11 +132,6 @@ enum PaywallText {
         return lines
     }
 
-    /// Maandbedrag van een jaarabonnement, in de valuta en opmaak van de App Store.
-    static func monthlyEquivalent(yearly: Product) -> String {
-        (yearly.price / 12).formatted(yearly.priceFormatStyle)
-    }
-
     /// Hoeveel procent je bespaart met jaar t.o.v. twaalf keer de maandprijs (afgerond, nooit negatief).
     static func savingsPercent(yearly: Decimal, monthly: Decimal) -> Int {
         let twelve = monthly * 12
@@ -84,7 +140,7 @@ enum PaywallText {
         return max(Int((ratio * 100).rounded()), 0)
     }
 
-    static func trialReminderBody(price: String, period: Product.SubscriptionPeriod?, chargeDate: Date) -> String {
+    static func trialReminderBody(price: String, period: PlanPeriod?, chargeDate: Date) -> String {
         L("Op \(date(chargeDate)) begint je abonnement van \(pricePerPeriod(price, period)). Wil je dat niet, zeg dan op in je Apple-account.",
           comment: "Melding twee dagen voor het einde van de proef")
     }

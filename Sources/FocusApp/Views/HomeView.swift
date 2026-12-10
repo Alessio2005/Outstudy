@@ -38,6 +38,8 @@ struct HomeView: View {
 
                 RankSummaryCard(openLeaderboard: openLeaderboard)
 
+                ExamTodayCard()
+
                 NavigationLink { RewardsView() } label: {
                     Card {
                         HStack(spacing: Theme.Spacing.l) {

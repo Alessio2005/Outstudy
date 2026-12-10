@@ -188,7 +188,7 @@ final class AppStore: ObservableObject {
 
     private func scheduleNotifications(for session: ActiveSession) {
         let nc = UNUserNotificationCenter.current()
-        nc.removeAllPendingNotificationRequests()
+        nc.removePendingNotificationRequests(withIdentifiers: Self.sessionNotificationIDs)
         func add(_ id: String, _ title: String, _ body: String, at date: Date) {
             let seconds = date.timeIntervalSinceNow
             guard seconds > 1 else { return }
@@ -212,6 +212,10 @@ final class AppStore: ObservableObject {
         add("done", L("Studieblok klaar", comment: "Titel van melding"),
             L("Goed gedaan! Open Outstudy voor je beloning.", comment: "Melding"), at: session.endsAt)
     }
+
+    /// Meldingen van een lopend blok. Alleen die worden geschrapt bij een nieuw of afgerond blok, zodat
+    /// andere meldingen (zoals de herinnering voor het einde van de Plus-proef) blijven staan.
+    static let sessionNotificationIDs: [String] = ["done"] + (0...20).flatMap { ["break.\($0)", "focus.\($0)"] } // l10n-ok
 
     static func requestNotificationPermission() {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
@@ -286,7 +290,7 @@ final class AppStore: ObservableObject {
         active = nil
         Blocker.unblockSession()
         stopSessionMonitoring()
-        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: Self.sessionNotificationIDs)
 
         let now = min(Date(), session.endsAt)
         let focused = max(session.plan.focusedSeconds(at: now.timeIntervalSince(session.startedAt)) - session.pauseUsedSeconds, 0)
@@ -388,6 +392,8 @@ final class AppStore: ObservableObject {
         var sessions: [StudySession]
         var notes: [ParkedNote]
         var blockLists: [String]
+        /// Tentamens en doelen per vak (Outstudy Plus). Altijd in de export, ook zonder Plus.
+        var studyPlan: StudyPlanData
         var exportedAt = Date()
     }
 
@@ -396,7 +402,8 @@ final class AppStore: ObservableObject {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         encoder.dateEncodingStrategy = .iso8601
-        let export = Export(profile: profile, sessions: sessions, notes: notes, blockLists: lists.map(\.name))
+        let export = Export(profile: profile, sessions: sessions, notes: notes, blockLists: lists.map(\.name),
+                            studyPlan: StudyPlanStore.load(from: folder.appendingPathComponent(StudyPlanStore.fileName)))
         return try LocalFiles.writeExport(try encoder.encode(export))
     }
 

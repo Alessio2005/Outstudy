@@ -68,6 +68,8 @@ struct RootView: View {
 struct MainTabs: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var social: SocialStore
+    @EnvironmentObject private var plus: PlusStore
+    @EnvironmentObject private var studyPlan: StudyPlanStore
     @State private var tab = MainTabs.takeStartTab()
 
     /// Tabblad om te openen na het opnieuw opbouwen van de interface (bijv. na een taalwissel).
@@ -115,6 +117,15 @@ struct MainTabs: View {
                 .monochromeToggles()
                 .preferredColorScheme(store.colorScheme)
         }
+        // Outstudy Plus: één betaalmuur voor de hele app, alleen op de afgesproken momenten.
+        .plusPaywall(plus, store: store)
+        #if DEBUG
+        .onAppear {
+            guard let screen = ScreenshotMode.screen else { return }
+            if screen == "exams" || screen == "paywall" { studyPlan.loadScreenshotDemo() }
+            if screen == "paywall" { plus.offer(.weeklyOverview) }
+        }
+        #endif
     }
 }
 

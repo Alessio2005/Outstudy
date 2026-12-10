@@ -19,6 +19,8 @@ final class PlusStore: ObservableObject {
     }
 
     @Published private(set) var products: [PlusPlan: Product] = [:]
+    /// Wat de betaalmuur per optie toont (prijs, looptijd, proef). Afgeleid van `products`.
+    @Published private(set) var offers: [PlusPlan: PlanOffer] = [:]
     @Published private(set) var loadState: LoadState = .idle
     /// Heeft deze gebruiker nu Plus (ook tijdens de proefperiode en een eventuele respijtperiode)?
     @Published private(set) var isPlus: Bool
@@ -58,7 +60,22 @@ final class PlusStore: ObservableObject {
 
     #if DEBUG
     /// Debug/screenshots: `-plusDemo YES` doet alsof Plus actief is.
-    static var demoPlus: Bool { UserDefaults.standard.bool(forKey: "plusDemo") }
+    static var demoPlus: Bool { UserDefaults.standard.bool(forKey: "plusDemo") || ScreenshotMode.screen == "exams" }
+
+    /// Voorbeeldprijzen voor screenshots in CI, waar geen App Store is. Kopen kan dan niet.
+    private func loadScreenshotOffers() {
+        let yearly = Decimal(string: "24.99") ?? 0
+        let monthly = Decimal(string: "3.99") ?? 0
+        let style = Decimal.FormatStyle.Currency(code: "EUR", locale: AppLanguage.locale) // l10n-ok
+        offers = [
+            .yearly: PlanOffer(productID: PlusPlan.yearly.productID(in: variant), displayPrice: yearly.formatted(style),
+                               price: yearly, period: PlanPeriod(unit: .year, value: 1), trial: PlanPeriod(unit: .week, value: 2),
+                               monthlyEquivalent: (yearly / 12).formatted(style)),
+            .monthly: PlanOffer(productID: PlusPlan.monthly.productID(in: variant), displayPrice: monthly.formatted(style),
+                                price: monthly, period: PlanPeriod(unit: .month, value: 1), trial: nil, monthlyEquivalent: nil),
+        ]
+        loadState = .loaded
+    }
     #endif
 
     // MARK: Producten
@@ -66,6 +83,9 @@ final class PlusStore: ObservableObject {
     var canMakePayments: Bool { StoreKit.AppStore.canMakePayments }
 
     func loadProducts() async {
+        #if DEBUG
+        if ScreenshotMode.isOn { loadScreenshotOffers(); return }
+        #endif
         guard loadState != .loading else { return }
         if loadState == .loaded, products.count == PlusPlan.allCases.count { return }
         loadState = .loading
@@ -85,6 +105,7 @@ final class PlusStore: ObservableObject {
             if let yearly = map[.yearly], let subscription = yearly.subscription {
                 trialEligible = await subscription.isEligibleForIntroOffer
             }
+            offers = map.compactMapValues { PlanOffer(product: $0, trialEligible: trialEligible) }
         } catch {
             loadState = .failed
         }
@@ -96,7 +117,10 @@ final class PlusStore: ObservableObject {
     /// Geeft `true` terug als Plus daarna actief is.
     @discardableResult
     func purchase(_ plan: PlusPlan) async -> Bool {
-        guard let product = products[plan], !purchasing else { return false }
+        guard let product = products[plan], !purchasing else {
+            if products[plan] == nil { message = L("Deze optie is nu niet beschikbaar. Probeer het later opnieuw.") }
+            return false
+        }
         purchasing = true
         defer { purchasing = false }
         do {
@@ -205,7 +229,8 @@ final class PlusStore: ObservableObject {
               date > Date() else { return }
         let content = UNMutableNotificationContent()
         content.title = L("Je proefperiode van Plus eindigt bijna", comment: "Titel van melding")
-        content.body = PaywallText.trialReminderBody(price: product.displayPrice, period: product.subscription?.subscriptionPeriod,
+        content.body = PaywallText.trialReminderBody(price: product.displayPrice,
+                                                     period: product.subscription.map { PlanPeriod($0.subscriptionPeriod) },
                                                      chargeDate: end)
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: date.timeIntervalSinceNow, repeats: false)
