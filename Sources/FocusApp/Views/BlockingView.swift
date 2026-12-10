@@ -1,7 +1,8 @@
 import FamilyControls
 import SwiftUI
 
-/// Tabblad Blokkeren: blokkeerlijsten voor studieblokken, dagelijkse limieten en vaste studietijden.
+/// Blokkeren (in het profielblad): blokkeerlijsten voor studieblokken en dagelijkse limieten.
+/// Vaste studietijden staan in de tab Plannen.
 struct BlockingView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
@@ -9,56 +10,50 @@ struct BlockingView: View {
     @State private var editingRule: FocusRule?
 
     var body: some View {
-        NavigationStack {
-            List {
-                if !screenTime.isAuthorized {
-                    Section {
-                        AuthorizationBanner()
-                    }
-                }
-
+        List {
+            if !screenTime.isAuthorized {
                 Section {
-                    ForEach(store.lists) { list in
-                        Button { editingList = list } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(list.name).foregroundStyle(.primary)
-                                Text(list.summary).font(.caption).foregroundStyle(.secondary)
-                            }
+                    AuthorizationBanner()
+                }
+            }
+
+            Section {
+                ForEach(store.lists) { list in
+                    Button { editingList = list } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(list.name).foregroundStyle(.primary)
+                            Text(list.summary).font(.caption).foregroundStyle(.secondary)
                         }
-                        .tint(.primary)
                     }
-                    .onDelete { offsets in
-                        let items = store.lists
-                        for i in offsets where items.count > 1 { store.delete(items[i]) }
-                    }
-                    Button {
-                        editingList = BlockList(name: L("Nieuwe lijst"))
-                    } label: { Label("Lijst toevoegen", systemImage: "plus") }
-                } header: {
-                    Text("Blokkeerlijsten")
-                } footer: {
-                    Text("Deze apps gaan op slot tijdens een studieblok.")
+                    .tint(.primary)
                 }
-
-                ruleSection(kind: .schedule, title: L("Vaste studietijden"),
-                            footer: L("Start vanzelf op de gekozen dagen en tijden, ook als Outstudy dicht is. Een tijdvak duurt minstens 15 minuten."),
-                            newRule: FocusRule(name: L("Studieblok"), kind: .schedule))
-
-                ruleSection(kind: .dailyLimit, title: L("Dagelijkse limieten"),
-                            footer: L("Na de limiet blokkeert iOS de gekozen apps tot middernacht."),
-                            newRule: FocusRule(name: L("Nieuwe limiet"), kind: .dailyLimit))
-
-                if let error = screenTime.lastError {
-                    Section { Text(error).font(.footnote).foregroundStyle(Theme.Colors.critical) }
+                .onDelete { offsets in
+                    let items = store.lists
+                    for i in offsets where items.count > 1 { store.delete(items[i]) }
                 }
+                Button {
+                    editingList = BlockList(name: L("Nieuwe lijst"))
+                } label: { Label("Lijst toevoegen", systemImage: "plus") }
+            } header: {
+                Text("Blokkeerlijsten")
+            } footer: {
+                Text("Deze apps gaan op slot tijdens een studieblok.")
             }
-            .navigationTitle(L("Blokkeren"))
-            .sheet(item: $editingList) { list in
-                BlockListEditor(list: list)
+
+            ruleSection(kind: .dailyLimit, title: L("Dagelijkse limieten"),
+                        footer: L("Na de limiet blokkeert iOS de gekozen apps tot middernacht."),
+                        newRule: FocusRule(name: L("Nieuwe limiet"), kind: .dailyLimit))
+
+            if let error = screenTime.lastError {
+                Section { Text(error).font(.footnote).foregroundStyle(Theme.Colors.critical) }
             }
-            .sheet(item: $editingRule) { rule in
-                RuleEditorView(rule: rule)
-            }
+        }
+        .navigationTitle(L("Blokkeren"))
+        .sheet(item: $editingList) { list in
+            BlockListEditor(list: list)
+        }
+        .sheet(item: $editingRule) { rule in
+            RuleEditorView(rule: rule)
         }
     }
 

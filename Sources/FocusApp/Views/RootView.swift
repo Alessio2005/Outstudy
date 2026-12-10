@@ -22,6 +22,7 @@ struct RootView: View {
             #if DEBUG
             if let screen = ScreenshotMode.screen {
                 store.loadScreenshotDemo(screen: screen)
+                screenTime.loadScreenshotDemo()
                 // Voor screenshots van de ranglijst: inloggen bij de nepserver en alles delen.
                 if social.isDemo {
                     Task {
@@ -67,42 +68,54 @@ struct RootView: View {
 
 struct MainTabs: View {
     @EnvironmentObject private var store: AppStore
+    @EnvironmentObject private var screenTime: ScreenTimeManager
     @EnvironmentObject private var social: SocialStore
     @State private var tab = MainTabs.takeStartTab()
+    @State private var showProfile = MainTabs.takeStartProfile()
 
     /// Tabblad om te openen na het opnieuw opbouwen van de interface (bijv. na een taalwissel).
-    static var pendingTab: Int?
+    static var pendingTab: AppTab?
+    /// Profielblad weer openen na het opnieuw opbouwen (de taal kies je in het profiel).
+    static var pendingProfile = false
 
-    static func takeStartTab() -> Int {
+    static func takeStartTab() -> AppTab {
         defer { pendingTab = nil }
         return pendingTab ?? ScreenshotMode.initialTab
     }
 
+    static func takeStartProfile() -> Bool {
+        defer { pendingProfile = false }
+        return pendingProfile || ScreenshotMode.opensProfile
+    }
+
+    // Vier tabs, elk een vraag van de student: wat nu, wanneer, hoe gaat het, met wie.
+    // Instellingen en blokkeren zijn geen bestemming en zitten achter de profielknop.
     var body: some View {
         TabView(selection: $tab) {
-            HomeView(openLeaderboard: { tab = 2 })
-                .tabItem { Label(L("Vandaag"), systemImage: "timer") }
-                .tag(0)
-            InsightsView()
-                .tabItem { Label(L("Inzicht"), systemImage: "chart.bar") }
-                .tag(1)
-            Group {
-                if social.isEnabled {
-                    LeaderboardTab()
-                        .tabItem { Label(L("Ranglijst"), systemImage: "trophy") }
-                        .badge(social.incomingCount)
-                } else {
-                    NavigationStack { RewardsView() }
-                        .tabItem { Label(L("Beloningen"), systemImage: "rosette") }
-                }
-            }
-            .tag(2)
-            BlockingView()
-                .tabItem { Label(L("Blokkeren"), systemImage: "lock") }
-                .tag(3)
+            HomeView()
+                .tabItem { Label(L("Vandaag"), systemImage: "sun.max") }
+                .tag(AppTab.today)
+            PlanView()
+                .tabItem { Label(L("Plannen"), systemImage: "calendar") }
+                .tag(AppTab.plan)
+            ProgressTab()
+                .tabItem { Label(L("Voortgang"), systemImage: "chart.bar") }
+                .tag(AppTab.progress)
+            TogetherTab()
+                .tabItem { Label(L("Samen"), systemImage: "person.2") }
+                .badge(social.isEnabled ? social.incomingCount : 0)
+                .tag(AppTab.together)
+        }
+        .environment(\.openTab, { tab = $0 })
+        .environment(\.openProfile, { showProfile = true })
+        .sheet(isPresented: $showProfile) {
             MoreView()
-                .tabItem { Label(L("Meer"), systemImage: "ellipsis.circle") }
-                .tag(4)
+                .environmentObject(store)
+                .environmentObject(screenTime)
+                .environmentObject(social)
+                .tint(store.theme.color)
+                .accentColor(store.theme.color)
+                .monochromeToggles()
         }
         .fullScreenCover(isPresented: Binding(
             get: { store.active != nil || store.lastResult != nil },

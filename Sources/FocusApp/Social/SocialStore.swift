@@ -262,7 +262,7 @@ final class SocialStore: ObservableObject {
             }
         } else {
             pendingInviteCode = code
-            notice = L("Je hebt een uitnodiging gekregen. Ga naar Meer > Vrienden en ranglijst om een account te maken of in te loggen.")
+            notice = L("Je hebt een uitnodiging gekregen. Ga naar Samen om een account te maken of in te loggen.")
         }
         return true
     }

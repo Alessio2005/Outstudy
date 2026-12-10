@@ -40,6 +40,27 @@ struct InsightsView: View {
     var body: some View {
         NavigationStack {
             ScrollScreen {
+                // Level en prestaties (stonden op Vandaag en in Meer).
+                NavigationLink { RewardsView() } label: {
+                    Card {
+                        HStack(spacing: Theme.Spacing.l) {
+                            LevelBadge(level: store.level, progress: Rewards.levelProgress(xp: store.profile.xp))
+                                .frame(width: 56, height: 56)
+                            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                                Text("Level \(store.level)").font(.headline)
+                                Text(Rewards.levelName(store.level)).font(.subheadline).foregroundStyle(.secondary)
+                                Text("\(store.profile.xp) XP").font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 0)
+                            Image(systemName: "chevron.right")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                                .accessibilityHidden(true)
+                        }
+                    }
+                }
+                .buttonStyle(.plain)
+
                 MetricRow(metrics: [
                     Metric(value: formatMinutes(weekMinutes), label: L("deze week")),
                     Metric(value: "\(store.completedCount)", label: L("blokken af")),
@@ -115,7 +136,8 @@ struct InsightsView: View {
                     .font(.footnote).foregroundStyle(.secondary)
                     .padding(.horizontal, Theme.Spacing.xs)
             }
-            .navigationTitle(L("Inzicht"))
+            .navigationTitle(L("Voortgang"))
+            .profileToolbar()
         }
     }
 

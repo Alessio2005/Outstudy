@@ -12,6 +12,8 @@ final class AppStore: ObservableObject {
     @Published private(set) var sessions: [StudySession]
     @Published private(set) var notes: [ParkedNote]
     @Published private(set) var lists: [BlockList]
+    /// Tentamens en deadlines (tab Plannen).
+    @Published private(set) var exams: [Exam]
     @Published private(set) var active: ActiveSession?
     @Published var lastResult: SessionResult?
     @Published var lastError: String?
@@ -29,6 +31,7 @@ final class AppStore: ObservableObject {
         profile = Self.read(Profile.self, "profile.json", in: dir) ?? Profile()
         sessions = Self.read([StudySession].self, "sessions.json", in: dir) ?? []
         notes = Self.read([ParkedNote].self, "notes.json", in: dir) ?? []
+        exams = Self.read([Exam].self, "exams.json", in: dir) ?? []
         lists = Self.read([BlockList].self, "lists.json", in: dir) ?? [BlockList(name: L("Social media", comment: "Naam van de eerste blokkeerlijst"))]
         active = FocusShared.activeSession()
         migrateThemes()
@@ -62,6 +65,7 @@ final class AppStore: ObservableObject {
     private func saveSessions() { write(sessions, "sessions.json") }
     private func saveNotes() { write(notes, "notes.json") }
     private func saveLists() { write(lists, "lists.json") }
+    private func saveExams() { write(exams, "exams.json") }
 
     func updateProfile(_ change: (inout Profile) -> Void) {
         change(&profile)
@@ -104,6 +108,32 @@ final class AppStore: ObservableObject {
         list.name = InputLimits.clean(list.name, to: InputLimits.listName)
         if let i = lists.firstIndex(where: { $0.id == list.id }) { lists[i] = list } else { lists.append(list) }
         saveLists()
+    }
+
+    // MARK: Tentamens
+
+    /// Tentamens die nog komen (vandaag meegeteld), het eerstvolgende eerst.
+    var upcomingExams: [Exam] {
+        exams.filter { $0.isUpcoming() }.sorted { $0.date < $1.date }
+    }
+
+    func save(_ exam: Exam) {
+        var exam = exam
+        exam.subject = InputLimits.clean(exam.subject, to: InputLimits.subject)
+        if let index = exams.firstIndex(where: { $0.id == exam.id }) {
+            exams[index] = exam
+        } else {
+            exams.append(exam)
+        }
+        // Tentamens die langer dan 30 dagen geleden waren, zijn niet meer nodig (dataminimalisatie).
+        let cutoff = Calendar.current.date(byAdding: .day, value: -30, to: Date()) ?? Date()
+        exams.removeAll { $0.date < cutoff }
+        saveExams()
+    }
+
+    func delete(_ exam: Exam) {
+        exams.removeAll { $0.id == exam.id }
+        saveExams()
     }
 
     func delete(_ list: BlockList) {
@@ -387,6 +417,7 @@ final class AppStore: ObservableObject {
         var profile: Profile
         var sessions: [StudySession]
         var notes: [ParkedNote]
+        var exams: [Exam]
         var blockLists: [String]
         var exportedAt = Date()
     }
@@ -396,7 +427,7 @@ final class AppStore: ObservableObject {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         encoder.dateEncodingStrategy = .iso8601
-        let export = Export(profile: profile, sessions: sessions, notes: notes, blockLists: lists.map(\.name))
+        let export = Export(profile: profile, sessions: sessions, notes: notes, exams: exams, blockLists: lists.map(\.name))
         return try LocalFiles.writeExport(try encoder.encode(export))
     }
 
@@ -438,6 +469,7 @@ final class AppStore: ObservableObject {
         profile = Profile()
         sessions = []
         notes = []
+        exams = []
         lists = [BlockList(name: L("Social media", comment: "Naam van de eerste blokkeerlijst"))]
         active = nil
         lastResult = nil
@@ -488,6 +520,11 @@ extension AppStore {
         profile = p
         notes = [ParkedNote(sessionStart: nil, text: L("Mail docent over deadline", comment: "Voorbeeldtekst voor screenshots")),
                  ParkedNote(sessionStart: nil, text: L("Boodschappen bestellen", comment: "Voorbeeldtekst voor screenshots"), done: true)]
+
+        exams = [
+            Exam(subject: L("Statistiek", comment: "Voorbeeldvak voor screenshots"), date: cal.date(byAdding: .day, value: 9, to: now)!),
+            Exam(subject: L("Psychologie", comment: "Voorbeeldvak voor screenshots"), date: cal.date(byAdding: .day, value: 23, to: now)!),
+        ]
 
         let list = lists.first ?? BlockList(name: "Social media")
         switch screen {

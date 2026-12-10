@@ -53,11 +53,25 @@ Dit document beschrijft de regels. De code staat in `Sources/FocusApp/Views/Them
 
 ## Tabbladen
 
-Vandaag (`timer`), Inzicht (`chart.bar`), Ranglijst (`trophy`), Blokkeren (`lock`),
-Meer (`ellipsis.circle`). De competitie staat centraal: Vandaag toont je plek op de ranglijst
-(`RankSummaryCard`), Beloningen (level, prestaties, kleuren) zitten achter de levelkaart en onder
-Meer. Zonder vriendenserver (Release zonder backend) is tab 3 weer Beloningen (`rosette`).
-Op de iPhone passen er hooguit vijf tabs.
+Vier tabs, elk een vraag van de student (strategie, sectie 7):
+
+| Tab | Icoon | Vraag | Scherm |
+| --- | --- | --- | --- |
+| Vandaag | `sun.max` | wat nu? | `HomeView`: weekring, energiechip, volgende blok, ranglijstkaart, zwevende knop *Start studieblok* |
+| Plannen | `calendar` | wanneer? | `PlanView`: weekraster (ma t/m zo), tentamens met aftelling, vaste studietijden |
+| Voortgang | `chart.bar` | hoe gaat het? | host `ProgressTab` (nu `InsightsView` met levelkaart) |
+| Samen | `person.2` | met wie? | host `TogetherTab` (nu `FriendsView`; zonder vriendenserver een lege toestand) |
+
+Alles wat geen bestemming is (Blokkeren, Parkeerlijst, Beloningen, Account, Instellingen, Privacy, Over) zit
+achter de **profielknop** rechtsboven (`ProfileButton`, `.profileToolbar()`), in een blad met *Klaar*.
+HIG Tab bars: "Use a tab bar to support navigation, not to provide actions." Vaste studietijden staan in Plannen,
+dagelijkse limieten en blokkeerlijsten onder Profiel > Blokkeren.
+
+Wisselen van tab vanuit een scherm gaat via `@Environment(\.openTab)`, het profiel openen via
+`@Environment(\.openProfile)`.
+
+Glas: alleen de tabbalk, navigatiebalk en de zwevende hoofdknop. Weekraster, tentamenkaarten, weekring en
+energiechip zijn inhoud: neutrale vlakken, geen glas.
 
 ## App-icoon
 

@@ -1,10 +1,13 @@
 import SwiftUI
 
+/// Tab Vandaag: in drie seconden weten wat je nu moet doen.
+/// Weekring (uren van je weekdoel), energie van vandaag, het volgende blok en je plek bij vrienden.
+/// De hoofdactie "Start studieblok" zweeft onderaan, binnen duimbereik.
 struct HomeView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
+    @Environment(\.openTab) private var openTab
     @State private var showStart = ScreenshotMode.screen == "start"
-    var openLeaderboard: () -> Void = {}
 
     private var greeting: String {
         let hour = Calendar.current.component(.hour, from: Date())
@@ -16,10 +19,16 @@ struct HomeView: View {
     var body: some View {
         NavigationStack {
             ScrollScreen {
-                Text(greeting)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, Theme.Spacing.xs)
+                HStack(alignment: .center, spacing: Theme.Spacing.s) {
+                    Text(greeting)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    Spacer(minLength: 0)
+                    if let energy = EnergySource.today {
+                        EnergyChip(level: energy)
+                    }
+                }
+                .padding(.horizontal, Theme.Spacing.xs)
 
                 if !screenTime.isAuthorized {
                     NoticeCard(systemImage: "lock.shield",
@@ -30,66 +39,44 @@ struct HomeView: View {
                     }
                 }
 
-                MetricRow(metrics: [
-                    Metric(value: "\(store.minutesToday)", label: L("min vandaag")),
-                    Metric(value: "\(store.currentStreak)", label: store.currentStreak == 1 ? L("dag streak") : L("dagen streak")),
-                    Metric(value: "\(store.profile.coins)", label: L("munten")),
-                ])
+                WeekRingCard(studied: WeekPlan.studiedMinutes(in: store.sessions),
+                             goal: WeekGoal.minutes,
+                             today: store.minutesToday)
 
-                RankSummaryCard(openLeaderboard: openLeaderboard)
-
-                NavigationLink { RewardsView() } label: {
-                    Card {
-                        HStack(spacing: Theme.Spacing.l) {
-                            LevelBadge(level: store.level, progress: Rewards.levelProgress(xp: store.profile.xp))
-                                .frame(width: 56, height: 56)
-                            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                                Text("Level \(store.level)").font(.headline)
-                                Text(Rewards.levelName(store.level)).font(.subheadline).foregroundStyle(.secondary)
-                                Text("\(store.profile.xp) XP").font(.caption).foregroundStyle(.secondary)
-                            }
-                            Spacer(minLength: 0)
-                            Image(systemName: "chevron.right")
-                                .font(.footnote.weight(.semibold))
-                                .foregroundStyle(.tertiary)
-                                .accessibilityHidden(true)
-                        }
-                    }
+                NextBlockCard(block: WeekPlan.nextBlock(rules: screenTime.rules),
+                              exam: store.upcomingExams.first { $0.daysUntil() <= 21 }) {
+                    openTab(.plan)
                 }
-                .buttonStyle(.plain)
 
-                if store.profile.pauseBank > 0 || store.profile.freezes > 0 {
+                RankSummaryCard(openLeaderboard: { openTab(.together) })
+
+                if store.profile.pauseBank > 0 {
                     Card {
-                        if store.profile.pauseBank > 0 {
-                            LabeledContent {
-                                Text("\(store.profile.pauseBank) min").monospacedDigit()
-                            } label: {
-                                Label("Pauzetegoed", systemImage: "cup.and.saucer")
-                            }
-                        }
-                        if store.profile.freezes > 0 {
-                            LabeledContent {
-                                Text("\(store.profile.freezes)").monospacedDigit()
-                            } label: {
-                                Label("Streak-freezes", systemImage: "snowflake")
-                            }
+                        LabeledContent {
+                            Text("\(store.profile.pauseBank) min").monospacedDigit()
+                        } label: {
+                            Label("Pauzetegoed", systemImage: "cup.and.saucer")
                         }
                     }
                     .font(.subheadline)
                 }
 
-                Card(title: L("Zo werkt het")) {
-                    VStack(alignment: .leading, spacing: Theme.Spacing.m) {
-                        FeatureRow(systemImage: "checklist", title: L("Eén taak"),
-                                   text: L("Kies één concrete taak voor dit blok."))
-                        FeatureRow(systemImage: "lock", title: L("Afleiding op slot"),
-                                   text: L("Gekozen apps gaan op slot tot het blok klaar is."))
-                        FeatureRow(systemImage: "tray", title: L("Parkeerlijst"),
-                                   text: L("Schiet je iets te binnen? Parkeer het en ga door."))
-                        FeatureRow(systemImage: "rosette", title: L("Beloning"),
-                                   text: L("Klaar? Je krijgt XP, munten en pauzetegoed."))
+                // Uitleg alleen zolang je nog geen blok hebt gedaan (HIG Writing: lege toestanden
+                // wijzen de volgende stap aan).
+                if store.sessions.isEmpty {
+                    Card(title: L("Zo werkt het")) {
+                        VStack(alignment: .leading, spacing: Theme.Spacing.m) {
+                            FeatureRow(systemImage: "checklist", title: L("Eén taak"),
+                                       text: L("Kies één concrete taak voor dit blok."))
+                            FeatureRow(systemImage: "lock", title: L("Afleiding op slot"),
+                                       text: L("Gekozen apps gaan op slot tot het blok klaar is."))
+                            FeatureRow(systemImage: "tray", title: L("Parkeerlijst"),
+                                       text: L("Schiet je iets te binnen? Parkeer het en ga door."))
+                            FeatureRow(systemImage: "rosette", title: L("Beloning"),
+                                       text: L("Klaar? Je krijgt XP, munten en pauzetegoed."))
+                        }
+                        .padding(.top, Theme.Spacing.xs)
                     }
-                    .padding(.top, Theme.Spacing.xs)
                 }
 
                 if let error = store.lastError {
@@ -111,9 +98,147 @@ struct HomeView: View {
                 .frame(maxWidth: 600)
             }
             .navigationTitle(L("Vandaag"))
+            .profileToolbar()
             .sheet(isPresented: $showStart) {
                 StartSessionView()
             }
         }
+    }
+}
+
+// MARK: - Weekring
+
+/// Grote ring met de gestudeerde tijd van deze week ten opzichte van het weekdoel.
+/// Bij grote tekst (toegankelijkheidsgroottes) staan ring en tekst onder elkaar.
+struct WeekRingCard: View {
+    let studied: Int
+    let goal: Int
+    let today: Int
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .title) private var ringSize: CGFloat = 92
+
+    private var progress: Double { goal > 0 ? Double(studied) / Double(goal) : 0 }
+    private var percent: Int { Int((progress * 100).rounded()) }
+
+    var body: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.l))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: Theme.Spacing.l))
+
+        Card {
+            layout {
+                ZStack {
+                    ProgressRing(progress: progress, lineWidth: 12)
+                    Text(verbatim: progress.formatted(.percent.precision(.fractionLength(0)).locale(AppLanguage.locale)))
+                        .font(.headline.monospacedDigit())
+                }
+                .frame(width: ringSize, height: ringSize)
+
+                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                    Text("Deze week")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    Text(formatMinutes(studied))
+                        .font(Theme.Typography.metricLarge)
+                        .monospacedDigit()
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                    Text("van \(formatMinutes(goal)) weekdoel")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    Text("Vandaag \(formatMinutes(today))")
+                        .font(.footnote).foregroundStyle(.secondary)
+                        .padding(.top, Theme.Spacing.xxs)
+                }
+                Spacer(minLength: 0)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(L("Deze week"))
+        .accessibilityValue(L("\(formatMinutes(studied)) van \(formatMinutes(goal)) weekdoel, \(percent) procent. Vandaag \(formatMinutes(today))."))
+    }
+}
+
+// MARK: - Energie
+
+/// Eén woord over je energie van vandaag, uit je slaap. Neutraal vlak, geen glas (het is inhoud).
+struct EnergyChip: View {
+    let level: EnergyLevel
+
+    var body: some View {
+        Label(level.title, systemImage: level.systemImage)
+            .font(.footnote.weight(.medium))
+            .padding(.horizontal, Theme.Spacing.m)
+            .padding(.vertical, Theme.Spacing.xs + 2)
+            .background(Theme.Colors.fill, in: Capsule())
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(L("Energie vandaag: \(level.title)"))
+    }
+}
+
+// MARK: - Volgende blok
+
+/// Het blok dat nu loopt of als volgende gepland staat, en het eerstvolgende tentamen.
+/// Tik om naar Plannen te gaan.
+struct NextBlockCard: View {
+    let block: PlannedBlock?
+    let exam: Exam?
+    let openPlan: () -> Void
+
+    var body: some View {
+        Button {
+            Haptics.tap()
+            openPlan()
+        } label: {
+            Card(title: L("Volgende blok")) {
+                HStack(spacing: Theme.Spacing.m) {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                        if let block {
+                            Text(block.name).font(.body.weight(.semibold))
+                            Text(whenText(block)).font(.subheadline).foregroundStyle(.secondary)
+                        } else {
+                            Text("Nog niets gepland").font(.body.weight(.semibold))
+                            Text("Zet vaste studietijden in je week.")
+                                .font(.subheadline).foregroundStyle(.secondary)
+                        }
+                    }
+                    Spacer(minLength: 0)
+                    if let block, block.isNow() {
+                        Text("Nu")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(Theme.Colors.onAccent)
+                            .padding(.horizontal, Theme.Spacing.s)
+                            .padding(.vertical, Theme.Spacing.xxs)
+                            .background(Theme.Colors.accent, in: Capsule())
+                    }
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .accessibilityHidden(true)
+                }
+
+                if let exam {
+                    Divider().padding(.vertical, Theme.Spacing.xxs)
+                    Label {
+                        Text(verbatim: "\(exam.subject) · \(exam.countdownText())")
+                            .font(.subheadline)
+                    } icon: {
+                        Image(systemName: "graduationcap")
+                    }
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(L("Opent Plannen"))
+    }
+
+    private func whenText(_ block: PlannedBlock) -> String {
+        let start = block.start.appFormatted(date: .omitted, time: .shortened)
+        let end = block.end.appFormatted(date: .omitted, time: .shortened)
+        if block.isNow() { return L("Nu, tot \(end)", comment: "Vaste studietijd die nu loopt") }
+        let cal = WeekPlan.calendar
+        if cal.isDateInToday(block.start) { return L("Vandaag, \(start) – \(end)") }
+        if cal.isDateInTomorrow(block.start) { return L("Morgen, \(start) – \(end)") }
+        let weekday = Weekday(rawValue: cal.component(.weekday, from: block.start))?.fullName ?? ""
+        return "\(weekday), \(start) – \(end)" // l10n-ok
     }
 }

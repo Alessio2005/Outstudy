@@ -101,7 +101,7 @@ struct StartSessionView: View {
                     if let list = selectedList {
                         Text(list.summary).font(.footnote).foregroundStyle(.secondary)
                         if !list.hasSelection {
-                            Label("Deze lijst is nog leeg. Kies apps via het tabblad Blokkeren; zonder apps kan het blok niet starten.",
+                            Label("Deze lijst is nog leeg. Kies apps via Profiel > Blokkeren; zonder apps kan het blok niet starten.",
                                   systemImage: "exclamationmark.triangle")
                                 .font(.footnote).foregroundStyle(Theme.Colors.warning)
                         }
