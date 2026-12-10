@@ -15,6 +15,14 @@ import Foundation
 enum LocalFiles {
     static let exportFileName = "focusblok-export.json"
 
+    /// Map met alle gegevens van de app (zelfde map als `AppStore` gebruikt).
+    static var dataFolder: URL {
+        let fm = FileManager.default
+        let base = fm.containerURL(forSecurityApplicationGroupIdentifier: FocusShared.appGroup)
+            ?? fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        return base.appendingPathComponent("FocusBlok", isDirectory: true) // l10n-ok: oude mapnaam blijft
+    }
+
     static var exportFolder: URL {
         FileManager.default.temporaryDirectory.appendingPathComponent("FocusBlokExport", isDirectory: true)
     }
