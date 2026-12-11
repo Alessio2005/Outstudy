@@ -172,6 +172,8 @@ enum XPRules {
     static let dailyXPMinutes = 6 * 60
     /// Kleine bonus, één keer per week, als je je weekdoel haalt.
     static let weekGoalBonus = 50
+    /// Een vroeg gestopt blok levert pas XP op vanaf zoveel gefocuste minuten.
+    static let earlyStopMinimumMinutes = 10
     /// Na zoveel minuten (bijna) aaneengesloten studie stelt de app een echte pauze voor.
     static let breakSuggestionMinutes = 3 * 60
     /// Blokken met minder dan zoveel minuten ertussen tellen als aaneengesloten.

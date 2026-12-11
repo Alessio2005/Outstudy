@@ -254,7 +254,7 @@ private struct SeasonMapCompact: View {
     var body: some View {
         Card(title: store.currentSeason.displayName) {
             SeasonMapView(data: store.seasonMap,
-                          style: SeasonMapStyle(rawValue: store.profile.progress.seasonMapStyle) ?? .mosaic,
+                          style: .mosaic,
                           animateToday: true)
         }
     }
@@ -328,8 +328,10 @@ struct ResultView: View {
 
                 if !result.completed {
                     Card {
-                        Text(result.focusedMinutes > 0
+                        Text(result.focusedMinutes >= XPRules.earlyStopMinimumMinutes
                              ? L("Vroeg gestopt. Je gefocuste minuten tellen gewoon mee. Pauzetegoed krijg je alleen voor een afgerond blok.")
+                             : result.focusedMinutes > 0
+                             ? L("Vroeg gestopt na minder dan 10 minuten. Dit blok levert geen XP op; je minuten staan wel in je geschiedenis.")
                              : L("Dit blok had geen gefocuste minuten. Kies volgende keer gerust een korter blok."))
                             .font(.subheadline).foregroundStyle(.secondary)
                     }

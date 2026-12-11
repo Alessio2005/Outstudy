@@ -7,7 +7,8 @@ struct ProgressScreen: View {
     @State private var showSettings = false
 
     private var xpToNext: Int { max(Rewards.xpForLevel(store.level + 1) - store.profile.xp, 0) }
-    private var mapStyle: SeasonMapStyle { SeasonMapStyle(rawValue: store.profile.progress.seasonMapStyle) ?? .mosaic }
+    /// Besluit 11-12: de seizoenskaart is een raster. Ringen bewaren we voor een later deelbaar eindoverzicht.
+    private var mapStyle: SeasonMapStyle { .mosaic }
 
     var body: some View {
         ScrollScreen {
@@ -226,10 +227,6 @@ struct ProgressSettingsView: View {
                                            set: { season.goalMinutes = $0 * 60 }),
                             in: 5...600, step: 5) {
                         LabeledContent(L("Seizoensdoel"), value: formatHours(season.goalMinutes))
-                    }
-                    Picker(L("Seizoenskaart"), selection: $settings.seasonMapStyle) {
-                        Text("Raster").tag(SeasonMapStyle.mosaic.rawValue)
-                        Text("Ringen").tag(SeasonMapStyle.rings.rawValue)
                     }
                 } header: {
                     Text("Seizoen")

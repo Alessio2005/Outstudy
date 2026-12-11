@@ -55393,6 +55393,58 @@
           }
         }
       }
+    },
+    "Vroeg gestopt na minder dan 10 minuten. Dit blok levert geen XP op; je minuten staan wel in je geschiedenis.": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vroeg gestopt na minder dan 10 minuten. Dit blok levert geen XP op; je minuten staan wel in je geschiedenis."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped early, after less than 10 minutes. This block earns no XP, but your minutes are still in your history."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Früh beendet, nach weniger als 10 Minuten. Dieser Block bringt keine XP, deine Minuten stehen aber in deinem Verlauf."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêté tôt, après moins de 10 minutes. Ce bloc ne rapporte pas d’XP, mais tes minutes restent dans ton historique."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has parado pronto, antes de 10 minutos. Este bloque no da XP, pero tus minutos siguen en tu historial."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interrotto presto, dopo meno di 10 minuti. Questo blocco non dà XP, ma i tuoi minuti restano nella cronologia."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parou cedo, com menos de 10 minutos. Este bloco não dá XP, mas seus minutos continuam no seu histórico."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 dakikadan önce erken bitirdin. Bu blok XP kazandırmaz ama dakikaların geçmişinde kalır."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

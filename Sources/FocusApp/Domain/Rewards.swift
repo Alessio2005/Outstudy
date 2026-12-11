@@ -31,6 +31,8 @@ enum Rewards {
     /// Pauzetegoed (10 minuten per 50 minuten focus) alleen voor een afgerond blok.
     static func sessionReward(focusedMinutes: Int, completed: Bool, creditedToday: Int = 0) -> SessionReward {
         guard focusedMinutes > 0 else { return .none }
+        // Vroeg gestopt: XP per gewerkte minuut, maar pas vanaf 10 minuten (geen XP voor even starten en stoppen).
+        if !completed && focusedMinutes < XPRules.earlyStopMinimumMinutes { return .none }
         let room = max(XPRules.dailyXPMinutes - max(creditedToday, 0), 0)
         return SessionReward(
             xp: min(focusedMinutes, room),

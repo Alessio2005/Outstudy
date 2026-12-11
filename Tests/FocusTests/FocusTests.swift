@@ -144,6 +144,10 @@ final class RewardsAndPlanTests: XCTestCase {
     func testStoppedSessionKeepsItsMinutesButNoPauseCredit() {
         XCTAssertEqual(Rewards.sessionReward(focusedMinutes: 45, completed: false), SessionReward(xp: 45, freeMinutes: 0))
         XCTAssertEqual(Rewards.sessionReward(focusedMinutes: 0, completed: false), SessionReward.none)
+        // Vroeg gestopt: pas vanaf 10 minuten XP, dan 1 XP per minuut. Een kort afgerond blok telt altijd.
+        XCTAssertEqual(Rewards.sessionReward(focusedMinutes: 9, completed: false), SessionReward.none)
+        XCTAssertEqual(Rewards.sessionReward(focusedMinutes: 10, completed: false), SessionReward(xp: 10, freeMinutes: 0))
+        XCTAssertEqual(Rewards.sessionReward(focusedMinutes: 5, completed: true).xp, 5)
     }
 
     func testPomodoroPhases() {
