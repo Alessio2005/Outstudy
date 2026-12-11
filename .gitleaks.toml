@@ -1,0 +1,26 @@
+# Instellingen voor gitleaks (workflow beveiligingsscan.yml). Standaardregels plus een paar bekende
+# valse meldingen. Voeg hier NOOIT een echte sleutel aan toe om een melding weg te krijgen:
+# trek de sleutel in, vervang hem en haal hem uit de geschiedenis.
+title = "Outstudy"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Testwachtwoorden, lijst met zwakke wachtwoorden en de publieke Supabase-sleutel"
+paths = [
+  '''^Tests/''',
+  '''^supabase/tests/''',
+  '''^supabase/functions/_shared/common_passwords\.ts$''',
+]
+# De publishable key is bedoeld om in de app te staan (RLS beschermt de data); sb_secret_ blijft verboden.
+regexes = [
+  '''^sb_publishable_[A-Za-z0-9_-]+$''',
+]
+
+# Eigen regel: Supabase secret keys (service-role-rechten) mogen nergens in de repo staan.
+[[rules]]
+id = "supabase-secret-key"
+description = "Supabase secret key (sb_secret_...)"
+regex = '''\bsb_secret_[A-Za-z0-9_-]{20,}'''
+keywords = ["sb_secret_"]
