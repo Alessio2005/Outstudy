@@ -83,7 +83,7 @@ enum StudyChallenge: String, Codable, CaseIterable, Identifiable {
 
 /// Hoe ver is je volgende tentamen? Bepaalt of Vandaag je helpt een tentamen in te stellen.
 enum ExamHorizon: String, Codable, CaseIterable, Identifiable {
-    case soon, mid, later, none
+    case soon, mid, later, noExams
     var id: String { rawValue }
 
     var title: String {
@@ -91,7 +91,7 @@ enum ExamHorizon: String, Codable, CaseIterable, Identifiable {
         case .soon: return L("Binnen 2 weken", comment: "Onboarding: tentamen")
         case .mid: return L("Over 2 tot 6 weken", comment: "Onboarding: tentamen")
         case .later: return L("Later", comment: "Onboarding: tentamen")
-        case .none: return L("Geen tentamens", comment: "Onboarding: tentamen")
+        case .noExams: return L("Geen tentamens", comment: "Onboarding: tentamen")
         }
     }
 

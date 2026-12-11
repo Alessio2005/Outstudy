@@ -23,6 +23,9 @@ struct StartSessionView: View {
     @State private var strict = false
     /// Wanneer dit scherm openging, om de tijd tot de start te meten (doel: onder 10 seconden).
     @State private var openedAt = Date()
+    /// Zonder vaste duur van buitenaf gebruikt een nieuw blok de duur uit de onboarding.
+    private let usesPreferredLength: Bool
+    @State private var appliedPreferredLength = false
 
     /// Vaste duurkeuzes voor een vrij blok. Andere duur: met de stepper eronder.
     static let durationChips = [25, 45, 60, 90]
@@ -30,6 +33,7 @@ struct StartSessionView: View {
     /// `subject` en `minutes` vullen het formulier alvast in (bijv. vanuit de tentamenkaart op Vandaag).
     init(subject: String = "", minutes: Int? = nil) {
         _subject = State(initialValue: subject)
+        usesPreferredLength = minutes == nil
         if let minutes { _minutes = State(initialValue: min(max(minutes, 15), 180)) }
     }
 
@@ -190,6 +194,11 @@ struct StartSessionView: View {
             }
             .navigationTitle(L("Nieuw studieblok"))
             .navigationBarTitleDisplayMode(.inline)
+            .onAppear {
+                guard usesPreferredLength, !appliedPreferredLength else { return }
+                appliedPreferredLength = true
+                minutes = min(max(store.prefs.defaultBlockMinutes, 15), 180)
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Annuleer") { dismiss() }

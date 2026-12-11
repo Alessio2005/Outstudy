@@ -190,8 +190,10 @@ struct OnboardingView: View {
     private var welcome: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xxl) {
             VStack(spacing: Theme.Spacing.m) {
+                BrandLogo(markSize: 64)
+                    .padding(.bottom, Theme.Spacing.s)
                 Text("Studeer telefoonvrij.")
-                    .font(.largeTitle.bold())
+                    .font(Theme.Typography.display)
                     .accessibilityAddTraits(.isHeader)
                 Text("Zie wat werkt. Blokkeren is altijd gratis.")
                     .font(.title3)
@@ -220,32 +222,28 @@ struct OnboardingView: View {
     private var levelQuestion: some View {
         questionSlide(title: L("Wat voor opleiding doe je?"),
                       text: L("Daar stemmen we je weekdoel op af.")) {
-            ChoiceChips(options: StudyLevel.allCases.map { ChoiceChips<StudyLevel>.Option(value: $0, title: $0.title) },
-                        selection: $draft.level, minWidth: 140)
+            cards(StudyLevel.allCases, selection: $draft.level) { $0.title }
         }
     }
 
     private var distractionQuestion: some View {
         questionSlide(title: L("Wat leidt je het meest af?"),
                       text: L("Daar stemmen we je blokkeerlijst en tips op af.")) {
-            ChoiceChips(options: Distraction.allCases.map { ChoiceChips<Distraction>.Option(value: $0, title: $0.title, systemImage: $0.systemImage) },
-                        selection: $draft.distraction, minWidth: 140)
+            cards(Distraction.allCases, selection: $draft.distraction, title: { $0.title }, image: { $0.systemImage })
         }
     }
 
     private var challengeQuestion: some View {
         questionSlide(title: L("Wat is het lastigst aan studeren?"),
                       text: L("Kies wat het meest op jou lijkt.")) {
-            ChoiceChips(options: StudyChallenge.allCases.map { ChoiceChips<StudyChallenge>.Option(value: $0, title: $0.title, systemImage: $0.systemImage) },
-                        selection: $draft.challenge, minWidth: 140)
+            cards(StudyChallenge.allCases, selection: $draft.challenge, title: { $0.title }, image: { $0.systemImage })
         }
     }
 
     private var momentQuestion: some View {
         questionSlide(title: L("Wanneer studeer je meestal?"),
                       text: L("Daar plannen we je volgende blok op.")) {
-            ChoiceChips(options: StudyMoment.allCases.map { ChoiceChips<StudyMoment>.Option(value: $0, title: $0.title) },
-                        selection: $draft.studyMoment, minWidth: 140)
+            cards(StudyMoment.allCases, selection: $draft.studyMoment) { $0.title }
         }
     }
 
@@ -273,17 +271,15 @@ struct OnboardingView: View {
 
     private var examsQuestion: some View {
         questionSlide(title: L("Wanneer is je volgende tentamen?"),
-                      text: L("Staat er er een aan te komen, dan helpt Vandaag je het in te stellen.")) {
-            ChoiceChips(options: ExamHorizon.allCases.map { ChoiceChips<ExamHorizon>.Option(value: $0, title: $0.title) },
-                        selection: $draft.examHorizon, minWidth: 140)
+                      text: L("Komt er een aan, dan helpt Vandaag je het in te stellen.")) {
+            cards(ExamHorizon.allCases, selection: $draft.examHorizon) { $0.title }
         }
     }
 
     private var companyQuestion: some View {
         questionSlide(title: L("Studeer je liever alleen of samen?"),
                       text: L("Kies je alleen, dan houden we de ranglijst van Vandaag weg. Vrienden toevoegen kan altijd.")) {
-            ChoiceChips(options: StudyCompany.allCases.map { ChoiceChips<StudyCompany>.Option(value: $0, title: $0.title, systemImage: $0.systemImage) },
-                        selection: $draft.company, minWidth: 140)
+            cards(StudyCompany.allCases, selection: $draft.company, title: { $0.title }, image: { $0.systemImage })
         }
     }
 
@@ -413,8 +409,22 @@ struct OnboardingView: View {
 
     private func header(title: String, text: String) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-            Text(title).font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
+            Text(title).font(Theme.Typography.display).accessibilityAddTraits(.isHeader)
             Text(text).font(.body).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    /// Keuzekaarten onder elkaar voor een vraag met één antwoord.
+    private func cards<V: Hashable>(_ options: [V], selection: Binding<V?>,
+                                    title: @escaping (V) -> String,
+                                    image: @escaping (V) -> String? = { _ in nil }) -> some View {
+        VStack(spacing: Theme.Spacing.s) {
+            ForEach(options, id: \.self) { option in
+                SelectableCard(title: title(option), systemImage: image(option),
+                               isSelected: selection.wrappedValue == option) {
+                    selection.wrappedValue = option
+                }
+            }
         }
     }
 
