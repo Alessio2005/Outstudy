@@ -39,8 +39,24 @@ struct HomeView: View {
                     }
                 }
 
-                WeekRingCard(studied: WeekPlan.studiedMinutes(in: store.sessions),
-                             goal: WeekGoal.minutes,
+                if store.currentSeason.isExamWeek(Date()) {
+                    // Toetsweek: rustiger scherm, alleen wat je nu nodig hebt.
+                    Card {
+                        Label {
+                            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                                Text("Toetsweek").font(.headline)
+                                Text(L("Nog \(store.currentSeason.daysLeft(Date())) dagen in dit seizoen. Rust telt ook mee.", comment: "Toetsweek op Vandaag"))
+                                    .font(.subheadline).foregroundStyle(.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: "flag")
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+
+                WeekRingCard(studied: store.thisWeek.minutes,
+                             goal: store.thisWeek.goalMinutes,
                              today: store.minutesToday)
 
                 NextBlockCard(block: WeekPlan.nextBlock(rules: screenTime.rules),
@@ -48,7 +64,9 @@ struct HomeView: View {
                     openTab(.plan)
                 }
 
-                RankSummaryCard(openLeaderboard: { openTab(.together) })
+                if !store.currentSeason.isExamWeek(Date()) {
+                    RankSummaryCard(openLeaderboard: { openTab(.together) })
+                }
 
                 if store.profile.pauseBank > 0 {
                     Card {
@@ -72,8 +90,8 @@ struct HomeView: View {
                                        text: L("Gekozen apps gaan op slot tot het blok klaar is."))
                             FeatureRow(systemImage: "tray", title: L("Parkeerlijst"),
                                        text: L("Schiet je iets te binnen? Parkeer het en ga door."))
-                            FeatureRow(systemImage: "rosette", title: L("Beloning"),
-                                       text: L("Klaar? Je krijgt XP, munten en pauzetegoed."))
+                            FeatureRow(systemImage: "calendar", title: L("Weekritme"),
+                                       text: L("Elke gefocuste minuut telt voor je weekdoel en seizoen. Rustdagen tellen mee."))
                         }
                         .padding(.top, Theme.Spacing.xs)
                     }

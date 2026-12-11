@@ -164,7 +164,7 @@ final class LocalizationTests: XCTestCase {
     private static let shortLabels: [(key: String, max: Int)] = [
         ("Vandaag", 12), ("Plannen", 12), ("Voortgang", 12), ("Samen", 12), ("Inzicht", 12), ("Beloningen", 12),
         ("Ranglijst", 12), ("Blokkeren", 12), ("Meer", 12), ("Week %lld", 16), ("dagen", 10), ("Nu", 10),
-        ("min vandaag", 16), ("munten", 16), ("deze week", 16), ("blokken af", 16), ("pogingen", 16),
+        ("min vandaag", 16), ("munten", 16), ("weekritme", 16), ("deze week", 16), ("blokken af", 16), ("pogingen", 16),
         ("Terug naar studeren", 28), ("Start studieblok", 28), ("Je zit in een studieblok", 40),
     ]
 

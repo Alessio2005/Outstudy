@@ -25,7 +25,7 @@ struct PrivacyView: View {
                 bullet("Hoe vaak je tijdens een blok een geblokkeerde app probeerde te openen")
                 bullet("Je parkeerlijst")
                 bullet("Je blokkeerlijsten, vaste studietijden en limieten")
-                bullet("XP, munten, streak, prestaties, thema en weergave-instellingen")
+                bullet("XP, doelen, seizoenen, prestaties en weergave-instellingen")
                 Text("Welke apps je kiest, ziet Outstudy zelf niet: iOS geeft alleen versleutelde verwijzingen (tokens) door. Je schermtijd per app leest Outstudy niet uit.")
                     .font(.footnote).foregroundStyle(.secondary)
             }

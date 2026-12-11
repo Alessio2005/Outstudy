@@ -63,7 +63,7 @@ struct OnboardingView: View {
                 FeatureRow(systemImage: "tray", title: L("Parkeer je gedachten"),
                            text: L("Schiet je iets te binnen? Zet het op je parkeerlijst en ga door."))
                 FeatureRow(systemImage: "trophy", title: L("Strijd om de top"),
-                           text: L("Verdien XP, houd je streak vast en klim op de ranglijst met je vrienden."))
+                           text: L("Verdien XP, studeer in je eigen weekritme en vul je seizoen. Een gemiste dag kost niets."))
             }
         }
     }

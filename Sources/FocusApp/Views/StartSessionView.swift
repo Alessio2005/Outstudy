@@ -44,6 +44,21 @@ struct StartSessionView: View {
     var body: some View {
         NavigationStack {
             Form {
+                if store.suggestsBreak {
+                    // Een voorstel, geen blokkade: je kunt gewoon starten.
+                    Section {
+                        Label {
+                            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                                Text("Tijd voor een echte pauze").font(.subheadline.weight(.semibold))
+                                Text("Je studeert al 3 uur bijna aan één stuk. Even lopen, eten of naar buiten helpt je volgende blok.")
+                                    .font(.footnote).foregroundStyle(.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: "figure.walk")
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                }
                 Section {
                     TextField("Bijv. hoofdstuk 3 samenvatten", text: $task, axis: .vertical)
                         .limitText($task, to: InputLimits.task)

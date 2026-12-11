@@ -151,7 +151,7 @@ jobs:
             lang="$1"; look="$2"; extra="$3"
             xcrun simctl ui "$SIM_ID" appearance "$look"
             n=1
-            for screen in onboarding home start active result plan insights leaderboard more; do
+            for screen in onboarding home start active result plan progress leaderboard more; do
               xcrun simctl terminate "$SIM_ID" nl.focusapp.focus 2>/dev/null || true
               xcrun simctl launch "$SIM_ID" nl.focusapp.focus -demoScreen "$screen" \
                 -AppleLanguages "(nl)" -AppleLocale nl_NL -appLanguage "${lang/pseudo/en}" $extra

@@ -69,12 +69,17 @@ extension View {
 
 // MARK: - Voortgang (host)
 
-/// Tab Voortgang. Host voor de thread "Voortgang": vervangt Inzicht en Beloningen.
-/// Nu: de bestaande inzichten, met level en prestaties bovenaan.
-/// `InsightsView` levert zelf de NavigationStack, titel en profielknop.
+/// Tab Voortgang: seizoen, weekritme, level en prestaties (`ProgressScreen`), met de grafieken en
+/// geschiedenis (`InsightsView`) een niveau dieper.
 struct ProgressTab: View {
+    @State private var showInsights = ScreenshotMode.screen == "insights"
+
     var body: some View {
-        InsightsView()
+        NavigationStack {
+            ProgressScreen()
+                .profileToolbar()
+                .navigationDestination(isPresented: $showInsights) { InsightsView() }
+        }
     }
 }
 
