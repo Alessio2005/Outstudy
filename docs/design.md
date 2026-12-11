@@ -72,10 +72,10 @@ Vier tabs, elk een vraag van de student (strategie, sectie 7):
 
 | Tab | Icoon | Vraag | Scherm |
 | --- | --- | --- | --- |
-| Vandaag | `sun.max` | wat nu? | `HomeView`: weekring, energiechip, volgende blok, ranglijstkaart, zwevende knop *Start studieblok* |
+| Vandaag | `sun.max` | wat nu? | `HomeView`: **volgende-stapkaart** (`NextStepCard`), weekring, energie, volgend blok, ranglijstkaart, zwevende knop *Start studieblok* |
 | Plannen | `calendar` | wanneer? | `PlanView`: weekraster (ma t/m zo), tentamens met aftelling, vaste studietijden |
-| Voortgang | `chart.bar` | hoe gaat het? | host `ProgressTab` (nu `InsightsView` met levelkaart) |
-| Samen | `person.2` | met wie? | host `TogetherTab` (nu `FriendsView`; zonder vriendenserver een lege toestand) |
+| Voortgang | `chart.bar` | hoe gaat het? | host `ProgressTab` met `ProgressScreen` (seizoen, weekritme, level, prestaties); *Inzicht* (`InsightsView`) een niveau dieper |
+| Samen | `person.2` | met wie? | host `TogetherTab` met `SamenView` (groepjes, vrienden, ranglijst); zonder account een welkomstscherm, zonder server een lege toestand |
 
 Alles wat geen bestemming is (Blokkeren, Parkeerlijst, Beloningen, Account, Instellingen, Privacy, Over) zit
 achter de **profielknop** rechtsboven (`ProfileButton`, `.profileToolbar()`), in een blad met *Klaar*.
@@ -83,7 +83,21 @@ HIG Tab bars: "Use a tab bar to support navigation, not to provide actions." Vas
 dagelijkse limieten en blokkeerlijsten onder Profiel > Blokkeren.
 
 Wisselen van tab vanuit een scherm gaat via `@Environment(\.openTab)`, het profiel openen via
-`@Environment(\.openProfile)`.
+`@Environment(\.openProfile)` en het profiel direct op *Blokkeren* openen via `@Environment(\.openBlocking)`
+(gebruikt door de volgende-stapkaart: een lege blokkeerlijst is voor een nieuwe student het eerste dat misgaat).
+
+### Volgende stap op Vandaag
+
+`NextStep` (`Domain/NextStep.swift`) kiest in vaste volgorde één stap, zodat een nieuwe student in drie seconden weet wat
+er nu moet gebeuren: toestemming geven, apps kiezen, eerste blok, een lopende vaste studietijd, weekdoel gehaald (rustig,
+niet opdringerig), vorige blok herhalen, of gewoon starten. Alleen de stappen die iets vooraf nodig hebben of een
+voorinvulling bieden krijgen een eigen knop; bij de rest is de zwevende knop *Start studieblok* de actie.
+
+### Studieblok starten
+
+`StartSessionView` vraagt standaard alleen een **taak** en een **duur** (vrij of Pomodoro, met één zin uitleg per soort)
+en laat zien **wat op slot gaat**. Vak en strikte modus zitten onder *Meer opties*, dat vanzelf openklapt als je ze al
+gebruikt. *Herhaal laatste blok* staat op Vandaag en vult het formulier in; starten blijft een bewuste tik.
 
 Glas: alleen de tabbalk, navigatiebalk en de zwevende hoofdknop. Weekraster, tentamenkaarten, weekring en
 energiechip zijn inhoud: neutrale vlakken, geen glas.
@@ -116,3 +130,21 @@ zetten ze op de branch `design-screenshots`.
 
 De app volgt altijd licht/donker van iOS; er is geen eigen weergave-instelling meer (HIG Dark Mode:
 "Avoid offering an app-specific appearance setting").
+
+## Teksten en uitleg
+
+Regels voor alle zichtbare tekst (Nederlands is de brontaal; alle 8 talen staan in `Localizable.xcstrings`).
+
+1. **Een knop is een werkwoord met een object.** *Start studieblok*, *Herhaal laatste blok*, *Kies apps*,
+   *Toestemming geven*. Niet *Ga door*, *OK*, *Later* of *Volgende* als er een duidelijker werkwoord bestaat.
+   Zegt de knop wat er gebeurt als je tikt, dan hoeft er geen uitleg bij.
+2. **Elke kaart zegt waarom hij er is**, in één zin onder de kop (*Inzicht: grafieken per dag en vak, pogingen en je
+   geschiedenis*). Een kaart zonder uitleg moet vanzelfsprekend zijn of weg.
+3. **Uitleg staat waar de keuze staat.** Footers onder een sectie en een zin onder een rij, geen apart helpscherm.
+   Essentiële uitleg staat in de tekst zelf; `InfoButton` is alleen voor extra uitleg.
+4. **Lege toestanden wijzen de volgende stap aan** en zijn nooit een doodlopend scherm.
+5. **Geen schuldgevoel.** Rust telt mee, je level daalt nooit, een gehaald weekdoel is bonus en geen verplichting.
+6. **Iconen zonder tekst hebben een VoiceOver-label**, en een `accessibilityHint` als de uitkomst niet uit het label blijkt
+   (bijv. de profielknop: *Opent blokkeren, parkeerlijst, instellingen en privacy*). Samengestelde rijen gebruiken
+   `.accessibilityElement(children: .combine)`.
+7. **Korte labels blijven kort** in alle talen (tabbalk 12 tekens, *Start studieblok* 28); `LocalizationTests` bewaakt dit.

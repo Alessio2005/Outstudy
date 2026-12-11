@@ -42,7 +42,7 @@ Gegevens die alleen op je iPhone staan, verwerken wij niet: daar heb je zelf de 
 | Blokkeerlijsten en regels | naam van de lijst, vaste studietijden, dagelijkse limieten | Bepalen wat wanneer op slot gaat |
 | Voortgang en instellingen | XP, munten, streak, prestaties, thema | Beloningen en weergave |
 | Introductie en planning | wat je afleidt, wanneer je meestal studeert, weekdoel, laatste blok, volgend gepland blok | Tip bij de appkiezer, weekdoel, "Herhaal laatste blok", melding voor je volgende blok |
-| Eerste stappen | of en wanneer je bijv. je eerste blok afrondde (in minuten na de eerste keer openen), aantal gestarte en afgeronde blokken, of je op dag 1, 7 en 30 terugkwam | De app verbeteren. Blijft op je iPhone; je kunt zelf een anonieme samenvatting delen via *Meer > Privacy > Eerste stappen* |
+| Eerste stappen | of en wanneer je bijv. je eerste blok afrondde (in minuten na de eerste keer openen), aantal gestarte en afgeronde blokken, of je op dag 1, 7 en 30 terugkwam | De app verbeteren. Blijft op je iPhone; je kunt zelf een anonieme samenvatting delen via *Profiel > Privacy > Eerste stappen* |
 | Inlogsessie (alleen met account) | toegangs- en verversingstoken | Ingelogd blijven |
 
 **Welke apps je kiest**, ziet Outstudy niet: Apple's Schermtijd geeft de app alleen versleutelde verwijzingen (tokens),
@@ -55,7 +55,7 @@ Schermtijd-extensies kunnen lezen). Je inlogsessie staat in de beveiligde iOS-sl
 mee; die back-up valt onder jouw eigen Apple-account.
 
 **Meldingen en blokkeerscherm.** Outstudy stuurt alleen lokale meldingen. De naam van je taak staat standaard niet in
-meldingen en op het blokkeerscherm, omdat anderen die kunnen zien. Je kunt dat aanzetten in *Meer > Instellingen > Privacy*.
+meldingen en op het blokkeerscherm, omdat anderen die kunnen zien. Je kunt dat aanzetten in *Profiel > Instellingen > Privacy*.
 
 **Toestemmingen.** *Schermtijd* (nodig om apps te blokkeren), *Meldingen* (optioneel) en *Gezondheid* (optioneel,
 alleen lezen). Je kunt ze allemaal intrekken in de iOS-instellingen.
@@ -75,7 +75,7 @@ hebt afgerond.
   mee voor XP, beloningen of het leaderboard. We gebruiken ze niet voor reclame, marketing of analyse, en we verkopen ze
   nooit.
 - Toestemming geven is vrijwillig. Zonder toestemming werkt alles behalve het energiewoord. Zet Energie uit in
-  *Meer > Energie*, of trek toegang in via *Instellingen > Privacy en beveiliging > Gezondheid > Outstudy*.
+  *Profiel > Energie*, of trek toegang in via *Instellingen > Privacy en beveiliging > Gezondheid > Outstudy*.
 - Outstudy is geen medisch hulpmiddel en geeft geen medisch advies. Maak je je zorgen over je slaap of gezondheid,
   praat dan met je huisarts.
 
@@ -142,7 +142,7 @@ een account van iemand jonger dan 16 is, dan verwijderen we het.
 
 | Recht | Hoe |
 |---|---|
-| **Inzage en meenemen** (art. 15 en 20) | In de app: *Account > Download mijn gegevens* geeft een JSON-bestand met alles wat de server over je heeft. *Meer > Instellingen > Exporteer mijn gegevens* geeft de gegevens op je telefoon |
+| **Inzage en meenemen** (art. 15 en 20) | In de app: *Account > Download mijn gegevens* geeft een JSON-bestand met alles wat de server over je heeft. *Profiel > Instellingen > Exporteer mijn gegevens* geeft de gegevens op je telefoon |
 | **Corrigeren** (art. 16) | Gebruikersnaam wijzigen in *Account* (max. 1× per 30 dagen). Delen per cijfer aan of uit. Je tijdzone volgt je iPhone. Verkeerde cijfers worden bij de volgende synchronisatie overschreven |
 | **Verwijderen** (art. 17) | *Account > Account verwijderen* (met je wachtwoord). Je account, gebruikersnaam, vriendschappen, verzoeken, blokkades, cijfers, sessies en meldingen over jou worden **direct** verwijderd. Meldingen die jij deed blijven zonder jouw naam bestaan tot 180 dagen na afhandeling. Back-ups: zie 6. Gegevens op je telefoon wis je met *Alle gegevens wissen* of door de app te verwijderen |
 | **Beperking en bezwaar** (art. 18 en 21) | Mail ons. Bezwaar tegen verwerking op basis van gerechtvaardigd belang (beveiliging, moderatie) |
@@ -219,7 +219,7 @@ analysis) and your steps** from Apple Health, to show one word for your energy o
 night). We **only read**, never write. Everything happens **on your iPhone** when you open the screen: Outstudy does
 **not store** your sleep or steps, not in a file, a backup or iCloud. Health data is **never sent to our server**, to
 friends, groups or anyone else, never counts towards XP, rewards or the leaderboard, is never used for ads, marketing
-or analytics, and is never sold. It is optional: turn Energy off in *More > Energy*, or withdraw access in *Settings >
+or analytics, and is never sold. It is optional: turn Energy off in *Profile > Energy*, or withdraw access in *Settings >
 Privacy & Security > Health > Outstudy*. Outstudy is not a medical device and gives no medical advice; if you're worried
 about your sleep or health, talk to your doctor.
 
@@ -269,7 +269,7 @@ are younger, use Outstudy without an account. If we learn that an account belong
 
 ## 8. Your rights
 
-- **Access and portability:** *Account > Download my data* (server data, JSON) and *More > Settings > Export my data*
+- **Access and portability:** *Account > Download my data* (server data, JSON) and *Profile > Settings > Export my data*
   (data on your phone).
 - **Rectification:** change your username in *Account* (once every 30 days); turn sharing on or off per number.
 - **Erasure:** *Account > Delete account* (with your password) deletes your account, username, friendships, requests,

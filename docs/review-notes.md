@@ -62,14 +62,14 @@ APPLE HEALTH (OPTIONAL, READ ONLY)
 Outstudy reads (never writes) two HealthKit types: Sleep Analysis and Step Count. It uses them only to show one
 word for today's energy on the Today tab ("Well rested", "Normal" or "Short night") with a friendly tip.
 - The app asks only after the first completed study block: on the result screen, tap "Connect Apple Health"
-  ("Apple Health koppelen"); the system Health sheet follows. It is also under More > Energy ("Meer > Energie").
+  ("Apple Health koppelen"); the system Health sheet follows. It is also under Profile > Energy ("Profiel > Energie").
 - Declining changes nothing in the core features. Without Health data the app shows nothing or a neutral line,
-  never an error. Energy can be turned off completely in More > Energy.
+  never an error. Energy can be turned off completely in Profile > Energy.
 - Health data is processed on the device only, at the moment a screen shows it. It is not stored by the app, never
   sent to our server (Supabase), never shared with friends, never used for advertising, marketing or data mining,
   never stored in iCloud and never written to HealthKit (guideline 5.1.3). It never affects XP, rewards or the
   leaderboard.
-- The app states that it is not a medical device and gives no medical advice (More > Energy).
+- The app states that it is not a medical device and gives no medical advice (Profile > Energy).
 
 No ads, no tracking, no third-party analytics. Encryption: HTTPS only (exempt).
 ```

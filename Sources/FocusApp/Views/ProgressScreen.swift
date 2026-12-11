@@ -28,8 +28,15 @@ struct ProgressScreen: View {
             NavigationLink { InsightsView() } label: {
                 Card {
                     HStack {
-                        Label(L("Inzicht"), systemImage: "chart.bar")
-                            .font(.headline)
+                        Label {
+                            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                                Text("Inzicht").font(.headline)
+                                Text("Grafieken per dag en vak, pogingen en je geschiedenis.")
+                                    .font(.footnote).foregroundStyle(.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: "chart.bar")
+                        }
                         Spacer(minLength: 0)
                         Image(systemName: "chevron.right")
                             .font(.footnote.weight(.semibold))
@@ -87,6 +94,7 @@ struct ProgressScreen: View {
                 } label: {
                     Label(L("Doelen"), systemImage: "slider.horizontal.3")
                 }
+                .accessibilityHint(L("Pas je seizoen en weekdoel aan"))
             }
         }
         .sheet(isPresented: $showSettings) {

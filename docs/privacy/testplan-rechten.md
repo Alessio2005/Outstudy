@@ -25,7 +25,7 @@ Gebruik drie testaccounts: **A** (onderwerp), **B** (vriend van A), **C** (geblo
 | E-4 | Export bevat de meldingen die A deed (`reportsYouMade`), met toelichting | ✅ |
 | E-5 | Export zonder geldige sessie | `401` |
 | E-6 | iOS: tijdelijk exportbestand wordt verwijderd bij verlaten scherm en bij uitloggen | Geen `Outstudy-account-export.json` meer in `tmp` |
-| E-7 | Lokale export (*Meer > Instellingen > Exporteer mijn gegevens*) werkt ook met account | Lokale gegevens, geen tokens in het bestand |
+| E-7 | Lokale export (*Profiel > Instellingen > Exporteer mijn gegevens*) werkt ook met account | Lokale gegevens, geen tokens in het bestand |
 
 **Gevonden bij het lezen van `export_my_data` (PR 10), voorstel aan de Supabase-thread:**
 - **Ontbreekt: sessies** (aangemaakt, laatst ververst, IP-adres, user agent). Dat zijn persoonsgegevens over A;
