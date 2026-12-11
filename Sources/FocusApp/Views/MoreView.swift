@@ -10,6 +10,7 @@ struct MoreView: View {
     var body: some View {
         NavigationStack {
             List {
+                PlusMoreSection()
                 Section {
                     NavigationLink { BlockingView() } label: { Label("Blokkeren", systemImage: "lock") }
                     NavigationLink { NotesView() } label: { Label("Parkeerlijst", systemImage: "tray") }
@@ -99,6 +100,7 @@ struct SettingsView: View {
     @EnvironmentObject private var screenTime: ScreenTimeManager
     @EnvironmentObject private var social: SocialStore
     @EnvironmentObject private var energy: EnergyStore
+    @EnvironmentObject private var studyPlan: StudyPlanStore
     @State private var nickname = ""
     @State private var confirmWipe = false
     @State private var confirmStop = false
@@ -238,6 +240,7 @@ struct SettingsView: View {
             wipeMessage = error.localizedDescription
         }
         nickname = ""
+        studyPlan.reload()
         showTaskName = FocusShared.showTaskName
         screenTime.reload()
         energy.reset()

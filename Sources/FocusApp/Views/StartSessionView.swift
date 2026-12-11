@@ -27,6 +27,12 @@ struct StartSessionView: View {
     /// Vaste duurkeuzes voor een vrij blok. Andere duur: met de stepper eronder.
     static let durationChips = [25, 45, 60, 90]
 
+    /// `subject` en `minutes` vullen het formulier alvast in (bijv. vanuit de tentamenkaart op Vandaag).
+    init(subject: String = "", minutes: Int? = nil) {
+        _subject = State(initialValue: subject)
+        if let minutes { _minutes = State(initialValue: min(max(minutes, 15), 180)) }
+    }
+
     private var plan: SessionPlan {
         mode == .free ? .single(minutes) : SessionPlan(focusMinutes: focusMinutes, breakMinutes: breakMinutes, rounds: rounds)
     }

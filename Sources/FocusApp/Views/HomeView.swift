@@ -6,6 +6,7 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
+    @EnvironmentObject private var studyPlan: StudyPlanStore
     @Environment(\.openTab) private var openTab
     @State private var showStart = ScreenshotMode.screen == "start"
 
@@ -60,9 +61,12 @@ struct HomeView: View {
                 EnergyCard()
 
                 NextBlockCard(block: WeekPlan.nextBlock(rules: screenTime.rules),
-                              exam: store.upcomingExams.first { $0.daysUntil() <= 21 }) {
+                              exam: studyPlan.upcomingExams.first { $0.daysUntil() <= 21 }) {
                     openTab(.plan)
                 }
+
+                // Tentamenmodus (Plus): wat je vandaag nog moet doen voor je eerstvolgende tentamen.
+                ExamTodayCard()
 
                 if !store.currentSeason.isExamWeek(Date()) {
                     RankSummaryCard(openLeaderboard: { openTab(.together) })

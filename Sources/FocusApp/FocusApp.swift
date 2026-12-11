@@ -7,6 +7,8 @@ struct FocusApp: App {
     @StateObject private var social = SocialStore()
     /// Energie uit Apple Health (alleen lezen, alleen op dit toestel).
     @StateObject private var energy = EnergyStore()
+    @StateObject private var plus = PlusStore()
+    @StateObject private var studyPlan = StudyPlanStore()
     /// Gekozen taal (leeg = volg iOS). Bij een wissel wordt de hele interface opnieuw opgebouwd.
     @AppStorage(AppLanguage.groupKey, store: FocusShared.defaults) private var language = ""
 
@@ -27,6 +29,8 @@ struct FocusApp: App {
                 .environmentObject(screenTime)
                 .environmentObject(social)
                 .environmentObject(energy)
+                .environmentObject(plus)
+                .environmentObject(studyPlan)
                 .environment(\.locale, AppLanguage.locale)
                 .id(language)
                 // Uitnodigingslinks: focusblok://invite/CODE. Widget en Live Activity: focusblok://today,
@@ -37,6 +41,11 @@ struct FocusApp: App {
                     } else {
                         _ = social.handle(url: url)
                     }
+                }
+                // Outstudy Plus: prijzen ophalen en controleren of het abonnement nog loopt.
+                .task {
+                    await plus.loadProducts()
+                    await plus.refreshEntitlements()
                 }
         }
     }

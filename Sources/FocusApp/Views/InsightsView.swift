@@ -3,6 +3,7 @@ import SwiftUI
 
 struct InsightsView: View {
     @EnvironmentObject private var store: AppStore
+    @EnvironmentObject private var plus: PlusStore
 
     private struct DayMinutes: Identifiable {
         let date: Date
@@ -39,6 +40,8 @@ struct InsightsView: View {
 
     var body: some View {
         ScrollScreen {
+            FirstWeekOfferCard()
+
             MetricRow(metrics: [
                 Metric(value: formatMinutes(weekMinutes), label: L("deze week")),
                 Metric(value: "\(store.completedCount)", label: L("blokken af")),
@@ -82,6 +85,10 @@ struct InsightsView: View {
                     .font(.footnote).foregroundStyle(.secondary)
             }
 
+            PersonalInsightsCard()
+            TrendsCard()
+            GoalsInsightCard()
+
             if !perSubject.isEmpty {
                 Card(title: L("Per vak")) {
                     ForEach(Array(perSubject.enumerated()), id: \.element.id) { index, item in
@@ -100,9 +107,24 @@ struct InsightsView: View {
                                    title: L("Nog geen blokken"),
                                    message: L("Je afgeronde studieblokken verschijnen hier."))
                 } else {
-                    ForEach(Array(store.sessions.prefix(30).enumerated()), id: \.element.id) { index, s in
+                    ForEach(Array(visibleHistory.prefix(30).enumerated()), id: \.element.id) { index, s in
                         if index > 0 { Divider() }
-                        historyRow(s)
+                        HistoryRow(session: s)
+                    }
+                    if plus.isPlus, store.sessions.count > 30 {
+                        Divider()
+                        NavigationLink { FullHistoryView() } label: {
+                            Label("Alle \(store.sessions.count) blokken", systemImage: "list.bullet")
+                                .frame(maxWidth: .infinity, minHeight: Theme.Size.minTapTarget, alignment: .leading)
+                        }
+                    } else if !plus.isPlus, hiddenOlderCount > 0 {
+                        Divider()
+                        // Gratis: de laatste weken. Oudere blokken blijven bewaard en zitten in de export.
+                        Button { plus.offer(.lockedInsight) } label: {
+                            Label("\(hiddenOlderCount) oudere blokken bekijk je met Plus", systemImage: "lock.fill")
+                                .font(.subheadline)
+                                .frame(maxWidth: .infinity, minHeight: Theme.Size.minTapTarget, alignment: .leading)
+                        }
                     }
                 }
             }
@@ -114,30 +136,12 @@ struct InsightsView: View {
         .navigationTitle(L("Inzicht"))
     }
 
-    private func historyDetail(_ s: StudySession) -> String {
-        let date = s.startedAt.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(AppLanguage.locale))
-        var parts = [date, L("\(s.focusedMinutes) min", comment: "Duur in minuten, kort")]
-        if !s.subject.isEmpty { parts.append(s.subject) }
-        if s.scheduled { parts.append(L("vaste tijd", comment: "Blok dat vanzelf startte door een vaste studietijd")) }
-        return parts.joined(separator: " · ")
+    /// Gratis: blokken van de laatste `PlusConfig.freeHistoryDays` dagen. Plus: alles.
+    private var visibleHistory: [StudySession] {
+        guard !plus.isPlus else { return store.sessions }
+        let cutoff = Calendar.current.date(byAdding: .day, value: -PlusConfig.freeHistoryDays, to: Date()) ?? .distantPast
+        return store.sessions.filter { $0.startedAt >= cutoff }
     }
 
-    private func historyRow(_ s: StudySession) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.m) {
-            Image(systemName: s.completed ? "checkmark.circle.fill" : "xmark.circle")
-                .foregroundStyle(s.completed ? .primary : .secondary)
-                .accessibilityLabel(s.completed ? L("Afgerond") : L("Gestopt"))
-            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                Text(s.task).font(.subheadline.weight(.medium))
-                Text(historyDetail(s))
-                    .font(.footnote).foregroundStyle(.secondary)
-            }
-            Spacer(minLength: Theme.Spacing.s)
-            if s.reward.xp > 0 {
-                Text("+\(s.reward.xp) XP").font(.footnote.weight(.medium)).foregroundStyle(.secondary).monospacedDigit()
-            }
-        }
-        .padding(.vertical, Theme.Spacing.xs)
-        .accessibilityElement(children: .combine)
-    }
+    private var hiddenOlderCount: Int { store.sessions.count - visibleHistory.count }
 }

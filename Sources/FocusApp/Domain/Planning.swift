@@ -4,13 +4,8 @@ import Foundation
 // Alles hier is pure logica zonder UI, zodat het testbaar is en andere schermen (Vandaag, Plannen,
 // later widgets) dezelfde berekening gebruiken.
 
-/// Een tentamen of deadline met een datum. Wordt lokaal bewaard (exams.json in de app-map).
-struct Exam: Codable, Equatable, Identifiable {
-    var id = UUID()
-    var subject: String
-    /// Dag (en eventueel tijd) van het tentamen.
-    var date: Date
-
+/// Aftelling voor een tentamen (het model staat in Plus/StudyPlan.swift, gedeeld met de tentamenmodus).
+extension Exam {
     /// Aantal kalenderdagen tot het tentamen: 0 = vandaag, 1 = morgen, negatief = voorbij.
     func daysUntil(from now: Date = Date(), calendar: Calendar = .current) -> Int {
         let from = calendar.startOfDay(for: now)

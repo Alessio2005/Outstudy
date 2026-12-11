@@ -7,6 +7,7 @@ import SwiftUI
 struct PlanView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
+    @EnvironmentObject private var studyPlan: StudyPlanStore
     @State private var editingRule: FocusRule?
     @State private var editingExam: Exam?
 
@@ -18,7 +19,7 @@ struct PlanView: View {
         NavigationStack {
             List {
                 Section {
-                    WeekGrid(days: days, rules: schedules, exams: store.exams)
+                    WeekGrid(days: days, rules: schedules, exams: studyPlan.exams)
                         .padding(.vertical, Theme.Spacing.s)
                 } header: {
                     Text("Week \(weekNumber)")
@@ -32,13 +33,13 @@ struct PlanView: View {
                 }
 
                 Section {
-                    ForEach(store.upcomingExams) { exam in
-                        Button { editingExam = exam } label: { ExamRow(exam: exam) }
+                    ForEach(studyPlan.upcomingExams) { exam in
+                        Button { editingExam = exam } label: { PlanExamRow(exam: exam) }
                             .buttonStyle(.plain)
                     }
                     .onDelete { offsets in
-                        let items = store.upcomingExams
-                        for i in offsets { store.delete(items[i]) }
+                        let items = studyPlan.upcomingExams
+                        for i in offsets { studyPlan.delete(items[i]) }
                     }
                     Button {
                         editingExam = Exam(subject: "", date: defaultExamDate)
@@ -81,7 +82,7 @@ struct PlanView: View {
                 RuleEditorView(rule: rule)
             }
             .sheet(item: $editingExam) { exam in
-                ExamEditor(exam: exam)
+                PlanExamEditor(exam: exam)
             }
         }
     }
@@ -189,7 +190,7 @@ private struct DayColumn: View {
 // MARK: - Tentamens
 
 /// Regel met vak, datum en een aftelling in grote cijfers.
-struct ExamRow: View {
+struct PlanExamRow: View {
     let exam: Exam
     var now = Date()
 
@@ -229,8 +230,8 @@ struct ExamRow: View {
 }
 
 /// Formulier voor een tentamen: vak en datum.
-struct ExamEditor: View {
-    @EnvironmentObject private var store: AppStore
+struct PlanExamEditor: View {
+    @EnvironmentObject private var studyPlan: StudyPlanStore
     @Environment(\.dismiss) private var dismiss
     @State private var exam: Exam
     @State private var confirmDelete = false
@@ -270,7 +271,7 @@ struct ExamEditor: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Annuleer") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Bewaar") {
-                        store.save(exam)
+                        studyPlan.save(exam)
                         Haptics.selection()
                         dismiss()
                     }
@@ -280,7 +281,7 @@ struct ExamEditor: View {
             }
             .confirmationDialog(L("Tentamen verwijderen?"), isPresented: $confirmDelete, titleVisibility: .visible) {
                 Button("Verwijder", role: .destructive) {
-                    store.delete(exam)
+                    studyPlan.delete(exam)
                     dismiss()
                 }
                 Button("Annuleer", role: .cancel) {}

@@ -84,6 +84,8 @@ struct MainTabs: View {
     @EnvironmentObject private var screenTime: ScreenTimeManager
     @EnvironmentObject private var social: SocialStore
     @EnvironmentObject private var energy: EnergyStore
+    @EnvironmentObject private var plus: PlusStore
+    @EnvironmentObject private var studyPlan: StudyPlanStore
     @State private var tab = MainTabs.takeStartTab()
     @State private var showProfile = MainTabs.takeStartProfile()
 
@@ -124,10 +126,14 @@ struct MainTabs: View {
         .environment(\.openProfile, { showProfile = true })
         .sheet(isPresented: $showProfile) {
             MoreView()
+                // Betaalmuur ook vanuit het profielblad (Outstudy Plus staat daar).
+                .plusPaywall(plus, store: store)
                 .environmentObject(store)
                 .environmentObject(screenTime)
                 .environmentObject(social)
                 .environmentObject(energy)
+                .environmentObject(plus)
+                .environmentObject(studyPlan)
                 .tint(store.theme.color)
                 .accentColor(store.theme.color)
                 .monochromeToggles()
@@ -139,11 +145,22 @@ struct MainTabs: View {
             SessionFlowView()
                 .environmentObject(store)
                 .environmentObject(energy)
+                .environmentObject(plus)
+                .environmentObject(studyPlan)
                 .tint(store.theme.color)
                 .accentColor(store.theme.color)
                 .monochromeToggles()
                 .preferredColorScheme(store.colorScheme)
         }
+        // Outstudy Plus: één betaalmuur voor de hele app, alleen op de afgesproken momenten.
+        .plusPaywall(plus, store: store)
+        #if DEBUG
+        .onAppear {
+            guard let screen = ScreenshotMode.screen else { return }
+            studyPlan.loadScreenshotDemo()
+            if screen == "paywall" { plus.offer(.weeklyOverview) }
+        }
+        #endif
     }
 }
 

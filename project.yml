@@ -196,6 +196,11 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
 schemes:
   Focus:
+    # Outstudy Plus lokaal testen zonder App Store Connect: Xcode gebruikt deze StoreKit-configuratie
+    # bij Run (Product > Scheme > Edit Scheme > Run > Options). Zie docs/plus.md.
+    run:
+      config: Debug
+      storeKitConfiguration: StoreKit/Outstudy.storekit
     build:
       targets:
         Focus: all

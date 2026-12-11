@@ -1,0 +1,134 @@
+{
+  "appPolicies": {
+    "eula": "",
+    "policies": [
+      {
+        "locale": "en_US",
+        "policyText": "",
+        "policyURL": ""
+      }
+    ]
+  },
+  "identifier": "0A1B2C3D",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "nl",
+    "_storefront": "NLD",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "6F3A1B20",
+      "localizations": [
+        {
+          "description": "",
+          "displayName": "Outstudy Plus",
+          "locale": "nl"
+        },
+        {
+          "description": "",
+          "displayName": "Outstudy Plus",
+          "locale": "en_US"
+        }
+      ],
+      "name": "Outstudy Plus",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "24.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6A000001",
+          "introductoryOffer": {
+            "internalID": "7A000001",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P2W"
+          },
+          "localizations": [
+            {
+              "description": "Inzichten, tentamenmodus en al je geschiedenis.",
+              "displayName": "Outstudy Plus – jaar",
+              "locale": "nl"
+            },
+            {
+              "description": "Insights, exam mode and your full history.",
+              "displayName": "Outstudy Plus – Yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "nl.focusapp.focus.plus.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Outstudy Plus jaar (A, 24,99)",
+          "subscriptionGroupID": "6F3A1B20",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "34.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6A000002",
+          "introductoryOffer": {
+            "internalID": "7A000002",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P2W"
+          },
+          "localizations": [
+            {
+              "description": "Inzichten, tentamenmodus en al je geschiedenis.",
+              "displayName": "Outstudy Plus – jaar",
+              "locale": "nl"
+            },
+            {
+              "description": "Insights, exam mode and your full history.",
+              "displayName": "Outstudy Plus – Yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "nl.focusapp.focus.plus.yearly.b",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Outstudy Plus jaar (B, 34,99)",
+          "subscriptionGroupID": "6F3A1B20",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "3.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6A000003",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Inzichten, tentamenmodus en al je geschiedenis.",
+              "displayName": "Outstudy Plus – maand",
+              "locale": "nl"
+            },
+            {
+              "description": "Insights, exam mode and your full history.",
+              "displayName": "Outstudy Plus – Monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "nl.focusapp.focus.plus.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Outstudy Plus maand",
+          "subscriptionGroupID": "6F3A1B20",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}
