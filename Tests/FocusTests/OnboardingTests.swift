@@ -139,3 +139,100 @@ final class StudyPrefsTests: XCTestCase {
         }
     }
 }
+
+/// De onboarding in twaalf stappen en wat de antwoorden in de app veranderen.
+final class OnboardingFlowTests: XCTestCase {
+    func testThereAreTwelveSlidesInOrder() {
+        XCTAssertEqual(OnboardingSlide.total, 12)
+        XCTAssertEqual(OnboardingSlide.welcome.number, 1)
+        XCTAssertEqual(OnboardingSlide.firstBlock.number, 12)
+        XCTAssertNil(OnboardingSlide.welcome.previous, "Op de eerste stap kun je niet terug")
+        XCTAssertNil(OnboardingSlide.firstBlock.next)
+        for slide in OnboardingSlide.allCases.dropFirst() {
+            XCTAssertEqual(slide.previous?.next, slide, "Terug en verder horen bij elkaar")
+        }
+    }
+
+    func testOnlyTheEightQuestionsCanBeSkipped() {
+        let questions = OnboardingSlide.allCases.filter(\.isQuestion)
+        XCTAssertEqual(questions, [.level, .distraction, .challenge, .moment, .blockLength, .goal, .exams, .company])
+        XCTAssertFalse(OnboardingSlide.apps.isQuestion, "Schermtijd is geen vraag")
+    }
+
+    func testSkippedAnswersLeaveEverythingAtItsDefault() {
+        let prefs = StudyPrefs()
+        XCTAssertEqual(prefs.defaultBlockMinutes, 25)
+        XCTAssertEqual(prefs.firstBlockMinutes, 25)
+        XCTAssertEqual(prefs.suggestedGoal, 5)
+        XCTAssertTrue(prefs.showsRankOnHome)
+        XCTAssertFalse(prefs.suggestsExamSetup(hasExams: false))
+        XCTAssertFalse(prefs.hasOnboardingAnswers)
+    }
+
+    func testBlockLengthBecomesTheDefaultBlock() {
+        let prefs = StudyPrefs(blockMinutes: 45)
+        XCTAssertEqual(prefs.defaultBlockMinutes, 45)
+        XCTAssertEqual(prefs.firstBlockMinutes, 45)
+    }
+
+    func testStrugglingToStartGivesAShortFirstBlock() {
+        XCTAssertEqual(StudyPrefs(challenge: .starting, blockMinutes: 60).firstBlockMinutes, 15)
+        XCTAssertEqual(StudyPrefs(challenge: .starting).firstBlockMinutes, 15)
+        // Een gekozen duur korter dan 15 minuten bestaat niet, maar het eerste blok wordt nooit langer.
+        XCTAssertEqual(StudyPrefs(challenge: .focus, blockMinutes: 60).firstBlockMinutes, 60)
+        XCTAssertEqual(StudyPrefs(challenge: .starting, blockMinutes: 60).defaultBlockMinutes, 60)
+    }
+
+    func testLevelSuggestsAGoalThatIsAnOption() {
+        for level in StudyLevel.allCases {
+            XCTAssertTrue(WeeklyGoal.options.contains(level.suggestedGoalHours))
+        }
+        XCTAssertEqual(StudyPrefs(level: .university).suggestedGoal, 15)
+        XCTAssertEqual(StudyPrefs(weeklyGoalHours: 3, level: .university).suggestedGoal, 3, "Je eigen antwoord wint")
+    }
+
+    func testSoloHidesTheRankOnHome() {
+        XCTAssertFalse(StudyPrefs(company: .solo).showsRankOnHome)
+        XCTAssertTrue(StudyPrefs(company: .together).showsRankOnHome)
+    }
+
+    func testNearExamWithoutExamsSuggestsSettingOneUp() {
+        XCTAssertTrue(StudyPrefs(examHorizon: .soon).suggestsExamSetup(hasExams: false))
+        XCTAssertTrue(StudyPrefs(examHorizon: .mid).suggestsExamSetup(hasExams: false))
+        XCTAssertFalse(StudyPrefs(examHorizon: .soon).suggestsExamSetup(hasExams: true))
+        XCTAssertFalse(StudyPrefs(examHorizon: .later).suggestsExamSetup(hasExams: false))
+        XCTAssertFalse(StudyPrefs(examHorizon: ExamHorizon.noExams).suggestsExamSetup(hasExams: false))
+    }
+
+    func testMomentStillDrivesTheSuggestedBlockTime() {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "Europe/Amsterdam")!
+        let now = cal.date(from: DateComponents(year: 2027, month: 1, day: 10, hour: 15))!
+        let next = StudyPrefs(studyMoment: .morning).suggestedNextBlock(after: now, calendar: cal)
+        XCTAssertEqual(cal.dateComponents([.day, .hour, .minute], from: next), DateComponents(day: 11, hour: 9, minute: 0))
+    }
+
+    func testNewAnswersSurviveARoundTripAndOldFilesStillLoad() throws {
+        let prefs = StudyPrefs(distraction: .video, studyMoment: .evening, weeklyGoalHours: 10,
+                               level: .hbo, challenge: .planning, blockMinutes: 60, examHorizon: .mid, company: .solo)
+        let decoded = try JSONDecoder().decode(StudyPrefs.self, from: JSONEncoder().encode(prefs))
+        XCTAssertEqual(decoded, prefs)
+        // Een bestand van vóór de nieuwe vragen heeft alleen de oude velden.
+        let old = try JSONDecoder().decode(StudyPrefs.self, from: Data(#"{"distraction":"social","weeklyGoalHours":5}"#.utf8))
+        XCTAssertEqual(old.distraction, .social)
+        XCTAssertNil(old.level)
+        XCTAssertEqual(old.defaultBlockMinutes, 25)
+    }
+
+    func testEveryChoiceHasAReadableTitle() {
+        XCTAssertTrue(StudyLevel.allCases.allSatisfy { !$0.title.isEmpty })
+        XCTAssertTrue(StudyChallenge.allCases.allSatisfy { !$0.title.isEmpty && !$0.tip.isEmpty && !$0.systemImage.isEmpty })
+        XCTAssertTrue(ExamHorizon.allCases.allSatisfy { !$0.title.isEmpty })
+        XCTAssertTrue(StudyCompany.allCases.allSatisfy { !$0.title.isEmpty })
+    }
+
+    func testBlockLengthOptionsMatchTheStartScreen() {
+        XCTAssertEqual(BlockLength.options, StartSessionView.durationChips)
+        XCTAssertTrue(BlockLength.options.contains(BlockLength.defaultMinutes))
+    }
+}

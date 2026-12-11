@@ -11,6 +11,13 @@ struct StudyPrefs: Codable, Equatable {
     var lastBlock: LastBlock?
     /// Tijdstip van het volgende blok dat de gebruiker op het resultaatscherm plande.
     var nextPlanned: Date?
+    // Uitgebreide onboarding (12 stappen). Allemaal optioneel: een overgeslagen vraag blijft nil.
+    var level: StudyLevel?
+    var challenge: StudyChallenge?
+    /// Gewenste standaardduur van een blok, in minuten.
+    var blockMinutes: Int?
+    var examHorizon: ExamHorizon?
+    var company: StudyCompany?
 
     /// Weekdoel in uren. Zonder antwoord: 5 uur (een rustige start voor de meeste studenten).
     var weeklyGoal: Int { weeklyGoalHours ?? WeeklyGoal.defaultHours }
