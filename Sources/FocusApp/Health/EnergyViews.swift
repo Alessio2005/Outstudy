@@ -18,7 +18,7 @@ struct EnergyCard: View {
                     HStack(spacing: Theme.Spacing.l) {
                         Image(systemName: reading.level?.systemImage ?? "bed.double")
                             .font(.title2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.Colors.mintText)
                             .frame(width: 32)
                             .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
@@ -192,6 +192,7 @@ struct EnergyDashboardSection: View {
                     }
                 } icon: {
                     Image(systemName: level.systemImage)
+                        .foregroundStyle(Theme.Colors.mintText)
                 }
                 .accessibilityElement(children: .combine)
             } else {
@@ -212,6 +213,7 @@ struct EnergyDashboardSection: View {
             if let minutes = reading.suggestedBlockMinutes {
                 Label(EnergyFormat.suggestion(minutes: minutes), systemImage: "lightbulb")
                     .font(Theme.Typography.secondary)
+                    .foregroundStyle(Theme.Colors.mintText)
             }
         } header: {
             Text(L("Vandaag", comment: "Kop boven je energie van vandaag"))
