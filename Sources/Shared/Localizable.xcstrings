@@ -44022,58 +44022,6 @@
         }
       }
     },
-    "Zie elke dag op Vandaag hoe uitgerust je bent, op basis van je slaap. Outstudy leest alleen slaap en stappen, en alles blijft op je iPhone.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zie elke dag op Vandaag hoe uitgerust je bent, op basis van je slaap. Outstudy leest alleen slaap en stappen, en alles blijft op je iPhone."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See how rested you are on Today every day, based on your sleep. Outstudy only reads sleep and steps, and everything stays on your iPhone."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sieh jeden Tag unter Heute, wie ausgeruht du bist, basierend auf deinem Schlaf. Outstudy liest nur Schlaf und Schritte, und alles bleibt auf deinem iPhone."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vois chaque jour dans Aujourd'hui si tu es reposé·e, d'après ton sommeil. Outstudy lit seulement le sommeil et les pas, et tout reste sur ton iPhone."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mira cada día en Hoy cómo de descansado estás, según tu sueño. Outstudy solo lee el sueño y los pasos, y todo se queda en tu iPhone."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guarda ogni giorno in Oggi quanto sei riposato, in base al tuo sonno. Outstudy legge solo sonno e passi, e tutto resta sul tuo iPhone."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Veja todo dia em Hoje como está seu descanso, com base no seu sono. O Outstudy lê apenas sono e passos, e tudo fica no seu iPhone."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uykuna göre ne kadar dinlendiğini her gün Bugün'de gör. Outstudy yalnızca uyku ve adımları okur ve her şey iPhone'unda kalır."
-          }
-        }
-      }
-    },
     "Apple Health koppelen": {
       "localizations": {
         "nl": {
@@ -44226,58 +44174,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bugün'de enerji"
-          }
-        }
-      }
-    },
-    "Outstudy leest je slaap en stappen uit Apple Health en toont één woord: uitgerust, normaal of kort geslapen. Energie telt nooit mee voor XP, de ranglijst of vrienden.": {
-      "localizations": {
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outstudy leest je slaap en stappen uit Apple Health en toont één woord: uitgerust, normaal of kort geslapen. Energie telt nooit mee voor XP, de ranglijst of vrienden."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outstudy reads your sleep and steps from Apple Health and shows one word: well rested, normal or short night. Energy never counts towards XP, the leaderboard or friends."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outstudy liest deinen Schlaf und deine Schritte aus Apple Health und zeigt ein Wort: ausgeruht, normal oder kurze Nacht. Energie zählt nie für XP, die Rangliste oder Freunde."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outstudy lit ton sommeil et tes pas dans Apple Health et affiche un mot : en forme, normal ou nuit courte. L'énergie ne compte jamais pour les XP, le classement ou les amis."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outstudy lee tu sueño y tus pasos de Apple Health y muestra una palabra: buen descanso, normal o noche corta. La energía nunca cuenta para XP, la clasificación ni los amigos."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outstudy legge il tuo sonno e i tuoi passi da Apple Health e mostra una parola: buon riposo, normale o notte breve. L'energia non conta mai per XP, classifica o amici."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O Outstudy lê seu sono e seus passos do Apple Health e mostra uma palavra: bom descanso, normal ou noite curta. A energia nunca conta para XP, ranking ou amigos."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outstudy, Apple Health'ten uykunu ve adımlarını okur ve tek bir kelime gösterir: dinlenmiş, normal veya kısa uyku. Enerji asla XP'ye, sıralamaya veya arkadaşlara sayılmaz."
           }
         }
       }
@@ -55494,6 +55390,682 @@
           "stringUnit": {
             "state": "translated",
             "value": "10 dakikadan önce erken bitirdin. Bu blok XP kazandırmaz ama dakikaların geçmişinde kalır."
+          }
+        }
+      }
+    },
+    "Rustig tot nu toe": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rustig tot nu toe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quiet so far"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bisher ruhig"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calme jusqu’ici"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tranquilo hasta ahora"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finora tranquillo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tranquilo até agora"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdilik sakin"
+          }
+        }
+      }
+    },
+    "In beweging": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In beweging"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the move"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Bewegung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En mouvement"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En movimiento"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In movimento"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em movimento"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hareketli"
+          }
+        }
+      }
+    },
+    "Lekker bewogen": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lekker bewogen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicely active"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schön aktiv"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bien actif"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muy activo"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ben attivo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bem ativo"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gayet hareketli"
+          }
+        }
+      }
+    },
+    "Zie op Vandaag hoe uitgerust je bent en welke bloklengte daarbij past. Outstudy leest alleen je slaap en stappen, schrijft niets naar Apple Health en houdt alles op je iPhone. iOS laat je zelf kiezen wat je deelt.": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zie op Vandaag hoe uitgerust je bent en welke bloklengte daarbij past. Outstudy leest alleen je slaap en stappen, schrijft niets naar Apple Health en houdt alles op je iPhone. iOS laat je zelf kiezen wat je deelt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See on Today how rested you are and which block length fits. Outstudy only reads your sleep and steps, never writes to Apple Health and keeps everything on your iPhone. iOS lets you choose what you share."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieh unter Heute, wie ausgeruht du bist und welche Blocklänge dazu passt. Outstudy liest nur deinen Schlaf und deine Schritte, schreibt nichts in Apple Health und behält alles auf deinem iPhone. iOS lässt dich selbst wählen, was du teilst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vois dans Aujourd’hui à quel point tu es reposé(e) et quelle durée de bloc te convient. Outstudy lit seulement ton sommeil et tes pas, n’écrit rien dans Santé et garde tout sur ton iPhone. iOS te laisse choisir ce que tu partages."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mira en Hoy lo descansado que estás y qué duración de bloque encaja. Outstudy solo lee tu sueño y tus pasos, no escribe nada en Salud y lo guarda todo en tu iPhone. iOS te deja elegir qué compartes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda in Oggi quanto sei riposato/a e quale durata di blocco è più adatta. Outstudy legge solo sonno e passi, non scrive nulla in Salute e tiene tutto sul tuo iPhone. iOS ti lascia scegliere cosa condividere."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veja em Hoje o quanto você está descansado(a) e qual duração de bloco combina. O Outstudy lê apenas seu sono e seus passos, não grava nada no Saúde e mantém tudo no seu iPhone. O iOS deixa você escolher o que compartilhar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün’de ne kadar dinlenmiş olduğunu ve hangi blok süresinin uygun olduğunu gör. Outstudy yalnızca uykunu ve adımlarını okur, Sağlık’a hiçbir şey yazmaz ve her şeyi iPhone’unda tutar. iOS neyi paylaşacağını sana seçtirir."
+          }
+        }
+      }
+    },
+    "Zo gaat Outstudy met je gegevens om": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zo gaat Outstudy met je gegevens om"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How Outstudy handles your data"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So geht Outstudy mit deinen Daten um"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment Outstudy traite tes données"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo trata Outstudy tus datos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Come Outstudy gestisce i tuoi dati"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como o Outstudy trata seus dados"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy verilerini nasıl kullanır"
+          }
+        }
+      }
+    },
+    "Leest alleen je slaap en stappen, en schrijft niets naar Apple Health.": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leest alleen je slaap en stappen, en schrijft niets naar Apple Health."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only reads your sleep and steps, and writes nothing to Apple Health."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liest nur deinen Schlaf und deine Schritte und schreibt nichts in Apple Health."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lit seulement ton sommeil et tes pas, et n’écrit rien dans Santé."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo lee tu sueño y tus pasos, y no escribe nada en Salud."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legge solo sonno e passi e non scrive nulla in Salute."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lê apenas seu sono e seus passos e não grava nada no Saúde."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca uykunu ve adımlarını okur, Sağlık’a hiçbir şey yazmaz."
+          }
+        }
+      }
+    },
+    "Blijft op je iPhone: niet naar de server, vrienden of iCloud.": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blijft op je iPhone: niet naar de server, vrienden of iCloud."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stays on your iPhone: not sent to the server, friends or iCloud."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bleibt auf deinem iPhone: nicht an den Server, Freunde oder iCloud."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reste sur ton iPhone : rien vers le serveur, tes amis ou iCloud."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se queda en tu iPhone: nada va al servidor, a amigos ni a iCloud."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resta sul tuo iPhone: niente al server, agli amici o a iCloud."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fica no seu iPhone: nada vai para o servidor, amigos ou iCloud."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone’unda kalır: sunucuya, arkadaşlara veya iCloud’a gönderilmez."
+          }
+        }
+      }
+    },
+    "Telt niet mee voor XP, munten of de ranglijst.": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telt niet mee voor XP, munten of de ranglijst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Does not count towards XP, coins or the leaderboard."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zählt nicht für XP, Münzen oder die Rangliste."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne compte ni pour l’XP, ni pour les pièces, ni pour le classement."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No cuenta para XP, monedas ni la clasificación."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non conta per XP, monete o classifica."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não conta para XP, moedas ou ranking."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "XP’ye, jetonlara veya sıralamaya sayılmaz."
+          }
+        }
+      }
+    },
+    "%@ stappen": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ stappen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ steps"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Schritte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pas"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pasos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ passi"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ passos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ adım"
+          }
+        }
+      }
+    },
+    "Probeer vandaag een blok van %lld minuten.": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probeer vandaag een blok van %lld minuten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try a %lld-minute block today."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probier heute einen Block von %lld Minuten."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essaie un bloc de %lld minutes aujourd’hui."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba hoy un bloque de %lld minutos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oggi prova un blocco da %lld minuti."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimente hoje um bloco de %lld minutos."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün %lld dakikalık bir blok dene."
+          }
+        }
+      }
+    },
+    "Tip uit je slaap: %lld min": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tip uit je slaap: %lld min"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep tip: %lld min"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlaf-Tipp: %lld Min."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conseil sommeil : %lld min"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consejo del sueño: %lld min"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consiglio dal sonno: %lld min"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dica do sono: %lld min"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyku önerisi: %lld dk"
+          }
+        }
+      }
+    },
+    "Na 7 uur slaap of meer focus je gemiddeld %lld min per blok, na een kortere nacht %lld min.": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na 7 uur slaap of meer focus je gemiddeld %lld min per blok, na een kortere nacht %lld min."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After 7 hours of sleep or more you focus %lld min per block on average, after a shorter night %lld min."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach 7 Stunden Schlaf oder mehr fokussierst du im Schnitt %lld Min. pro Block, nach einer kürzeren Nacht %lld Min."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après 7 heures de sommeil ou plus, tu te concentres en moyenne %lld min par bloc, après une nuit plus courte %lld min."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tras 7 horas de sueño o más te concentras de media %lld min por bloque, tras una noche más corta %lld min."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopo 7 ore di sonno o più ti concentri in media %lld min per blocco, dopo una notte più breve %lld min."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Após 7 horas de sono ou mais você foca em média %lld min por bloco, após uma noite mais curta %lld min."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 saat veya daha fazla uykudan sonra blok başına ortalama %lld dk odaklanıyorsun, daha kısa bir geceden sonra %lld dk."
+          }
+        }
+      }
+    },
+    "Een patroon in jouw eigen gegevens van de laatste weken, geen oorzaak of advies. Dit blijft op je iPhone.": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een patroon in jouw eigen gegevens van de laatste weken, geen oorzaak of advies. Dit blijft op je iPhone."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A pattern in your own data from recent weeks, not a cause or advice. This stays on your iPhone."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Muster in deinen eigenen Daten der letzten Wochen, keine Ursache und kein Rat. Das bleibt auf deinem iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une tendance dans tes propres données des dernières semaines, pas une cause ni un conseil. Cela reste sur ton iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un patrón en tus propios datos de las últimas semanas, no una causa ni un consejo. Esto se queda en tu iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una tendenza nei tuoi dati delle ultime settimane, non una causa né un consiglio. Resta sul tuo iPhone."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um padrão nos seus próprios dados das últimas semanas, não uma causa nem um conselho. Isso fica no seu iPhone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son haftalardaki kendi verilerinde bir örüntü; neden ya da tavsiye değil. Bu iPhone’unda kalır."
           }
         }
       }
