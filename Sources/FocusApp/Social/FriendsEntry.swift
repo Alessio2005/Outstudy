@@ -59,6 +59,13 @@ struct RankSummaryCard: View {
                                     Text("Jij staat bovenaan. Houd het vast!")
                                         .font(.footnote).foregroundStyle(.secondary)
                                 }
+                            } else if social.isSignedIn && !social.hasLoaded {
+                                // Nog aan het laden: dezelfde vorm als de kaart met je plek.
+                                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                                    Text(verbatim: "#0 / 00").font(.title3.weight(.bold))
+                                    Text(verbatim: "xxxxxxxxx · xxxx").font(.subheadline)
+                                }
+                                .skeleton()
                             } else if social.isSignedIn {
                                 Text("Ranglijst").font(.headline)
                                 Text("Voeg vrienden toe en kijk wie het meest focust.")

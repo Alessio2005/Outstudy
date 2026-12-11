@@ -374,16 +374,106 @@ final class SocialStoreTests: XCTestCase {
     func testUnauthorizedSignsOutLocally() async throws {
         try await registerSam()
         api.failNextCall = .unauthorized
-        await social.loadLeaderboard()
+        await social.loadLeaderboard(force: true)
         XCTAssertFalse(social.isSignedIn)
     }
 
     func testOfflineKeepsSession() async throws {
         try await registerSam()
         api.failNextCall = .offline
-        await social.loadLeaderboard()
+        await social.loadLeaderboard(force: true)
         XCTAssertTrue(social.isSignedIn)
         XCTAssertEqual(social.message, SocialError.offline.errorDescription)
+    }
+
+    // MARK: Cache, optimistische UI
+
+    func testLeaderboardIsCachedWithinTTL() async throws {
+        try await registerSam()
+        XCTAssertTrue(social.hasLoaded)
+        api.failNextCall = .offline
+        await social.loadLeaderboard()
+        XCTAssertNil(social.message, "binnen de TTL geen nieuw verzoek naar de server")
+        await social.loadLeaderboard(now: Date().addingTimeInterval(SocialStore.leaderboardTTL + 1))
+        XCTAssertEqual(social.message, SocialError.offline.errorDescription, "na de TTL wel")
+    }
+
+    func testStatsUploadInvalidatesLeaderboardCache() async throws {
+        try await registerSam()
+        try await social.updateSharing(SharingSettings(focusMinutes: true), stats: stats(30))
+        social.period = .all
+        await social.loadLeaderboard()
+        XCTAssertEqual(social.leaderboard?.entries.first?.value, 30)
+        await social.syncStats(stats(45), force: true)
+        await social.loadLeaderboard()
+        XCTAssertEqual(social.leaderboard?.entries.first?.value, 45, "eigen nieuwe cijfers meteen zichtbaar")
+    }
+
+    func testSnapshotIsShownAtStartEvenWhenOffline() async throws {
+        let cache = MemorySocialCache()
+        let first = SocialStore(api: api, mode: .demo, cache: cache)
+        try await first.register(username: "sam_test", password: "lang-genoeg-wachtwoord", isAtLeast16: true)
+        let daan = api.addUser(username: "daan")
+        let invite = try await first.createInvite()
+        await api.logout()
+        _ = try await api.login(username: "daan", password: "geheim-wachtwoord")
+        _ = try await api.redeemInvite(code: invite.code)
+        await api.logout()
+        _ = try await api.login(username: "sam_test", password: "lang-genoeg-wachtwoord")
+        await first.reload()
+        XCTAssertEqual(cache.snapshot?.friends.map(\.id), [daan])
+
+        // App opnieuw geopend zonder internet: de vriendenlijst staat er meteen.
+        let second = SocialStore(api: api, mode: .demo, cache: cache)
+        api.failNextCall = .offline
+        await second.start()
+        XCTAssertTrue(second.hasLoaded)
+        XCTAssertEqual(second.friends.map(\.id), [daan])
+    }
+
+    func testCacheOfOtherUserIsIgnoredAndLogoutClearsIt() async throws {
+        let cache = MemorySocialCache(SocialSnapshot(userID: UUID(), me: Me(id: UUID(), username: "iemand", createdAt: Date(),
+            sharing: SharingSettings()), friends: [Friend(user: PublicUser(id: UUID(), username: "vreemd"), since: Date())]))
+        try await registerSam()
+        let store = SocialStore(api: api, mode: .demo, cache: cache)
+        await store.start()
+        XCTAssertFalse(store.friends.contains { $0.user.username == "vreemd" })
+        XCTAssertEqual(cache.snapshot?.userID, store.me?.id)
+        await store.logout()
+        XCTAssertNil(cache.snapshot)
+    }
+
+    func testDeclineIsOptimisticAndRollsBackOnFailure() async throws {
+        try await registerSam()
+        _ = api.addUser(username: "lisa", password: "lisa-wachtwoord")
+        await api.logout()
+        _ = try await api.login(username: "lisa", password: "lisa-wachtwoord")
+        _ = try await api.sendFriendRequest(username: "sam_test")
+        await api.logout()
+        _ = try await api.login(username: "sam_test", password: "lang-genoeg-wachtwoord")
+        await social.reload()
+        let request = try XCTUnwrap(social.requests.incoming.first)
+
+        api.failNextCall = .offline
+        do {
+            try await social.decline(request)
+            XCTFail("verwacht offline")
+        } catch {
+            XCTAssertEqual(error as? SocialError, .offline)
+        }
+        XCTAssertEqual(social.requests.incoming.map(\.id), [request.id], "verzoek staat er weer")
+
+        try await social.decline(request)
+        XCTAssertTrue(social.requests.incoming.isEmpty)
+    }
+
+    func testSendRequestNeedsNoExtraRoundTrip() async throws {
+        _ = api.addUser(username: "noor")
+        try await registerSam()
+        try await social.sendRequest(to: "noor")
+        XCTAssertEqual(social.requests.outgoing.map(\.to.username), ["noor"])
+        await social.reload()
+        XCTAssertEqual(social.requests.outgoing.map(\.to.username), ["noor"], "zelfde als wat de server zegt")
     }
 
     func testInviteLinkBeforeLoginIsRemembered() {
