@@ -125,39 +125,3 @@ enum WeekGoal {
 
     static var minutes: Int { defaultMinutes }
 }
-
-/// Energie van vandaag, in één woord uit de slaap van afgelopen nacht.
-enum EnergyLevel: String, CaseIterable {
-    case rested
-    case normal
-    case shortSleep
-
-    var title: String {
-        switch self {
-        case .rested: return L("Uitgerust", comment: "Energie van vandaag: goed geslapen")
-        case .normal: return L("Normaal", comment: "Energie van vandaag: gewone nacht")
-        case .shortSleep: return L("Kort geslapen", comment: "Energie van vandaag: weinig slaap")
-        }
-    }
-
-    var systemImage: String {
-        switch self {
-        case .rested: return "battery.100"
-        case .normal: return "battery.50"
-        case .shortSleep: return "battery.25"
-        }
-    }
-}
-
-/// Bron voor de energiechip op Vandaag.
-///
-/// Placeholder: zonder Apple Health is er geen energie, en dan toont Vandaag geen chip (we
-/// verzinnen niets). De Health-thread zet hier de echte waarde uit de slaapgegevens.
-enum EnergySource {
-    static var today: EnergyLevel? {
-        #if DEBUG
-        if ScreenshotMode.isOn { return .rested }
-        #endif
-        return nil
-    }
-}

@@ -13,6 +13,7 @@ struct MoreView: View {
                 Section {
                     NavigationLink { BlockingView() } label: { Label("Blokkeren", systemImage: "lock") }
                     NavigationLink { NotesView() } label: { Label("Parkeerlijst", systemImage: "tray") }
+                    NavigationLink { EnergySettingsView() } label: { Label("Energie", systemImage: "bed.double") }
                 }
                 Section {
                     if social.isEnabled && social.isSignedIn {
@@ -97,6 +98,7 @@ struct SettingsView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
     @EnvironmentObject private var social: SocialStore
+    @EnvironmentObject private var energy: EnergyStore
     @State private var nickname = ""
     @State private var confirmWipe = false
     @State private var confirmStop = false
@@ -238,6 +240,7 @@ struct SettingsView: View {
         nickname = ""
         showTaskName = FocusShared.showTaskName
         screenTime.reload()
+        energy.reset()
         // Inloggegevens uit de Keychain halen. Het account op de server blijft bestaan.
         Task { await social.logout() }
     }

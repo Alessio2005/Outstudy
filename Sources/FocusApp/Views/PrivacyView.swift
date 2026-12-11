@@ -19,6 +19,12 @@ struct PrivacyView: View {
                 }
             }
 
+            Card(title: L("Apple Health (optioneel)")) {
+                Text("Koppel je Apple Health, dan leest Outstudy alleen je slaap en stappen om je energie voor vandaag te tonen. Outstudy bewaart deze gegevens niet, schrijft niets naar Apple Health en stuurt ze nooit naar de vriendenserver, naar vrienden of naar iCloud. Ze tellen nooit mee voor XP of de ranglijst.")
+                Text("Uitzetten kan in Meer > Energie. Welke gegevens je deelt, wijzig je in Instellingen > Privacy en beveiliging > Gezondheid > Outstudy.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+
             Card(title: L("Wat Outstudy bewaart")) {
                 bullet("Je naam voor de begroeting (als je die invult)")
                 bullet("Je studieblokken: taak, vak, datum, tijd, duur en of je het blok afrondde")
@@ -55,6 +61,7 @@ struct PrivacyView: View {
             Card(title: L("Toestemmingen")) {
                 Text("Schermtijd: nodig om apps te blokkeren. Je kunt dit altijd uitzetten in de iOS-instellingen; een lopend blok telt dan niet meer voor beloningen.")
                 Text("Meldingen: voor pauzes en het einde van je blok. Optioneel.")
+                Text("Apple Health: alleen lezen (slaap en stappen), voor je energie op Vandaag. Optioneel.")
             }
 
             Card(title: L("Vragen")) {

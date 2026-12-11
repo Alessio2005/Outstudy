@@ -24,9 +24,6 @@ struct HomeView: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                     Spacer(minLength: 0)
-                    if let energy = EnergySource.today {
-                        EnergyChip(level: energy)
-                    }
                 }
                 .padding(.horizontal, Theme.Spacing.xs)
 
@@ -58,6 +55,9 @@ struct HomeView: View {
                 WeekRingCard(studied: store.thisWeek.minutes,
                              goal: store.thisWeek.goalMinutes,
                              today: store.minutesToday)
+
+                // Energie uit Apple Health; verschijnt alleen als het gekoppeld is en er slaap is.
+                EnergyCard()
 
                 NextBlockCard(block: WeekPlan.nextBlock(rules: screenTime.rules),
                               exam: store.upcomingExams.first { $0.daysUntil() <= 21 }) {
@@ -173,23 +173,6 @@ struct WeekRingCard: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(L("Deze week"))
         .accessibilityValue(L("\(formatMinutes(studied)) van \(formatMinutes(goal)) weekdoel, \(percent) procent. Vandaag \(formatMinutes(today))."))
-    }
-}
-
-// MARK: - Energie
-
-/// Eén woord over je energie van vandaag, uit je slaap. Neutraal vlak, geen glas (het is inhoud).
-struct EnergyChip: View {
-    let level: EnergyLevel
-
-    var body: some View {
-        Label(level.title, systemImage: level.systemImage)
-            .font(.footnote.weight(.medium))
-            .padding(.horizontal, Theme.Spacing.m)
-            .padding(.vertical, Theme.Spacing.xs + 2)
-            .background(Theme.Colors.fill, in: Capsule())
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(L("Energie vandaag: \(level.title)"))
     }
 }
 

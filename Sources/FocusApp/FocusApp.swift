@@ -5,6 +5,8 @@ struct FocusApp: App {
     @StateObject private var store = AppStore()
     @StateObject private var screenTime = ScreenTimeManager()
     @StateObject private var social = SocialStore()
+    /// Energie uit Apple Health (alleen lezen, alleen op dit toestel).
+    @StateObject private var energy = EnergyStore()
     /// Gekozen taal (leeg = volg iOS). Bij een wissel wordt de hele interface opnieuw opgebouwd.
     @AppStorage(AppLanguage.groupKey, store: FocusShared.defaults) private var language = ""
 
@@ -24,6 +26,7 @@ struct FocusApp: App {
                 .environmentObject(store)
                 .environmentObject(screenTime)
                 .environmentObject(social)
+                .environmentObject(energy)
                 .environment(\.locale, AppLanguage.locale)
                 .id(language)
                 // Uitnodigingslinks: focusblok://invite/CODE

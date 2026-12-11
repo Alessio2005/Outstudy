@@ -364,7 +364,8 @@ enum AttributeKind: String, CaseIterable, Identifiable {
 
 /// Bron voor het attribuut Energie (Apple Health, alleen lezen). Zonder bron blijft Energie leeg
 /// en werkt de rest van de app gewoon. Geeft 0...100 of nil als er (nog) geen gegevens zijn.
-protocol EnergySource {
+@MainActor
+protocol EnergySource: AnyObject {
     func energyScore(now: Date) -> Int?
 }
 

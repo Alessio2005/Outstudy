@@ -243,6 +243,9 @@ private struct SeasonMapCompact: View {
 
 struct ResultView: View {
     @EnvironmentObject private var store: AppStore
+    @EnvironmentObject private var energy: EnergyStore
+    /// Eén keer per resultaatscherm bepaald, zodat de kaart niet verdwijnt als de teller ophoogt.
+    @State private var offerHealth: Bool?
     @ScaledMetric(relativeTo: .largeTitle) private var iconSize: CGFloat = 56
     let result: SessionResult
 
@@ -314,6 +317,11 @@ struct ResultView: View {
                     }
                 }
 
+                // Na een afgerond blok, in context: Apple Health koppelen (strategie sectie 11, onboarding stap 5).
+                if offerHealth == true {
+                    HealthConnectCard()
+                }
+
                 if !result.newAchievements.isEmpty {
                     Card(title: L("Nieuwe prestaties")) {
                         ForEach(result.newAchievements) { a in
@@ -343,6 +351,11 @@ struct ResultView: View {
             }
             .navigationTitle(L("Resultaat"))
             .navigationBarTitleDisplayMode(.inline)
+            .onAppear {
+                if offerHealth == nil {
+                    offerHealth = energy.takeConnectionOffer(blockCompleted: result.completed)
+                }
+            }
         }
     }
 

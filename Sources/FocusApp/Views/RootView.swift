@@ -4,6 +4,7 @@ struct RootView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
     @EnvironmentObject private var social: SocialStore
+    @EnvironmentObject private var energy: EnergyStore
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -19,10 +20,12 @@ struct RootView: View {
         .monochromeToggles()
         .preferredColorScheme(store.colorScheme)
         .onAppear {
+            store.energySource = energy
             #if DEBUG
             if let screen = ScreenshotMode.screen {
                 store.loadScreenshotDemo(screen: screen)
                 screenTime.loadScreenshotDemo()
+                Task { await energy.refresh() }
                 // Voor screenshots van de ranglijst: inloggen bij de nepserver en alles delen.
                 if social.isDemo {
                     Task {
@@ -55,6 +58,7 @@ struct RootView: View {
         store.refresh()
         screenTime.refresh()
         syncSocialStats(force: false)
+        Task { await energy.refresh() }
     }
 
     private func syncSocialStats(force: Bool) {
@@ -70,6 +74,7 @@ struct MainTabs: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
     @EnvironmentObject private var social: SocialStore
+    @EnvironmentObject private var energy: EnergyStore
     @State private var tab = MainTabs.takeStartTab()
     @State private var showProfile = MainTabs.takeStartProfile()
 
@@ -113,6 +118,7 @@ struct MainTabs: View {
                 .environmentObject(store)
                 .environmentObject(screenTime)
                 .environmentObject(social)
+                .environmentObject(energy)
                 .tint(store.theme.color)
                 .accentColor(store.theme.color)
                 .monochromeToggles()
@@ -123,6 +129,7 @@ struct MainTabs: View {
         )) {
             SessionFlowView()
                 .environmentObject(store)
+                .environmentObject(energy)
                 .tint(store.theme.color)
                 .accentColor(store.theme.color)
                 .monochromeToggles()

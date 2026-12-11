@@ -34,6 +34,10 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiresFullScreen: true
         ITSAppUsesNonExemptEncryption: false
+        # Apple Health: alleen lezen (slaap en stappen) voor het energiewoord op Vandaag. Er is bewust
+        # geen schrijftekst (Health Update): Outstudy schrijft nooit naar Apple Health.
+        # Vertalingen staan in Sources/FocusApp/InfoPlist.xcstrings.
+        NSHealthShareUsageDescription: Outstudy reads your sleep and steps from Apple Health to show your energy for today. This data stays on your iPhone.
         # Vriendenserver (Supabase). Zonder URL of publishable key geen server; zie SocialConfig.swift.
         FocusBlokSupabaseURL: $(FOCUSBLOK_SUPABASE_URL)
         FocusBlokSupabaseKey: $(FOCUSBLOK_SUPABASE_KEY)
@@ -47,6 +51,10 @@ targets:
       properties:
         com.apple.developer.family-controls: true
         com.apple.security.application-groups: [group.nl.focusapp.focus]
+        # Alleen de app zelf leest Apple Health; de Schermtijd-extensies niet. Geen klinische gegevens
+        # (access blijft leeg) en geen iCloud-entitlement (App Review-richtlijn 5.1.3(ii)).
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: nl.focusapp.focus
