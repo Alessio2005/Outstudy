@@ -3,6 +3,7 @@ import SwiftUI
 struct StartSessionView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
+    @EnvironmentObject private var energy: EnergyStore
     @Environment(\.dismiss) private var dismiss
 
     enum Mode: String, CaseIterable, Identifiable {
@@ -23,6 +24,9 @@ struct StartSessionView: View {
     @State private var strict = false
     /// Wanneer dit scherm openging, om de tijd tot de start te meten (doel: onder 10 seconden).
     @State private var openedAt = Date()
+    /// Zonder vaste duur van buitenaf gebruikt een nieuw blok de duur uit de onboarding.
+    private let usesPreferredLength: Bool
+    @State private var appliedPreferredLength = false
 
     /// Vaste duurkeuzes voor een vrij blok. Andere duur: met de stepper eronder.
     static let durationChips = [25, 45, 60, 90]
@@ -30,6 +34,7 @@ struct StartSessionView: View {
     /// `subject` en `minutes` vullen het formulier alvast in (bijv. vanuit de tentamenkaart op Vandaag).
     init(subject: String = "", minutes: Int? = nil) {
         _subject = State(initialValue: subject)
+        usesPreferredLength = minutes == nil
         if let minutes { _minutes = State(initialValue: min(max(minutes, 15), 180)) }
     }
 
@@ -135,6 +140,16 @@ struct StartSessionView: View {
                         Stepper(value: $minutes, in: 15...180, step: 5) {
                             Text("\(minutes) minuten")
                         }
+                        // Optionele tip uit je slaap van vannacht. Verandert nooit zelf iets: jij tikt, jij kiest.
+                        if energy.showsCard, let tip = energy.reading?.suggestedBlockMinutes, tip != minutes {
+                            Button {
+                                Haptics.selection()
+                                minutes = tip
+                            } label: {
+                                Label(L("Tip uit je slaap: \(tip) min", comment: "Knop die de bloklengte op de tip zet"), systemImage: "lightbulb")
+                            }
+                            .font(.subheadline)
+                        }
                     case .pomodoro:
                         Stepper(value: $focusMinutes, in: 15...60, step: 5) { Text("Focus: \(focusMinutes) min") }
                         Stepper(value: $breakMinutes, in: 3...20) { Text("Pauze: \(breakMinutes) min") }
@@ -190,6 +205,11 @@ struct StartSessionView: View {
             }
             .navigationTitle(L("Nieuw studieblok"))
             .navigationBarTitleDisplayMode(.inline)
+            .onAppear {
+                guard usesPreferredLength, !appliedPreferredLength else { return }
+                appliedPreferredLength = true
+                minutes = min(max(store.prefs.defaultBlockMinutes, 15), 180)
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Annuleer") { dismiss() }

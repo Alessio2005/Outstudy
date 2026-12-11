@@ -3,13 +3,9 @@ import Foundation
 /// Persoonlijke inzichten uit je eigen blokken (Outstudy Plus). Alles wordt op de iPhone berekend;
 /// er gaat niets naar een server.
 ///
-/// Slaap × focus volgt zodra Apple Health is gekoppeld (fase 4 van de roadmap). Tot die tijd
-/// toont de app alleen inzichten die uit de eigen blokken komen; zie `PersonalInsights.sleepAvailable`.
+/// Slaap × focus komt uit Apple Health (alleen lezen) en wordt bij het openen van Inzichten berekend
+/// door `EnergyStore.loadPattern`; het wordt nergens bewaard.
 enum PersonalInsights {
-
-    /// Er is nog geen Apple Health-koppeling, dus geen inzicht over slaap. Zet dit pas op `true` als
-    /// HealthKit (alleen lezen: slaap) en de privacyteksten klaar zijn.
-    static let sleepAvailable = false
 
     // MARK: Genoeg gegevens?
 

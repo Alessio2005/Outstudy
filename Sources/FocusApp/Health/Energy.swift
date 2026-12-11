@@ -47,11 +47,37 @@ enum EnergyLevel: String, CaseIterable, Equatable {
         }
     }
 
+    /// Voorgestelde bloklengte in minuten, of nil als we niets afwijkends voorstellen. Alleen een
+    /// suggestie: de student kiest zelf, en het scherm voor een nieuw blok verandert nooit uit zichzelf.
+    var suggestedBlockMinutes: Int? {
+        switch self {
+        case .rested: return 45
+        case .normal: return nil
+        case .shortSleep: return 25
+        }
+    }
+
     var systemImage: String {
         switch self {
         case .rested: return "sun.max"
         case .normal: return "cloud.sun"
         case .shortSleep: return "moon.zzz"
+        }
+    }
+}
+
+/// Eén woord voor de stappen van vandaag. Het is een momentopname die de hele dag groeit, dus
+/// "weinig" is nooit een oordeel: 's ochtends zijn het er altijd weinig.
+enum StepsBand: Equatable, CaseIterable {
+    case quiet
+    case moving
+    case active
+
+    var word: String {
+        switch self {
+        case .quiet: return L("Rustig tot nu toe", comment: "Stappen vandaag: minder dan 2.000")
+        case .moving: return L("In beweging", comment: "Stappen vandaag: 2.000 tot 8.000")
+        case .active: return L("Lekker bewogen", comment: "Stappen vandaag: 8.000 of meer")
         }
     }
 }
@@ -67,6 +93,20 @@ struct EnergyReading: Equatable {
     var hasRecentSleep: Bool
 
     var level: EnergyLevel? { EnergyCalculator.level(sleepMinutes: sleepMinutes) }
+    var stepsBand: StepsBand? { steps.map(EnergyCalculator.stepsBand) }
+    /// Optionele tip voor de bloklengte van vandaag.
+    var suggestedBlockMinutes: Int? { level?.suggestedBlockMinutes }
+}
+
+/// Patroon tussen slaap en focus, berekend uit eigen blokken en de slaap van die nachten. Alleen in
+/// het geheugen: het wordt bij het openen van Inzichten berekend en nooit opgeslagen of verstuurd.
+struct SleepFocusPattern: Equatable {
+    /// Gemiddeld gefocuste minuten per blok op dagen na 7 uur slaap of meer.
+    let longerNightAverage: Int
+    /// Gemiddeld gefocuste minuten per blok op dagen na minder dan 7 uur slaap.
+    let shorterNightAverage: Int
+    let longerNightBlocks: Int
+    let shorterNightBlocks: Int
 }
 
 enum EnergyCalculator {
@@ -118,6 +158,32 @@ enum EnergyCalculator {
 
         let minutes = Int(total / 60)
         return minutes >= minimumUsefulMinutes ? minutes : nil
+    }
+
+    static func stepsBand(_ steps: Int) -> StepsBand {
+        if steps < 2_000 { return .quiet }
+        if steps < stepCap { return .moving }
+        return .active
+    }
+
+    /// Minimaal aantal blokken aan elke kant voordat we een patroon tonen. Minder is toeval.
+    static let patternMinBlocks = 4
+
+    /// Slaap × focus. `nights` koppelt het begin van een dag aan de slaap van de nacht ervoor.
+    /// Een blok telt mee bij de nacht van de dag waarop het begon. Geeft nil zolang aan één kant
+    /// te weinig blokken zijn. Het patroon is beschrijvend, geen oorzaak.
+    static func sleepFocusPattern(nights: [Date: Int], sessions: [StudySession],
+                                  calendar: Calendar = .current) -> SleepFocusPattern? {
+        var longer: [Int] = []
+        var shorter: [Int] = []
+        for session in sessions where session.focusedMinutes > 0 {
+            guard let sleep = nights[calendar.startOfDay(for: session.startedAt)] else { continue }
+            if sleep >= restedRange.lowerBound { longer.append(session.focusedMinutes) } else { shorter.append(session.focusedMinutes) }
+        }
+        guard longer.count >= patternMinBlocks, shorter.count >= patternMinBlocks else { return nil }
+        return SleepFocusPattern(longerNightAverage: longer.reduce(0, +) / longer.count,
+                                 shorterNightAverage: shorter.reduce(0, +) / shorter.count,
+                                 longerNightBlocks: longer.count, shorterNightBlocks: shorter.count)
     }
 
     static func level(sleepMinutes: Int?) -> EnergyLevel? {
