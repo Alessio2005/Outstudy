@@ -49,6 +49,21 @@ protocol SocialAPI: AnyObject {
     func report(_ userID: UUID, reason: ReportReason, details: String?) async throws
 
     func leaderboard(period: LeaderboardPeriod, metric: LeaderboardMetric) async throws -> Leaderboard
+
+    // MARK: Samen (studiegroepjes)
+
+    func samen() async throws -> SamenOverview
+    func createGroup(name: String, weeklyGoalMinutes: Int, shareLive: Bool) async throws -> StudyGroup
+    func updateGroup(_ groupID: UUID, name: String?, weeklyGoalMinutes: Int?) async throws -> StudyGroup
+    /// Alleen vrienden; zij moeten zelf accepteren.
+    func inviteToGroup(_ groupID: UUID, userID: UUID) async throws -> StudyGroup
+    func respondToGroupInvite(_ groupID: UUID, accept: Bool, shareLive: Bool) async throws
+    /// Zonder `userID`: zelf weggaan. Met: uitnodiging intrekken of (als eigenaar) iemand verwijderen.
+    func removeFromGroup(_ groupID: UUID, userID: UUID?) async throws
+    func setGroupLive(_ groupID: UUID, shareLive: Bool) async throws
+    /// Begin van een blok. De server bewaart alleen begin en eind, en alleen als een groepje het mag zien.
+    func startStudying(minutes: Int) async throws
+    func stopStudying() async throws
 }
 
 /// Fouten zoals de app ze aan de gebruiker uitlegt. De codes komen uit docs/supabase-contract.md.
@@ -67,6 +82,10 @@ enum SocialError: LocalizedError, Equatable {
     case requestExists
     case friendLimit
     case requestLimit
+    case groupFull
+    case groupLimit
+    case alreadyMember
+    case groupNameNotAllowed
     case payloadTooLarge
     case implausibleStats
     case appleUnavailable
@@ -92,6 +111,10 @@ enum SocialError: LocalizedError, Equatable {
         case .requestExists: return L("Er staat al een vriendschapsverzoek open.")
         case .friendLimit: return L("Je hebt het maximum van 200 vrienden bereikt.")
         case .requestLimit: return L("Je hebt al 50 verzoeken openstaan. Wacht tot er een paar beantwoord zijn.")
+        case .groupFull: return L("Een groepje heeft maximaal 4 plekken.")
+        case .groupLimit: return L("Je zit al in 3 groepjes. Verlaat er eerst een.")
+        case .alreadyMember: return L("Deze vriend zit al in het groepje of is al uitgenodigd.")
+        case .groupNameNotAllowed: return L("Deze groepsnaam is niet toegestaan. Kies een andere.")
         case .payloadTooLarge: return L("Dat is te veel tekst in één keer.")
         case .implausibleStats: return L("Je cijfers konden niet worden bijgewerkt.")
         case .appleUnavailable: return L("Apple is even niet bereikbaar. Probeer het later opnieuw.")
@@ -127,6 +150,10 @@ enum SocialError: LocalizedError, Equatable {
         case "request_exists": return .requestExists
         case "friend_limit": return .friendLimit
         case "request_limit": return .requestLimit
+        case "group_full": return .groupFull
+        case "group_limit": return .groupLimit
+        case "already_member": return .alreadyMember
+        case "name_not_allowed": return .groupNameNotAllowed
         case "payload_too_large": return .payloadTooLarge
         case "implausible_stats": return .implausibleStats
         case "apple_unavailable": return .appleUnavailable

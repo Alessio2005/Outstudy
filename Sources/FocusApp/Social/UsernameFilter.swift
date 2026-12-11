@@ -25,6 +25,16 @@ enum UsernameFilter {
         return nil
     }
 
+    /// Voor groepsnamen: bevat dit ene woord een verboden woord? Zonder de lijsten met gereserveerde namen en
+    /// impersonatie (zoals `private.clean_group_name` op de server).
+    static func containsBlockedWord(_ word: String) -> Bool {
+        var s = String(word.lowercased().map(leet))
+        for allow in compiled.allow {
+            s = allow.stringByReplacingMatches(in: s, range: NSRange(s.startIndex..., in: s), withTemplate: "#")
+        }
+        return compiled.blockedWhole.contains { matches($0, s) } || compiled.blockedAnywhere.contains { matches($0, s) }
+    }
+
     /// Patroon voor één woord: elke letter mag herhaald worden, i=l, u=v, m=rn, w=vv, l33t-cijfers.
     static func pattern(for word: String) -> String {
         word.map(leet).map { ch -> String in
@@ -61,6 +71,8 @@ enum UsernameFilter {
         let allow: [NSRegularExpression]
         let whole: [NSRegularExpression]
         let anywhere: [NSRegularExpression]
+        let blockedWhole: [NSRegularExpression]
+        let blockedAnywhere: [NSRegularExpression]
     }
 
     private static let compiled: Compiled = {
@@ -68,7 +80,9 @@ enum UsernameFilter {
         return Compiled(
             allow: d.allow.map { regex(pattern(for: $0)) },
             whole: (d.reserved + d.exact).map { regex("^" + pattern(for: $0) + "$") },
-            anywhere: (d.contains + d.impersonation).map { regex(pattern(for: $0)) }
+            anywhere: (d.contains + d.impersonation).map { regex(pattern(for: $0)) },
+            blockedWhole: d.exact.map { regex("^" + pattern(for: $0) + "$") },
+            blockedAnywhere: d.contains.map { regex(pattern(for: $0)) }
         )
     }()
 

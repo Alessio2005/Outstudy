@@ -7,9 +7,8 @@ import SwiftUI
 // profielknop rechtsboven, omdat het geen bestemmingen zijn (HIG Tab bars: "Use a tab bar to
 // support navigation, not to provide actions").
 //
-// Voortgang en Samen zijn hier alleen een host: de inhoud (`InsightsView`, `FriendsView`) wordt in
-// eigen threads verder gebouwd. Vervang de inhoud binnen de host; de tab, het icoon en de
-// profielknop blijven hier.
+// Voortgang (`ProgressScreen`) en Samen (`SamenView`) krijgen hier hun NavigationStack en de
+// profielknop.
 
 /// Tabbladen van de app, in volgorde.
 enum AppTab: Int, CaseIterable {
@@ -85,8 +84,8 @@ struct ProgressTab: View {
 
 // MARK: - Samen (host)
 
-/// Tab Samen. Host voor de thread "Samen": vrienden, groepsdoel, samen studeren.
-/// Nu: de bestaande ranglijst. Zonder vriendenserver (build zonder backend) een lege toestand.
+/// Tab Samen: studiegroepjes met groepsdoel, vrienden en de ranglijst (`SamenView`).
+/// Zonder vriendenserver (build zonder backend) een lege toestand.
 struct TogetherTab: View {
     @EnvironmentObject private var social: SocialStore
 
@@ -94,7 +93,7 @@ struct TogetherTab: View {
         NavigationStack {
             Group {
                 if social.isEnabled {
-                    FriendsView()
+                    SamenView()
                 } else {
                     TogetherUnavailableView()
                         .navigationTitle(L("Samen"))

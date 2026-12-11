@@ -398,3 +398,63 @@ private actor RefreshGate {
         try await task.value
     }
 }
+
+// MARK: - Samen (studiegroepjes)
+
+extension SupabaseSocialAPI {
+    /// RPC met parameters van verschillende typen (getallen, booleans), die `rpc(_:_:)` niet aankan.
+    private func call<T: Decodable>(_ name: String, _ body: some Encodable) async throws -> T {
+        let data = try await perform("POST", "rest/v1/rpc/\(name)", body: Self.encoder.encode(body))
+        return try Self.decode(T.self, from: data)
+    }
+
+    private func callVoid(_ name: String, _ body: some Encodable) async throws {
+        try await perform("POST", "rest/v1/rpc/\(name)", body: Self.encoder.encode(body))
+    }
+
+    func samen() async throws -> SamenOverview {
+        try await rpc("get_samen")
+    }
+
+    func createGroup(name: String, weeklyGoalMinutes: Int, shareLive: Bool) async throws -> StudyGroup {
+        struct Body: Encodable { var p_name: String; var p_weekly_goal_minutes: Int; var p_share_live: Bool }
+        return try await call("create_study_group",
+                              Body(p_name: name, p_weekly_goal_minutes: weeklyGoalMinutes, p_share_live: shareLive))
+    }
+
+    func updateGroup(_ groupID: UUID, name: String?, weeklyGoalMinutes: Int?) async throws -> StudyGroup {
+        struct Body: Encodable { var p_group_id: String; var p_name: String?; var p_weekly_goal_minutes: Int? }
+        return try await call("update_study_group",
+                              Body(p_group_id: Self.path(groupID), p_name: name, p_weekly_goal_minutes: weeklyGoalMinutes))
+    }
+
+    func inviteToGroup(_ groupID: UUID, userID: UUID) async throws -> StudyGroup {
+        try await rpc("invite_to_study_group", ["p_group_id": Self.path(groupID), "p_user_id": Self.path(userID)])
+    }
+
+    func respondToGroupInvite(_ groupID: UUID, accept: Bool, shareLive: Bool) async throws {
+        struct Body: Encodable { var p_group_id: String; var p_accept: Bool; var p_share_live: Bool }
+        try await callVoid("respond_study_group_invite",
+                           Body(p_group_id: Self.path(groupID), p_accept: accept, p_share_live: shareLive))
+    }
+
+    func removeFromGroup(_ groupID: UUID, userID: UUID?) async throws {
+        var body = ["p_group_id": Self.path(groupID)]
+        if let userID { body["p_user_id"] = Self.path(userID) }
+        try await rpcVoid("remove_from_study_group", body)
+    }
+
+    func setGroupLive(_ groupID: UUID, shareLive: Bool) async throws {
+        struct Body: Encodable { var p_group_id: String; var p_share_live: Bool }
+        try await callVoid("set_study_group_live", Body(p_group_id: Self.path(groupID), p_share_live: shareLive))
+    }
+
+    func startStudying(minutes: Int) async throws {
+        struct Body: Encodable { var p_minutes: Int }
+        try await callVoid("set_studying", Body(p_minutes: min(max(minutes, 1), 240)))
+    }
+
+    func stopStudying() async throws {
+        try await rpcVoid("stop_studying")
+    }
+}

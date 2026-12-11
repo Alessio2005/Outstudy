@@ -185,3 +185,35 @@ Supabase Auth zelf geeft fouten als `{ "code": 400, "error_code": "invalid_crede
    hierboven. `PUT /me/stats` → `rpc/upload_stats`. `PATCH /me` → tabel `account_settings` + `rpc/change_username`.
 5. Uitnodiging geeft geen `url` meer (geen eigen domein/webpagina's).
 6. Fouten zonder `{"error": …}`-omhulsel: direct `{code, message}`.
+
+## Samen (studiegroepjes)
+
+Migratie `20261207180000_samen_study_groups.sql`, ontwerp in `docs/samen-ontwerp.md`. Alleen voor ingelogde accounts.
+Schrijfacties samen max. 60 per uur, `get_samen` max. 240 per uur.
+
+| Wat | Aanroep | Antwoord |
+|---|---|---|
+| Overzicht | `rpc/get_samen` | `200 {groups: [StudyGroup], invites: [GroupInvite], updatedAt}` |
+| Groepje maken | `rpc/create_study_group {p_name, p_weekly_goal_minutes?, p_share_live?}` | `201 StudyGroup`. `400 validation_failed` (naam 1-30, doel 60-6720 min), `422 name_not_allowed`, `409 group_limit` (max. 3) |
+| Naam of doel aanpassen | `rpc/update_study_group {p_group_id, p_name?, p_weekly_goal_minutes?}` | `200 StudyGroup`; alleen beheerder, anders `404` |
+| Vriend uitnodigen | `rpc/invite_to_study_group {p_group_id, p_user_id}` | `201 StudyGroup`. `404` (geen vriend, geblokkeerd, geen lid), `409 already_member`, `409 group_full` (4 plekken) |
+| Uitnodiging beantwoorden | `rpc/respond_study_group_invite {p_group_id, p_accept, p_share_live?}` | `200 {status: "joined", group}` of `{status: "declined"}`; `409 group_limit` |
+| Weggaan / intrekken / verwijderen | `rpc/remove_from_study_group {p_group_id, p_user_id?}` | `204`. Zonder `p_user_id` ga je zelf weg; intrekken mag wie uitnodigde, verwijderen alleen de beheerder |
+| "Nu aan het studeren" per groepje | `rpc/set_study_group_live {p_group_id, p_share_live}` | `204` |
+| Blok begint / stopt | `rpc/set_studying {p_minutes: 1-240}` / `rpc/stop_studying` | `204`. Zonder groepje met `share_live` bewaart de server niets |
+
+```json
+// StudyGroup
+{ "id": "uuid", "name": "Bieb-crew", "weeklyGoalMinutes": 2400, "weekStartsOn": "2026-12-07", "weekMinutes": 130,
+  "hiddenMembers": 0, "createdAt": "…",
+  "members": [ { "user": PublicUser, "role": "owner|member", "status": "active|invited",
+                 "weekMinutes": 130 /* null = deelt geen focustijd */, "studyingUntil": "…" /* of null */,
+                 "shareLive": true /* alleen bij jezelf, anders null */, "isMe": false } ] }
+// GroupInvite
+{ "group": { "id": "uuid", "name": "…", "weeklyGoalMinutes": 2400, "memberCount": 2 },
+  "invitedBy": PublicUser, "createdAt": "…" }
+```
+
+Week = maandag t/m zondag in de tijdzone van de kijker. Wie elkaar geblokkeerd heeft, ziet elkaar niet in een groepje
+en telt voor de ander niet mee in `weekMinutes` (`hiddenMembers` zegt hoeveel). Nooit gedeeld: Schermtijd-gegevens,
+apps, taken, vakken of gezondheidsgegevens.

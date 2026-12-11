@@ -268,6 +268,8 @@ struct ResultView: View {
     @ScaledMetric(relativeTo: .largeTitle) private var iconSize: CGFloat = 56
     @State private var showPlanner = false
     let result: SessionResult
+    /// Eén keer bepaald bij het openen, zodat de kaart niet verdwijnt zodra hij als getoond is gemarkeerd.
+    @State private var showInviteCard = false
 
     /// Gedachten die je tijdens dit blok parkeerde.
     private var parkedNotes: [ParkedNote] {
@@ -385,6 +387,11 @@ struct ResultView: View {
 
                 nextBlockCard
 
+                // Na het derde afgeronde blok: samen studeren voorstellen (strategie sectie 7, Resultaat).
+                if result.completed && showInviteCard {
+                    SamenInviteCard(moment: .thirdBlock)
+                }
+
                 if !result.newAchievements.isEmpty {
                     Card(title: L("Nieuwe prestaties")) {
                         ForEach(result.newAchievements) { a in
@@ -429,6 +436,7 @@ struct ResultView: View {
                 .padding(.bottom, Theme.Spacing.s)
                 .frame(maxWidth: 600)
             }
+            .onAppear { showInviteCard = SamenInviteMoment.shouldShowAfterBlock(completedCount: store.completedCount) }
             .navigationTitle(L("Resultaat"))
             .navigationBarTitleDisplayMode(.inline)
             .onAppear {

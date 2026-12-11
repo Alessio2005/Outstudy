@@ -51,6 +51,18 @@ struct RootView: View {
         }
         // Na een afgerond blok de gedeelde cijfers meteen bijwerken (alleen met account en als je iets deelt).
         .onChange(of: store.sessions.count) { _ in syncSocialStats(force: true) }
+        // Samen: "nu aan het studeren" alleen voor groepjes waar je dat aanzette (anders bewaart de server niets).
+        .onChange(of: store.active?.id) { id in
+            guard social.isEnabled, !ScreenshotMode.isOn else { return }
+            let minutes = store.active.map { Int(($0.endsAt.timeIntervalSinceNow / 60).rounded(.up)) }
+            Task {
+                if id != nil, let minutes, minutes > 0 {
+                    await social.blockStarted(minutes: minutes)
+                } else {
+                    await social.blockEnded()
+                }
+            }
+        }
         .alert("Vrienden", isPresented: Binding(
             get: { social.notice != nil },
             set: { if !$0 { social.notice = nil } }
@@ -119,7 +131,7 @@ struct MainTabs: View {
                 .tag(AppTab.progress)
             TogetherTab()
                 .tabItem { Label(L("Samen"), systemImage: "person.2") }
-                .badge(social.isEnabled ? social.incomingCount : 0)
+                .badge(social.isEnabled ? social.incomingCount + social.samen.invites.count : 0)
                 .tag(AppTab.together)
         }
         .environment(\.openTab, { tab = $0 })
@@ -147,6 +159,7 @@ struct MainTabs: View {
                 .environmentObject(energy)
                 .environmentObject(plus)
                 .environmentObject(studyPlan)
+                .environmentObject(social)
                 .tint(store.theme.color)
                 .accentColor(store.theme.color)
                 .monochromeToggles()

@@ -234,6 +234,9 @@ struct ReportView: View {
     @EnvironmentObject private var social: SocialStore
     @Environment(\.dismiss) private var dismiss
     let user: PublicUser
+    /// Voor het melden van een groepsnaam: reden en toelichting staan alvast ingevuld.
+    var presetReason: ReportReason?
+    var presetDetails: String?
 
     @State private var reason: ReportReason = .username
     @State private var details = ""
@@ -283,6 +286,12 @@ struct ReportView: View {
                     Button("Verstuur", action: send).disabled(busy)
                     .confirmationTint()
                 }
+            }
+            .onAppear {
+                if let presetReason { reason = presetReason }
+                if let presetDetails, details.isEmpty { details = presetDetails }
+                // Een groepsnaam melden: niet standaard ook de beheerder blokkeren.
+                if presetReason != nil { alsoBlock = false }
             }
             .alert("Bedankt voor je melding", isPresented: $done) {
                 Button("OK") { dismiss() }
