@@ -1,0 +1,48 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Views/TabHosts.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Profiel en instellingen",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 66
+        }
+      },
+      {
+        "comment": "",
+        "key": "Opent blokkeren, parkeerlijst, instellingen en privacy",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 67
+        }
+      },
+      {
+        "comment": "",
+        "key": "Samen",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 110
+        }
+      },
+      {
+        "comment": "",
+        "key": "Samen studeren",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 123
+        }
+      },
+      {
+        "comment": "",
+        "key": "In deze versie zijn vrienden en de ranglijst niet beschikbaar. Je studieblokken en voortgang werken gewoon.",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 124
+        }
+      }
+    ]
+  },
+  "version": 1
+}

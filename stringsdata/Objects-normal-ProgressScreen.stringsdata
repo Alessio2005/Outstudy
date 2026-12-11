@@ -1,0 +1,320 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Views/ProgressScreen.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Voortgang",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 89
+        }
+      },
+      {
+        "comment": "",
+        "key": "Stel je seizoen in",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 17
+        }
+      },
+      {
+        "comment": "",
+        "key": "Een seizoen loopt gelijk met je onderwijsperiode. Kies wanneer hij begon en hoeveel uur je wilt studeren.",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 18
+        }
+      },
+      {
+        "comment": "",
+        "key": "Instellen",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 19
+        }
+      },
+      {
+        "comment": "",
+        "key": "Level",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 50
+        }
+      },
+      {
+        "comment": "",
+        "key": "Eerdere seizoenen",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 73
+        }
+      },
+      {
+        "comment": "",
+        "key": "Inzicht",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 33
+        }
+      },
+      {
+        "comment": "",
+        "key": "Grafieken per dag en vak, pogingen en je geschiedenis.",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 34
+        }
+      },
+      {
+        "comment": "",
+        "key": "1 XP per gefocuste minuut met blokkade, tot 6 uur per dag. Haal je je weekdoel, dan krijg je %lld XP extra. Je level daalt nooit.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 62
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog %lld XP tot level %lld",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 58
+        }
+      },
+      {
+        "comment": "",
+        "key": "Voortgang naar level %lld",
+        "location": {
+          "startingColumn": 51,
+          "startingLine": 57
+        }
+      },
+      {
+        "comment": "",
+        "key": "Prestaties",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 110
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ van %@",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 77
+        }
+      },
+      {
+        "comment": "",
+        "key": "Seizoen %lld",
+        "location": {
+          "startingColumn": 59,
+          "startingLine": 80
+        }
+      },
+      {
+        "comment": "",
+        "key": "Pas je seizoen en weekdoel aan",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 97
+        }
+      },
+      {
+        "comment": "",
+        "key": "Doelen",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 95
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld van %lld behaald",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 111
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog te behalen",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 120
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vóór de seizoenen",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 114
+        }
+      },
+      {
+        "comment": "",
+        "key": "Seizoen %lld",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 131
+        }
+      },
+      {
+        "comment": "",
+        "key": "Behaald",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 162
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog niet behaald",
+        "location": {
+          "startingColumn": 57,
+          "startingLine": 162
+        }
+      },
+      {
+        "comment": "",
+        "key": "Doelen",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 245
+        }
+      },
+      {
+        "comment": "",
+        "key": "Weekdoel",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 192
+        }
+      },
+      {
+        "comment": "",
+        "key": "Weekritme",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 195
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld van 7 dagen",
+        "location": {
+          "startingColumn": 65,
+          "startingLine": 195
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deze week",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 198
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je ritme is het aantal dagen dat je studeert of bewust rust. Een gemiste dag breekt niets.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 200
+        }
+      },
+      {
+        "comment": "",
+        "key": "Rustdagen",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 220
+        }
+      },
+      {
+        "comment": "",
+        "key": "Een rustdag telt mee voor je weekritme.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 222
+        }
+      },
+      {
+        "comment": "",
+        "key": "Naam (bijv. Periode 2)",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 226
+        }
+      },
+      {
+        "comment": "",
+        "key": "Begonnen op",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 228
+        }
+      },
+      {
+        "comment": "",
+        "key": "Lengte",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 229
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld weken",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 231
+        }
+      },
+      {
+        "comment": "",
+        "key": "Seizoensdoel",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 237
+        }
+      },
+      {
+        "comment": "",
+        "key": "Seizoen",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 240
+        }
+      },
+      {
+        "comment": "",
+        "key": "Een seizoen is één onderwijsperiode van 8 tot 10 weken. De laatste week is je toetsweek. Daarna begint vanzelf een nieuw seizoen.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 242
+        }
+      },
+      {
+        "comment": "",
+        "key": "Annuleer",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 249
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bewaar",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 252
+        }
+      }
+    ]
+  },
+  "version": 1
+}

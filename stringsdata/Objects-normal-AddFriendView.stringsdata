@@ -1,0 +1,344 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Social/AddFriendView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Vriend toevoegen",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 86
+        }
+      },
+      {
+        "comment": "",
+        "key": "Gebruikersnaam",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 19
+        }
+      },
+      {
+        "comment": "",
+        "key": "Stuur verzoek",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 26
+        }
+      },
+      {
+        "comment": "",
+        "key": "Op gebruikersnaam",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 29
+        }
+      },
+      {
+        "comment": "",
+        "key": "Typ de volledige gebruikersnaam. Zoeken op een deel van een naam kan niet, zodat niemand zomaar namen kan verzamelen.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 31
+        }
+      },
+      {
+        "comment": "",
+        "key": "Code, bijvoorbeeld K7Q2-M9XD",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 35
+        }
+      },
+      {
+        "comment": "",
+        "key": "Gebruik code",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 43
+        }
+      },
+      {
+        "comment": "",
+        "key": "Met een uitnodigingscode",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 46
+        }
+      },
+      {
+        "comment": "",
+        "key": "Met een code van een vriend zijn jullie meteen vrienden.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 48
+        }
+      },
+      {
+        "comment": "",
+        "key": "Jouw code",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 53
+        }
+      },
+      {
+        "comment": "",
+        "key": "Geldig tot",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 59
+        }
+      },
+      {
+        "comment": "",
+        "key": "Focus je met me mee in Outstudy? Open Outstudy > Vrienden > Vriend toevoegen en vul mijn code in: %@. Of tik op %@",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 60
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deel uitnodiging",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 61
+        }
+      },
+      {
+        "comment": "",
+        "key": "Maak een uitnodiging",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 65
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nodig iemand uit",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 70
+        }
+      },
+      {
+        "comment": "",
+        "key": "Een code is 7 dagen geldig. Een nieuwe code maakt de vorige ongeldig. Deel hem alleen met mensen die je kent.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 72
+        }
+      },
+      {
+        "comment": "",
+        "key": "Klaar",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 90
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ had jou al een verzoek gestuurd. Jullie zijn nu vrienden.",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 124
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verzoek verstuurd naar %@.",
+        "location": {
+          "startingColumn": 108,
+          "startingLine": 124
+        }
+      },
+      {
+        "comment": "",
+        "key": "Gelukt, jullie zijn nu vrienden.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 134
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verzoeken",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 215
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ontvangen",
+        "location": {
+          "startingColumn": 21,
+          "startingLine": 159
+        }
+      },
+      {
+        "comment": "",
+        "key": "Geen nieuwe verzoeken.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 161
+        }
+      },
+      {
+        "comment": "",
+        "key": "Weiger verzoek van %@",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 174
+        }
+      },
+      {
+        "comment": "",
+        "key": "Accepteer verzoek van %@",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 181
+        }
+      },
+      {
+        "comment": "",
+        "key": "Geen openstaande verzoeken.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 189
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verstuurd %@",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 196
+        }
+      },
+      {
+        "comment": "",
+        "key": "Intrekken",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 202
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verstuurd",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 207
+        }
+      },
+      {
+        "comment": "",
+        "key": "Veeg naar links om een verzoek in te trekken.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 210
+        }
+      },
+      {
+        "comment": "",
+        "key": "Rapporteer",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 279
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bedankt voor je melding",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 296
+        }
+      },
+      {
+        "comment": "",
+        "key": "Reden",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 252
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wat is er aan de hand met %@?",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 258
+        }
+      },
+      {
+        "comment": "",
+        "key": "Toelichting (optioneel)",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 262
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wij bekijken elke melding binnen 24 uur. %@ ziet niet dat jij dit gemeld hebt.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 266
+        }
+      },
+      {
+        "comment": "",
+        "key": "Blokkeer %@ ook",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 270
+        }
+      },
+      {
+        "comment": "",
+        "key": "Annuleer",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 283
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verstuur",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 286
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 297
+        }
+      },
+      {
+        "comment": "",
+        "key": "We kijken ernaar. %@ is geblokkeerd.",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 299
+        }
+      },
+      {
+        "comment": "",
+        "key": "We kijken ernaar.",
+        "location": {
+          "startingColumn": 89,
+          "startingLine": 299
+        }
+      }
+    ]
+  },
+  "version": 1
+}

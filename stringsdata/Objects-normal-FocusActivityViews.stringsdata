@@ -1,0 +1,80 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/OutstudyWidget/Views/FocusActivityViews.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Apps even vrij",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 26
+        }
+      },
+      {
+        "comment": "",
+        "key": "Pauze",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 27
+        }
+      },
+      {
+        "comment": "",
+        "key": "Focus",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 28
+        }
+      },
+      {
+        "comment": "",
+        "key": "Studieblok",
+        "location": {
+          "startingColumn": 58,
+          "startingLine": 28
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ronde %lld van %lld",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 37
+        }
+      },
+      {
+        "comment": "",
+        "key": "Klaar om %@",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 40
+        }
+      },
+      {
+        "comment": "",
+        "key": "Studieblok",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 42
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld keer teruggegaan naar je taak",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 46
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 142
+        }
+      }
+    ]
+  },
+  "version": 1
+}

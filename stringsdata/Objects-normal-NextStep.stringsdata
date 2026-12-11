@@ -1,0 +1,24 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Domain/NextStep.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "%lld × %lld min",
+        "location": {
+          "startingColumn": 17,
+          "startingLine": 66
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld min",
+        "location": {
+          "startingColumn": 17,
+          "startingLine": 67
+        }
+      }
+    ]
+  },
+  "version": 1
+}

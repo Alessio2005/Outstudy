@@ -1,0 +1,72 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Plus/PlusStore.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Apple kon deze aankoop niet bevestigen. Je hebt nog geen Plus; probeer het later opnieuw.",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 131
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je aankoop wacht op goedkeuring (bijvoorbeeld via Vraag om te kopen). Plus gaat aan zodra die er is.",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 144
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deze optie is nu niet beschikbaar. Probeer het later opnieuw.",
+        "location": {
+          "startingColumn": 52,
+          "startingLine": 121
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kopen lukte niet: %@",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 152
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je proefperiode van Plus eindigt bijna",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 231
+        }
+      },
+      {
+        "comment": "",
+        "key": "Plus is hersteld.",
+        "location": {
+          "startingColumn": 17,
+          "startingLine": 169
+        }
+      },
+      {
+        "comment": "",
+        "key": "Geen Plus-abonnement gevonden bij dit Apple-account.",
+        "location": {
+          "startingColumn": 17,
+          "startingLine": 170
+        }
+      },
+      {
+        "comment": "",
+        "key": "Herstellen lukte niet: %@",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 164
+        }
+      }
+    ]
+  },
+  "version": 1
+}

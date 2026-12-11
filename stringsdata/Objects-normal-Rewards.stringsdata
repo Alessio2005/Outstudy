@@ -1,0 +1,280 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Domain/Rewards.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Beginner",
+        "location": {
+          "startingColumn": 15,
+          "startingLine": 61
+        }
+      },
+      {
+        "comment": "",
+        "key": "Starter",
+        "location": {
+          "startingColumn": 54,
+          "startingLine": 61
+        }
+      },
+      {
+        "comment": "",
+        "key": "Doorzetter",
+        "location": {
+          "startingColumn": 15,
+          "startingLine": 62
+        }
+      },
+      {
+        "comment": "",
+        "key": "Focusser",
+        "location": {
+          "startingColumn": 56,
+          "startingLine": 62
+        }
+      },
+      {
+        "comment": "",
+        "key": "Studieheld",
+        "location": {
+          "startingColumn": 15,
+          "startingLine": 63
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kennisjager",
+        "location": {
+          "startingColumn": 56,
+          "startingLine": 63
+        }
+      },
+      {
+        "comment": "",
+        "key": "Meesterbrein",
+        "location": {
+          "startingColumn": 15,
+          "startingLine": 64
+        }
+      },
+      {
+        "comment": "",
+        "key": "Focusmeester",
+        "location": {
+          "startingColumn": 58,
+          "startingLine": 64
+        }
+      },
+      {
+        "comment": "",
+        "key": "Legende",
+        "location": {
+          "startingColumn": 15,
+          "startingLine": 65
+        }
+      },
+      {
+        "comment": "",
+        "key": "Legende %lld",
+        "location": {
+          "startingColumn": 68,
+          "startingLine": 71
+        }
+      },
+      {
+        "comment": "",
+        "key": "Eerste blok",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 123
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tien uur",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 124
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vijftig uur",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 125
+        }
+      },
+      {
+        "comment": "",
+        "key": "Honderd uur",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 126
+        }
+      },
+      {
+        "comment": "",
+        "key": "Weekdoel gehaald",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 127
+        }
+      },
+      {
+        "comment": "",
+        "key": "In je ritme",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 128
+        }
+      },
+      {
+        "comment": "",
+        "key": "Lange adem",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 129
+        }
+      },
+      {
+        "comment": "",
+        "key": "Smetteloos",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 130
+        }
+      },
+      {
+        "comment": "",
+        "key": "IJzeren wil",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 131
+        }
+      },
+      {
+        "comment": "",
+        "key": "Gedachteparkeerder",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 132
+        }
+      },
+      {
+        "comment": "",
+        "key": "Seizoensdoel gehaald",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 133
+        }
+      },
+      {
+        "comment": "",
+        "key": "Seizoen afgerond",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 134
+        }
+      },
+      {
+        "comment": "",
+        "key": "Rond je eerste studieblok af",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 140
+        }
+      },
+      {
+        "comment": "",
+        "key": "Studeer in totaal 10 uur gefocust",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 141
+        }
+      },
+      {
+        "comment": "",
+        "key": "Studeer in totaal 50 uur gefocust",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 142
+        }
+      },
+      {
+        "comment": "",
+        "key": "Studeer in totaal 100 uur gefocust",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 143
+        }
+      },
+      {
+        "comment": "",
+        "key": "Haal voor het eerst je weekdoel",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 144
+        }
+      },
+      {
+        "comment": "",
+        "key": "Haal je weekritme in 4 weken",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 145
+        }
+      },
+      {
+        "comment": "",
+        "key": "Rond een blok van 90 minuten of langer af",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 146
+        }
+      },
+      {
+        "comment": "",
+        "key": "Rond 10 blokken af zonder poging",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 147
+        }
+      },
+      {
+        "comment": "",
+        "key": "Rond een blok af in strikte modus",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 148
+        }
+      },
+      {
+        "comment": "",
+        "key": "Zet 5 gedachten op je parkeerlijst",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 149
+        }
+      },
+      {
+        "comment": "",
+        "key": "Haal het doel van een seizoen",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 150
+        }
+      },
+      {
+        "comment": "",
+        "key": "Studeer een heel seizoen mee, tot en met de toetsweek",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 151
+        }
+      }
+    ]
+  },
+  "version": 1
+}

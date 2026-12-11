@@ -1,0 +1,384 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Social/FriendsView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Ranglijst",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 19
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vrienden",
+        "location": {
+          "startingColumn": 16,
+          "startingLine": 44
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vriend toevoegen",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 24
+        }
+      },
+      {
+        "comment": "",
+        "key": "Account",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 29
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 48
+        }
+      },
+      {
+        "comment": "",
+        "key": "Samen focussen",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 65
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vrienden toevoegen",
+        "location": {
+          "startingColumn": 66,
+          "startingLine": 67
+        }
+      },
+      {
+        "comment": "",
+        "key": "Via je gebruikersnaam of een uitnodigingslink.",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 68
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ranglijst",
+        "location": {
+          "startingColumn": 69,
+          "startingLine": 69
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vergelijk je focustijd, XP of streak per week, maand of altijd.",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 70
+        }
+      },
+      {
+        "comment": "",
+        "key": "Jij kiest wat je deelt",
+        "location": {
+          "startingColumn": 69,
+          "startingLine": 71
+        }
+      },
+      {
+        "comment": "",
+        "key": "Alleen totalen die jij aanzet. Nooit welke apps je blokkeert, je schermtijd, taken of notities.",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 72
+        }
+      },
+      {
+        "comment": "",
+        "key": "Een account is optioneel. Zonder account werkt Outstudy precies hetzelfde en blijft alles op deze telefoon.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 76
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je hebt een uitnodiging (%@). Maak een account of log in om hem te accepteren.",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 81
+        }
+      },
+      {
+        "comment": "",
+        "key": "Demo: er is nog geen vriendenserver. Je account en vrienden bestaan alleen tot je de app sluit.",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 88
+        }
+      },
+      {
+        "comment": "",
+        "key": "Account maken",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 98
+        }
+      },
+      {
+        "comment": "",
+        "key": "Inloggen",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 106
+        }
+      },
+      {
+        "comment": "",
+        "key": "Demo met voorbeeldvrienden. Er gaat niets over internet.",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 131
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wat",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 138
+        }
+      },
+      {
+        "comment": "",
+        "key": "Periode",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 143
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vriendschapsverzoeken",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 157
+        }
+      },
+      {
+        "comment": "",
+        "key": "Voeg je eerste vriend toe",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 166
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vrienden sinds %@",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 174
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verwijder",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 182
+        }
+      },
+      {
+        "comment": "",
+        "key": "Rapporteer",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 185
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vrienden (%lld)",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 190
+        }
+      },
+      {
+        "comment": "",
+        "key": "Houd een vriend ingedrukt of veeg naar links om te verwijderen, blokkeren of rapporteren.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 193
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog niemand op de ranglijst.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 210
+        }
+      },
+      {
+        "comment": "",
+        "key": "De ranglijst kon niet worden geladen. Trek omlaag om het opnieuw te proberen.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 224
+        }
+      },
+      {
+        "comment": "",
+        "key": "Focustijd · deze week",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 250
+        }
+      },
+      {
+        "comment": "",
+        "key": "Focustijd · deze maand",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 251
+        }
+      },
+      {
+        "comment": "",
+        "key": "Focustijd · altijd",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 252
+        }
+      },
+      {
+        "comment": "",
+        "key": "Focus-XP",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 254
+        }
+      },
+      {
+        "comment": "",
+        "key": "Streak",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 255
+        }
+      },
+      {
+        "comment": "",
+        "key": "De week loopt van maandag tot en met zondag.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 233
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je deelt je focustijd niet, dus je staat zelf niet in deze ranglijst. Aanpassen kan bij Account > Wat je deelt.",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 240
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je deelt je focus-XP niet, dus je staat zelf niet in deze ranglijst. Aanpassen kan bij Account > Wat je deelt.",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 241
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je deelt je streak niet, dus je staat zelf niet in deze ranglijst. Aanpassen kan bij Account > Wat je deelt.",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 242
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verwijder als vriend",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 295
+        }
+      },
+      {
+        "comment": "",
+        "key": "Blokkeer",
+        "location": {
+          "startingColumn": 19,
+          "startingLine": 299
+        }
+      },
+      {
+        "comment": "",
+        "key": "Rapporteer",
+        "location": {
+          "startingColumn": 19,
+          "startingLine": 302
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vriend verwijderen?",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 363
+        }
+      },
+      {
+        "comment": "",
+        "key": "Gebruiker blokkeren?",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 364
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verwijder %@",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 336
+        }
+      },
+      {
+        "comment": "",
+        "key": "Blokkeer %@",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 338
+        }
+      },
+      {
+        "comment": "",
+        "key": "Jullie zien elkaar niet meer in de ranglijst. %@ krijgt hier geen melding van.",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 344
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ kan je niet meer vinden of een verzoek sturen, en jullie zijn geen vrienden meer. Opheffen kan bij Account > Geblokkeerd.",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 345
+        }
+      }
+    ]
+  },
+  "version": 1
+}
