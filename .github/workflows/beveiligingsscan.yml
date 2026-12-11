@@ -1,0 +1,50 @@
+name: Beveiligingsscan
+
+# 1. Geheimen: gitleaks doorzoekt de hele Git-geschiedenis op sleutels, tokens en wachtwoorden.
+# 2. Afhankelijkheden: npm audit op de npm-pakketten die de Edge Functions importeren (npm:<pakket>@<versie>).
+# Draait bij elke push en pull request, en wekelijks (nieuwe kwetsbaarheden in bestaande versies).
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"   # maandag 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  geheimen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+      - name: gitleaks (hele geschiedenis)
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
+
+  afhankelijkheden:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: npm audit van de Edge Function-afhankelijkheden
+        run: |
+          set -euo pipefail
+          pakketten=$(grep -rhoE '"npm:[^"]+"' supabase/functions | tr -d '"' | sed 's/^npm://' | sort -u)
+          if [ -z "$pakketten" ]; then echo "Geen npm-afhankelijkheden gevonden."; exit 0; fi
+          echo "Gevonden: $pakketten"
+          tmp=$(mktemp -d)
+          cd "$tmp"
+          npm init -y >/dev/null
+          # Alleen een lockfile maken, geen installatiescripts uitvoeren.
+          npm install --package-lock-only --ignore-scripts $pakketten
+          npm audit --audit-level=high
