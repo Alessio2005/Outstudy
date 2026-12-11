@@ -100,6 +100,8 @@ struct MainTabs: View {
     @EnvironmentObject private var studyPlan: StudyPlanStore
     @State private var tab = MainTabs.takeStartTab()
     @State private var showProfile = MainTabs.takeStartProfile()
+    /// Opent het profielblad direct op Blokkeren (vanuit de volgende-stapkaart op Vandaag).
+    @State private var profileOpensBlocking = false
 
     /// Tabblad om te openen na het opnieuw opbouwen van de interface (bijv. na een taalwissel).
     static var pendingTab: AppTab?
@@ -136,8 +138,9 @@ struct MainTabs: View {
         }
         .environment(\.openTab, { tab = $0 })
         .environment(\.openProfile, { showProfile = true })
-        .sheet(isPresented: $showProfile) {
-            MoreView()
+        .environment(\.openBlocking, { profileOpensBlocking = true; showProfile = true })
+        .sheet(isPresented: $showProfile, onDismiss: { profileOpensBlocking = false }) {
+            MoreView(opensBlocking: profileOpensBlocking)
                 // Betaalmuur ook vanuit het profielblad (Outstudy Plus staat daar).
                 .plusPaywall(plus, store: store)
                 .environmentObject(store)

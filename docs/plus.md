@@ -8,8 +8,8 @@ limieten, weekoverzicht van 7 dagen, vrienden en ranglijst. Niets daarvan vraagt
 
 | Functie | Gratis | Plus | Waar in de app |
 | --- | --- | --- | --- |
-| Tentamenmodus: aftelling, uren-doel, plan per vak ("vandaag nog 40 min") | – | ✓ | Meer > Tentamens en doelen; kaart op Vandaag |
-| Doelen per vak per week | – | ✓ | Meer > Tentamens en doelen; Inzicht |
+| Tentamenmodus: aftelling, uren-doel, plan per vak ("vandaag nog 40 min") | – | ✓ | Profiel > Tentamens en doelen; kaart op Vandaag |
+| Doelen per vak per week | – | ✓ | Profiel > Tentamens en doelen; Inzicht |
 | Persoonlijke inzichten: beste dagdeel, sterkste dag | vervaagd (eigen data) | ✓ | Inzicht |
 | Trends: minuten per week (12 weken), verschil met de 4 weken ervoor | vervaagd (eigen data) | ✓ | Inzicht |
 | Geschiedenis | laatste 28 dagen | alles, per maand | Inzicht > Alle blokken |
@@ -26,7 +26,7 @@ Nooit in de onboarding. Alleen op deze momenten (strategie § 11):
    kaart "Je eerste week zit erop" met een knop naar Plus. Wegklikken = verdwijnt voorgoed (één keer per moment).
 2. **Tentamen of doel toevoegen** zonder Plus.
 3. **Tikken op een vervaagd inzicht**, vervaagde trends of "oudere blokken".
-4. Zelf via **Meer > Outstudy Plus**.
+4. Zelf via **Profiel > Outstudy Plus**.
 
 Wie al Plus heeft, krijgt de betaalmuur nooit te zien (HIG: geen nieuw abonnement aanbieden aan een abonnee).
 

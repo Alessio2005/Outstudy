@@ -21,6 +21,11 @@ struct StartSessionView: View {
     @State private var rounds = 4
     @State private var listID: UUID?
     @State private var strict = false
+    /// Uitgeklapt als er al een vak of strikte modus staat, zodat niets verborgen blijft wat aan staat.
+    @State private var showMoreOptions = false
+    @State private var didPrefill = false
+    /// Het vorige blok om meteen in te vullen (vanuit "Herhaal laatste blok" op Vandaag).
+    private let prefill: LastBlock?
     /// Wanneer dit scherm openging, om de tijd tot de start te meten (doel: onder 10 seconden).
     @State private var openedAt = Date()
 
@@ -28,7 +33,8 @@ struct StartSessionView: View {
     static let durationChips = [25, 45, 60, 90]
 
     /// `subject` en `minutes` vullen het formulier alvast in (bijv. vanuit de tentamenkaart op Vandaag).
-    init(subject: String = "", minutes: Int? = nil) {
+    init(subject: String = "", minutes: Int? = nil, prefill: LastBlock? = nil) {
+        self.prefill = prefill
         _subject = State(initialValue: subject)
         if let minutes { _minutes = State(initialValue: min(max(minutes, 15), 180)) }
     }
@@ -77,7 +83,7 @@ struct StartSessionView: View {
                             Label {
                                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                                     Text("Herhaal laatste blok").font(.body.weight(.semibold))
-                                    Text(lastSummary(last))
+                                    Text(last.summary)
                                         .font(.footnote).foregroundStyle(.secondary)
                                         .lineLimit(2)
                                 }
@@ -99,23 +105,7 @@ struct StartSessionView: View {
                     Text("Eén concrete taak werkt beter dan \"studeren\".")
                 }
 
-                Section("Vak (optioneel)") {
-                    TextField("Bijv. Statistiek", text: $subject)
-                        .limitText($subject, to: InputLimits.subject)
-                    if !store.recentSubjects.isEmpty {
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack {
-                                ForEach(store.recentSubjects, id: \.self) { s in
-                                    Button(s) { subject = InputLimits.clamp(s, to: InputLimits.subject) }
-                                        .buttonStyle(.bordered)
-                                        .controlSize(.small)
-                                }
-                            }
-                        }
-                    }
-                }
-
-                Section("Soort blok") {
+                Section {
                     Picker("Soort", selection: $mode) {
                         ForEach(Mode.allCases) { Text($0.title).tag($0) }
                     }
@@ -141,6 +131,14 @@ struct StartSessionView: View {
                         Stepper(value: $rounds, in: 2...8) { Text("Rondes: \(rounds)") }
                         Text("Totaal \(formatMinutes(plan.totalMinutes)), waarvan \(plan.plannedFocusMinutes) min focus.")
                             .font(.footnote).foregroundStyle(.secondary)
+                    }
+                } header: {
+                    Text("Hoe lang?")
+                } footer: {
+                    if mode == .free {
+                        Text("Vrij: één blok zonder pauzes, zo lang als jij kiest.")
+                    } else {
+                        Text("Pomodoro: korte focusrondes met een pauze ertussen. Je apps gaan in de pauze vanzelf open en daarna weer dicht.")
                     }
                 }
 
@@ -168,10 +166,29 @@ struct StartSessionView: View {
                 }
 
                 Section {
-                    Toggle("Strikte modus", isOn: $strict)
-                        .monochromeToggles()
+                    DisclosureGroup(isExpanded: $showMoreOptions) {
+                        TextField("Vak, bijv. Statistiek", text: $subject)
+                            .limitText($subject, to: InputLimits.subject)
+                        if !store.recentSubjects.isEmpty {
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack {
+                                    ForEach(store.recentSubjects, id: \.self) { s in
+                                        Button(s) { subject = InputLimits.clamp(s, to: InputLimits.subject) }
+                                            .buttonStyle(.bordered)
+                                            .controlSize(.small)
+                                    }
+                                }
+                            }
+                        }
+                        Toggle("Strikte modus", isOn: $strict)
+                            .monochromeToggles()
+                        Text("Strikt: stoppen kost 30 seconden wachten en een zin overtypen. Pauzetegoed is uit en geblokkeerde apps kun je niet verwijderen.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    } label: {
+                        Text("Meer opties")
+                    }
                 } footer: {
-                    Text("Stoppen kost 30 seconden wachten en een zin overtypen. Pauzetegoed is uit en geblokkeerde apps kun je niet verwijderen.")
+                    Text("Vak en strikte modus. Je hoeft hier niets in te vullen om te starten.")
                 }
 
                 if !screenTime.isAuthorized {
@@ -187,6 +204,11 @@ struct StartSessionView: View {
                         }
                     }
                 }
+            }
+            .onAppear {
+                guard !didPrefill else { return }
+                didPrefill = true
+                if let prefill { apply(prefill) }
             }
             .navigationTitle(L("Nieuw studieblok"))
             .navigationBarTitleDisplayMode(.inline)
@@ -223,9 +245,14 @@ struct StartSessionView: View {
     /// Vult alles in zoals het vorige blok. Starten blijft een bewuste tik op de hoofdknop.
     private func repeatLast(_ last: LastBlock) {
         Haptics.selection()
+        apply(last)
+    }
+
+    private func apply(_ last: LastBlock) {
         task = last.task
         subject = last.subject
         strict = last.strict
+        if !last.subject.isEmpty || last.strict { showMoreOptions = true }
         if store.lists.contains(where: { $0.id == last.listID }) { listID = last.listID }
         if last.plan.isPomodoro {
             mode = .pomodoro
@@ -236,12 +263,5 @@ struct StartSessionView: View {
             mode = .free
             minutes = last.plan.focusMinutes
         }
-    }
-
-    private func lastSummary(_ last: LastBlock) -> String {
-        let duration = last.plan.isPomodoro
-            ? L("\(last.plan.rounds) × \(last.plan.focusMinutes) min", comment: "Pomodoro: rondes × minuten")
-            : L("\(last.plan.focusMinutes) min", comment: "Duur van een blok")
-        return [last.task, last.subject, duration].filter { !$0.isEmpty }.joined(separator: " · ")
     }
 }
