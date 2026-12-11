@@ -371,110 +371,6 @@
         }
       }
     },
-    "%lld uur per week": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld Stunden pro Woche"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld hours a week"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld horas por semana"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld heures par semaine"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld ore a settimana"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld uur per week"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld horas por semana"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Haftada %lld saat"
-          }
-        }
-      }
-    },
-    "%lld van %lld": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld von %lld"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld of %lld"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld de %lld"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld sur %lld"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld di %lld"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld van %lld"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld de %lld"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld / %lld"
-          }
-        }
-      }
-    },
     "%lld XP": {
       "localizations": {
         "de": {
@@ -3015,58 +2911,6 @@
         }
       }
     },
-    "Acht korte vragen maken Outstudy persoonlijk. Je kunt elke vraag overslaan, en alles blijft op je iPhone.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acht kurze Fragen machen Outstudy persönlich. Du kannst jede Frage überspringen, und alles bleibt auf deinem iPhone."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eight short questions make Outstudy personal. You can skip any question, and everything stays on your iPhone."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ocho preguntas breves personalizan Outstudy. Puedes saltarte cualquiera, y todo se queda en tu iPhone."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Huit questions rapides personnalisent Outstudy. Tu peux passer chaque question, et tout reste sur ton iPhone."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otto brevi domande rendono Outstudy personale. Puoi saltare ogni domanda e tutto resta sul tuo iPhone."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acht korte vragen maken Outstudy persoonlijk. Je kunt elke vraag overslaan, en alles blijft op je iPhone."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oito perguntas rápidas personalizam o Outstudy. Você pode pular qualquer uma, e tudo fica no seu iPhone."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sekiz kısa soru Outstudy'yi sana göre uyarlar. İstediğin soruyu atlayabilirsin, her şey iPhone'unda kalır."
-          }
-        }
-      }
-    },
     "Achtergrondbewaking lukte niet (%@). Open Outstudy na je blok om de apps vrij te geven.": {
       "localizations": {
         "de": {
@@ -3531,58 +3375,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alle limieten en vaste tijden uitzetten"
-          }
-        }
-      }
-    },
-    "Alleen": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allein"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On my own"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seul"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Da solo"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alleen"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sozinho"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tek başıma"
           }
         }
       }
@@ -4155,58 +3947,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Altijd"
-          }
-        }
-      }
-    },
-    "Anders": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anderes"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Other"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otro"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autre"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Altro"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anders"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outro"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Diğer"
           }
         }
       }
@@ -4883,58 +4623,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Begin- en eindtijd zijn gelijk. Kies een tijdvak van minstens %lld minuten."
-          }
-        }
-      }
-    },
-    "Beginnen": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anfangen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Getting started"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Empezar"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Commencer"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cominciare"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beginnen"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Começar"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Başlamak"
           }
         }
       }
@@ -5823,58 +5511,6 @@
         }
       }
     },
-    "Binnen 2 weken": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Innerhalb von 2 Wochen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Within 2 weeks"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En menos de 2 semanas"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dans les 2 semaines"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entro 2 settimane"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Binnen 2 weken"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Em até 2 semanas"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "2 hafta içinde"
-          }
-        }
-      }
-    },
     "Blauw": {
       "localizations": {
         "de": {
@@ -6757,162 +6393,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daag je vrienden uit"
-          }
-        }
-      }
-    },
-    "Daar plannen we je volgende blok op.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Danach planen wir deinen nächsten Block."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We plan your next block around it."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Planificamos tu siguiente bloque en ese momento."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On planifie ton prochain bloc à ce moment."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pianifichiamo il prossimo blocco in quel momento."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Daar plannen we je volgende blok op."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Planejamos seu próximo bloco nesse horário."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bir sonraki bloğunu buna göre planlarız."
-          }
-        }
-      }
-    },
-    "Daar stemmen we je blokkeerlijst en tips op af.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Darauf stimmen wir deine Sperrliste und Tipps ab."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We use it to tune your block list and tips."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajustamos tu lista de bloqueo y los consejos a ello."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On adapte ta liste de blocage et les conseils en conséquence."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ci adattiamo la lista di blocco e i consigli."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Daar stemmen we je blokkeerlijst en tips op af."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajustamos sua lista de bloqueio e as dicas a isso."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Engelleme listeni ve ipuçlarını buna göre ayarlarız."
-          }
-        }
-      }
-    },
-    "Daar stemmen we je weekdoel op af.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Darauf stimmen wir dein Wochenziel ab."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We use it to match your weekly goal."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajustamos tu objetivo semanal a ello."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On adapte ton objectif de la semaine en conséquence."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ci adattiamo il tuo obiettivo settimanale."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Daar stemmen we je weekdoel op af."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajustamos sua meta semanal a isso."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Haftalık hedefini buna göre ayarlarız."
           }
         }
       }
@@ -8531,110 +8011,6 @@
         }
       }
     },
-    "Dit stelt Outstudy voor je in. Je kunt het bij elk blok aanpassen.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das richtet Outstudy für dich ein. Du kannst es bei jedem Block anpassen."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This is what Outstudy sets up for you. You can adjust it for every block."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esto es lo que Outstudy configura para ti. Puedes ajustarlo en cada bloque."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voici ce qu'Outstudy configure pour toi. Tu peux l'ajuster à chaque bloc."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ecco cosa imposta Outstudy per te. Puoi modificarlo a ogni blocco."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dit stelt Outstudy voor je in. Je kunt het bij elk blok aanpassen."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "É isso que o Outstudy configura para você. Você pode ajustar a cada bloco."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outstudy senin için bunları ayarlar. Her blokta değiştirebilirsin."
-          }
-        }
-      }
-    },
-    "Dit wordt de standaardduur van een blok. Je past hem bij elk blok aan als je wilt.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das wird die Standarddauer eines Blocks. Du kannst sie bei jedem Block ändern."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This becomes the default length of a block. You can change it for any block."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Será la duración predeterminada de un bloque. Puedes cambiarla en cada bloque."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ce sera la durée par défaut d'un bloc. Tu peux la modifier pour chaque bloc."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sarà la durata predefinita di un blocco. Puoi cambiarla per ogni blocco."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dit wordt de standaardduur van een blok. Je past hem bij elk blok aan als je wilt."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Essa será a duração padrão de um bloco. Você pode mudá-la em cada bloco."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu, bir bloğun varsayılan süresi olur. İstediğin blokta değiştirebilirsin."
-          }
-        }
-      }
-    },
     "Dit wordt verwijderd": {
       "localizations": {
         "de": {
@@ -8787,6 +8163,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Doorgaan"
+          }
+        }
+      }
+    },
+    "Doorgaan met Google": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter mit Google"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue with Google"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar con Google"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer avec Google"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continua con Google"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doorgaan met Google"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar com o Google"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google ile devam et"
           }
         }
       }
@@ -9099,58 +8527,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Drie snelle vragen"
-          }
-        }
-      }
-    },
-    "Druk van tentamens": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prüfungsdruck"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exam pressure"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Presión de los exámenes"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pression des examens"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pressione degli esami"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Druk van tentamens"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pressão das provas"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sınav baskısı"
           }
         }
       }
@@ -9671,58 +9047,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Een code is 7 dagen geldig. Een nieuwe code maakt de vorige ongeldig. Deel hem alleen met mensen die je kent."
-          }
-        }
-      }
-    },
-    "Een haalbaar doel werkt beter dan een groot doel.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ein erreichbares Ziel funktioniert besser als ein großes."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A doable goal works better than a big one."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un objetivo alcanzable funciona mejor que uno grande."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un objectif réaliste marche mieux qu'un grand objectif."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un obiettivo realistico funziona meglio di uno grande."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Een haalbaar doel werkt beter dan een groot doel."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uma meta realista funciona melhor do que uma grande."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ulaşılabilir bir hedef, büyük bir hedeften daha iyi işler."
           }
         }
       }
@@ -12424,58 +11748,6 @@
         }
       }
     },
-    "Geen tentamens": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keine Prüfungen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No exams"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin exámenes"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pas d'examens"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nessun esame"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geen tentamens"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sem provas"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sınav yok"
-          }
-        }
-      }
-    },
     "Geen verbinding met internet. De rest van Outstudy werkt gewoon.": {
       "localizations": {
         "de": {
@@ -12524,58 +11796,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geen verbinding met internet. De rest van Outstudy werkt gewoon."
-          }
-        }
-      }
-    },
-    "Gefocust blijven": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Konzentriert bleiben"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Staying focused"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mantener el foco"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rester concentré"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restare concentrato"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gefocust blijven"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Manter o foco"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Odakta kalmak"
           }
         }
       }
@@ -13620,58 +12840,6 @@
         }
       }
     },
-    "HBO": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HBO"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Applied sciences (HBO)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HBO"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HBO"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HBO"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HBO"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HBO"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HBO"
-          }
-        }
-      }
-    },
     "Herhaal laatste blok": {
       "localizations": {
         "de": {
@@ -13773,58 +12941,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hoe kunnen we studenten helpen om tijdens het zelfstandig studeren praktische strategieën toe te passen, zodat hun telefoon hen minder afleidt?"
-          }
-        }
-      }
-    },
-    "Hoe lang kun je meestal gefocust blijven?": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wie lange kannst du dich meist konzentrieren?"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "How long can you usually stay focused?"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Cuánto tiempo sueles poder mantener el foco?"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Combien de temps peux-tu généralement rester concentré ?"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Per quanto tempo riesci di solito a restare concentrato?"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hoe lang kun je meestal gefocust blijven?"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Por quanto tempo você costuma conseguir manter o foco?"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Genellikle ne kadar süre odaklanabilirsin?"
           }
         }
       }
@@ -14922,6 +14038,162 @@
         }
       }
     },
+    "Inloggen met Apple of Google is niet gelukt. Probeer het opnieuw.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Anmeldung mit Apple oder Google hat nicht geklappt. Versuche es noch einmal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signing in with Apple or Google didn't work. Try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo iniciar sesión con Apple o Google. Inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion avec Apple ou Google a échoué. Réessaie."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accesso con Apple o Google non riuscito. Riprova."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inloggen met Apple of Google is niet gelukt. Probeer het opnieuw."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível entrar com a Apple ou o Google. Tente de novo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple veya Google ile giriş yapılamadı. Tekrar dene."
+          }
+        }
+      }
+    },
+    "Inloggen met Apple of Google staat nog niet aan. Probeer het later opnieuw.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Anmeldung mit Apple oder Google ist noch nicht verfügbar. Versuche es später noch einmal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signing in with Apple or Google isn't available yet. Try again later."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar sesión con Apple o Google aún no está disponible. Inténtalo más tarde."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion avec Apple ou Google n'est pas encore disponible. Réessaie plus tard."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'accesso con Apple o Google non è ancora disponibile. Riprova più tardi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inloggen met Apple of Google staat nog niet aan. Probeer het later opnieuw."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrar com a Apple ou o Google ainda não está disponível. Tente de novo mais tarde."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple veya Google ile giriş henüz kullanılamıyor. Daha sonra tekrar dene."
+          }
+        }
+      }
+    },
+    "Inloggen met Google": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Google anmelden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with Google"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar sesión con Google"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se connecter avec Google"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accedi con Google"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inloggen met Google"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrar com o Google"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google ile giriş yap"
+          }
+        }
+      }
+    },
     "Instellingen": {
       "localizations": {
         "de": {
@@ -15494,54 +14766,54 @@
         }
       }
     },
-    "Je apps gaan op slot en alles wat je te binnen schiet zet je op de parkeerlijst. Zo blijf je zitten.": {
+    "Je Apple- of Google-account heeft nog geen Outstudy-account. Je gebruikersnaam is het enige wat vrienden van je zien; gebruik liever niet je volledige naam.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deine Apps werden gesperrt, und alles, was dir einfällt, kommt auf die Parkliste. So bleibst du dran."
+            "value": "Dein Apple- oder Google-Konto hat noch kein Outstudy-Konto. Dein Benutzername ist das Einzige, was Freunde von dir sehen; nutze am besten nicht deinen vollständigen Namen."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your apps get locked and anything that pops into your head goes on the parking list. That keeps you at it."
+            "value": "Your Apple or Google account doesn't have an Outstudy account yet. Your username is the only thing friends see of you; preferably don't use your full name."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tus apps se bloquean y todo lo que se te ocurra va a la lista de aparcados. Así sigues con lo tuyo."
+            "value": "Tu cuenta de Apple o Google aún no tiene una cuenta de Outstudy. Tu nombre de usuario es lo único que ven tus amigos; mejor no uses tu nombre completo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tes applis sont verrouillées et tout ce qui te passe par la tête va sur la liste de parking. Tu restes ainsi dans le bloc."
+            "value": "Ton compte Apple ou Google n'a pas encore de compte Outstudy. Ton nom d'utilisateur est la seule chose que tes amis voient de toi ; évite d'utiliser ton nom complet."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le tue app vengono bloccate e tutto ciò che ti viene in mente va nella lista parcheggio. Così resti sul pezzo."
+            "value": "Il tuo account Apple o Google non ha ancora un account Outstudy. Il nome utente è l'unica cosa che i tuoi amici vedono di te; meglio non usare il tuo nome completo."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je apps gaan op slot en alles wat je te binnen schiet zet je op de parkeerlijst. Zo blijf je zitten."
+            "value": "Je Apple- of Google-account heeft nog geen Outstudy-account. Je gebruikersnaam is het enige wat vrienden van je zien; gebruik liever niet je volledige naam."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seus apps são bloqueados e tudo o que vier à cabeça vai para a lista de estacionamento. Assim você não perde o foco."
+            "value": "Sua conta da Apple ou do Google ainda não tem uma conta do Outstudy. Seu nome de usuário é a única coisa que seus amigos veem; de preferência, não use seu nome completo."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uygulamaların kilitlenir, aklına gelen her şey park listesine gider. Böylece işine devam edersin."
+            "value": "Apple veya Google hesabının henüz bir Outstudy hesabı yok. Arkadaşların senden yalnızca kullanıcı adını görür; tam adını kullanmamanı öneririz."
           }
         }
       }
@@ -16010,58 +15282,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Je deelt je streak niet, dus je staat zelf niet in deze ranglijst. Aanpassen kan bij Account > Wat je deelt."
-          }
-        }
-      }
-    },
-    "Je eerste blok is kort: 15 minuten. Beginnen is het moeilijkst, en een klein begin telt al.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dein erster Block ist kurz: 15 Minuten. Anfangen ist am schwersten, und ein kleiner Anfang zählt schon."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your first block is short: 15 minutes. Starting is the hardest part, and a small start already counts."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tu primer bloque es corto: 15 minutos. Empezar es lo más difícil, y un comienzo pequeño ya cuenta."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ton premier bloc est court : 15 minutes. Commencer est le plus dur, et un petit début compte déjà."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il tuo primo blocco è breve: 15 minuti. Iniziare è la parte più difficile e anche un piccolo inizio conta."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je eerste blok is kort: 15 minuten. Beginnen is het moeilijkst, en een klein begin telt al."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seu primeiro bloco é curto: 15 minutos. Começar é o mais difícil, e um começo pequeno já conta."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İlk bloğun kısa: 15 dakika. Başlamak en zor kısımdır ve küçük bir başlangıç bile sayılır."
           }
         }
       }
@@ -16838,6 +16058,58 @@
         }
       }
     },
+    "Je logt in met Apple of Google. Er is dus geen wachtwoord om te wijzigen of te vergeten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du meldest dich mit Apple oder Google an, also gibt es kein Passwort zum Ändern oder Vergessen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You sign in with Apple or Google, so there's no password to change or forget."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicias sesión con Apple o Google, así que no hay contraseña que cambiar u olvidar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu te connectes avec Apple ou Google : il n'y a donc pas de mot de passe à changer ou à oublier."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accedi con Apple o Google, quindi non c'è nessuna password da cambiare o dimenticare."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je logt in met Apple of Google. Er is dus geen wachtwoord om te wijzigen of te vergeten."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você entra com a Apple ou o Google, então não há senha para trocar ou esquecer."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple veya Google ile giriş yapıyorsun, yani değiştirecek ya da unutacak bir parola yok."
+          }
+        }
+      }
+    },
     "Je naam (voor de begroeting)": {
       "localizations": {
         "de": {
@@ -17042,58 +16314,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Je schermtijd en hoe vaak je een app probeerde te openen"
-          }
-        }
-      }
-    },
-    "Je studie plannen": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mein Studium planen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Planning my studies"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Planificar mis estudios"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Planifier mes études"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pianificare lo studio"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je studie plannen"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Planejar meus estudos"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Çalışmayı planlamak"
           }
         }
       }
@@ -17774,58 +16994,6 @@
         }
       }
     },
-    "Jouw studieplan": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dein Lernplan"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your study plan"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tu plan de estudio"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ton plan d'étude"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il tuo piano di studio"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jouw studieplan"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seu plano de estudo"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Çalışma planın"
-          }
-        }
-      }
-    },
     "Jullie zien elkaar niet meer in de ranglijst. %@ krijgt hier geen melding van.": {
       "localizations": {
         "de": {
@@ -18190,58 +17358,6 @@
         }
       }
     },
-    "Kies je alleen, dan houden we de ranglijst van Vandaag weg. Vrienden toevoegen kan altijd.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wenn du allein wählst, blenden wir die Rangliste auf Heute aus. Freunde hinzufügen geht immer."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If you pick alone, we keep the leaderboard off Today. You can always add friends later."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si eliges solo, ocultamos la clasificación en Hoy. Siempre puedes añadir amigos."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si tu choisis seul, on masque le classement dans Aujourd'hui. Tu peux toujours ajouter des amis."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se scegli da solo, nascondiamo la classifica da Oggi. Puoi sempre aggiungere amici."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kies je alleen, dan houden we de ranglijst van Vandaag weg. Vrienden toevoegen kan altijd."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se escolher sozinho, escondemos o ranking no Hoje. Você sempre pode adicionar amigos."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tek başına seçersen sıralamayı Bugün'den kaldırırız. Arkadaş eklemek her zaman mümkün."
-          }
-        }
-      }
-    },
     "Kies minstens één dag.": {
       "localizations": {
         "de": {
@@ -18290,58 +17406,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kies minstens één dag."
-          }
-        }
-      }
-    },
-    "Kies wat het meest op jou lijkt.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wähle, was am ehesten auf dich zutrifft."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pick what sounds most like you."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elige lo que más se parezca a ti."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisis ce qui te ressemble le plus."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scegli ciò che ti somiglia di più."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kies wat het meest op jou lijkt."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escolha o que mais combina com você."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sana en çok uyanı seç."
           }
         }
       }
@@ -18602,110 +17666,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Klaar? Je krijgt XP, munten en pauzetegoed."
-          }
-        }
-      }
-    },
-    "Kleine blokken met rust ertussen. Een gemiste dag kost niets.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kleine Blöcke mit Pausen dazwischen. Ein verpasster Tag kostet nichts."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Small blocks with rest in between. A missed day costs nothing."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bloques pequeños con descanso entre ellos. Un día perdido no cuesta nada."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De petits blocs avec du repos entre les deux. Un jour manqué ne coûte rien."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blocchi piccoli con pause in mezzo. Un giorno saltato non costa nulla."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kleine blokken met rust ertussen. Een gemiste dag kost niets."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blocos pequenos com descanso entre eles. Um dia perdido não custa nada."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aralarda dinlenmeli küçük bloklar. Kaçırılan bir gün hiçbir şeye mal olmaz."
-          }
-        }
-      }
-    },
-    "Komt er een aan, dan helpt Vandaag je het in te stellen.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Steht eine an, hilft dir Heute, sie einzutragen."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If one is coming up, Today helps you set it up."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si hay uno próximo, Hoy te ayuda a configurarlo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "S'il y en a un à venir, Aujourd'hui t'aide à le configurer."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se ce n'è uno in arrivo, Oggi ti aiuta a impostarlo."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Komt er een aan, dan helpt Vandaag je het in te stellen."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se houver uma chegando, o Hoje ajuda você a configurá-la."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yaklaşan bir sınav varsa Bugün onu ayarlamana yardım eder."
           }
         }
       }
@@ -19647,58 +18607,6 @@
         }
       }
     },
-    "Maak mijn plan": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Meinen Plan erstellen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Make my plan"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crear mi plan"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Créer mon plan"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crea il mio piano"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Maak mijn plan"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Criar meu plano"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Planımı oluştur"
-          }
-        }
-      }
-    },
     "Maand": {
       "localizations": {
         "de": {
@@ -19852,58 +18760,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mail docent over deadline"
-          }
-        }
-      }
-    },
-    "MBO": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MBO"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vocational (MBO)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MBO"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MBO"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MBO"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MBO"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MBO"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MBO"
           }
         }
       }
@@ -20324,6 +19180,58 @@
         }
       }
     },
+    "Met Apple of Google log je in zonder wachtwoord. Outstudy krijgt je naam of e-mailadres niet te zien en bewaart ze niet. Liever niet? Gebruik hieronder een gebruikersnaam en wachtwoord.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Apple oder Google meldest du dich ohne Passwort an. Outstudy sieht deinen Namen oder deine E-Mail-Adresse nicht und speichert sie nicht. Lieber nicht? Nutze unten einen Benutzernamen und ein Passwort."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With Apple or Google you sign in without a password. Outstudy doesn't see or store your name or email address. Rather not? Use a username and password below."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con Apple o Google inicias sesión sin contraseña. Outstudy no ve ni guarda tu nombre ni tu correo electrónico. ¿Prefieres no usarlo? Usa abajo un nombre de usuario y una contraseña."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec Apple ou Google, tu te connectes sans mot de passe. Outstudy ne voit ni ne conserve ton nom ou ton adresse e-mail. Tu préfères éviter ? Utilise un nom d'utilisateur et un mot de passe ci-dessous."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con Apple o Google accedi senza password. Outstudy non vede né conserva il tuo nome o il tuo indirizzo e-mail. Preferisci evitare? Usa qui sotto un nome utente e una password."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met Apple of Google log je in zonder wachtwoord. Outstudy krijgt je naam of e-mailadres niet te zien en bewaart ze niet. Liever niet? Gebruik hieronder een gebruikersnaam en wachtwoord."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com a Apple ou o Google você entra sem senha. O Outstudy não vê nem guarda seu nome ou e-mail. Prefere não usar? Use abaixo um nome de usuário e uma senha."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple veya Google ile parolasız giriş yaparsın. Outstudy adını veya e-posta adresini görmez ve saklamaz. İstemezsen aşağıdaki kullanıcı adı ve parolayı kullan."
+          }
+        }
+      }
+    },
     "Met dank aan iedereen die meedeed aan onze interviews en brainstormsessie.": {
       "localizations": {
         "de": {
@@ -20476,58 +19384,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Met een uitnodigingscode"
-          }
-        }
-      }
-    },
-    "Met vrienden": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mit Freunden"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "With friends"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Con amigos"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avec des amis"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Con gli amici"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Met vrienden"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Com amigos"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arkadaşlarla"
           }
         }
       }
@@ -20996,58 +19852,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Naam opslaan"
-          }
-        }
-      }
-    },
-    "Naar Plannen": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zu Planen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Go to Plan"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ir a Planificar"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aller à Planifier"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vai a Pianifica"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Naar Plannen"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ir para Planejar"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Planla'ya git"
           }
         }
       }
@@ -23021,6 +21825,58 @@
         }
       }
     },
+    "Om je account te verwijderen log je opnieuw in met Apple of Google. Bij Apple trekken we ook de toegang van Outstudy tot je Apple-account in. Verwijderen gebeurt direct en kan niet ongedaan worden gemaakt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Löschen deines Kontos meldest du dich erneut mit Apple oder Google an. Bei Apple widerrufen wir auch den Zugriff von Outstudy auf dein Apple-Konto. Das Löschen erfolgt sofort und kann nicht rückgängig gemacht werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To delete your account, sign in again with Apple or Google. With Apple we also revoke Outstudy's access to your Apple account. Deleting happens immediately and can't be undone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para eliminar tu cuenta, vuelve a iniciar sesión con Apple o Google. Con Apple también revocamos el acceso de Outstudy a tu cuenta de Apple. La eliminación es inmediata y no se puede deshacer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour supprimer ton compte, reconnecte-toi avec Apple ou Google. Avec Apple, nous révoquons aussi l'accès d'Outstudy à ton compte Apple. La suppression est immédiate et irréversible."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per eliminare il tuo account, accedi di nuovo con Apple o Google. Con Apple revochiamo anche l'accesso di Outstudy al tuo account Apple. L'eliminazione è immediata e non si può annullare."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Om je account te verwijderen log je opnieuw in met Apple of Google. Bij Apple trekken we ook de toegang van Outstudy tot je Apple-account in. Verwijderen gebeurt direct en kan niet ongedaan worden gemaakt."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para excluir sua conta, entre de novo com a Apple ou o Google. Com a Apple, também revogamos o acesso do Outstudy à sua conta da Apple. A exclusão é imediata e não pode ser desfeita."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabını silmek için Apple veya Google ile yeniden giriş yap. Apple'da Outstudy'nin Apple hesabına erişimini de iptal ederiz. Silme hemen gerçekleşir ve geri alınamaz."
+          }
+        }
+      }
+    },
     "Onbekend": {
       "localizations": {
         "de": {
@@ -24167,58 +23023,6 @@
         }
       }
     },
-    "Over 2 tot 6 weken": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In 2 bis 6 Wochen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In 2 to 6 weeks"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En 2 a 6 semanas"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dans 2 à 6 semaines"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tra 2 e 6 settimane"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Over 2 tot 6 weken"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Em 2 a 6 semanas"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "2 ila 6 hafta sonra"
-          }
-        }
-      }
-    },
     "Over Outstudy": {
       "localizations": {
         "de": {
@@ -25208,58 +24012,6 @@
         }
       }
     },
-    "Plan je volgende blok meteen na elk blok. Dan hoef je niet meer te kiezen wanneer.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plane deinen nächsten Block direkt nach jedem Block. Dann musst du nie mehr entscheiden, wann."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plan your next block right after each block. Then you never have to decide when."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Planifica tu siguiente bloque justo después de cada bloque. Así no tienes que decidir cuándo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Planifie ton prochain bloc juste après chaque bloc. Plus besoin de choisir quand."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pianifica il blocco successivo subito dopo ogni blocco. Così non devi più scegliere quando."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plan je volgende blok meteen na elk blok. Dan hoef je niet meer te kiezen wanneer."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Planeje seu próximo bloco logo após cada bloco. Assim você não precisa decidir quando."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bir sonraki bloğunu her bloktan hemen sonra planla. Böylece ne zaman yapacağına karar vermen gerekmez."
-          }
-        }
-      }
-    },
     "Plan volgend blok": {
       "localizations": {
         "de": {
@@ -25620,58 +24372,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Privacyverklaring (website)"
-          }
-        }
-      }
-    },
-    "Probeer nu %lld minuten": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Probier jetzt %lld Minuten"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Try %lld minutes now"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prueba %lld minutos ahora"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Essaie %lld minutes maintenant"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prova ora %lld minuti"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Probeer nu %lld minuten"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Experimente %lld minutos agora"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Şimdi %lld dakika dene"
           }
         }
       }
@@ -27601,58 +26301,6 @@
         }
       }
     },
-    "Standaard blokduur": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Standard-Blockdauer"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Default block length"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Duración de bloque habitual"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Durée de bloc par défaut"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Durata blocco predefinita"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Standaard blokduur"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Duração padrão do bloco"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Varsayılan blok süresi"
-          }
-        }
-      }
-    },
     "Standaard gebruikt de app de taal van je iPhone. Kies je hier een andere taal, dan geldt die ook voor meldingen en het blokkeerscherm.": {
       "localizations": {
         "de": {
@@ -27753,58 +26401,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start"
-          }
-        }
-      }
-    },
-    "Start %lld minuten": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld Minuten starten"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start %lld minutes"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Empezar %lld minutos"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Démarrer %lld minutes"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avvia %lld minuti"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start %lld minuten"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Iniciar %lld minutos"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld dakikayı başlat"
           }
         }
       }
@@ -28746,58 +27342,6 @@
         }
       }
     },
-    "Studeer je liever alleen of samen?": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lernst du lieber allein oder zusammen?"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Do you prefer studying alone or together?"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Prefieres estudiar solo o acompañado?"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tu préfères étudier seul ou à plusieurs ?"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Preferisci studiare da solo o insieme?"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Studeer je liever alleen of samen?"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Você prefere estudar sozinho ou junto?"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tek başına mı, birlikte mi çalışmayı seversin?"
-          }
-        }
-      }
-    },
     "Studeer telefoonvrij.": {
       "localizations": {
         "de": {
@@ -29210,58 +27754,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stuur verzoek"
-          }
-        }
-      }
-    },
-    "Suggestie bij %@: %lld uur": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vorschlag für %@: %lld Stunden"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suggestion for %@: %lld hours"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sugerencia para %@: %lld horas"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suggestion pour %@ : %lld heures"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suggerimento per %@: %lld ore"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suggestie bij %@: %lld uur"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sugestão para %@: %lld horas"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ için öneri: %lld saat"
           }
         }
       }
@@ -29730,110 +28222,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tellers"
-          }
-        }
-      }
-    },
-    "Tentamen op komst": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prüfung steht an"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exam coming up"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Examen próximo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Examen à venir"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esame in arrivo"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tentamen op komst"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prova chegando"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yaklaşan sınav"
-          }
-        }
-      }
-    },
-    "Terug": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zurück"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Back"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Atrás"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Retour"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Indietro"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Terug"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voltar"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geri"
           }
         }
       }
@@ -31498,58 +29886,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uitzetten"
-          }
-        }
-      }
-    },
-    "Universiteit": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Universität"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "University"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Universidad"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Université"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Università"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Universiteit"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Universidade"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Üniversite"
           }
         }
       }
@@ -33271,58 +31607,6 @@
         }
       }
     },
-    "Voorgesteld volgend blok": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vorgeschlagener nächster Block"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suggested next block"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Siguiente bloque sugerido"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prochain bloc suggéré"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prossimo blocco suggerito"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voorgesteld volgend blok"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Próximo bloco sugerido"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Önerilen sonraki blok"
-          }
-        }
-      }
-    },
     "Voortgang naar level %lld": {
       "localizations": {
         "de": {
@@ -34623,58 +32907,6 @@
         }
       }
     },
-    "Wanneer is je volgende tentamen?": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wann ist deine nächste Prüfung?"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When is your next exam?"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Cuándo es tu próximo examen?"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quand est ton prochain examen ?"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quando è il tuo prossimo esame?"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wanneer is je volgende tentamen?"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quando é sua próxima prova?"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bir sonraki sınavın ne zaman?"
-          }
-        }
-      }
-    },
     "Wanneer je precies studeert": {
       "localizations": {
         "de": {
@@ -34827,58 +33059,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wat"
-          }
-        }
-      }
-    },
-    "Wat is het lastigst aan studeren?": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Was fällt dir beim Lernen am schwersten?"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What is hardest about studying?"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Qué es lo más difícil de estudiar?"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Qu'est-ce qui est le plus dur dans les études ?"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Qual è la cosa più difficile dello studio?"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wat is het lastigst aan studeren?"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O que é mais difícil no estudo?"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Çalışırken en zor olan ne?"
           }
         }
       }
@@ -35243,58 +33423,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wat staat er op deze telefoon?"
-          }
-        }
-      }
-    },
-    "Wat voor opleiding doe je?": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Was für ein Studium machst du?"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What kind of study do you do?"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Qué tipo de estudios haces?"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quel type d'études fais-tu ?"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Che tipo di studi fai?"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wat voor opleiding doe je?"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Que tipo de curso você faz?"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nasıl bir eğitim alıyorsun?"
           }
         }
       }
@@ -36491,58 +34619,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zet 5 gedachten op je parkeerlijst"
-          }
-        }
-      }
-    },
-    "Zet je tentamen in je plan. Dan zie je het terug op Vandaag.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trag deine Prüfung in deinen Plan ein. Dann siehst du sie auf Heute."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add your exam to your plan. Then you'll see it on Today."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Añade tu examen a tu plan. Así lo verás en Hoy."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajoute ton examen à ton plan. Tu le retrouveras dans Aujourd'hui."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aggiungi l'esame al tuo piano. Lo vedrai in Oggi."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zet je tentamen in je plan. Dan zie je het terug op Vandaag."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adicione sua prova ao plano. Assim você a vê no Hoje."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sınavını planına ekle. Bugün'de görürsün."
           }
         }
       }
@@ -57730,6 +55806,2346 @@
           "stringUnit": {
             "state": "translated",
             "value": "10 dakikadan önce erken bitirdin. Bu blok XP kazandırmaz ama dakikaların geçmişinde kalır."
+          }
+        }
+      }
+    },
+    "%lld uur per week": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Stunden pro Woche"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld hours a week"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld horas por semana"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld heures par semaine"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ore a settimana"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld uur per week"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld horas por semana"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haftada %lld saat"
+          }
+        }
+      }
+    },
+    "%lld van %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld von %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld de %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sur %lld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld di %lld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld van %lld"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld de %lld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld"
+          }
+        }
+      }
+    },
+    "Acht korte vragen maken Outstudy persoonlijk. Je kunt elke vraag overslaan, en alles blijft op je iPhone.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acht kurze Fragen machen Outstudy persönlich. Du kannst jede Frage überspringen, und alles bleibt auf deinem iPhone."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eight short questions make Outstudy personal. You can skip any question, and everything stays on your iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocho preguntas breves personalizan Outstudy. Puedes saltarte cualquiera, y todo se queda en tu iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huit questions rapides personnalisent Outstudy. Tu peux passer chaque question, et tout reste sur ton iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otto brevi domande rendono Outstudy personale. Puoi saltare ogni domanda e tutto resta sul tuo iPhone."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acht korte vragen maken Outstudy persoonlijk. Je kunt elke vraag overslaan, en alles blijft op je iPhone."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oito perguntas rápidas personalizam o Outstudy. Você pode pular qualquer uma, e tudo fica no seu iPhone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sekiz kısa soru Outstudy'yi sana göre uyarlar. İstediğin soruyu atlayabilirsin, her şey iPhone'unda kalır."
+          }
+        }
+      }
+    },
+    "Alleen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allein"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On my own"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seul"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da solo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sozinho"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tek başıma"
+          }
+        }
+      }
+    },
+    "Anders": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anderes"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autre"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altro"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anders"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outro"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer"
+          }
+        }
+      }
+    },
+    "Beginnen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anfangen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting started"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empezar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cominciare"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beginnen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Começar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlamak"
+          }
+        }
+      }
+    },
+    "Binnen 2 weken": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Innerhalb von 2 Wochen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Within 2 weeks"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En menos de 2 semanas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans les 2 semaines"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entro 2 settimane"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Binnen 2 weken"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em até 2 semanas"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 hafta içinde"
+          }
+        }
+      }
+    },
+    "Daar plannen we je volgende blok op.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danach planen wir deinen nächsten Block."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We plan your next block around it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planificamos tu siguiente bloque en ese momento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On planifie ton prochain bloc à ce moment."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pianifichiamo il prossimo blocco in quel momento."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daar plannen we je volgende blok op."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planejamos seu próximo bloco nesse horário."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir sonraki bloğunu buna göre planlarız."
+          }
+        }
+      }
+    },
+    "Daar stemmen we je blokkeerlijst en tips op af.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darauf stimmen wir deine Sperrliste und Tipps ab."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We use it to tune your block list and tips."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustamos tu lista de bloqueo y los consejos a ello."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On adapte ta liste de blocage et les conseils en conséquence."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ci adattiamo la lista di blocco e i consigli."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daar stemmen we je blokkeerlijst en tips op af."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustamos sua lista de bloqueio e as dicas a isso."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engelleme listeni ve ipuçlarını buna göre ayarlarız."
+          }
+        }
+      }
+    },
+    "Daar stemmen we je weekdoel op af.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darauf stimmen wir dein Wochenziel ab."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We use it to match your weekly goal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustamos tu objetivo semanal a ello."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On adapte ton objectif de la semaine en conséquence."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ci adattiamo il tuo obiettivo settimanale."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daar stemmen we je weekdoel op af."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustamos sua meta semanal a isso."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haftalık hedefini buna göre ayarlarız."
+          }
+        }
+      }
+    },
+    "Dit stelt Outstudy voor je in. Je kunt het bij elk blok aanpassen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das richtet Outstudy für dich ein. Du kannst es bei jedem Block anpassen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is what Outstudy sets up for you. You can adjust it for every block."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto es lo que Outstudy configura para ti. Puedes ajustarlo en cada bloque."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voici ce qu'Outstudy configure pour toi. Tu peux l'ajuster à chaque bloc."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ecco cosa imposta Outstudy per te. Puoi modificarlo a ogni blocco."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit stelt Outstudy voor je in. Je kunt het bij elk blok aanpassen."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "É isso que o Outstudy configura para você. Você pode ajustar a cada bloco."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy senin için bunları ayarlar. Her blokta değiştirebilirsin."
+          }
+        }
+      }
+    },
+    "Dit wordt de standaardduur van een blok. Je past hem bij elk blok aan als je wilt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das wird die Standarddauer eines Blocks. Du kannst sie bei jedem Block ändern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This becomes the default length of a block. You can change it for any block."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Será la duración predeterminada de un bloque. Puedes cambiarla en cada bloque."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce sera la durée par défaut d'un bloc. Tu peux la modifier pour chaque bloc."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sarà la durata predefinita di un blocco. Puoi cambiarla per ogni blocco."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit wordt de standaardduur van een blok. Je past hem bij elk blok aan als je wilt."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essa será a duração padrão de um bloco. Você pode mudá-la em cada bloco."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, bir bloğun varsayılan süresi olur. İstediğin blokta değiştirebilirsin."
+          }
+        }
+      }
+    },
+    "Druk van tentamens": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfungsdruck"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exam pressure"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presión de los exámenes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pression des examens"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressione degli esami"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Druk van tentamens"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressão das provas"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınav baskısı"
+          }
+        }
+      }
+    },
+    "Een haalbaar doel werkt beter dan een groot doel.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein erreichbares Ziel funktioniert besser als ein großes."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A doable goal works better than a big one."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un objetivo alcanzable funciona mejor que uno grande."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un objectif réaliste marche mieux qu'un grand objectif."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un obiettivo realistico funziona meglio di uno grande."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een haalbaar doel werkt beter dan een groot doel."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma meta realista funciona melhor do que uma grande."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulaşılabilir bir hedef, büyük bir hedeften daha iyi işler."
+          }
+        }
+      }
+    },
+    "Geen tentamens": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Prüfungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No exams"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin exámenes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas d'examens"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun esame"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen tentamens"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem provas"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınav yok"
+          }
+        }
+      }
+    },
+    "Gefocust blijven": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konzentriert bleiben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Staying focused"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantener el foco"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rester concentré"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restare concentrato"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefocust blijven"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manter o foco"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odakta kalmak"
+          }
+        }
+      }
+    },
+    "HBO": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HBO"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applied sciences (HBO)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HBO"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HBO"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HBO"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HBO"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HBO"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HBO"
+          }
+        }
+      }
+    },
+    "Hoe lang kun je meestal gefocust blijven?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie lange kannst du dich meist konzentrieren?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How long can you usually stay focused?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cuánto tiempo sueles poder mantener el foco?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combien de temps peux-tu généralement rester concentré ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per quanto tempo riesci di solito a restare concentrato?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoe lang kun je meestal gefocust blijven?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por quanto tempo você costuma conseguir manter o foco?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genellikle ne kadar süre odaklanabilirsin?"
+          }
+        }
+      }
+    },
+    "Je apps gaan op slot en alles wat je te binnen schiet zet je op de parkeerlijst. Zo blijf je zitten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Apps werden gesperrt, und alles, was dir einfällt, kommt auf die Parkliste. So bleibst du dran."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your apps get locked and anything that pops into your head goes on the parking list. That keeps you at it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus apps se bloquean y todo lo que se te ocurra va a la lista de aparcados. Así sigues con lo tuyo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes applis sont verrouillées et tout ce qui te passe par la tête va sur la liste de parking. Tu restes ainsi dans le bloc."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le tue app vengono bloccate e tutto ciò che ti viene in mente va nella lista parcheggio. Così resti sul pezzo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je apps gaan op slot en alles wat je te binnen schiet zet je op de parkeerlijst. Zo blijf je zitten."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus apps são bloqueados e tudo o que vier à cabeça vai para a lista de estacionamento. Assim você não perde o foco."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamaların kilitlenir, aklına gelen her şey park listesine gider. Böylece işine devam edersin."
+          }
+        }
+      }
+    },
+    "Je eerste blok is kort: 15 minuten. Beginnen is het moeilijkst, en een klein begin telt al.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein erster Block ist kurz: 15 Minuten. Anfangen ist am schwersten, und ein kleiner Anfang zählt schon."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your first block is short: 15 minutes. Starting is the hardest part, and a small start already counts."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu primer bloque es corto: 15 minutos. Empezar es lo más difícil, y un comienzo pequeño ya cuenta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton premier bloc est court : 15 minutes. Commencer est le plus dur, et un petit début compte déjà."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo primo blocco è breve: 15 minuti. Iniziare è la parte più difficile e anche un piccolo inizio conta."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je eerste blok is kort: 15 minuten. Beginnen is het moeilijkst, en een klein begin telt al."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu primeiro bloco é curto: 15 minutos. Começar é o mais difícil, e um começo pequeno já conta."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk bloğun kısa: 15 dakika. Başlamak en zor kısımdır ve küçük bir başlangıç bile sayılır."
+          }
+        }
+      }
+    },
+    "Je studie plannen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mein Studium planen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planning my studies"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planificar mis estudios"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planifier mes études"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pianificare lo studio"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je studie plannen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planejar meus estudos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışmayı planlamak"
+          }
+        }
+      }
+    },
+    "Jouw studieplan": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Lernplan"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your study plan"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu plan de estudio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton plan d'étude"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo piano di studio"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jouw studieplan"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu plano de estudo"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışma planın"
+          }
+        }
+      }
+    },
+    "Kies je alleen, dan houden we de ranglijst van Vandaag weg. Vrienden toevoegen kan altijd.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du allein wählst, blenden wir die Rangliste auf Heute aus. Freunde hinzufügen geht immer."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you pick alone, we keep the leaderboard off Today. You can always add friends later."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si eliges solo, ocultamos la clasificación en Hoy. Siempre puedes añadir amigos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si tu choisis seul, on masque le classement dans Aujourd'hui. Tu peux toujours ajouter des amis."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se scegli da solo, nascondiamo la classifica da Oggi. Puoi sempre aggiungere amici."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies je alleen, dan houden we de ranglijst van Vandaag weg. Vrienden toevoegen kan altijd."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se escolher sozinho, escondemos o ranking no Hoje. Você sempre pode adicionar amigos."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tek başına seçersen sıralamayı Bugün'den kaldırırız. Arkadaş eklemek her zaman mümkün."
+          }
+        }
+      }
+    },
+    "Kies wat het meest op jou lijkt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle, was am ehesten auf dich zutrifft."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick what sounds most like you."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige lo que más se parezca a ti."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisis ce qui te ressemble le plus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli ciò che ti somiglia di più."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies wat het meest op jou lijkt."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha o que mais combina com você."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sana en çok uyanı seç."
+          }
+        }
+      }
+    },
+    "Kleine blokken met rust ertussen. Een gemiste dag kost niets.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kleine Blöcke mit Pausen dazwischen. Ein verpasster Tag kostet nichts."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small blocks with rest in between. A missed day costs nothing."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloques pequeños con descanso entre ellos. Un día perdido no cuesta nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De petits blocs avec du repos entre les deux. Un jour manqué ne coûte rien."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocchi piccoli con pause in mezzo. Un giorno saltato non costa nulla."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kleine blokken met rust ertussen. Een gemiste dag kost niets."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocos pequenos com descanso entre eles. Um dia perdido não custa nada."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aralarda dinlenmeli küçük bloklar. Kaçırılan bir gün hiçbir şeye mal olmaz."
+          }
+        }
+      }
+    },
+    "Komt er een aan, dan helpt Vandaag je het in te stellen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steht eine an, hilft dir Heute, sie einzutragen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If one is coming up, Today helps you set it up."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si hay uno próximo, Hoy te ayuda a configurarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S'il y en a un à venir, Aujourd'hui t'aide à le configurer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se ce n'è uno in arrivo, Oggi ti aiuta a impostarlo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komt er een aan, dan helpt Vandaag je het in te stellen."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se houver uma chegando, o Hoje ajuda você a configurá-la."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşan bir sınav varsa Bugün onu ayarlamana yardım eder."
+          }
+        }
+      }
+    },
+    "Maak mijn plan": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meinen Plan erstellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make my plan"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear mi plan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créer mon plan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea il mio piano"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak mijn plan"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Criar meu plano"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planımı oluştur"
+          }
+        }
+      }
+    },
+    "MBO": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MBO"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vocational (MBO)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MBO"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MBO"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MBO"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MBO"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MBO"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MBO"
+          }
+        }
+      }
+    },
+    "Met vrienden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Freunden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With friends"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con amigos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec des amis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con gli amici"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met vrienden"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com amigos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkadaşlarla"
+          }
+        }
+      }
+    },
+    "Naar Plannen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu Planen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to Plan"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir a Planificar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aller à Planifier"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vai a Pianifica"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naar Plannen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir para Planejar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planla'ya git"
+          }
+        }
+      }
+    },
+    "Over 2 tot 6 weken": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In 2 bis 6 Wochen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In 2 to 6 weeks"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En 2 a 6 semanas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans 2 à 6 semaines"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tra 2 e 6 settimane"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Over 2 tot 6 weken"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em 2 a 6 semanas"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 ila 6 hafta sonra"
+          }
+        }
+      }
+    },
+    "Plan je volgende blok meteen na elk blok. Dan hoef je niet meer te kiezen wanneer.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plane deinen nächsten Block direkt nach jedem Block. Dann musst du nie mehr entscheiden, wann."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan your next block right after each block. Then you never have to decide when."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planifica tu siguiente bloque justo después de cada bloque. Así no tienes que decidir cuándo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planifie ton prochain bloc juste après chaque bloc. Plus besoin de choisir quand."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pianifica il blocco successivo subito dopo ogni blocco. Così non devi più scegliere quando."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan je volgende blok meteen na elk blok. Dan hoef je niet meer te kiezen wanneer."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planeje seu próximo bloco logo após cada bloco. Assim você não precisa decidir quando."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir sonraki bloğunu her bloktan hemen sonra planla. Böylece ne zaman yapacağına karar vermen gerekmez."
+          }
+        }
+      }
+    },
+    "Probeer nu %lld minuten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probier jetzt %lld Minuten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try %lld minutes now"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba %lld minutos ahora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essaie %lld minutes maintenant"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova ora %lld minuti"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probeer nu %lld minuten"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimente %lld minutos agora"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi %lld dakika dene"
+          }
+        }
+      }
+    },
+    "Standaard blokduur": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard-Blockdauer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default block length"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duración de bloque habitual"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durée de bloc par défaut"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durata blocco predefinita"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standaard blokduur"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duração padrão do bloco"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varsayılan blok süresi"
+          }
+        }
+      }
+    },
+    "Start %lld minuten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Minuten starten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start %lld minutes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empezar %lld minutos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrer %lld minutes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvia %lld minuti"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start %lld minuten"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar %lld minutos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dakikayı başlat"
+          }
+        }
+      }
+    },
+    "Studeer je liever alleen of samen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lernst du lieber allein oder zusammen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do you prefer studying alone or together?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Prefieres estudiar solo o acompañado?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu préfères étudier seul ou à plusieurs ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preferisci studiare da solo o insieme?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studeer je liever alleen of samen?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você prefere estudar sozinho ou junto?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tek başına mı, birlikte mi çalışmayı seversin?"
+          }
+        }
+      }
+    },
+    "Suggestie bij %@: %lld uur": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorschlag für %@: %lld Stunden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestion for %@: %lld hours"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugerencia para %@: %lld horas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestion pour %@ : %lld heures"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggerimento per %@: %lld ore"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestie bij %@: %lld uur"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugestão para %@: %lld horas"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ için öneri: %lld saat"
+          }
+        }
+      }
+    },
+    "Tentamen op komst": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfung steht an"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exam coming up"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Examen próximo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Examen à venir"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esame in arrivo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentamen op komst"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova chegando"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşan sınav"
+          }
+        }
+      }
+    },
+    "Terug": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrás"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indietro"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terug"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voltar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri"
+          }
+        }
+      }
+    },
+    "Universiteit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Universität"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "University"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Universidad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Université"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Università"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Universiteit"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Universidade"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üniversite"
+          }
+        }
+      }
+    },
+    "Voorgesteld volgend blok": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorgeschlagener nächster Block"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggested next block"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiente bloque sugerido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prochain bloc suggéré"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prossimo blocco suggerito"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voorgesteld volgend blok"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próximo bloco sugerido"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önerilen sonraki blok"
+          }
+        }
+      }
+    },
+    "Wanneer is je volgende tentamen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wann ist deine nächste Prüfung?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When is your next exam?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cuándo es tu próximo examen?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand est ton prochain examen ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando è il tuo prossimo esame?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wanneer is je volgende tentamen?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando é sua próxima prova?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir sonraki sınavın ne zaman?"
+          }
+        }
+      }
+    },
+    "Wat is het lastigst aan studeren?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was fällt dir beim Lernen am schwersten?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What is hardest about studying?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué es lo más difícil de estudiar?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qu'est-ce qui est le plus dur dans les études ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qual è la cosa più difficile dello studio?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat is het lastigst aan studeren?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que é mais difícil no estudo?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışırken en zor olan ne?"
+          }
+        }
+      }
+    },
+    "Wat voor opleiding doe je?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was für ein Studium machst du?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What kind of study do you do?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué tipo de estudios haces?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quel type d'études fais-tu ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Che tipo di studi fai?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat voor opleiding doe je?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Que tipo de curso você faz?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasıl bir eğitim alıyorsun?"
+          }
+        }
+      }
+    },
+    "Zet je tentamen in je plan. Dan zie je het terug op Vandaag.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trag deine Prüfung in deinen Plan ein. Dann siehst du sie auf Heute."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add your exam to your plan. Then you'll see it on Today."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade tu examen a tu plan. Así lo verás en Hoy."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoute ton examen à ton plan. Tu le retrouveras dans Aujourd'hui."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi l'esame al tuo piano. Lo vedrai in Oggi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet je tentamen in je plan. Dan zie je het terug op Vandaag."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicione sua prova ao plano. Assim você a vê no Hoje."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınavını planına ekle. Bugün'de görürsün."
           }
         }
       }

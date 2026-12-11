@@ -190,6 +190,20 @@ final class SocialStore: ObservableObject {
         await reload()
     }
 
+    /// Inloggen of aanmelden met Apple of Google. Zonder `signup` en zonder bestaand account komt
+    /// `SocialError.signupRequired`: de app vraagt dan eerst een gebruikersnaam.
+    func socialLogin(_ credential: SocialCredential, signup: SocialSignup? = nil) async throws {
+        var signup = signup
+        if var s = signup { s.username = SocialValidation.normalizedUsername(s.username); signup = s }
+        do {
+            me = try await api.socialLogin(credential, signup: signup)
+        } catch SocialError.invalidCredentials {
+            // Een verlopen of ongeldig token, geen verkeerd wachtwoord.
+            throw SocialLoginError.failed
+        }
+        await reload()
+    }
+
     func logoutEverywhere() async throws {
         try await api.logoutEverywhere()
         clearLocalState()
@@ -216,6 +230,16 @@ final class SocialStore: ObservableObject {
     /// Verwijdert het account op de server. Lokale studiegegevens blijven staan.
     func deleteAccount(password: String) async throws {
         try await api.deleteAccount(password: password)
+        clearLocalState()
+    }
+
+    /// Verwijdert een Apple- of Google-account, bevestigd met een verse login bij dezelfde aanbieder.
+    func deleteAccount(confirmedWith credential: SocialCredential) async throws {
+        do {
+            try await api.deleteAccount(confirmedWith: credential)
+        } catch SocialError.invalidCredentials {
+            throw SocialLoginError.failed
+        }
         clearLocalState()
     }
 
