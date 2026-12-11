@@ -1,0 +1,80 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Health/Energy.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Uitgerust",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 35
+        }
+      },
+      {
+        "comment": "",
+        "key": "Normaal",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 36
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kort geslapen",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 37
+        }
+      },
+      {
+        "comment": "",
+        "key": "Een goed moment voor een langer blok.",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 44
+        }
+      },
+      {
+        "comment": "",
+        "key": "Plan je blokken zoals je gewend bent.",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 45
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kortere blokken werken vandaag misschien beter.",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 46
+        }
+      },
+      {
+        "comment": "",
+        "key": "Rustig tot nu toe",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 78
+        }
+      },
+      {
+        "comment": "",
+        "key": "In beweging",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 79
+        }
+      },
+      {
+        "comment": "",
+        "key": "Lekker bewogen",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 80
+        }
+      }
+    ]
+  },
+  "version": 1
+}

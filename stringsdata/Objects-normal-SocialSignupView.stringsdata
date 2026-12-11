@@ -1,0 +1,88 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Social/SocialSignupView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Account maken",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 66
+        }
+      },
+      {
+        "comment": "",
+        "key": "Gebruikersnaam",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 24
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je Apple- of Google-account heeft nog geen Outstudy-account. Je gebruikersnaam is het enige wat vrienden van je zien; gebruik liever niet je volledige naam.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 32
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ik ben 16 jaar of ouder",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 36
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ik ga akkoord met de voorwaarden en de privacyverklaring",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 37
+        }
+      },
+      {
+        "comment": "",
+        "key": "Voorwaarden",
+        "location": {
+          "startingColumn": 59,
+          "startingLine": 38
+        }
+      },
+      {
+        "comment": "",
+        "key": "Privacyverklaring",
+        "location": {
+          "startingColumn": 67,
+          "startingLine": 39
+        }
+      },
+      {
+        "comment": "",
+        "key": "Jonger dan 16? Gebruik Outstudy dan gewoon zonder account; alles behalve Vrienden werkt hetzelfde. Welke apps je blokkeert, je schermtijd, taken en je parkeerlijst gaan nooit naar de server. Je account verwijder je altijd zelf in de app.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 41
+        }
+      },
+      {
+        "comment": "",
+        "key": "Account maken",
+        "location": {
+          "startingColumn": 92,
+          "startingLine": 55
+        }
+      },
+      {
+        "comment": "",
+        "key": "Annuleer",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 71
+        }
+      }
+    ]
+  },
+  "version": 1
+}

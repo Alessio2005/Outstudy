@@ -1,0 +1,264 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Health/EnergyViews.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Toont wat Outstudy uit Apple Health leest",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 53
+        }
+      },
+      {
+        "comment": "",
+        "key": "Energie",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 25
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog geen slaap van afgelopen nacht in Apple Health.",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 40
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ stappen",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 228
+        }
+      },
+      {
+        "comment": "",
+        "key": "Energie uit Apple Health",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 67
+        }
+      },
+      {
+        "comment": "",
+        "key": "Klaar. Als er slaapgegevens zijn, zie je je energie op Vandaag.",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 69
+        }
+      },
+      {
+        "comment": "",
+        "key": "Zie op Vandaag hoe uitgerust je bent en welke bloklengte daarbij past. Outstudy leest alleen je slaap en stappen, schrijft niets naar Apple Health en houdt alles op je iPhone. iOS laat je zelf kiezen wat je deelt.",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 72
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wijzigen of uitzetten kan altijd in Meer > Energie.",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 90
+        }
+      },
+      {
+        "comment": "",
+        "key": "Apple Health koppelen",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 84
+        }
+      },
+      {
+        "comment": "",
+        "key": "Energie",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 157
+        }
+      },
+      {
+        "comment": "",
+        "key": "Energie op Vandaag",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 109
+        }
+      },
+      {
+        "comment": "",
+        "key": "Zo gaat Outstudy met je gegevens om",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 115
+        }
+      },
+      {
+        "comment": "",
+        "key": "Leest alleen je slaap en stappen, en schrijft niets naar Apple Health.",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 117
+        }
+      },
+      {
+        "comment": "",
+        "key": "Blijft op je iPhone: niet naar de server, vrienden of iCloud.",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 118
+        }
+      },
+      {
+        "comment": "",
+        "key": "Telt niet mee voor XP, munten of de ranglijst.",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 119
+        }
+      },
+      {
+        "comment": "",
+        "key": "Apple Health koppelen",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 130
+        }
+      },
+      {
+        "comment": "",
+        "key": "Niet beschikbaar op dit toestel",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 164
+        }
+      },
+      {
+        "comment": "",
+        "key": "Niet gekoppeld",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 165
+        }
+      },
+      {
+        "comment": "",
+        "key": "Toegang gevraagd",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 166
+        }
+      },
+      {
+        "comment": "",
+        "key": "Welke gegevens je deelt, wijzig je in Instellingen > Privacy en beveiliging > Gezondheid > Outstudy.",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 136
+        }
+      },
+      {
+        "comment": "",
+        "key": "Slaap afgelopen nacht",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 142
+        }
+      },
+      {
+        "comment": "",
+        "key": "Stappen vandaag",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 143
+        }
+      },
+      {
+        "comment": "",
+        "key": "Geen gegevens",
+        "location": {
+          "startingColumn": 74,
+          "startingLine": 171
+        }
+      },
+      {
+        "comment": "",
+        "key": "Geen gegevens",
+        "location": {
+          "startingColumn": 65,
+          "startingLine": 176
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wat Outstudy nu ziet",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 145
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deze gegevens blijven op je iPhone. Outstudy bewaart ze niet en stuurt ze nergens heen: niet naar de server, niet naar vrienden en niet naar iCloud.",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 147
+        }
+      },
+      {
+        "comment": "",
+        "key": "Outstudy is geen medisch hulpmiddel en geeft geen medisch advies.",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 152
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog geen slaap van afgelopen nacht in Apple Health.",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 198
+        }
+      },
+      {
+        "comment": "",
+        "key": "Slaap afgelopen nacht",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 203
+        }
+      },
+      {
+        "comment": "",
+        "key": "Stappen vandaag",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 209
+        }
+      },
+      {
+        "comment": "",
+        "key": "Probeer vandaag een blok van %lld minuten.",
+        "location": {
+          "startingColumn": 11,
+          "startingLine": 235
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vandaag",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 217
+        }
+      }
+    ]
+  },
+  "version": 1
+}

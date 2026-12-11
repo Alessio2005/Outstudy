@@ -1,0 +1,224 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Views/PlanView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Plannen",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 79
+        }
+      },
+      {
+        "comment": "",
+        "key": "Week %lld",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 25
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ vaste studietijd per week.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 29
+        }
+      },
+      {
+        "comment": "",
+        "key": "Voeg een vaste studietijd toe, dan zie je hier je week.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 31
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tentamen toevoegen",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 46
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tentamens",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 48
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tentamens blijven alleen op je iPhone.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 50
+        }
+      },
+      {
+        "comment": "",
+        "key": "Studieblok",
+        "location": {
+          "startingColumn": 57,
+          "startingLine": 67
+        }
+      },
+      {
+        "comment": "",
+        "key": "Studietijd toevoegen",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 68
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vaste studietijden",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 70
+        }
+      },
+      {
+        "comment": "",
+        "key": "Start vanzelf op de gekozen dagen en tijden, ook als Outstudy dicht is. Een tijdvak duurt minstens 15 minuten.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 72
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vandaag",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 176
+        }
+      },
+      {
+        "comment": "",
+        "key": "Geen vaste studietijd",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 178
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tentamen %@",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 185
+        }
+      },
+      {
+        "comment": "",
+        "key": "dagen",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 212
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nieuw tentamen",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 268
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tentamen",
+        "location": {
+          "startingColumn": 62,
+          "startingLine": 268
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tentamen verwijderen?",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 282
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vak",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 250
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bijv. Statistiek",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 251
+        }
+      },
+      {
+        "comment": "",
+        "key": "Datum",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 256
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tijd",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 258
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tentamen verwijderen",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 264
+        }
+      },
+      {
+        "comment": "",
+        "key": "Annuleer",
+        "location": {
+          "startingColumn": 70,
+          "startingLine": 271
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bewaar",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 273
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verwijder",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 283
+        }
+      },
+      {
+        "comment": "",
+        "key": "Annuleer",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 287
+        }
+      }
+    ]
+  },
+  "version": 1
+}

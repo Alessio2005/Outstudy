@@ -1,0 +1,104 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Domain/StudyPrefs.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Social media",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 35
+        }
+      },
+      {
+        "comment": "",
+        "key": "Video's",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 36
+        }
+      },
+      {
+        "comment": "",
+        "key": "Games",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 37
+        }
+      },
+      {
+        "comment": "",
+        "key": "Berichten",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 38
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tip: kies Sociale netwerken en zoek ook losse apps zoals Instagram en TikTok op. Die staan soms in een andere categorie.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 57
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tip: kies Amusement en zoek losse apps zoals YouTube en Netflix op.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 59
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tip: kies de categorie Games, dan gaan ook nieuwe games vanzelf op slot.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 61
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tip: kies losse chat-apps zoals WhatsApp of Snapchat. Bellen en Berichten van iOS blijven altijd werken.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 63
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ochtend",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 78
+        }
+      },
+      {
+        "comment": "",
+        "key": "Middag",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 79
+        }
+      },
+      {
+        "comment": "",
+        "key": "Avond",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 80
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wisselend",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 81
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,24 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/OutstudyWidget/Views/WidgetFormat.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "%lld × %lld min",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 43
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld min",
+        "location": {
+          "startingColumn": 106,
+          "startingLine": 43
+        }
+      }
+    ]
+  },
+  "version": 1
+}

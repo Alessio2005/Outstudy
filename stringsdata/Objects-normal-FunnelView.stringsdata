@@ -1,0 +1,232 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Views/FunnelView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Eerste stappen",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 55
+        }
+      },
+      {
+        "comment": "",
+        "key": "Eerste stappen",
+        "location": {
+          "startingColumn": 21,
+          "startingLine": 19
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tellers",
+        "location": {
+          "startingColumn": 21,
+          "startingLine": 35
+        }
+      },
+      {
+        "comment": "",
+        "key": "Outstudy houdt op deze iPhone bij of en wanneer je de eerste stappen zet, zoals je eerste afgeronde blok. Zonder taken, vakken, apps of namen. Er gaat niets naar internet, tenzij je hieronder zelf iets deelt.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 14
+        }
+      },
+      {
+        "comment": "",
+        "key": "nog niet",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 26
+        }
+      },
+      {
+        "comment": "",
+        "key": "direct",
+        "location": {
+          "startingColumn": 51,
+          "startingLine": 23
+        }
+      },
+      {
+        "comment": "",
+        "key": "na %@",
+        "location": {
+          "startingColumn": 65,
+          "startingLine": 23
+        }
+      },
+      {
+        "comment": "",
+        "key": "App voor het eerst geopend",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 61
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vragen beantwoord",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 62
+        }
+      },
+      {
+        "comment": "",
+        "key": "Schermtijd-toestemming gegeven",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 63
+        }
+      },
+      {
+        "comment": "",
+        "key": "Apps gekozen",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 64
+        }
+      },
+      {
+        "comment": "",
+        "key": "Introductie afgerond",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 65
+        }
+      },
+      {
+        "comment": "",
+        "key": "Eerste blok gestart",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 66
+        }
+      },
+      {
+        "comment": "",
+        "key": "Eerste blok afgerond",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 67
+        }
+      },
+      {
+        "comment": "",
+        "key": "Volgend blok gepland",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 68
+        }
+      },
+      {
+        "comment": "",
+        "key": "Drie blokken afgerond",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 69
+        }
+      },
+      {
+        "comment": "",
+        "key": "Blokken gestart",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 36
+        }
+      },
+      {
+        "comment": "",
+        "key": "Blokken afgerond",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 37
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tijd tot start (mediaan)",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 39
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld s",
+        "location": {
+          "startingColumn": 76,
+          "startingLine": 39
+        }
+      },
+      {
+        "comment": "",
+        "key": "Teruggekomen op dag 1",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 41
+        }
+      },
+      {
+        "comment": "",
+        "key": "ja",
+        "location": {
+          "startingColumn": 98,
+          "startingLine": 41
+        }
+      },
+      {
+        "comment": "",
+        "key": "nee",
+        "location": {
+          "startingColumn": 108,
+          "startingLine": 41
+        }
+      },
+      {
+        "comment": "",
+        "key": "Teruggekomen op dag 7",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 42
+        }
+      },
+      {
+        "comment": "",
+        "key": "ja",
+        "location": {
+          "startingColumn": 98,
+          "startingLine": 42
+        }
+      },
+      {
+        "comment": "",
+        "key": "nee",
+        "location": {
+          "startingColumn": 108,
+          "startingLine": 42
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deel anonieme samenvatting",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 48
+        }
+      },
+      {
+        "comment": "",
+        "key": "De samenvatting bevat alleen deze stappen en tellers, in minuten na de eerste keer openen. Geen datums, geen inhoud en geen toestel-ID. Jij kiest met wie je het deelt.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 52
+        }
+      }
+    ]
+  },
+  "version": 1
+}

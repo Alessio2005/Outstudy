@@ -1,0 +1,296 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Views/StartSessionView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Vrij",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 13
+        }
+      },
+      {
+        "comment": "",
+        "key": "Pomodoro",
+        "location": {
+          "startingColumn": 103,
+          "startingLine": 13
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nieuw studieblok",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 228
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tijd voor een echte pauze",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 74
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je studeert al 3 uur bijna aan één stuk. Even lopen, eten of naar buiten helpt je volgende blok.",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 75
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vult taak, vak, duur en blokkeerlijst in zoals de vorige keer.",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 100
+        }
+      },
+      {
+        "comment": "",
+        "key": "Herhaal laatste blok",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 90
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bijv. hoofdstuk 3 samenvatten",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 105
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wat ga je doen?",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 108
+        }
+      },
+      {
+        "comment": "",
+        "key": "Eén concrete taak werkt beter dan \"studeren\".",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 110
+        }
+      },
+      {
+        "comment": "",
+        "key": "Totaal %@, waarvan %lld min focus.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 147
+        }
+      },
+      {
+        "comment": "",
+        "key": "Soort",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 114
+        }
+      },
+      {
+        "comment": "",
+        "key": "Duur",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 123
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld min",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 125
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld minuten",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 131
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tip uit je slaap: %lld min",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 139
+        }
+      },
+      {
+        "comment": "",
+        "key": "Focus: %lld min",
+        "location": {
+          "startingColumn": 84,
+          "startingLine": 144
+        }
+      },
+      {
+        "comment": "",
+        "key": "Pauze: %lld min",
+        "location": {
+          "startingColumn": 74,
+          "startingLine": 145
+        }
+      },
+      {
+        "comment": "",
+        "key": "Rondes: %lld",
+        "location": {
+          "startingColumn": 67,
+          "startingLine": 146
+        }
+      },
+      {
+        "comment": "",
+        "key": "Hoe lang?",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 151
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vrij: één blok zonder pauzes, zo lang als jij kiest.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 154
+        }
+      },
+      {
+        "comment": "",
+        "key": "Pomodoro: korte focusrondes met een pauze ertussen. Je apps gaan in de pauze vanzelf open en daarna weer dicht.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 156
+        }
+      },
+      {
+        "comment": "",
+        "key": "Blokkeerlijst",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 161
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deze lijst is nog leeg. Kies apps via Profiel > Blokkeren; zonder apps kan het blok niet starten.",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 172
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wat gaat op slot?",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 178
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bellen en berichten van iOS zelf blijven altijd werken.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 180
+        }
+      },
+      {
+        "comment": "",
+        "key": "Strikt: stoppen kost 30 seconden wachten en een zin overtypen. Pauzetegoed is uit en geblokkeerde apps kun je niet verwijderen.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 200
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vak, bijv. Statistiek",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 185
+        }
+      },
+      {
+        "comment": "",
+        "key": "Strikte modus",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 198
+        }
+      },
+      {
+        "comment": "",
+        "key": "Meer opties",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 203
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vak en strikte modus. Je hoeft hier niets in te vullen om te starten.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 206
+        }
+      },
+      {
+        "comment": "",
+        "key": "Zonder deze toestemming kan iOS geen apps op slot zetten. Een studieblok start pas als Outstudy echt kan blokkeren.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 214
+        }
+      },
+      {
+        "comment": "",
+        "key": "Schermtijd-toestemming nodig",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 211
+        }
+      },
+      {
+        "comment": "",
+        "key": "Toestemming geven",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 216
+        }
+      },
+      {
+        "comment": "",
+        "key": "Annuleer",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 237
+        }
+      },
+      {
+        "comment": "",
+        "key": "Start studieblok",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 245
+        }
+      }
+    ]
+  },
+  "version": 1
+}

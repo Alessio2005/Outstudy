@@ -1,0 +1,32 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Social/SocialStore.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Je hebt een uitnodiging gekregen. Ga naar Samen om een account te maken of in te loggen.",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 415
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je bent nu vrienden met %@.",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 408
+        }
+      },
+      {
+        "comment": "",
+        "key": "Uitnodiging geaccepteerd.",
+        "location": {
+          "startingColumn": 84,
+          "startingLine": 408
+        }
+      }
+    ]
+  },
+  "version": 1
+}

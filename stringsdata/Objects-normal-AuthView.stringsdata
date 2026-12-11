@@ -1,0 +1,320 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Social/AuthView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Vul je gebruikersnaam in.",
+        "location": {
+          "startingColumn": 86,
+          "startingLine": 36
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vul je wachtwoord in.",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 37
+        }
+      },
+      {
+        "comment": "",
+        "key": "Account maken",
+        "location": {
+          "startingColumn": 48,
+          "startingLine": 154
+        }
+      },
+      {
+        "comment": "",
+        "key": "Inloggen",
+        "location": {
+          "startingColumn": 69,
+          "startingLine": 154
+        }
+      },
+      {
+        "comment": "",
+        "key": "Met Apple of Google log je in zonder wachtwoord. Outstudy krijgt je naam of e-mailadres niet te zien en bewaart ze niet. Liever niet? Gebruik hieronder een gebruikersnaam en wachtwoord.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 68
+        }
+      },
+      {
+        "comment": "",
+        "key": "Gebruikersnaam",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 74
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wachtwoord",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 82
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je gebruikersnaam is het enige wat vrienden van je zien; gebruik liever niet je volledige naam. Wachtwoord: minstens 12 tekens, bijvoorbeeld een korte zin. Er is geen e-mailadres, dus een vergeten wachtwoord kan niet worden hersteld. Laat iCloud-sleutelhanger het bewaren.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 87
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ik ben 16 jaar of ouder",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 91
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ik ga akkoord met de voorwaarden en de privacyverklaring",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 92
+        }
+      },
+      {
+        "comment": "",
+        "key": "Voorwaarden",
+        "location": {
+          "startingColumn": 63,
+          "startingLine": 93
+        }
+      },
+      {
+        "comment": "",
+        "key": "Privacyverklaring",
+        "location": {
+          "startingColumn": 71,
+          "startingLine": 94
+        }
+      },
+      {
+        "comment": "",
+        "key": "Jonger dan 16? Gebruik Outstudy dan gewoon zonder account; alles behalve Vrienden werkt hetzelfde. Welke apps je blokkeert, je schermtijd, taken en je parkeerlijst gaan nooit naar de server. Je account verwijder je altijd zelf in de app.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 96
+        }
+      },
+      {
+        "comment": "",
+        "key": "Gebruikersnaam",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 100
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wachtwoord",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 107
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wachtwoord vergeten? Dat kan nog niet worden hersteld, omdat Outstudy geen e-mailadres van je heeft. Je studiegegevens op deze telefoon blijven gewoon staan.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 113
+        }
+      },
+      {
+        "comment": "",
+        "key": "Account maken",
+        "location": {
+          "startingColumn": 54,
+          "startingLine": 135
+        }
+      },
+      {
+        "comment": "",
+        "key": "Inloggen",
+        "location": {
+          "startingColumn": 72,
+          "startingLine": 135
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ik heb al een account",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 148
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog geen account? Maak er een",
+        "location": {
+          "startingColumn": 70,
+          "startingLine": 148
+        }
+      },
+      {
+        "comment": "",
+        "key": "Annuleer",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 159
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 163
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wat je deelt",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 297
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nooit gedeeld",
+        "location": {
+          "startingColumn": 21,
+          "startingLine": 262
+        }
+      },
+      {
+        "comment": "",
+        "key": "Focustijd",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 240
+        }
+      },
+      {
+        "comment": "",
+        "key": "Minuten per dag van afgeronde blokken, en je totaal",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 241
+        }
+      },
+      {
+        "comment": "",
+        "key": "Focus-XP",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 246
+        }
+      },
+      {
+        "comment": "",
+        "key": "1 punt per gefocuste minuut van afgeronde blokken",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 247
+        }
+      },
+      {
+        "comment": "",
+        "key": "Streak",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 252
+        }
+      },
+      {
+        "comment": "",
+        "key": "Hoeveel dagen op rij je studeert",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 253
+        }
+      },
+      {
+        "comment": "",
+        "key": "Delen met vrienden",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 257
+        }
+      },
+      {
+        "comment": "",
+        "key": "Alleen je vrienden zien wat je aanzet. Zet je iets uit, dan wordt het van de server gewist.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 259
+        }
+      },
+      {
+        "comment": "",
+        "key": "Welke apps en websites je blokkeert",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 263
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je schermtijd en hoe vaak je een app probeerde te openen",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 264
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je level en je XP-bonus (die hangen af van Schermtijd-gegevens)",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 265
+        }
+      },
+      {
+        "comment": "",
+        "key": "Taken, vakken en je parkeerlijst",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 266
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wanneer je precies studeert",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 267
+        }
+      },
+      {
+        "comment": "",
+        "key": "Klaar",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 285
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bewaar",
+        "location": {
+          "startingColumn": 59,
+          "startingLine": 285
+        }
+      }
+    ]
+  },
+  "version": 1
+}
