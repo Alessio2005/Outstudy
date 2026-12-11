@@ -3,6 +3,11 @@
 # huidige capabilities (bijv. nadat App Groups of HealthKit in het Developer-portaal is aangezet).
 # Xcode maakt deze profielen zelf opnieuw aan; handmatig gemaakte profielen worden niet aangeraakt.
 # Toont ook de capabilities per bundle-ID, om fouten in het portaal snel te zien.
+#
+# Daarnaast: elke CI-run maakt via de API een nieuw ontwikkelcertificaat ("Created via API"). Apple staat er
+# maar een paar toe, daarna faalt het archiveren. Daarom trekken we vooraf die CI-certificaten in. Alleen
+# ontwikkelcertificaten met "Created via API" in de naam; distributiecertificaten en je eigen
+# Xcode-certificaten worden nooit aangeraakt.
 require "base64"
 require "json"
 require "net/http"
@@ -48,4 +53,19 @@ ids.each do |identifier|
     code, = api(:Delete, "/v1/profiles/#{p["id"]}")
     puts "  profiel '#{name}' (#{p.dig("attributes", "profileType")}) verwijderd: #{code}"
   end
+end
+
+# Door CI gemaakte ontwikkelcertificaten opruimen (nooit distributie).
+code, certs = api(:Get, "/v1/certificates?limit=200")
+if code == 200
+  (certs["data"] || []).each do |c|
+    type = c.dig("attributes", "certificateType").to_s
+    name = c.dig("attributes", "name").to_s
+    next unless %w[DEVELOPMENT IOS_DEVELOPMENT].include?(type)
+    next unless name.include?("Created via API")
+    code, = api(:Delete, "/v1/certificates/#{c["id"]}")
+    puts "Ontwikkelcertificaat '#{name}' (#{type}) ingetrokken: #{code}"
+  end
+else
+  warn "Certificaten opvragen mislukt (#{code}): #{certs}"
 end
