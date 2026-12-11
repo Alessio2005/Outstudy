@@ -16,14 +16,7 @@ struct StudyPrefs: Codable, Equatable {
     var weeklyGoal: Int { weeklyGoalHours ?? WeeklyGoal.defaultHours }
 }
 
-/// Het laatst gestarte blok, om het met één tik te herhalen.
-struct LastBlock: Codable, Equatable {
-    var task: String
-    var subject: String
-    var plan: SessionPlan
-    var listID: UUID?
-    var strict: Bool
-}
+// `LastBlock` staat in Sources/WidgetShared/WidgetBridge.swift (gedeeld met de widget).
 
 /// Vraag 1: wat leidt je het meest af? Bepaalt de tip bij de appkiezer en de naam van je eerste lijst.
 enum Distraction: String, Codable, CaseIterable, Identifiable {

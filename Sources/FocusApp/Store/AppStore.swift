@@ -244,6 +244,8 @@ final class AppStore: ObservableObject {
             if let planned = $0.nextPlanned, planned < Date().addingTimeInterval(3 * 3600) { $0.nextPlanned = nil }
         }
         updateFunnel { $0.blockStarted(secondsToStart: secondsToStart) }
+        rememberLastBlock(task: session.task, subject: session.subject, plan: plan, list: list, strict: strict)
+        publishWidgets()
     }
 
     /// Elke focusronde krijgt een eigen DeviceActivity-interval, zodat de extensie
@@ -335,6 +337,7 @@ final class AppStore: ObservableObject {
         } catch {
             lastError = L("De pauze kon niet automatisch eindigen. Open Outstudy om weer te blokkeren.")
         }
+        publishWidgets()
         return true
     }
 
@@ -357,6 +360,7 @@ final class AppStore: ObservableObject {
         for run in FocusShared.takePendingRuns() { record(run) }
         rollOverSeason()
         noteAppOpened()
+        publishWidgets()
         objectWillChange.send()
     }
 
@@ -392,6 +396,8 @@ final class AppStore: ObservableObject {
         result.sessionStart = session.startedAt
         lastResult = result
         if completed { updateFunnel { $0.blockCompleted() } }
+        LiveActivityController.endAll(summaryAttempts: attempts)
+        publishWidgets()
     }
 
     /// Een vaste studietijd die buiten de app liep telt als afgerond blok.
@@ -661,6 +667,8 @@ final class AppStore: ObservableObject {
         }
         leftovers += LocalFiles.removeAllFiles(in: folder)
         leftovers += FocusShared.wipe()
+        WidgetBridge.wipe()
+        LiveActivityController.endAll(summaryAttempts: nil)
 
         profile = Profile()
         sessions = []

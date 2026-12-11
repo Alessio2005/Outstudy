@@ -21,6 +21,9 @@ targets:
     sources:
       - Sources/FocusApp
       - Sources/Shared
+      # Widget en Live Activity: gedeelde gegevens en de weergaven (ook voor screenshots in Debug).
+      - Sources/WidgetShared
+      - Sources/OutstudyWidget/Views
     info:
       path: Sources/FocusApp/Info.plist
       properties:
@@ -38,6 +41,8 @@ targets:
         # geen schrijftekst (Health Update): Outstudy schrijft nooit naar Apple Health.
         # Vertalingen staan in Sources/FocusApp/InfoPlist.xcstrings.
         NSHealthShareUsageDescription: Outstudy reads your sleep and steps from Apple Health to show your energy for today. This data stays on your iPhone.
+        # Live Activity en Dynamic Island tijdens een studieblok (widgetextensie OutstudyWidget).
+        NSSupportsLiveActivities: true
         # Vriendenserver (Supabase). Zonder URL of publishable key geen server; zie SocialConfig.swift.
         FocusBlokSupabaseURL: $(FOCUSBLOK_SUPABASE_URL)
         FocusBlokSupabaseKey: $(FOCUSBLOK_SUPABASE_KEY)
@@ -78,6 +83,34 @@ targets:
         embed: true
       - target: ShieldAction
         embed: true
+      - target: OutstudyWidget
+        embed: true
+  # Widget "Studieweek" (weekring + startknop) en de Live Activity van een lopend blok.
+  # Alleen de App Group, GEEN Family Controls: de widget blokkeert niets en leest alleen
+  # een kleine samenvatting die de app klaarzet (WidgetBridge).
+  OutstudyWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Sources/OutstudyWidget
+      - Sources/WidgetShared
+      - Sources/Shared
+    info:
+      path: Sources/OutstudyWidget/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDisplayName: Outstudy
+        CFBundleDevelopmentRegion: en
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Sources/OutstudyWidget/OutstudyWidget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.nl.focusapp.focus]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: nl.focusapp.focus.OutstudyWidget
   ActivityMonitor:
     type: app-extension
     platform: iOS
