@@ -137,6 +137,8 @@ struct SessionResult: Equatable, Identifiable {
     var newAchievements: [Achievement]
     var levelBefore: Int
     var levelAfter: Int
+    /// Begin van het blok, om de geparkeerde gedachten van dit blok te tonen.
+    var sessionStart: Date? = nil
 }
 
 /// Accentkleur van de app. Sinds versie 2 is er één tint (Grafiet, `AccentColor`): de

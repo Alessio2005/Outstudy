@@ -17,6 +17,10 @@ final class AppStore: ObservableObject {
     @Published private(set) var active: ActiveSession?
     @Published var lastResult: SessionResult?
     @Published var lastError: String?
+    /// Onboarding-antwoorden, laatste blok en volgend gepland blok (`prefs.json`).
+    @Published private(set) var prefs: StudyPrefs
+    /// Funnelmeting, alleen op dit toestel (`funnel.json`). Zie `FunnelLog`.
+    @Published private(set) var funnel: FunnelLog
 
     private let center = DeviceActivityCenter()
     private let folder: URL
@@ -34,6 +38,8 @@ final class AppStore: ObservableObject {
         exams = Self.read([Exam].self, "exams.json", in: dir) ?? []
         lists = Self.read([BlockList].self, "lists.json", in: dir) ?? [BlockList(name: L("Social media", comment: "Naam van de eerste blokkeerlijst"))]
         active = FocusShared.activeSession()
+        prefs = Self.read(StudyPrefs.self, "prefs.json", in: dir) ?? StudyPrefs()
+        funnel = Self.read(FunnelLog.self, "funnel.json", in: dir) ?? FunnelLog()
 
         do {
             try LocalFiles.prepareFolder(dir)
@@ -77,6 +83,13 @@ final class AppStore: ObservableObject {
     private func saveNotes() { write(notes, "notes.json") }
     private func saveLists() { write(lists, "lists.json") }
     private func saveExams() { write(exams, "exams.json") }
+    private func savePrefs() { write(prefs, "prefs.json") }
+    private func saveFunnel() {
+        #if DEBUG
+        if ScreenshotMode.isOn { return }
+        #endif
+        write(funnel, "funnel.json")
+    }
 
     func updateProfile(_ change: (inout Profile) -> Void) {
         change(&profile)
@@ -202,7 +215,8 @@ final class AppStore: ObservableObject {
     /// Kan iOS op dit moment echt blokkeren?
     static var canBlock: Bool { AuthorizationCenter.shared.authorizationStatus == .approved }
 
-    func start(task: String, subject: String, plan: SessionPlan, list: BlockList, strict: Bool) {
+    func start(task: String, subject: String, plan: SessionPlan, list: BlockList, strict: Bool,
+               secondsToStart: Int? = nil) {
         // Een studieblok belooft echte blokkade (en beloningen). Zonder toestemming of zonder
         // gekozen apps start het daarom niet; het startscherm legt uit wat er nog nodig is.
         guard Self.canBlock, list.hasSelection else {
@@ -222,6 +236,14 @@ final class AppStore: ObservableObject {
         Blocker.blockSession(session)
         scheduleMonitoring(for: session)
         scheduleNotifications(for: session)
+
+        updatePrefs {
+            $0.lastBlock = LastBlock(task: session.task, subject: session.subject, plan: plan,
+                                     listID: list.id, strict: strict)
+            // Het geplande blok is nu begonnen (of vervangen door dit blok).
+            if let planned = $0.nextPlanned, planned < Date().addingTimeInterval(3 * 3600) { $0.nextPlanned = nil }
+        }
+        updateFunnel { $0.blockStarted(secondsToStart: secondsToStart) }
     }
 
     /// Elke focusronde krijgt een eigen DeviceActivity-interval, zodat de extensie
@@ -254,7 +276,7 @@ final class AppStore: ObservableObject {
 
     private func scheduleNotifications(for session: ActiveSession) {
         let nc = UNUserNotificationCenter.current()
-        nc.removeAllPendingNotificationRequests()
+        Self.removeSessionNotifications()
         func add(_ id: String, _ title: String, _ body: String, at date: Date) {
             let seconds = date.timeIntervalSinceNow
             guard seconds > 1 else { return }
@@ -334,6 +356,7 @@ final class AppStore: ObservableObject {
         }
         for run in FocusShared.takePendingRuns() { record(run) }
         rollOverSeason()
+        noteAppOpened()
         objectWillChange.send()
     }
 
@@ -354,18 +377,21 @@ final class AppStore: ObservableObject {
         active = nil
         Blocker.unblockSession()
         stopSessionMonitoring()
-        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        Self.removeSessionNotifications()
 
         let now = min(Date(), session.endsAt)
         let focused = max(session.plan.focusedSeconds(at: now.timeIntervalSince(session.startedAt)) - session.pauseUsedSeconds, 0)
         // Zonder blokkade waren de minuten niet gecontroleerd: dan tellen ze nergens mee.
         let minutes = controlled ? Int(focused / 60) : 0
-        lastResult = award(
+        var result = award(
             task: session.task, subject: session.subject, listName: session.listName,
             start: session.startedAt, end: now, planned: session.plan.plannedFocusMinutes,
             focused: minutes, attempts: attempts, strict: session.strict, completed: completed, scheduled: false,
             controlled: controlled
         )
+        result.sessionStart = session.startedAt
+        lastResult = result
+        if completed { updateFunnel { $0.blockCompleted() } }
     }
 
     /// Een vaste studietijd die buiten de app liep telt als afgerond blok.
@@ -416,6 +442,69 @@ final class AppStore: ObservableObject {
             newRecords: records.improved(over: recordsBefore),
             newAchievements: newly, levelBefore: levelBefore, levelAfter: level
         )
+    }
+
+    // MARK: Onboarding, herhalen en volgend blok
+
+    func updatePrefs(_ change: (inout StudyPrefs) -> Void) {
+        change(&prefs)
+        savePrefs()
+    }
+
+    func updateFunnel(_ change: (inout FunnelLog) -> Void) {
+        change(&funnel)
+        saveFunnel()
+    }
+
+    /// Bij elke keer openen: meting beginnen (bestaande gebruikers apart) en de dag als actief tellen.
+    func noteAppOpened() {
+        updateFunnel {
+            $0.begin(at: Date(), existingUser: profile.onboardingDone)
+            $0.markActive()
+        }
+    }
+
+    /// Focusminuten deze week (maandag tot nu), voor het weekdoel.
+    var minutesThisWeek: Int {
+        var cal = Calendar(identifier: .iso8601)
+        cal.timeZone = .current
+        guard let start = cal.dateInterval(of: .weekOfYear, for: Date())?.start else { return 0 }
+        return sessions.filter { $0.startedAt >= start }.reduce(0) { $0 + $1.focusedMinutes }
+    }
+
+    /// De eerste blokkeerlijst, voor de onboarding.
+    var firstList: BlockList {
+        lists.first ?? BlockList(name: L("Social media", comment: "Naam van de eerste blokkeerlijst"))
+    }
+
+    static let nextBlockNotificationID = "plan.next"
+
+    /// Plant het volgende blok: één melding op dat tijdstip, zonder taak erin (vergrendelscherm).
+    func planNextBlock(at date: Date) {
+        updatePrefs { $0.nextPlanned = date }
+        updateFunnel { $0.mark(.nextBlockPlanned) }
+        let nc = UNUserNotificationCenter.current()
+        nc.removePendingNotificationRequests(withIdentifiers: [Self.nextBlockNotificationID])
+        let seconds = date.timeIntervalSinceNow
+        guard seconds > 60 else { return }
+        let content = UNMutableNotificationContent()
+        content.title = L("Tijd voor je studieblok", comment: "Titel van melding: gepland blok")
+        content.body = L("Je had dit blok gepland. Open Outstudy en start met één tik.", comment: "Melding: gepland blok")
+        content.sound = .default
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
+        nc.add(UNNotificationRequest(identifier: Self.nextBlockNotificationID, content: content, trigger: trigger))
+    }
+
+    func cancelPlannedBlock() {
+        updatePrefs { $0.nextPlanned = nil }
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [Self.nextBlockNotificationID])
+    }
+
+    /// Meldingen van een lopend blok (pauzes, rondes, einde). Een gepland volgend blok blijft staan.
+    static func removeSessionNotifications() {
+        var ids = ["done"]
+        for round in 0...12 { ids += ["break.\(round)", "focus.\(round)"] }
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ids)
     }
 
     // MARK: Prestaties
@@ -523,6 +612,8 @@ final class AppStore: ObservableObject {
         var notes: [ParkedNote]
         var exams: [Exam]
         var blockLists: [String]
+        var studyPrefs: StudyPrefs
+        var funnel: FunnelLog
         var exportedAt = Date()
     }
 
@@ -531,7 +622,8 @@ final class AppStore: ObservableObject {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         encoder.dateEncodingStrategy = .iso8601
-        let export = Export(profile: profile, sessions: sessions, notes: notes, exams: exams, blockLists: lists.map(\.name))
+        let export = Export(profile: profile, sessions: sessions, notes: notes, exams: exams, blockLists: lists.map(\.name),
+                            studyPrefs: prefs, funnel: funnel)
         return try LocalFiles.writeExport(try encoder.encode(export))
     }
 
@@ -578,6 +670,8 @@ final class AppStore: ObservableObject {
         active = nil
         lastResult = nil
         lastError = nil
+        prefs = StudyPrefs()
+        funnel = FunnelLog()
 
         if !leftovers.isEmpty {
             let error = WipeError(leftovers: leftovers)
@@ -614,7 +708,7 @@ extension AppStore {
         var p = Profile()
         p.xp = 620
         p.pauseBank = 15
-        p.onboardingDone = screen != "onboarding"
+        p.onboardingDone = !screen.hasPrefix("onboarding")
         p.achievements = ["first", "hours10", "weekGoal"]
         p.achievementSeasons = ["first": 0, "hours10": 0, "weekGoal": 2]
         p.nickname = "Sam"
@@ -635,6 +729,10 @@ extension AppStore {
         ]
 
         let list = lists.first ?? BlockList(name: "Social media")
+        prefs = StudyPrefs(distraction: .social, studyMoment: .evening, weeklyGoalHours: 5,
+                           lastBlock: LastBlock(task: L("Hoofdstuk 3 samenvatten", comment: "Voorbeeldtekst voor screenshots"),
+                                                subject: L("Statistiek", comment: "Voorbeeldvak voor screenshots"),
+                                                plan: .single(45), listID: list.id, strict: false))
         switch screen {
         case "active":
             active = ActiveSession(startedAt: now.addingTimeInterval(-11 * 60 - 23), plan: SessionPlan(focusMinutes: 25, breakMinutes: 5, rounds: 4),
@@ -645,7 +743,9 @@ extension AppStore {
             lastResult = SessionResult(completed: true, task: L("Hoofdstuk 3 samenvatten", comment: "Voorbeeldtekst voor screenshots"), focusedMinutes: 50, attempts: 0,
                                        reward: SessionReward(xp: 50, freeMinutes: 10), weekBonusXP: 50,
                                        week: thisWeek, newRecords: [.bestWeek], newAchievements: [.weekGoal],
-                                       levelBefore: 3, levelAfter: 3)
+                                       levelBefore: 3, levelAfter: 3, sessionStart: now.addingTimeInterval(-50 * 60))
+            notes.insert(ParkedNote(sessionStart: now.addingTimeInterval(-50 * 60),
+                                    text: L("Mail docent over deadline", comment: "Voorbeeldtekst voor screenshots")), at: 0)
         default:
             break
         }

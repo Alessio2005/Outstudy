@@ -41,6 +41,8 @@ Gegevens die alleen op je iPhone staan, verwerken wij niet: daar heb je zelf de 
 | Parkeerlijst | "mail docent over deadline" | Gedachten die je tijdens een blok parkeert |
 | Blokkeerlijsten en regels | naam van de lijst, vaste studietijden, dagelijkse limieten | Bepalen wat wanneer op slot gaat |
 | Voortgang en instellingen | XP, munten, streak, prestaties, thema | Beloningen en weergave |
+| Introductie en planning | wat je afleidt, wanneer je meestal studeert, weekdoel, laatste blok, volgend gepland blok | Tip bij de appkiezer, weekdoel, "Herhaal laatste blok", melding voor je volgende blok |
+| Eerste stappen | of en wanneer je bijv. je eerste blok afrondde (in minuten na de eerste keer openen), aantal gestarte en afgeronde blokken, of je op dag 1, 7 en 30 terugkwam | De app verbeteren. Blijft op je iPhone; je kunt zelf een anonieme samenvatting delen via *Meer > Privacy > Eerste stappen* |
 | Inlogsessie (alleen met account) | toegangs- en verversingstoken | Ingelogd blijven |
 
 **Welke apps je kiest**, ziet Outstudy niet: Apple's Schermtijd geeft de app alleen versleutelde verwijzingen (tokens),
@@ -203,7 +205,9 @@ on your iPhone is not processed by us.
 ## 3. Data on your iPhone
 
 Your optional nickname; study sessions (task, subject, date, times, duration, completed or not); how often you tried to
-open a blocked app; parking list notes; block lists, scheduled study times and limits; progress and settings; and, with
+open a blocked app; parking list notes; block lists, scheduled study times and limits; progress and settings; your onboarding answers (what distracts you, when you usually study, weekly goal), last
+and next planned block; whether and when you completed first steps such as your first block (in minutes after first
+launch, never sent anywhere; you can share an anonymous summary yourself); and, with
 an account, your sign-in session (stored in the iOS Keychain on this device only, not synced to iCloud). Outstudy
 cannot see which apps you select (Screen Time only provides encrypted tokens) and does not read your per-app screen time.
 Your task name is hidden in notifications and on the shield screen by default.
