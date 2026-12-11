@@ -66,6 +66,10 @@ jobs:
           DEVICE_NAME: ${{ inputs.device_name }}
         run: ruby scripts/register_device.rb
 
+      - name: Refresh Xcode-managed profiles
+        # Na een nieuwe capability in het portaal (App Groups, HealthKit) is het oude profiel verouderd.
+        run: ruby scripts/refresh_profiles.rb nl.focusapp.focus nl.focusapp.focus.OutstudyWidget
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
