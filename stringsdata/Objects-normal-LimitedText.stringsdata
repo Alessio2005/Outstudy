@@ -1,0 +1,24 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Views/LimitedText.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "%lld/%lld",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 22
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld van maximaal %lld tekens",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 26
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,16 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Social/TokenStore.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Je inloggegevens konden niet veilig worden bewaard (code %d).",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 80
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,424 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Views/ProgressCards.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "%lld u",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 10
+        }
+      },
+      {
+        "comment": "",
+        "key": "rustdag",
+        "location": {
+          "startingColumn": 55,
+          "startingLine": 20
+        }
+      },
+      {
+        "comment": "",
+        "key": "vandaag",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 21
+        }
+      },
+      {
+        "comment": "",
+        "key": "nog niet",
+        "location": {
+          "startingColumn": 56,
+          "startingLine": 22
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deze week",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 34
+        }
+      },
+      {
+        "comment": "",
+        "key": "Weekdoel",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 51
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld procent",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 52
+        }
+      },
+      {
+        "comment": "",
+        "key": "Weekritme",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 39
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld van %lld dagen",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 37
+        }
+      },
+      {
+        "comment": "",
+        "key": "Weekdoel",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 45
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ van %@",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 43
+        }
+      },
+      {
+        "comment": "",
+        "key": "Weekdoel gehaald. Alles wat je nog doet is extra.",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 75
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je zit in je ritme deze week.",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 76
+        }
+      },
+      {
+        "comment": "",
+        "key": "Rustdagen tellen mee. Een dag overslaan breekt niets.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 77
+        }
+      },
+      {
+        "comment": "",
+        "key": "Seizoensdoel",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 135
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld procent",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 136
+        }
+      },
+      {
+        "comment": "",
+        "key": "Week %lld van %lld",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 121
+        }
+      },
+      {
+        "comment": "",
+        "key": "Seizoen %lld",
+        "location": {
+          "startingColumn": 48,
+          "startingLine": 156
+        }
+      },
+      {
+        "comment": "",
+        "key": "van %@",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 127
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld dagen",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 130
+        }
+      },
+      {
+        "comment": "",
+        "key": "Toetsweek: nog %lld dagen in dit seizoen.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 148
+        }
+      },
+      {
+        "comment": "",
+        "key": "Toetsweek over %lld dagen",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 151
+        }
+      },
+      {
+        "comment": "",
+        "key": "Toetsweek",
+        "location": {
+          "startingColumn": 48,
+          "startingLine": 189
+        }
+      },
+      {
+        "comment": "",
+        "key": "Week %lld",
+        "location": {
+          "startingColumn": 65,
+          "startingLine": 189
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld dagen",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 190
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@: %@, %@",
+        "location": {
+          "startingColumn": 14,
+          "startingLine": 191
+        }
+      },
+      {
+        "comment": "",
+        "key": "Seizoenskaart",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 238
+        }
+      },
+      {
+        "comment": "",
+        "key": "Seizoenskaart",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 314
+        }
+      },
+      {
+        "comment": "",
+        "key": "van %@",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 306
+        }
+      },
+      {
+        "comment": "",
+        "key": "Focus",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 324
+        }
+      },
+      {
+        "comment": "",
+        "key": "Energie",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 325
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ritme",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 326
+        }
+      },
+      {
+        "comment": "",
+        "key": "Gefocuste minuten, bloklengte en afgemaakte blokken.",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 340
+        }
+      },
+      {
+        "comment": "",
+        "key": "Regelmaat van slaap en beweging, uit Apple Health.",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 341
+        }
+      },
+      {
+        "comment": "",
+        "key": "Hoe vaak je je weekritme en weekdoel haalt.",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 342
+        }
+      },
+      {
+        "comment": "",
+        "key": "Opbouwen",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 350
+        }
+      },
+      {
+        "comment": "",
+        "key": "Op gang",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 351
+        }
+      },
+      {
+        "comment": "",
+        "key": "Stevig",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 352
+        }
+      },
+      {
+        "comment": "",
+        "key": "In vorm",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 353
+        }
+      },
+      {
+        "comment": "",
+        "key": "Attributen",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 363
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je vorm van de laatste 4 weken. Je level daalt nooit.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 364
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog niet gekoppeld. Met Apple Health zie je hier je energie; Outstudy werkt ook zonder.",
+        "location": {
+          "startingColumn": 17,
+          "startingLine": 395
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verschijnt na je eerste studieblok.",
+        "location": {
+          "startingColumn": 17,
+          "startingLine": 396
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@, %lld / 100",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 390
+        }
+      },
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 86,
+          "startingLine": 390
+        }
+      },
+      {
+        "comment": "",
+        "key": "Langste blok",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 405
+        }
+      },
+      {
+        "comment": "",
+        "key": "Beste week",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 406
+        }
+      },
+      {
+        "comment": "",
+        "key": "Beste seizoen",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 407
+        }
+      },
+      {
+        "comment": "",
+        "key": "Langste blok zonder poging",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 408
+        }
+      },
+      {
+        "comment": "",
+        "key": "Persoonlijke records",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 426
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tijd voor een echte pauze",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 450
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je studeert al 3 uur bijna aan één stuk. Even lopen, eten of naar buiten helpt je volgende blok.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 451
+        }
+      }
+    ]
+  },
+  "version": 1
+}

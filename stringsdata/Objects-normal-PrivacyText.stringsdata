@@ -1,0 +1,56 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/Shared/PrivacyText.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Ronde %lld begint: %@",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 9
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ronde %lld begint. Tijd om te focussen.",
+        "location": {
+          "startingColumn": 58,
+          "startingLine": 8
+        }
+      },
+      {
+        "comment": "",
+        "key": "Taak: %@",
+        "location": {
+          "startingColumn": 56,
+          "startingLine": 15
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog %lld min tot je pauze.",
+        "location": {
+          "startingColumn": 17,
+          "startingLine": 17
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog %lld min tot het einde.",
+        "location": {
+          "startingColumn": 17,
+          "startingLine": 18
+        }
+      },
+      {
+        "comment": "",
+        "key": "Pauzetegoed gebruiken kan in Outstudy.",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 19
+        }
+      }
+    ]
+  },
+  "version": 1
+}

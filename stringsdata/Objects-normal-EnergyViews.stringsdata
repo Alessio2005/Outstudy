@@ -1,0 +1,192 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Health/EnergyViews.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Toont wat Outstudy uit Apple Health leest",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 48
+        }
+      },
+      {
+        "comment": "",
+        "key": "Energie",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 25
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog geen slaap van afgelopen nacht in Apple Health.",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 35
+        }
+      },
+      {
+        "comment": "",
+        "key": "Energie uit Apple Health",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 62
+        }
+      },
+      {
+        "comment": "",
+        "key": "Klaar. Als er slaapgegevens zijn, zie je je energie op Vandaag.",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 64
+        }
+      },
+      {
+        "comment": "",
+        "key": "Zie elke dag op Vandaag hoe uitgerust je bent, op basis van je slaap. Outstudy leest alleen slaap en stappen, en alles blijft op je iPhone.",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 67
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wijzigen of uitzetten kan altijd in Meer > Energie.",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 85
+        }
+      },
+      {
+        "comment": "",
+        "key": "Apple Health koppelen",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 79
+        }
+      },
+      {
+        "comment": "",
+        "key": "Energie",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 142
+        }
+      },
+      {
+        "comment": "",
+        "key": "Energie op Vandaag",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 100
+        }
+      },
+      {
+        "comment": "",
+        "key": "Outstudy leest je slaap en stappen uit Apple Health en toont één woord: uitgerust, normaal of kort geslapen. Energie telt nooit mee voor XP, de ranglijst of vrienden.",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 105
+        }
+      },
+      {
+        "comment": "",
+        "key": "Apple Health koppelen",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 115
+        }
+      },
+      {
+        "comment": "",
+        "key": "Niet beschikbaar op dit toestel",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 149
+        }
+      },
+      {
+        "comment": "",
+        "key": "Niet gekoppeld",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 150
+        }
+      },
+      {
+        "comment": "",
+        "key": "Toegang gevraagd",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 151
+        }
+      },
+      {
+        "comment": "",
+        "key": "Welke gegevens je deelt, wijzig je in Instellingen > Privacy en beveiliging > Gezondheid > Outstudy.",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 121
+        }
+      },
+      {
+        "comment": "",
+        "key": "Slaap afgelopen nacht",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 127
+        }
+      },
+      {
+        "comment": "",
+        "key": "Stappen vandaag",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 128
+        }
+      },
+      {
+        "comment": "",
+        "key": "Geen gegevens",
+        "location": {
+          "startingColumn": 74,
+          "startingLine": 156
+        }
+      },
+      {
+        "comment": "",
+        "key": "Geen gegevens",
+        "location": {
+          "startingColumn": 65,
+          "startingLine": 161
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wat Outstudy nu ziet",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 130
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deze gegevens blijven op je iPhone. Outstudy bewaart ze niet en stuurt ze nergens heen: niet naar de server, niet naar vrienden en niet naar iCloud.",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 132
+        }
+      },
+      {
+        "comment": "",
+        "key": "Outstudy is geen medisch hulpmiddel en geeft geen medisch advies.",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 137
+        }
+      }
+    ]
+  },
+  "version": 1
+}

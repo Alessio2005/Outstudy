@@ -1,0 +1,416 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Social/AccountView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Account",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 69
+        }
+      },
+      {
+        "comment": "",
+        "key": "Uitloggen?",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 71
+        }
+      },
+      {
+        "comment": "",
+        "key": "Overal uitloggen?",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 81
+        }
+      },
+      {
+        "comment": "",
+        "key": "Gebruikersnaam wijzigen",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 26
+        }
+      },
+      {
+        "comment": "",
+        "key": "Lid sinds %@",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 21
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vrienden zien alleen je gebruikersnaam. Die kun je één keer per 30 dagen wijzigen.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 28
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wat je deelt",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 33
+        }
+      },
+      {
+        "comment": "",
+        "key": "focustijd",
+        "location": {
+          "startingColumn": 50,
+          "startingLine": 116
+        }
+      },
+      {
+        "comment": "",
+        "key": "focus-XP",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 117
+        }
+      },
+      {
+        "comment": "",
+        "key": "streak",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 118
+        }
+      },
+      {
+        "comment": "",
+        "key": "Niets",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 119
+        }
+      },
+      {
+        "comment": "",
+        "key": "Geblokkeerd",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 36
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wachtwoord wijzigen",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 41
+        }
+      },
+      {
+        "comment": "",
+        "key": "Uitloggen",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 42
+        }
+      },
+      {
+        "comment": "",
+        "key": "Uitloggen op alle apparaten",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 43
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deel export (JSON)",
+        "location": {
+          "startingColumn": 60,
+          "startingLine": 48
+        }
+      },
+      {
+        "comment": "",
+        "key": "Download mijn gegevens",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 51
+        }
+      },
+      {
+        "comment": "",
+        "key": "Alles wat de vriendenserver over je bewaart, als JSON-bestand. Het tijdelijke bestand wordt verwijderd als je dit scherm verlaat.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 56
+        }
+      },
+      {
+        "comment": "",
+        "key": "Account verwijderen",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 61
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verwijdert je account en alles wat de vriendenserver over je weet. Je studieblokken, XP en instellingen op deze telefoon blijven staan.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 64
+        }
+      },
+      {
+        "comment": "",
+        "key": "Uitloggen",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 72
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je vrienden en ranglijst zie je weer als je opnieuw inlogt. Gegevens op deze telefoon blijven staan.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 79
+        }
+      },
+      {
+        "comment": "",
+        "key": "Uitloggen op alle apparaten",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 82
+        }
+      },
+      {
+        "comment": "",
+        "key": "Handig als je denkt dat iemand anders in je account zit. Verander daarna ook je wachtwoord.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 88
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 91
+        }
+      },
+      {
+        "comment": "",
+        "key": "Gebruikersnaam",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 145
+        }
+      },
+      {
+        "comment": "",
+        "key": "Gebruikersnaam",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 133
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vrienden zien je nieuwe naam meteen.",
+        "location": {
+          "startingColumn": 73,
+          "startingLine": 139
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bewaar",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 149
+        }
+      },
+      {
+        "comment": "",
+        "key": "Geblokkeerd",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 200
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je hebt niemand geblokkeerd.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 181
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deblokkeer",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 187
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wie je blokkeert, kan je niet vinden, geen verzoek sturen en ziet je niet in de ranglijst. Na deblokkeren zijn jullie geen vrienden; stuur zo nodig een nieuw verzoek.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 196
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wachtwoord",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 225
+        }
+      },
+      {
+        "comment": "",
+        "key": "Huidig wachtwoord",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 216
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nieuw wachtwoord",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 217
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je wordt overal uitgelogd en hier meteen weer ingelogd. Er is geen e-mailherstel: laat iCloud-sleutelhanger het nieuwe wachtwoord bewaren.",
+        "location": {
+          "startingColumn": 102,
+          "startingLine": 219
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bewaar",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 229
+        }
+      },
+      {
+        "comment": "",
+        "key": "Account verwijderen",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 291
+        }
+      },
+      {
+        "comment": "",
+        "key": "Account definitief verwijderen?",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 293
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dit wordt verwijderd",
+        "location": {
+          "startingColumn": 21,
+          "startingLine": 263
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dit blijft op deze telefoon",
+        "location": {
+          "startingColumn": 21,
+          "startingLine": 269
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je account, gebruikersnaam en wachtwoord",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 264
+        }
+      },
+      {
+        "comment": "",
+        "key": "Alle cijfers die je deelde",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 265
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je vrienden, verzoeken en uitnodigingen",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 266
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wie je blokkeerde",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 267
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je studieblokken, XP, streak en instellingen",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 270
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wachtwoord",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 273
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verwijderen gebeurt direct en kan niet ongedaan worden gemaakt. Meldingen die je over anderen deed, bewaren we zonder je naam zolang dat nodig is voor de veiligheid van andere gebruikers.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 275
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verwijder mijn account",
+        "location": {
+          "startingColumn": 64,
+          "startingLine": 284
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verwijder",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 294
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,40 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/ShieldConfiguration/ShieldConfigurationExtension.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Je zit in een studieblok",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 38
+        }
+      },
+      {
+        "comment": "",
+        "key": "Even niet",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 44
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deze app is nu geblokkeerd door Outstudy.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 45
+        }
+      },
+      {
+        "comment": "",
+        "key": "Terug naar studeren",
+        "location": {
+          "startingColumn": 67,
+          "startingLine": 54
+        }
+      }
+    ]
+  },
+  "version": 1
+}

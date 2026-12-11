@@ -1,0 +1,24 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/OutstudyWidget/OutstudyWidgets.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Studieweek",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 54
+        }
+      },
+      {
+        "comment": "",
+        "key": "Zie je studieweek in één oogopslag en start je laatste blok opnieuw.",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 55
+        }
+      }
+    ]
+  },
+  "version": 1
+}

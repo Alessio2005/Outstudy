@@ -1,0 +1,72 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Social/FriendsEntry.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "#%lld van %lld",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 28
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ · %@",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 30
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog %@ tot %@",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 33
+        }
+      },
+      {
+        "comment": "",
+        "key": "Jij staat bovenaan. Houd het vast!",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 36
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ranglijst",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 47
+        }
+      },
+      {
+        "comment": "",
+        "key": "Voeg vrienden toe en kijk wie het meest focust.",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 48
+        }
+      },
+      {
+        "comment": "",
+        "key": "Daag je vrienden uit",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 51
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vergelijk je focustijd met vrienden op de ranglijst. Een account is optioneel.",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 52
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,16 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Store/AppStore+Widgets.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Er is nog geen vorig blok om te herhalen. Start een blok op Vandaag.",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 40
+        }
+      }
+    ]
+  },
+  "version": 1
+}

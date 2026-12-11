@@ -1,0 +1,40 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Plus/PersonalInsights.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Ochtend",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 50
+        }
+      },
+      {
+        "comment": "",
+        "key": "Middag",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 51
+        }
+      },
+      {
+        "comment": "",
+        "key": "Avond",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 52
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nacht",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 53
+        }
+      }
+    ]
+  },
+  "version": 1
+}

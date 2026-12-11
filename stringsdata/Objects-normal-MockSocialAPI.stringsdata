@@ -1,0 +1,16 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Social/MockSocialAPI.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Een groepsnaam is 1 tot 30 tekens.",
+        "location": {
+          "startingColumn": 68,
+          "startingLine": 449
+        }
+      }
+    ]
+  },
+  "version": 1
+}
