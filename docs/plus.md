@@ -13,7 +13,7 @@ limieten, weekoverzicht van 7 dagen, vrienden en ranglijst. Niets daarvan vraagt
 | Persoonlijke inzichten: beste dagdeel, sterkste dag | vervaagd (eigen data) | ✓ | Inzicht |
 | Trends: minuten per week (12 weken), verschil met de 4 weken ervoor | vervaagd (eigen data) | ✓ | Inzicht |
 | Geschiedenis | laatste 28 dagen | alles, per maand | Inzicht > Alle blokken |
-| Slaap × focus | – | volgt met Apple Health (fase 4) | – |
+| Slaap × focus | – | ✓ (alleen als Apple Health is gekoppeld; op het toestel berekend, niet bewaard) | – |
 
 Oudere blokken, tentamens en doelen blijven altijd bewaard en zitten altijd in de export, ook zonder Plus. Verloopt
 Plus, dan blijft alles staan; alleen bewerken en de kaart op Vandaag vragen weer Plus.

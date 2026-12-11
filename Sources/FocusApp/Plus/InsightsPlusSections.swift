@@ -156,11 +156,33 @@ private struct InsightContent: View {
                 }
                 .font(.subheadline)
             }
-            if PersonalInsights.sleepAvailable {
-                // Slaap × focus: komt met de Apple Health-koppeling (fase 4).
-                EmptyView()
+            SleepFocusRow(sessions: sessions)
+        }
+    }
+}
+
+/// Slaap × focus, alleen zichtbaar met Apple Health gekoppeld en genoeg blokken. Wordt op de iPhone
+/// berekend en niet bewaard; het is een beschrijving van jouw gegevens, geen oorzaak of oordeel.
+private struct SleepFocusRow: View {
+    let sessions: [StudySession]
+    @EnvironmentObject private var energy: EnergyStore
+
+    var body: some View {
+        Group {
+            if let pattern = energy.pattern {
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                    Label(L("Na 7 uur slaap of meer focus je gemiddeld \(pattern.longerNightAverage) min per blok, na een kortere nacht \(pattern.shorterNightAverage) min.", comment: "Slaap en focus"),
+                          systemImage: "bed.double")
+                        .font(.subheadline)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(L("Een patroon in jouw eigen gegevens van de laatste weken, geen oorzaak of advies. Dit blijft op je iPhone."))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
         }
+        .task(id: sessions.count) { await energy.loadPattern(sessions: sessions) }
     }
 }
 

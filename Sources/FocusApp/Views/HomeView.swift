@@ -81,6 +81,16 @@ struct HomeView: View {
                 // Energie uit Apple Health; verschijnt alleen als het gekoppeld is en er slaap is.
                 EnergyCard()
 
+                // Gekozen in de onboarding: een tentamen op komst, maar nog niets ingesteld.
+                if store.prefs.suggestsExamSetup(hasExams: !studyPlan.upcomingExams.isEmpty) {
+                    NoticeCard(systemImage: "calendar.badge.clock",
+                               title: L("Tentamen op komst"),
+                               message: L("Zet je tentamen in je plan. Dan zie je het terug op Vandaag."),
+                               actionTitle: L("Naar Plannen")) {
+                        openTab(.plan)
+                    }
+                }
+
                 NextBlockCard(block: WeekPlan.nextBlock(rules: screenTime.rules),
                               exam: studyPlan.upcomingExams.first { $0.daysUntil() <= 21 }) {
                     openTab(.plan)
@@ -89,7 +99,7 @@ struct HomeView: View {
                 // Tentamenmodus (Plus): wat je vandaag nog moet doen voor je eerstvolgende tentamen.
                 ExamTodayCard()
 
-                if !store.currentSeason.isExamWeek(Date()) {
+                if !store.currentSeason.isExamWeek(Date()) && store.prefs.showsRankOnHome {
                     RankSummaryCard(openLeaderboard: { openTab(.together) })
                 }
 
