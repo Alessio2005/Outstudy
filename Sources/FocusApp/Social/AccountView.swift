@@ -175,7 +175,9 @@ struct BlockedUsersView: View {
     var body: some View {
         List {
             Section {
-                if social.blocked.isEmpty {
+                if social.blocked.isEmpty && !social.blockedLoaded {
+                    ListRowSkeleton()
+                } else if social.blocked.isEmpty {
                     Text("Je hebt niemand geblokkeerd.").foregroundStyle(.secondary)
                 }
                 ForEach(social.blocked) { user in

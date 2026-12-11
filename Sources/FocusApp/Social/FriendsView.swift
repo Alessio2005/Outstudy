@@ -218,8 +218,8 @@ private struct FriendsListView: View {
                             }
                         }
                 }
-            } else if social.isLoading {
-                HStack { Spacer(); ProgressView(); Spacer() }
+            } else if social.isLoading || !social.hasLoaded {
+                LeaderboardSkeleton()
             } else {
                 Text("De ranglijst kon niet worden geladen. Trek omlaag om het opnieuw te proberen.")
                     .foregroundStyle(.secondary)

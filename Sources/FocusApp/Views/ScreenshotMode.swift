@@ -14,13 +14,18 @@ enum ScreenshotMode {
     static var isOn: Bool { screen != nil }
 
     /// Tabblad dat bij het starten geselecteerd moet zijn.
-    static var initialTab: Int {
+    static var initialTab: AppTab {
         switch screen {
-        case "insights": return 1
-        case "leaderboard", "rewards": return 2
-        case "blocking": return 3
-        case "more": return 4
-        default: return 0
+        case "plan": return .plan
+        case "insights", "progress", "rewards": return .progress
+        case "leaderboard", "together": return .together
+        default: return .today
         }
+    }
+
+    /// Profielblad meteen open (instellingen, blokkeren). `blocking` is sinds de vier tabs ook
+    /// het profielblad; daar staat Blokkeren als eerste rij.
+    static var opensProfile: Bool {
+        screen == "more" || screen == "blocking"
     }
 }

@@ -1,0 +1,60 @@
+{
+  "sourceLanguage": "nl",
+  "strings": {
+    "NSHealthShareUsageDescription": {
+      "comment": "Uitleg in het Apple Health-toestemmingsscherm (alleen lezen: slaap en stappen)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy liest deinen Schlaf und deine Schritte aus Apple Health, um deine Energie für heute zu zeigen. Diese Daten bleiben auf deinem iPhone."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy reads your sleep and steps from Apple Health to show your energy for today. This data stays on your iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy lee tu sueño y tus pasos de Apple Health para mostrar tu energía de hoy. Estos datos se quedan en tu iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy lit ton sommeil et tes pas dans Apple Health pour afficher ton énergie du jour. Ces données restent sur ton iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy legge il tuo sonno e i tuoi passi da Apple Health per mostrarti la tua energia di oggi. Questi dati restano sul tuo iPhone."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy leest je slaap en stappen uit Apple Health om je energie voor vandaag te tonen. Deze gegevens blijven op je iPhone."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Outstudy lê seu sono e seus passos do Apple Health para mostrar sua energia de hoje. Esses dados ficam no seu iPhone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy, bugünkü enerjini göstermek için Apple Health'ten uykunu ve adımlarını okur. Bu veriler iPhone'unda kalır."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,10 @@
+# Dependabot houdt de GitHub Actions in de workflows actueel (ook beveiligingsupdates).
+# Swift-pakketten gebruikt de app niet; de enige npm-afhankelijkheid (supabase-js in de Edge Functions)
+# controleert de workflow beveiligingsscan.yml met npm audit.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

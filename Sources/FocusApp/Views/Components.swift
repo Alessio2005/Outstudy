@@ -323,7 +323,10 @@ func formatClock(_ seconds: TimeInterval) -> String {
 }
 
 func formatMinutes(_ minutes: Int) -> String {
-    minutes >= 60
+    if minutes >= 60 && minutes % 60 == 0 {
+        return L("\(minutes / 60) u", comment: "Duur in hele uren, kort")
+    }
+    return minutes >= 60
         ? L("\(minutes / 60) u \(minutes % 60) m", comment: "Duur in uren en minuten, kort")
         : L("\(minutes) min", comment: "Duur in minuten, kort")
 }

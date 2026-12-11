@@ -17,18 +17,27 @@ struct ActiveSessionView: View {
                             store.finish(completed: true)
                         }
                     }
+                    // Live Activity bijwerken bij een nieuwe ronde, pauze of poging (niet elke seconde).
+                    .onChange(of: liveActivityKey(session, now: context.date)) { _ in
+                        store.publishWidgets()
+                    }
             }
         }
         .background(Theme.Colors.background.ignoresSafeArea())
         .confirmationDialog("Studieblok stoppen?", isPresented: $confirmStop, titleVisibility: .visible) {
-            Button("Stoppen zonder beloning", role: .destructive) { store.finish(completed: false) }
+            Button("Blok stoppen", role: .destructive) { store.finish(completed: false) }
             Button("Doorgaan", role: .cancel) {}
         } message: {
-            Text("Als je nu stopt, krijg je geen XP, munten of pauzetegoed.")
+            Text("Je gefocuste minuten tellen mee voor XP en je weekdoel. Pauzetegoed krijg je alleen als je het blok afmaakt.")
         }
         .sheet(isPresented: $showStrictStop) {
             StrictStopView { store.finish(completed: false) }
         }
+    }
+
+    private func liveActivityKey(_ session: ActiveSession, now: Date) -> String {
+        let phase = session.phase(at: now)
+        return "\(phase.isFocus)-\(phase.round)-\(store.attempts)-\(now < session.unlockedUntil)" // l10n-ok
     }
 
     @ViewBuilder
@@ -82,6 +91,16 @@ struct ActiveSessionView: View {
                         Label(L("\(attempts) keer een geblokkeerde app geprobeerd"),
                               systemImage: "hand.raised")
                             .font(.subheadline).foregroundStyle(Theme.Colors.warning)
+                    }
+                    if LiveActivityController.isAvailable {
+                        Toggle(isOn: Binding(
+                            get: { WidgetBridge.liveActivityEnabled },
+                            set: { store.setLiveActivityEnabled($0) }
+                        )) {
+                            Label(L("Toon op toegangsscherm"), systemImage: "lock.rectangle.on.rectangle")
+                                .font(.subheadline)
+                        }
+                        .accessibilityHint(L("Timer op het toegangsscherm en in het Dynamic Island", comment: "Uitleg bij schakelaar Live Activity"))
                     }
                 }
 
@@ -207,7 +226,7 @@ struct StrictStopView: View {
                             .textInputAutocapitalization(.never)
                     }
                     Section {
-                        Button("Stoppen zonder beloning", role: .destructive) {
+                        Button("Blok stoppen", role: .destructive) {
                             dismiss()
                             onStop()
                         }
@@ -228,10 +247,41 @@ struct StrictStopView: View {
     }
 }
 
+/// Het seizoen in het klein op het resultaatscherm; het vakje van vandaag kleurt in.
+private struct SeasonMapCompact: View {
+    @EnvironmentObject private var store: AppStore
+
+    var body: some View {
+        Card(title: store.currentSeason.displayName) {
+            SeasonMapView(data: store.seasonMap,
+                          style: .mosaic,
+                          animateToday: true)
+        }
+    }
+}
+
 struct ResultView: View {
     @EnvironmentObject private var store: AppStore
+    @EnvironmentObject private var energy: EnergyStore
+    /// Eén keer per resultaatscherm bepaald, zodat de kaart niet verdwijnt als de teller ophoogt.
+    @State private var offerHealth: Bool?
     @ScaledMetric(relativeTo: .largeTitle) private var iconSize: CGFloat = 56
+    @State private var showPlanner = false
     let result: SessionResult
+    /// Eén keer bepaald bij het openen, zodat de kaart niet verdwijnt zodra hij als getoond is gemarkeerd.
+    @State private var showInviteCard = false
+
+    /// Gedachten die je tijdens dit blok parkeerde.
+    private var parkedNotes: [ParkedNote] {
+        guard let start = result.sessionStart else { return [] }
+        return store.notes.filter { $0.sessionStart == start }
+    }
+
+    /// Is er een volgend blok gepland dat nog moet komen?
+    private var plannedNext: Date? {
+        guard let date = store.prefs.nextPlanned, date > Date() else { return nil }
+        return date
+    }
 
     var body: some View {
         NavigationStack {
@@ -253,38 +303,95 @@ struct ResultView: View {
                 MetricRow(metrics: [
                     Metric(value: "\(result.focusedMinutes)", label: L("min gefocust")),
                     Metric(value: "\(result.attempts)", label: result.attempts == 1 ? L("poging") : L("pogingen")),
-                    Metric(value: "\(result.streak)", label: result.streak == 1 ? L("dag streak") : L("dagen streak")),
+                    Metric(value: "\(result.week.rhythmDays)/\(result.week.rhythmTarget)", label: L("weekritme")),
                 ])
 
-                if result.completed {
-                    Card(title: L("Je beloning")) {
+                if result.reward.xp > 0 || result.weekBonusXP > 0 || result.reward.freeMinutes > 0 {
+                    Card(title: L("Je voortgang")) {
                         rewardRow(L("XP"), value: "+\(result.reward.xp)",
-                                  note: result.attempts == 0 ? L("Inclusief 20% bonus: geen pogingen") : nil)
-                        Divider()
-                        rewardRow(L("Munten"), value: "+\(result.reward.coins)")
+                                  note: result.xpCapped ? L("Boven 6 uur per dag tellen minuten niet meer voor XP. Rust is ook studeren.") : nil)
+                        if result.weekBonusXP > 0 {
+                            Divider()
+                            rewardRow(L("Weekdoel gehaald"), value: "+\(result.weekBonusXP)")
+                        }
                         if result.reward.freeMinutes > 0 {
                             Divider()
-                            rewardRow(L("Pauzetegoed"), value: "+\(result.reward.freeMinutes) min")
+                            rewardRow(L("Pauzetegoed"), value: L("+\(result.reward.freeMinutes) min", comment: "Extra pauzetegoed"))
                         }
                         if result.levelAfter > result.levelBefore {
                             Divider()
                             Label("Level \(result.levelAfter): \(Rewards.levelName(result.levelAfter))", systemImage: "arrow.up.circle")
                                 .font(.subheadline.weight(.semibold))
                         }
-                        if result.usedFreeze {
-                            Divider()
-                            Label("Een streak-freeze heeft je streak gered", systemImage: "snowflake").font(.subheadline)
-                        }
-                        if result.earnedFreeze {
-                            Divider()
-                            Label("Je verdiende een streak-freeze", systemImage: "snowflake").font(.subheadline)
-                        }
                     }
-                } else {
+                }
+
+                if !result.completed {
                     Card {
-                        Text("Je bent vroeg gestopt, dus dit blok levert geen beloning op. Kies volgende keer gerust een korter blok.")
+                        Text(result.focusedMinutes >= XPRules.earlyStopMinimumMinutes
+                             ? L("Vroeg gestopt. Je gefocuste minuten tellen gewoon mee. Pauzetegoed krijg je alleen voor een afgerond blok.")
+                             : result.focusedMinutes > 0
+                             ? L("Vroeg gestopt na minder dan 10 minuten. Dit blok levert geen XP op; je minuten staan wel in je geschiedenis.")
+                             : L("Dit blok had geen gefocuste minuten. Kies volgende keer gerust een korter blok."))
                             .font(.subheadline).foregroundStyle(.secondary)
                     }
+                }
+
+                if result.suggestBreak {
+                    BreakSuggestionCard()
+                }
+
+                WeekRhythmCard(week: result.week)
+
+                SeasonMapCompact()
+
+                if !result.newRecords.isEmpty {
+                    Card(title: L("Nieuw record")) {
+                        ForEach(result.newRecords) { kind in
+                            Label(kind.title, systemImage: kind.symbol).font(.subheadline.weight(.semibold))
+                        }
+                    }
+                }
+
+                // Na een afgerond blok, in context: Apple Health koppelen (strategie sectie 11, onboarding stap 5).
+                if offerHealth == true {
+                    HealthConnectCard()
+                }
+
+                if !parkedNotes.isEmpty {
+                    Card(title: L("Geparkeerd tijdens dit blok")) {
+                        ForEach(parkedNotes) { note in
+                            Button {
+                                Haptics.selection()
+                                store.toggle(note)
+                            } label: {
+                                Label {
+                                    Text(note.text)
+                                        .strikethrough(note.done)
+                                        .foregroundStyle(note.done ? Color.secondary : Color.primary)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                } icon: {
+                                    Image(systemName: note.done ? "checkmark.circle.fill" : "circle")
+                                        .foregroundStyle(note.done ? Color.secondary : Color.primary)
+                                }
+                                .font(.subheadline)
+                                .frame(minHeight: Theme.Size.minTapTarget)
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(note.done ? .isSelected : [])
+                            .accessibilityHint(Text("Vinkt deze gedachte af."))
+                        }
+                        Text("Afvinken wat je meteen kunt doen. De rest staat bij Meer > Parkeerlijst.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
+                }
+
+                nextBlockCard
+
+                // Na het derde afgeronde blok: samen studeren voorstellen (strategie sectie 7, Resultaat).
+                if result.completed && showInviteCard {
+                    SamenInviteCard(moment: .thirdBlock)
                 }
 
                 if !result.newAchievements.isEmpty {
@@ -299,25 +406,68 @@ struct ResultView: View {
                                 Image(systemName: a.symbol).foregroundStyle(.tint)
                             }
                         }
-                        Text("+\(Rewards.achievementCoins) munten per prestatie")
-                            .font(.footnote).foregroundStyle(.secondary)
                     }
                 }
 
             }
+            // Eén hoofdactie: de vervolgstap. Zolang er niets gepland is, is dat "Plan volgend blok";
+            // daarna "Klaar". Afsluiten kan altijd met de knop eronder (HIG Buttons › Style).
             .floatingBottomBar {
-                Button {
-                    store.lastResult = nil
-                } label: {
-                    PrimaryButtonLabel(L("Klaar"))
+                VStack(spacing: Theme.Spacing.xs) {
+                    if plannedNext == nil {
+                        Button {
+                            Haptics.tap()
+                            showPlanner = true
+                        } label: {
+                            PrimaryButtonLabel(L("Plan volgend blok"), systemImage: "calendar.badge.plus")
+                        }
+                        .primaryButtonStyle()
+                        Button("Niet nu") { store.lastResult = nil }
+                            .font(.subheadline)
+                            .frame(minHeight: Theme.Size.minTapTarget)
+                    } else {
+                        Button {
+                            store.lastResult = nil
+                        } label: {
+                            PrimaryButtonLabel(L("Klaar"))
+                        }
+                        .primaryButtonStyle()
+                    }
                 }
-                .primaryButtonStyle()
                 .padding(.horizontal, Theme.Spacing.screen)
                 .padding(.bottom, Theme.Spacing.s)
                 .frame(maxWidth: 600)
             }
+            .onAppear { showInviteCard = SamenInviteMoment.shouldShowAfterBlock(completedCount: store.completedCount) }
             .navigationTitle(L("Resultaat"))
             .navigationBarTitleDisplayMode(.inline)
+            .onAppear {
+                if offerHealth == nil {
+                    offerHealth = energy.takeConnectionOffer(blockCompleted: result.completed)
+                }
+            }
+            .sheet(isPresented: $showPlanner) {
+                PlanNextBlockView(initial: plannedNext ?? store.prefs.suggestedNextBlock(after: Date()))
+                    .presentationDetents([.medium, .large])
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var nextBlockCard: some View {
+        if let date = plannedNext {
+            Card(title: L("Volgend blok")) {
+                HStack {
+                    Label(date.appFormatted(date: .abbreviated, time: .shortened), systemImage: "calendar")
+                        .font(.subheadline.weight(.semibold))
+                    Spacer(minLength: Theme.Spacing.s)
+                    Button("Wijzig") { showPlanner = true }
+                        .font(.subheadline)
+                        .frame(minHeight: Theme.Size.minTapTarget)
+                }
+                Text("Je krijgt op dat moment één melding, zonder je taak erin.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
         }
     }
 
@@ -331,5 +481,52 @@ struct ResultView: View {
             Text(value).font(.body.weight(.semibold)).monospacedDigit()
         }
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// Het volgende blok plannen vanaf het resultaatscherm: één datum en tijd, één melding.
+struct PlanNextBlockView: View {
+    @EnvironmentObject private var store: AppStore
+    @Environment(\.dismiss) private var dismiss
+    @State private var date: Date
+
+    init(initial: Date) {
+        _date = State(initialValue: initial)
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    DatePicker("Wanneer", selection: $date, in: Date()..., displayedComponents: [.date, .hourAndMinute])
+                } footer: {
+                    Text("Je krijgt op dat moment één melding, zonder je taak erin.")
+                }
+                if store.prefs.nextPlanned != nil {
+                    Section {
+                        Button("Niet meer plannen", role: .destructive) {
+                            store.cancelPlannedBlock()
+                            dismiss()
+                        }
+                    }
+                }
+            }
+            .navigationTitle(L("Plan volgend blok"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Annuleer") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Plan") {
+                        AppStore.requestNotificationPermission()
+                        Haptics.success()
+                        store.planNextBlock(at: date)
+                        dismiss()
+                    }
+                    .confirmationTint()
+                }
+            }
+        }
     }
 }

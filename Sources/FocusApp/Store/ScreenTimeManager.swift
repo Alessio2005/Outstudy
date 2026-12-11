@@ -169,3 +169,18 @@ final class ScreenTimeManager: ObservableObject {
         if !names.isEmpty { center.stopMonitoring(names) }
     }
 }
+
+#if DEBUG
+// MARK: - Voorbeeldregels voor screenshots (alleen Debug, wordt nooit opgeslagen of gestart)
+
+extension ScreenTimeManager {
+    func loadScreenshotDemo() {
+        rules = [
+            FocusRule(name: L("Ochtendblok", comment: "Voorbeeldnaam vaste studietijd voor screenshots"), kind: .schedule,
+                      startHour: 9, startMinute: 0, endHour: 11, endMinute: 0, weekdays: [2, 3, 5]),
+            FocusRule(name: L("Middagblok", comment: "Voorbeeldnaam vaste studietijd voor screenshots"), kind: .schedule,
+                      startHour: 14, startMinute: 0, endHour: 15, endMinute: 30, weekdays: [2, 4, 6]),
+        ]
+    }
+}
+#endif

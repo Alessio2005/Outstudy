@@ -12,9 +12,14 @@ final class AppStore: ObservableObject {
     @Published private(set) var sessions: [StudySession]
     @Published private(set) var notes: [ParkedNote]
     @Published private(set) var lists: [BlockList]
+    /// Tentamens en deadlines (tab Plannen).
     @Published private(set) var active: ActiveSession?
     @Published var lastResult: SessionResult?
     @Published var lastError: String?
+    /// Onboarding-antwoorden, laatste blok en volgend gepland blok (`prefs.json`).
+    @Published private(set) var prefs: StudyPrefs
+    /// Funnelmeting, alleen op dit toestel (`funnel.json`). Zie `FunnelLog`.
+    @Published private(set) var funnel: FunnelLog
 
     private let center = DeviceActivityCenter()
     private let folder: URL
@@ -31,7 +36,8 @@ final class AppStore: ObservableObject {
         notes = Self.read([ParkedNote].self, "notes.json", in: dir) ?? []
         lists = Self.read([BlockList].self, "lists.json", in: dir) ?? [BlockList(name: L("Social media", comment: "Naam van de eerste blokkeerlijst"))]
         active = FocusShared.activeSession()
-        migrateThemes()
+        prefs = Self.read(StudyPrefs.self, "prefs.json", in: dir) ?? StudyPrefs()
+        funnel = Self.read(FunnelLog.self, "funnel.json", in: dir) ?? FunnelLog()
 
         do {
             try LocalFiles.prepareFolder(dir)
@@ -40,13 +46,25 @@ final class AppStore: ObservableObject {
         }
         // Een export is alleen bedoeld om direct te delen; restanten van een vorige keer gaan weg.
         try? LocalFiles.removeExports()
+        // Na de map: eenmalige overstap naar weekritme en seizoenen, en een afgelopen seizoen afsluiten.
+        migrateProgression()
+        rollOverSeason()
     }
 
     // MARK: Opslag
 
     private static func read<T: Decodable>(_ type: T.Type, _ name: String, in folder: URL) -> T? {
-        guard let data = try? Data(contentsOf: folder.appendingPathComponent(name)) else { return nil }
-        return try? JSONDecoder().decode(type, from: data)
+        let url = folder.appendingPathComponent(name)
+        guard let data = try? Data(contentsOf: url) else { return nil }
+        do {
+            return try JSONDecoder().decode(type, from: data)
+        } catch {
+            // Niet te lezen (bijv. een bestand van een nieuwere versie)? Bewaar het origineel naast de
+            // nieuwe gegevens, zodat het bij de volgende keer opslaan niet verloren gaat.
+            let copy = folder.appendingPathComponent("unreadable-\(Int(Date().timeIntervalSince1970))-\(name)") // l10n-ok
+            try? LocalFiles.write(data, to: copy)
+            return nil
+        }
     }
 
     private func write<T: Encodable>(_ value: T, _ name: String) {
@@ -62,6 +80,13 @@ final class AppStore: ObservableObject {
     private func saveSessions() { write(sessions, "sessions.json") }
     private func saveNotes() { write(notes, "notes.json") }
     private func saveLists() { write(lists, "lists.json") }
+    private func savePrefs() { write(prefs, "prefs.json") }
+    private func saveFunnel() {
+        #if DEBUG
+        if ScreenshotMode.isOn { return }
+        #endif
+        write(funnel, "funnel.json")
+    }
 
     func updateProfile(_ change: (inout Profile) -> Void) {
         change(&profile)
@@ -70,9 +95,34 @@ final class AppStore: ObservableObject {
 
     // MARK: Afgeleide waarden
 
-    var theme: AppTheme { AppTheme.with(id: profile.themeID) }
+    var theme: AppTheme { .graphite }
     var level: Int { Rewards.level(forXP: profile.xp) }
-    var currentStreak: Int { Streaks.current(profile.streakState, today: Day.number(Date())) }
+    /// Dagen op rij, alleen voor de gedeelde ranglijst (serverveld). De app toont het weekritme.
+    var currentStreak: Int { LegacyStreak.daysInRow(sessions) }
+
+    var thisWeek: WeekSummary { WeekRhythm.week(containing: Date(), sessions: sessions, settings: profile.progress) }
+    var currentSeason: Season { profile.season ?? Seasons.first(now: Date(), settings: profile.progress) }
+    var seasonMap: SeasonMapData {
+        SeasonMapData.make(season: currentSeason, sessions: sessions, settings: profile.progress, now: Date())
+    }
+    var records: PersonalRecords {
+        PersonalRecords.make(sessions: sessions, pastSeasons: profile.pastSeasons, current: profile.season)
+    }
+
+    /// Bron voor Energie (Apple Health). Zonder bron blijft Energie leeg en werkt alles gewoon.
+    var energySource: EnergySource?
+
+    func attribute(_ kind: AttributeKind) -> Int? {
+        let now = Date()
+        switch kind {
+        case .focus: return Attributes.focus(sessions, settings: profile.progress, now: now)
+        case .rhythm: return Attributes.rhythm(sessions, settings: profile.progress, now: now)
+        case .energy: return energySource?.energyScore(now: now)
+        }
+    }
+
+    /// Studeer je al 3 uur (bijna) aan één stuk? Dan stelt de app eerst een pauze voor.
+    var suggestsBreak: Bool { XPRules.suggestsBreak(sessions, now: Date()) }
     var attempts: Int { FocusShared.sessionAttempts }
 
     /// De app volgt altijd licht/donker van iOS (HIG: geen eigen weergave-instelling in de app).
@@ -136,7 +186,8 @@ final class AppStore: ObservableObject {
     /// Kan iOS op dit moment echt blokkeren?
     static var canBlock: Bool { AuthorizationCenter.shared.authorizationStatus == .approved }
 
-    func start(task: String, subject: String, plan: SessionPlan, list: BlockList, strict: Bool) {
+    func start(task: String, subject: String, plan: SessionPlan, list: BlockList, strict: Bool,
+               secondsToStart: Int? = nil) {
         // Een studieblok belooft echte blokkade (en beloningen). Zonder toestemming of zonder
         // gekozen apps start het daarom niet; het startscherm legt uit wat er nog nodig is.
         guard Self.canBlock, list.hasSelection else {
@@ -156,6 +207,16 @@ final class AppStore: ObservableObject {
         Blocker.blockSession(session)
         scheduleMonitoring(for: session)
         scheduleNotifications(for: session)
+
+        updatePrefs {
+            $0.lastBlock = LastBlock(task: session.task, subject: session.subject, plan: plan,
+                                     listID: list.id, strict: strict)
+            // Het geplande blok is nu begonnen (of vervangen door dit blok).
+            if let planned = $0.nextPlanned, planned < Date().addingTimeInterval(3 * 3600) { $0.nextPlanned = nil }
+        }
+        updateFunnel { $0.blockStarted(secondsToStart: secondsToStart) }
+        rememberLastBlock(task: session.task, subject: session.subject, plan: plan, list: list, strict: strict)
+        publishWidgets()
     }
 
     /// Elke focusronde krijgt een eigen DeviceActivity-interval, zodat de extensie
@@ -188,7 +249,7 @@ final class AppStore: ObservableObject {
 
     private func scheduleNotifications(for session: ActiveSession) {
         let nc = UNUserNotificationCenter.current()
-        nc.removeAllPendingNotificationRequests()
+        Self.removeSessionNotifications()
         func add(_ id: String, _ title: String, _ body: String, at date: Date) {
             let seconds = date.timeIntervalSinceNow
             guard seconds > 1 else { return }
@@ -212,6 +273,10 @@ final class AppStore: ObservableObject {
         add("done", L("Studieblok klaar", comment: "Titel van melding"),
             L("Goed gedaan! Open Outstudy voor je beloning.", comment: "Melding"), at: session.endsAt)
     }
+
+    /// Meldingen van een lopend blok. Alleen die worden geschrapt bij een nieuw of afgerond blok, zodat
+    /// andere meldingen (zoals de herinnering voor het einde van de Plus-proef) blijven staan.
+    static let sessionNotificationIDs: [String] = ["done"] + (0...20).flatMap { ["break.\($0)", "focus.\($0)"] } // l10n-ok
 
     static func requestNotificationPermission() {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
@@ -247,6 +312,7 @@ final class AppStore: ObservableObject {
         } catch {
             lastError = L("De pauze kon niet automatisch eindigen. Open Outstudy om weer te blokkeren.")
         }
+        publishWidgets()
         return true
     }
 
@@ -267,6 +333,9 @@ final class AppStore: ObservableObject {
             }
         }
         for run in FocusShared.takePendingRuns() { record(run) }
+        rollOverSeason()
+        noteAppOpened()
+        publishWidgets()
         objectWillChange.send()
     }
 
@@ -277,7 +346,8 @@ final class AppStore: ObservableObject {
         // Is de Schermtijd-toestemming tijdens het blok ingetrokken, dan waren de apps niet
         // (meer) geblokkeerd. Zo'n blok telt niet als afgerond en levert geen beloning op.
         var completed = completed
-        if completed && !Self.canBlock {
+        let controlled = Self.canBlock
+        if completed && !controlled {
             completed = false
             lastError = L("Schermtijd-toestemming is tijdens je blok uitgezet. Dit blok telt daarom niet voor beloningen.")
         }
@@ -286,16 +356,23 @@ final class AppStore: ObservableObject {
         active = nil
         Blocker.unblockSession()
         stopSessionMonitoring()
-        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        Self.removeSessionNotifications()
 
         let now = min(Date(), session.endsAt)
         let focused = max(session.plan.focusedSeconds(at: now.timeIntervalSince(session.startedAt)) - session.pauseUsedSeconds, 0)
-        let minutes = Int(focused / 60)
-        lastResult = award(
+        // Zonder blokkade waren de minuten niet gecontroleerd: dan tellen ze nergens mee.
+        let minutes = controlled ? Int(focused / 60) : 0
+        var result = award(
             task: session.task, subject: session.subject, listName: session.listName,
             start: session.startedAt, end: now, planned: session.plan.plannedFocusMinutes,
-            focused: minutes, attempts: attempts, strict: session.strict, completed: completed, scheduled: false
+            focused: minutes, attempts: attempts, strict: session.strict, completed: completed, scheduled: false,
+            controlled: controlled
         )
+        result.sessionStart = session.startedAt
+        lastResult = result
+        if completed { updateFunnel { $0.blockCompleted() } }
+        LiveActivityController.endAll(summaryAttempts: attempts)
+        publishWidgets()
     }
 
     /// Een vaste studietijd die buiten de app liep telt als afgerond blok.
@@ -311,8 +388,15 @@ final class AppStore: ObservableObject {
 
     private func award(task: String, subject: String, listName: String, start: Date, end: Date,
                        planned: Int, focused: Int, attempts: Int, strict: Bool, completed: Bool,
-                       scheduled: Bool) -> SessionResult {
-        let reward = Rewards.sessionReward(focusedMinutes: focused, blockedAttempts: attempts, completed: completed)
+                       scheduled: Bool, controlled: Bool = true) -> SessionResult {
+        // Alleen gecontroleerde minuten: `finish` en `record` komen hier alleen na een blok met
+        // echte Schermtijd-blokkade. Boven 6 uur per dag geen extra XP.
+        let creditedToday = XPRules.creditedMinutes(on: start, sessions: sessions)
+        let reward = controlled
+            ? Rewards.sessionReward(focusedMinutes: focused, completed: completed, creditedToday: creditedToday)
+            : .none
+        let recordsBefore = records
+        let levelBefore = level
         sessions.insert(StudySession(
             startedAt: start, endedAt: end, plannedFocusMinutes: planned, focusedMinutes: focused,
             task: task, subject: subject, listName: listName, strict: strict, attempts: attempts,
@@ -321,64 +405,182 @@ final class AppStore: ObservableObject {
         sessions.sort { $0.startedAt > $1.startedAt }
         saveSessions()
 
-        let today = Day.number(Date())
-        let levelBefore = level
-        let update = Streaks.update(profile.streakState, today: today, minutesToday: minutesToday)
+        // Weekdoel gehaald? Eén kleine bonus per week.
+        let week = WeekRhythm.week(containing: start, sessions: sessions, settings: profile.progress)
+        let weekKey = ProgressCalendar.weekKey(start)
+        let weekBonus = week.goalReached && !profile.weekGoalWeeks.contains(weekKey) ? XPRules.weekGoalBonus : 0
         updateProfile { p in
-            p.xp += reward.xp
-            p.coins += reward.coins
+            p.xp += reward.xp + weekBonus
             p.pauseBank = min(p.pauseBank + reward.freeMinutes, Rewards.maxPauseBank)
-            p.streak = update.state.streak
-            p.lastStreakDay = update.state.lastDay
-            p.freezes = update.state.freezes
+            if weekBonus > 0 { p.weekGoalWeeks.insert(weekKey) }
         }
-        let streakNow = currentStreak
-        let stats = AchievementStats(
-            completedSessions: completedCount,
-            totalMinutes: totalMinutes,
-            streak: streakNow,
-            strictCompleted: sessions.filter { $0.completed && $0.strict }.count,
-            cleanSessions: sessions.filter { $0.completed && $0.attempts == 0 }.count,
-            parkedNotes: notes.count,
-            level: level
-        )
-        let newly = Achievement.newlyUnlocked(stats, unlocked: profile.achievements)
-        if !newly.isEmpty {
-            updateProfile { p in
-                p.achievements.formUnion(newly.map(\.rawValue))
-                p.coins += newly.count * Rewards.achievementCoins
-            }
-        }
+        let newly = unlockAchievements()
         return SessionResult(
             completed: completed, task: task, focusedMinutes: focused, attempts: attempts, reward: reward,
-            streak: streakNow, usedFreeze: update.usedFreeze, earnedFreeze: update.earnedFreeze,
+            weekBonusXP: weekBonus, xpCapped: reward.xp < focused,
+            suggestBreak: XPRules.suggestsBreak(sessions, now: max(end, Date())),
+            week: thisWeek,
+            newRecords: records.improved(over: recordsBefore),
             newAchievements: newly, levelBefore: levelBefore, levelAfter: level
         )
     }
 
-    // MARK: Winkel
+    // MARK: Onboarding, herhalen en volgend blok
 
-    /// Sinds het monochrome ontwerp bestaan de kleurthema's Groen en Roze niet meer. Wie ze had
-    /// gekocht krijgt de munten terug; wie ze gebruikte gaat terug naar Grafiet.
-    private func migrateThemes() {
-        let retired = profile.ownedThemes.filter { AppTheme.retired[$0] != nil }
-        let inUseRetired = AppTheme.all.contains { $0.id == profile.themeID } == false
-        guard !retired.isEmpty || inUseRetired else { return }
-        var p = profile
-        p.coins += retired.reduce(0) { $0 + (AppTheme.retired[$1] ?? 0) }
-        p.ownedThemes.subtract(retired)
-        if inUseRetired { p.themeID = AppTheme.all[0].id }
-        profile = p
-        saveProfile()
+    func updatePrefs(_ change: (inout StudyPrefs) -> Void) {
+        change(&prefs)
+        savePrefs()
     }
 
-    func buy(_ theme: AppTheme) {
-        guard !profile.ownedThemes.contains(theme.id), profile.coins >= theme.price else { return }
-        updateProfile { p in
-            p.coins -= theme.price
-            p.ownedThemes.insert(theme.id)
-            p.themeID = theme.id
+    func updateFunnel(_ change: (inout FunnelLog) -> Void) {
+        change(&funnel)
+        saveFunnel()
+    }
+
+    /// Bij elke keer openen: meting beginnen (bestaande gebruikers apart) en de dag als actief tellen.
+    func noteAppOpened() {
+        updateFunnel {
+            $0.begin(at: Date(), existingUser: profile.onboardingDone)
+            $0.markActive()
         }
+    }
+
+    /// Focusminuten deze week (maandag tot nu), voor het weekdoel.
+    var minutesThisWeek: Int {
+        var cal = Calendar(identifier: .iso8601)
+        cal.timeZone = .current
+        guard let start = cal.dateInterval(of: .weekOfYear, for: Date())?.start else { return 0 }
+        return sessions.filter { $0.startedAt >= start }.reduce(0) { $0 + $1.focusedMinutes }
+    }
+
+    /// De eerste blokkeerlijst, voor de onboarding.
+    var firstList: BlockList {
+        lists.first ?? BlockList(name: L("Social media", comment: "Naam van de eerste blokkeerlijst"))
+    }
+
+    static let nextBlockNotificationID = "plan.next"
+
+    /// Plant het volgende blok: één melding op dat tijdstip, zonder taak erin (vergrendelscherm).
+    func planNextBlock(at date: Date) {
+        updatePrefs { $0.nextPlanned = date }
+        updateFunnel { $0.mark(.nextBlockPlanned) }
+        let nc = UNUserNotificationCenter.current()
+        nc.removePendingNotificationRequests(withIdentifiers: [Self.nextBlockNotificationID])
+        let seconds = date.timeIntervalSinceNow
+        guard seconds > 60 else { return }
+        let content = UNMutableNotificationContent()
+        content.title = L("Tijd voor je studieblok", comment: "Titel van melding: gepland blok")
+        content.body = L("Je had dit blok gepland. Open Outstudy en start met één tik.", comment: "Melding: gepland blok")
+        content.sound = .default
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
+        nc.add(UNNotificationRequest(identifier: Self.nextBlockNotificationID, content: content, trigger: trigger))
+    }
+
+    func cancelPlannedBlock() {
+        updatePrefs { $0.nextPlanned = nil }
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [Self.nextBlockNotificationID])
+    }
+
+    /// Meldingen van een lopend blok (pauzes, rondes, einde). Een gepland volgend blok blijft staan.
+    static func removeSessionNotifications() {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: sessionNotificationIDs)
+    }
+
+    // MARK: Prestaties
+
+    private var achievementStats: AchievementStats {
+        let now = Date()
+        let weeks = WeekRhythm.pastWeeks(520, sessions: sessions, settings: profile.progress, now: now)
+            + [WeekRhythm.week(containing: now, sessions: sessions, settings: profile.progress, now: now)]
+        let season = currentSeason
+        return AchievementStats(
+            completedSessions: completedCount,
+            totalMinutes: totalMinutes,
+            strictCompleted: sessions.filter { $0.completed && $0.strict }.count,
+            cleanSessions: sessions.filter { $0.completed && $0.attempts == 0 }.count,
+            parkedNotes: notes.count,
+            longestBlock: sessions.filter(\.completed).map(\.focusedMinutes).max() ?? 0,
+            weekGoalsReached: max(profile.weekGoalWeeks.count, weeks.filter(\.goalReached).count),
+            rhythmWeeks: weeks.filter(\.rhythmReached).count,
+            seasonsFinished: profile.pastSeasons.filter { $0.studiedDays > 0 }.count,
+            seasonGoalsReached: profile.pastSeasons.filter(\.goalReached).count
+                + (season.minutes(sessions) >= season.goalMinutes ? 1 : 0)
+        )
+    }
+
+    /// Nieuwe prestaties vastleggen, met het seizoen waarin ze behaald zijn. Behaald blijft behaald.
+    @discardableResult
+    private func unlockAchievements() -> [Achievement] {
+        let newly = Achievement.newlyUnlocked(achievementStats, unlocked: profile.achievements)
+        guard !newly.isEmpty else { return [] }
+        let seasonID = currentSeason.id
+        updateProfile { p in
+            for a in newly {
+                p.achievements.insert(a.rawValue)
+                p.achievementSeasons[a.rawValue] = seasonID
+            }
+        }
+        return newly
+    }
+
+    // MARK: Progressie en seizoenen
+
+    /// Eenmalige, veilige overstap naar weekritme en seizoenen. XP, level, pauzetegoed, blokken
+    /// en behaalde prestaties blijven precies zoals ze waren; er komt alleen iets bij.
+    /// Het oude profiel wordt eerst apart bewaard (profile-v1-backup.json).
+    private func migrateProgression() {
+        guard profile.progressionVersion < 2 else { return }
+        let original = folder.appendingPathComponent("profile.json") // l10n-ok
+        let backup = folder.appendingPathComponent("profile-v1-backup.json") // l10n-ok
+        if let data = try? Data(contentsOf: original), !FileManager.default.fileExists(atPath: backup.path) {
+            try? LocalFiles.write(data, to: backup)
+        }
+        var p = profile
+        if p.season == nil { p.season = Seasons.first(now: Date(), settings: p.progress) }
+        // Al behaalde prestaties horen bij "vóór de seizoenen".
+        for id in p.achievements where p.achievementSeasons[id] == nil {
+            p.achievementSeasons[id] = 0
+        }
+        // Weken waarin het weekdoel al gehaald was, krijgen achteraf geen bonus-XP, maar tellen
+        // wel voor de prestatie "Weekdoel gehaald".
+        for w in WeekRhythm.pastWeeks(520, sessions: sessions, settings: p.progress, now: Date()) where w.goalReached {
+            p.weekGoalWeeks.insert(ProgressCalendar.weekKey(w.start))
+        }
+        p.progressionVersion = 2
+        profile = p
+        saveProfile()
+        unlockAchievements()
+    }
+
+    /// Afgelopen seizoen afsluiten en het volgende beginnen.
+    private func rollOverSeason() {
+        guard let season = profile.season,
+              let roll = Seasons.rollOver(current: season, sessions: sessions, now: Date()) else { return }
+        updateProfile { p in
+            p.pastSeasons.append(roll.archived)
+            p.season = roll.next
+        }
+        unlockAchievements()
+    }
+
+    /// Doelen en seizoen aanpassen. XP, levels, records en prestaties veranderen hier nooit door.
+    func updateProgress(settings: ProgressSettings, season: Season) {
+        var settings = settings
+        settings.weeklyGoalMinutes = min(max(settings.weeklyGoalMinutes, ProgressSettings.weeklyGoalRange.lowerBound),
+                                         ProgressSettings.weeklyGoalRange.upperBound)
+        settings.rhythmTargetDays = min(max(settings.rhythmTargetDays, ProgressSettings.rhythmRange.lowerBound),
+                                        ProgressSettings.rhythmRange.upperBound)
+        var season = season
+        season.weeks = min(max(season.weeks, Season.weekRange.lowerBound), Season.weekRange.upperBound)
+        season.goalMinutes = max(season.goalMinutes, 60)
+        season.name = InputLimits.clean(season.name, to: InputLimits.subject)
+        season.start = ProgressCalendar.startOfWeek(season.start)
+        season.confirmed = true
+        updateProfile { p in
+            p.progress = settings
+            p.season = season
+        }
+        rollOverSeason()
     }
 
     // MARK: Gegevens
@@ -388,6 +590,10 @@ final class AppStore: ObservableObject {
         var sessions: [StudySession]
         var notes: [ParkedNote]
         var blockLists: [String]
+        var studyPrefs: StudyPrefs
+        var funnel: FunnelLog
+        /// Tentamens en doelen per vak. Altijd in de export, ook zonder Plus.
+        var studyPlan: StudyPlanData
         var exportedAt = Date()
     }
 
@@ -396,7 +602,9 @@ final class AppStore: ObservableObject {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         encoder.dateEncodingStrategy = .iso8601
-        let export = Export(profile: profile, sessions: sessions, notes: notes, blockLists: lists.map(\.name))
+        let export = Export(profile: profile, sessions: sessions, notes: notes, blockLists: lists.map(\.name),
+                            studyPrefs: prefs, funnel: funnel,
+                            studyPlan: StudyPlanStore.load(from: folder.appendingPathComponent(StudyPlanStore.fileName)))
         return try LocalFiles.writeExport(try encoder.encode(export))
     }
 
@@ -434,6 +642,8 @@ final class AppStore: ObservableObject {
         }
         leftovers += LocalFiles.removeAllFiles(in: folder)
         leftovers += FocusShared.wipe()
+        WidgetBridge.wipe()
+        LiveActivityController.endAll(summaryAttempts: nil)
 
         profile = Profile()
         sessions = []
@@ -442,6 +652,8 @@ final class AppStore: ObservableObject {
         active = nil
         lastResult = nil
         lastError = nil
+        prefs = StudyPrefs()
+        funnel = FunnelLog()
 
         if !leftovers.isEmpty {
             let error = WipeError(leftovers: leftovers)
@@ -464,7 +676,7 @@ extension AppStore {
                                 plannedFocusMinutes: minutes, focusedMinutes: completed ? minutes : minutes / 3,
                                 task: task, subject: subject, listName: "Social media", strict: false,
                                 attempts: completed ? 0 : 2, completed: completed,
-                                reward: completed ? SessionReward(xp: minutes, coins: minutes / 10, freeMinutes: minutes >= 50 ? 10 : 0) : .none)
+                                reward: SessionReward(xp: completed ? minutes : minutes / 3, freeMinutes: completed && minutes >= 50 ? 10 : 0))
         }
         sessions = [
             session(daysAgo: 0, minutes: 50, task: L("Hoofdstuk 3 samenvatten", comment: "Voorbeeldtekst voor screenshots"), subject: L("Statistiek", comment: "Voorbeeldvak voor screenshots")),
@@ -477,19 +689,27 @@ extension AppStore {
         ]
         var p = Profile()
         p.xp = 620
-        p.coins = 48
         p.pauseBank = 15
-        p.streak = 5
-        p.lastStreakDay = Day.number(now)
-        p.freezes = 1
-        p.onboardingDone = screen != "onboarding"
-        p.achievements = ["first", "five", "streak3", "clean", "hours10"]
+        p.onboardingDone = !screen.hasPrefix("onboarding")
+        p.achievements = ["first", "hours10", "weekGoal"]
+        p.achievementSeasons = ["first": 0, "hours10": 0, "weekGoal": 2]
         p.nickname = "Sam"
+        p.progressionVersion = 2
+        p.progress.restWeekdays = [1] // zondag
+        // Seizoen dat drie weken geleden begon, zodat de seizoenskaart al gevuld is.
+        p.season = Season(id: 2, start: ProgressCalendar.addDays(-21, to: ProgressCalendar.startOfWeek(now)),
+                          weeks: 10, goalMinutes: 6000, confirmed: true)
+        p.pastSeasons = [SeasonRecord(id: 1, name: "", start: ProgressCalendar.addDays(-91, to: ProgressCalendar.startOfWeek(now)),
+                                      weeks: 10, goalMinutes: 5000, minutes: 5220, studiedDays: 41)]
         profile = p
         notes = [ParkedNote(sessionStart: nil, text: L("Mail docent over deadline", comment: "Voorbeeldtekst voor screenshots")),
                  ParkedNote(sessionStart: nil, text: L("Boodschappen bestellen", comment: "Voorbeeldtekst voor screenshots"), done: true)]
 
         let list = lists.first ?? BlockList(name: "Social media")
+        prefs = StudyPrefs(distraction: .social, studyMoment: .evening, weeklyGoalHours: 5,
+                           lastBlock: LastBlock(task: L("Hoofdstuk 3 samenvatten", comment: "Voorbeeldtekst voor screenshots"),
+                                                subject: L("Statistiek", comment: "Voorbeeldvak voor screenshots"),
+                                                plan: .single(45), listID: list.id, strict: false))
         switch screen {
         case "active":
             active = ActiveSession(startedAt: now.addingTimeInterval(-11 * 60 - 23), plan: SessionPlan(focusMinutes: 25, breakMinutes: 5, rounds: 4),
@@ -498,9 +718,11 @@ extension AppStore {
             notes.append(ParkedNote(sessionStart: active?.startedAt, text: L("Mail docent over deadline", comment: "Voorbeeldtekst voor screenshots")))
         case "result":
             lastResult = SessionResult(completed: true, task: L("Hoofdstuk 3 samenvatten", comment: "Voorbeeldtekst voor screenshots"), focusedMinutes: 50, attempts: 0,
-                                       reward: SessionReward(xp: 60, coins: 5, freeMinutes: 10), streak: 5,
-                                       usedFreeze: false, earnedFreeze: false, newAchievements: [.five],
-                                       levelBefore: 3, levelAfter: 3)
+                                       reward: SessionReward(xp: 50, freeMinutes: 10), weekBonusXP: 50,
+                                       week: thisWeek, newRecords: [.bestWeek], newAchievements: [.weekGoal],
+                                       levelBefore: 3, levelAfter: 3, sessionStart: now.addingTimeInterval(-50 * 60))
+            notes.insert(ParkedNote(sessionStart: now.addingTimeInterval(-50 * 60),
+                                    text: L("Mail docent over deadline", comment: "Voorbeeldtekst voor screenshots")), at: 0)
         default:
             break
         }

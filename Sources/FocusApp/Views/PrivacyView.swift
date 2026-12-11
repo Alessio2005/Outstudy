@@ -19,15 +19,34 @@ struct PrivacyView: View {
                 }
             }
 
+            Card(title: L("Apple Health (optioneel)")) {
+                Text("Koppel je Apple Health, dan leest Outstudy alleen je slaap en stappen om je energie voor vandaag te tonen. Outstudy bewaart deze gegevens niet, schrijft niets naar Apple Health en stuurt ze nooit naar de vriendenserver, naar vrienden of naar iCloud. Ze tellen nooit mee voor XP of de ranglijst.")
+                Text("Uitzetten kan in Meer > Energie. Welke gegevens je deelt, wijzig je in Instellingen > Privacy en beveiliging > Gezondheid > Outstudy.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+
             Card(title: L("Wat Outstudy bewaart")) {
                 bullet("Je naam voor de begroeting (als je die invult)")
                 bullet("Je studieblokken: taak, vak, datum, tijd, duur en of je het blok afrondde")
                 bullet("Hoe vaak je tijdens een blok een geblokkeerde app probeerde te openen")
                 bullet("Je parkeerlijst")
+                bullet("Je antwoorden uit de introductie (wat je afleidt, wanneer je studeert, je weekdoel) en je laatste en volgende geplande blok")
+                bullet("Of en wanneer je de eerste stappen zette, zoals je eerste afgeronde blok")
                 bullet("Je blokkeerlijsten, vaste studietijden en limieten")
-                bullet("XP, munten, streak, prestaties, thema en weergave-instellingen")
+                bullet("XP, doelen, seizoenen, prestaties en weergave-instellingen")
                 Text("Welke apps je kiest, ziet Outstudy zelf niet: iOS geeft alleen versleutelde verwijzingen (tokens) door. Je schermtijd per app leest Outstudy niet uit.")
                     .font(.footnote).foregroundStyle(.secondary)
+            }
+
+            Card(title: L("Eerste stappen")) {
+                Text("Om de app te verbeteren houdt Outstudy alleen op deze iPhone bij of je de eerste stappen zet: vragen beantwoord, apps gekozen, eerste blok gestart en afgerond, volgend blok gepland, en of je op dag 1 en 7 terugkwam. Zonder inhoud. Er gaat niets automatisch naar de makers.")
+                NavigationLink {
+                    FunnelView()
+                } label: {
+                    Label("Bekijk en deel zelf", systemImage: "chevron.right")
+                        .labelStyle(.titleOnly)
+                        .frame(minHeight: Theme.Size.minTapTarget)
+                }
             }
 
             Card(title: L("Waar het staat")) {
@@ -55,6 +74,7 @@ struct PrivacyView: View {
             Card(title: L("Toestemmingen")) {
                 Text("Schermtijd: nodig om apps te blokkeren. Je kunt dit altijd uitzetten in de iOS-instellingen; een lopend blok telt dan niet meer voor beloningen.")
                 Text("Meldingen: voor pauzes en het einde van je blok. Optioneel.")
+                Text("Apple Health: alleen lezen (slaap en stappen), voor je energie op Vandaag. Optioneel.")
             }
 
             Card(title: L("Vragen")) {
@@ -72,7 +92,7 @@ struct PrivacyView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func bullet(_ text: String) -> some View {
+    private func bullet(_ text: LocalizedStringKey) -> some View {
         Label(text, systemImage: "circle.fill")
             .labelStyle(BulletLabelStyle())
     }

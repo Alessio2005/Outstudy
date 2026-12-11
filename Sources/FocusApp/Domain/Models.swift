@@ -5,20 +5,61 @@ import UIKit
 
 struct Profile: Codable, Equatable {
     var xp = 0
-    var coins = 0
     var pauseBank = 0
-    var streak = 0
-    var lastStreakDay: Int?
-    var freezes = 0
-    var themeID = "teal"
-    var ownedThemes: Set<String> = ["teal"]
     /// 0 = systeem, 1 = licht, 2 = donker
     var darkMode = 0
     var onboardingDone = false
     var achievements: Set<String> = []
     var nickname = ""
 
-    var streakState: StreakState { StreakState(streak: streak, lastDay: lastStreakDay, freezes: freezes) }
+    // Progressie (versie 2): weekdoel, weekritme en seizoenen.
+    var progressionVersion = 0
+    var progress = ProgressSettings()
+    var season: Season?
+    var pastSeasons: [SeasonRecord] = []
+    /// Weken (`ProgressCalendar.weekKey`) waarin de weekdoelbonus al gegeven is.
+    var weekGoalWeeks: Set<String> = []
+    /// Prestatie-id → seizoen waarin hij behaald is (0 = vóór de seizoenen).
+    var achievementSeasons: [String: Int] = [:]
+
+    // Vervallen sinds versie 2 (munten, tinten, dagstreak). Ze blijven in het bestand staan zodat
+    // een export of een oudere versie van de app niets kwijtraakt, maar de app gebruikt ze niet meer.
+    var coins = 0
+    var streak = 0
+    var lastStreakDay: Int?
+    var freezes = 0
+    var themeID = "teal"
+    var ownedThemes: Set<String> = ["teal"]
+
+    init() {}
+
+    /// Elk veld is optioneel bij het lezen: een profiel uit een oudere (of nieuwere) versie van de
+    /// app laadt altijd, in plaats van terug te vallen op een leeg profiel en zo XP kwijt te raken.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let d = Profile()
+        func v<T: Decodable>(_ key: CodingKeys, _ fallback: T) -> T {
+            (try? c.decodeIfPresent(T.self, forKey: key)) ?? fallback
+        }
+        xp = v(.xp, d.xp)
+        pauseBank = v(.pauseBank, d.pauseBank)
+        darkMode = v(.darkMode, d.darkMode)
+        onboardingDone = v(.onboardingDone, d.onboardingDone)
+        achievements = v(.achievements, d.achievements)
+        nickname = v(.nickname, d.nickname)
+        progressionVersion = v(.progressionVersion, d.progressionVersion)
+        progress = v(.progress, d.progress)
+        season = (try? c.decodeIfPresent(Season.self, forKey: .season)) ?? nil
+        pastSeasons = v(.pastSeasons, d.pastSeasons)
+        weekGoalWeeks = v(.weekGoalWeeks, d.weekGoalWeeks)
+        achievementSeasons = v(.achievementSeasons, d.achievementSeasons)
+        coins = v(.coins, d.coins)
+        streak = v(.streak, d.streak)
+        lastStreakDay = (try? c.decodeIfPresent(Int.self, forKey: .lastStreakDay)) ?? nil
+        freezes = v(.freezes, d.freezes)
+        themeID = v(.themeID, d.themeID)
+        ownedThemes = v(.ownedThemes, d.ownedThemes)
+    }
 }
 
 struct BlockList: Codable, Equatable, Identifiable {
@@ -51,6 +92,25 @@ struct StudySession: Codable, Equatable, Identifiable {
     var scheduled = false
 }
 
+extension StudySession {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decodeIfPresent(UUID.self, forKey: .id) ?? UUID()
+        startedAt = try c.decode(Date.self, forKey: .startedAt)
+        endedAt = try c.decodeIfPresent(Date.self, forKey: .endedAt) ?? startedAt
+        plannedFocusMinutes = try c.decodeIfPresent(Int.self, forKey: .plannedFocusMinutes) ?? 0
+        focusedMinutes = try c.decodeIfPresent(Int.self, forKey: .focusedMinutes) ?? 0
+        task = try c.decodeIfPresent(String.self, forKey: .task) ?? ""
+        subject = try c.decodeIfPresent(String.self, forKey: .subject) ?? ""
+        listName = try c.decodeIfPresent(String.self, forKey: .listName) ?? ""
+        strict = try c.decodeIfPresent(Bool.self, forKey: .strict) ?? false
+        attempts = try c.decodeIfPresent(Int.self, forKey: .attempts) ?? 0
+        completed = try c.decodeIfPresent(Bool.self, forKey: .completed) ?? false
+        reward = try c.decodeIfPresent(SessionReward.self, forKey: .reward) ?? .none
+        scheduled = try c.decodeIfPresent(Bool.self, forKey: .scheduled) ?? false
+    }
+}
+
 struct ParkedNote: Codable, Equatable, Identifiable {
     var id = UUID()
     var sessionStart: Date?
@@ -66,52 +126,26 @@ struct SessionResult: Equatable, Identifiable {
     var focusedMinutes: Int
     var attempts: Int
     var reward: SessionReward
-    var streak: Int
-    var usedFreeze: Bool
-    var earnedFreeze: Bool
+    /// Extra XP omdat dit blok je weekdoel haalde (één keer per week).
+    var weekBonusXP = 0
+    /// Minder XP dan minuten: je zit vandaag boven de 6 uur.
+    var xpCapped = false
+    /// Je studeert al 3 uur (bijna) aan één stuk: tijd voor een echte pauze.
+    var suggestBreak = false
+    var week: WeekSummary
+    var newRecords: [RecordKind] = []
     var newAchievements: [Achievement]
     var levelBefore: Int
     var levelAfter: Int
+    /// Begin van het blok, om de geparkeerde gedachten van dit blok te tonen.
+    var sessionStart: Date? = nil
 }
 
+/// Accentkleur van de app. Sinds versie 2 is er één tint (Grafiet, `AccentColor`): de
+/// tintenwinkel met munten is geschrapt. `Profile.themeID` wordt niet meer gebruikt.
 struct AppTheme: Identifiable, Equatable {
     var id: String
     var color: Color
-    var price: Int
 
-    /// Naam van de tint in de taal van de app.
-    var name: String {
-        switch id {
-        case "ocean": return L("Antraciet", comment: "Thema: donkergrijze inkt")
-        case "sunset": return L("Staal", comment: "Thema: middengrijze inkt")
-        case "lavender": return L("Zilver", comment: "Thema: lichtgrijze inkt")
-        default: return L("Grafiet", comment: "Thema (standaard): zwart in licht, wit in donker")
-        }
-    }
-
-    /// Monochrome tinten voor hoofdknoppen, voortgang en de geselecteerde tab. Elke tint heeft een
-    /// licht- en donkervariant met minstens 4,5:1 contrast tegen de achtergrond en tegen de tekst
-    /// op een knop (`Theme.Colors.onAccent`).
-    ///
-    /// De id's zijn die van de oude kleurthema's, zodat gekochte thema's gekocht blijven.
-    /// "forest" en "raspberry" zijn vervallen; `AppStore.migrateThemes()` geeft de munten terug.
-    static let all: [AppTheme] = [
-        AppTheme(id: "teal", color: Color("AccentColor"), price: 0),          // #1C1C1E / #F2F2F7
-        AppTheme(id: "ocean", color: mono(light: 0x3A3A3C, dark: 0xD1D1D6), price: 20),  // 11,4:1 / 13,0:1
-        AppTheme(id: "sunset", color: mono(light: 0x48484A, dark: 0xAEAEB2), price: 30), // 9,0:1 / 9,5:1
-        AppTheme(id: "lavender", color: mono(light: 0x636366, dark: 0x8E8E93), price: 40), // 6,0:1 / 6,3:1
-    ]
-
-    /// Vervallen kleurthema's met hun oude prijs, voor de teruggave.
-    static let retired: [String: Int] = ["forest": 30, "raspberry": 50]
-
-    private static func mono(light: UInt32, dark: UInt32) -> Color {
-        func ui(_ hex: UInt32) -> UIColor {
-            UIColor(red: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
-                    blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
-        }
-        return Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? ui(dark) : ui(light) })
-    }
-
-    static func with(id: String) -> AppTheme { all.first { $0.id == id } ?? all[0] }
+    static let graphite = AppTheme(id: "teal", color: Color("AccentColor")) // l10n-ok: oude id blijft
 }

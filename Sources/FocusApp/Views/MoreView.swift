@@ -1,19 +1,38 @@
 import FamilyControls
 import SwiftUI
 
+/// Profielblad achter de knop rechtsboven: alles wat geen bestemming is (blokkeren, parkeerlijst,
+/// beloningen, instellingen, privacy). Vervangt de vroegere tabs Blokkeren en Meer.
 struct MoreView: View {
+    @EnvironmentObject private var social: SocialStore
+    @Environment(\.dismiss) private var dismiss
+
     var body: some View {
         NavigationStack {
             List {
-                RewardsMoreSection()
+                PlusMoreSection()
                 Section {
+                    NavigationLink { BlockingView() } label: { Label("Blokkeren", systemImage: "lock") }
                     NavigationLink { NotesView() } label: { Label("Parkeerlijst", systemImage: "tray") }
+                    NavigationLink { EnergySettingsView() } label: { Label("Energie", systemImage: "bed.double") }
+                }
+                Section {
+                    if social.isEnabled && social.isSignedIn {
+                        NavigationLink { AccountView() } label: { Label("Account", systemImage: "person.crop.circle") }
+                    }
                     NavigationLink { SettingsView() } label: { Label("Instellingen", systemImage: "gearshape") }
                     NavigationLink { PrivacyView() } label: { Label("Privacy en je gegevens", systemImage: "hand.raised") }
                     NavigationLink { CreditsView() } label: { Label("Over Outstudy", systemImage: "info.circle") }
                 }
             }
-            .navigationTitle(L("Meer"))
+            .navigationTitle(L("Profiel"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Klaar") { dismiss() }
+                        .confirmationTint()
+                }
+            }
         }
     }
 }
@@ -80,6 +99,8 @@ struct SettingsView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
     @EnvironmentObject private var social: SocialStore
+    @EnvironmentObject private var energy: EnergyStore
+    @EnvironmentObject private var studyPlan: StudyPlanStore
     @State private var nickname = ""
     @State private var confirmWipe = false
     @State private var confirmStop = false
@@ -110,7 +131,7 @@ struct SettingsView: View {
                 Picker("Taal", selection: Binding(
                     get: { AppLanguage.chosen ?? "" },
                     set: { code in
-                        MainTabs.pendingTab = 4
+                        MainTabs.pendingProfile = true
                         AppLanguage.set(code.isEmpty ? nil : code)
                     }
                 )) {
@@ -192,7 +213,7 @@ struct SettingsView: View {
         .confirmationDialog("Alles wissen?", isPresented: $confirmWipe, titleVisibility: .visible) {
             Button("Wissen", role: .destructive) { wipe() }
         } message: {
-            Text("Je blokken, taken, XP, munten, streak, lijsten, vaste studietijden, parkeerlijst, meldingen en exports worden verwijderd en je wordt uitgelogd bij Vrienden. Dit kan niet ongedaan worden. Je vriendenaccount verwijder je bij Vrienden > Account.")
+            Text("Je blokken, taken, XP, seizoenen, doelen, lijsten, vaste studietijden, parkeerlijst, meldingen en exports worden verwijderd en je wordt uitgelogd bij Vrienden. Dit kan niet ongedaan worden. Je vriendenaccount verwijder je bij Vrienden > Account.")
         }
         .alert(wipeMessage ?? "", isPresented: Binding(
             get: { wipeMessage != nil },
@@ -219,8 +240,10 @@ struct SettingsView: View {
             wipeMessage = error.localizedDescription
         }
         nickname = ""
+        studyPlan.reload()
         showTaskName = FocusShared.showTaskName
         screenTime.reload()
+        energy.reset()
         // Inloggegevens uit de Keychain halen. Het account op de server blijft bestaan.
         Task { await social.logout() }
     }

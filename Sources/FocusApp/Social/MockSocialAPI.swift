@@ -17,6 +17,17 @@ final class MockSocialAPI: SocialAPI {
     private(set) var reports: [(from: UUID, about: UUID, reason: ReportReason)] = []
     private(set) var invites: [String: UUID] = [:]
     private(set) var currentUserID: UUID?
+    /// Samen: groepjes en wie er nu studeert.
+    struct MockGroup {
+        var id = UUID()
+        var name: String
+        var goal: Int
+        var createdAt = Date()
+        /// Volgorde = volgorde van binnenkomst.
+        var members: [(id: UUID, role: GroupMember.Role, status: GroupMember.Status, invitedBy: UUID?, shareLive: Bool)] = []
+    }
+    private(set) var groups: [UUID: MockGroup] = [:]
+    private(set) var studyingUntil: [UUID: Date] = [:]
     /// Laatst ontvangen upload (voor tests).
     private(set) var lastUpload: StatsUpload?
     /// Voor tests: de volgende upload faalt met deze fout.
@@ -391,5 +402,185 @@ final class MockSocialAPI: SocialAPI {
             entries.append(LeaderboardEntry(rank: rank, user: item.0, value: item.1, isMe: item.2))
         }
         return entries
+    }
+}
+
+// MARK: - Samen
+
+extension MockSocialAPI {
+    private func weekMinutes(_ id: UUID) -> Int? {
+        guard let account = accounts[id], account.me.sharing.focusMinutes else { return nil }
+        let cal = Calendar(identifier: .iso8601)
+        guard let start = cal.dateInterval(of: .weekOfYear, for: Date())?.start else { return 0 }
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd"
+        let startText = formatter.string(from: start)
+        return account.stats.days?.filter { $0.date >= startText }.reduce(0) { $0 + $1.focusMinutes } ?? 0
+    }
+
+    private func view(_ group: MockGroup, for viewer: UUID) -> StudyGroup {
+        var members: [GroupMember] = []
+        var hidden = 0
+        for m in group.members {
+            if isBlocked(viewer, m.id) {
+                if m.status == .active { hidden += 1 }
+                continue
+            }
+            guard let user = publicUser(m.id) else { continue }
+            let until = m.status == .active && m.shareLive ? studyingUntil[m.id].flatMap { $0 > Date() ? $0 : nil } : nil
+            members.append(GroupMember(user: user, role: m.role, status: m.status,
+                                       weekMinutes: m.status == .active ? weekMinutes(m.id) : nil,
+                                       studyingUntil: until, shareLive: m.id == viewer ? m.shareLive : nil,
+                                       isMe: m.id == viewer))
+        }
+        let total = members.compactMap(\.weekMinutes).reduce(0, +)
+        return StudyGroup(id: group.id, name: group.name, weeklyGoalMinutes: group.goal, weekStartsOn: nil,
+                          weekMinutes: total, members: members, hiddenMembers: hidden, createdAt: group.createdAt)
+    }
+
+    private func activeGroupCount(_ user: UUID) -> Int {
+        groups.values.filter { $0.members.contains { $0.id == user && $0.status == .active } }.count
+    }
+
+    private func cleanGroupName(_ name: String) throws -> String {
+        let clean = name.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        guard (1...StudyGroup.nameMax).contains(clean.count) else {
+            throw SocialError.validation(field: "name", message: L("Een groepsnaam is 1 tot 30 tekens."))
+        }
+        let words = clean.lowercased().split { !$0.isLetter && !$0.isNumber }.map(String.init)
+        if words.contains(where: { UsernameFilter.containsBlockedWord($0) }) { throw SocialError.groupNameNotAllowed }
+        return clean
+    }
+
+    /// Een voorbeeldgroepje voor de demo: Noor studeert nu, Daan deelt zijn minuten.
+    func seedDemoGroup(for me: UUID) {
+        guard groups.isEmpty else { return }
+        let friendIDs = friendships[me, default: [:]].keys.sorted { (publicUser($0)?.username ?? "") < (publicUser($1)?.username ?? "") }
+        var group = MockGroup(name: "Bieb-crew", goal: StudyGroup.defaultGoalMinutes)
+        group.members.append((id: me, role: .owner, status: .active, invitedBy: nil, shareLive: true))
+        for id in friendIDs.prefix(2) { group.members.append((id: id, role: .member, status: .active, invitedBy: me, shareLive: true)) }
+        groups[group.id] = group
+        if let first = friendIDs.first { studyingUntil[first] = Date().addingTimeInterval(25 * 60) }
+    }
+
+    func samen() async throws -> SamenOverview {
+        try await pause()
+        let me = try requireUser()
+        let mine = groups.values.filter { $0.members.contains { $0.id == me && $0.status == .active } }
+            .sorted { $0.createdAt < $1.createdAt }
+        let invites: [GroupInvite] = groups.values.compactMap { group in
+            guard let entry = group.members.first(where: { $0.id == me && $0.status == .invited }) else { return nil }
+            if let by = entry.invitedBy, isBlocked(me, by) { return nil }
+            return GroupInvite(group: .init(id: group.id, name: group.name, weeklyGoalMinutes: group.goal,
+                                            memberCount: group.members.filter { $0.status == .active }.count),
+                               invitedBy: entry.invitedBy.flatMap(publicUser), createdAt: group.createdAt)
+        }
+        return SamenOverview(groups: mine.map { view($0, for: me) }, invites: invites)
+    }
+
+    func createGroup(name: String, weeklyGoalMinutes: Int, shareLive: Bool) async throws -> StudyGroup {
+        try await pause()
+        let me = try requireUser()
+        let clean = try cleanGroupName(name)
+        guard StudyGroup.goalRange.contains(weeklyGoalMinutes) else { throw SocialError.validation(field: "goal", message: nil) }
+        guard activeGroupCount(me) < 3 else { throw SocialError.groupLimit }
+        var group = MockGroup(name: clean, goal: weeklyGoalMinutes)
+        group.members.append((id: me, role: .owner, status: .active, invitedBy: nil, shareLive: shareLive))
+        groups[group.id] = group
+        return view(group, for: me)
+    }
+
+    func updateGroup(_ groupID: UUID, name: String?, weeklyGoalMinutes: Int?) async throws -> StudyGroup {
+        try await pause()
+        let me = try requireUser()
+        guard var group = groups[groupID], group.members.contains(where: { $0.id == me && $0.role == .owner }) else {
+            throw SocialError.notFound
+        }
+        if let name { group.name = try cleanGroupName(name) }
+        if let weeklyGoalMinutes {
+            guard StudyGroup.goalRange.contains(weeklyGoalMinutes) else { throw SocialError.validation(field: "goal", message: nil) }
+            group.goal = weeklyGoalMinutes
+        }
+        groups[groupID] = group
+        return view(group, for: me)
+    }
+
+    func inviteToGroup(_ groupID: UUID, userID: UUID) async throws -> StudyGroup {
+        try await pause()
+        let me = try requireUser()
+        guard var group = groups[groupID], group.members.contains(where: { $0.id == me && $0.status == .active }) else {
+            throw SocialError.notFound
+        }
+        guard friendships[me]?[userID] != nil, !group.members.contains(where: { isBlocked($0.id, userID) }) else {
+            throw SocialError.notFound
+        }
+        guard !group.members.contains(where: { $0.id == userID }) else { throw SocialError.alreadyMember }
+        guard group.members.count < StudyGroup.maxSeats else { throw SocialError.groupFull }
+        group.members.append((id: userID, role: .member, status: .invited, invitedBy: me, shareLive: false))
+        groups[groupID] = group
+        return view(group, for: me)
+    }
+
+    func respondToGroupInvite(_ groupID: UUID, accept: Bool, shareLive: Bool) async throws {
+        try await pause()
+        let me = try requireUser()
+        guard var group = groups[groupID],
+              let index = group.members.firstIndex(where: { $0.id == me && $0.status == .invited }) else {
+            throw SocialError.notFound
+        }
+        if !accept {
+            group.members.remove(at: index)
+        } else {
+            guard activeGroupCount(me) < 3 else { throw SocialError.groupLimit }
+            group.members[index].status = .active
+            group.members[index].shareLive = shareLive
+        }
+        groups[groupID] = group
+    }
+
+    func removeFromGroup(_ groupID: UUID, userID: UUID?) async throws {
+        try await pause()
+        let me = try requireUser()
+        guard var group = groups[groupID] else { throw SocialError.notFound }
+        let target = userID ?? me
+        guard let index = group.members.firstIndex(where: { $0.id == target }) else { throw SocialError.notFound }
+        let isOwner = group.members.contains { $0.id == me && $0.role == .owner }
+        let entry = group.members[index]
+        guard target == me || isOwner || (entry.status == .invited && entry.invitedBy == me) else { throw SocialError.notFound }
+        group.members.remove(at: index)
+        if !group.members.contains(where: { $0.status == .active }) {
+            groups[groupID] = nil
+            return
+        }
+        if !group.members.contains(where: { $0.role == .owner }),
+           let next = group.members.firstIndex(where: { $0.status == .active }) {
+            group.members[next].role = .owner
+        }
+        groups[groupID] = group
+    }
+
+    func setGroupLive(_ groupID: UUID, shareLive: Bool) async throws {
+        try await pause()
+        let me = try requireUser()
+        guard var group = groups[groupID],
+              let index = group.members.firstIndex(where: { $0.id == me && $0.status == .active }) else {
+            throw SocialError.notFound
+        }
+        group.members[index].shareLive = shareLive
+        groups[groupID] = group
+    }
+
+    func startStudying(minutes: Int) async throws {
+        try await pause()
+        let me = try requireUser()
+        let anyLive = groups.values.contains { $0.members.contains { $0.id == me && $0.status == .active && $0.shareLive } }
+        studyingUntil[me] = anyLive ? Date().addingTimeInterval(TimeInterval(min(max(minutes, 1), 240) * 60)) : nil
+    }
+
+    func stopStudying() async throws {
+        try await pause()
+        let me = try requireUser()
+        studyingUntil[me] = nil
     }
 }

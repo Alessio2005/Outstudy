@@ -3,6 +3,7 @@ import SwiftUI
 
 struct InsightsView: View {
     @EnvironmentObject private var store: AppStore
+    @EnvironmentObject private var plus: PlusStore
 
     private struct DayMinutes: Identifiable {
         let date: Date
@@ -38,111 +39,109 @@ struct InsightsView: View {
     private var totalAttempts: Int { store.sessions.reduce(0) { $0 + $1.attempts } }
 
     var body: some View {
-        NavigationStack {
-            ScrollScreen {
-                MetricRow(metrics: [
-                    Metric(value: formatMinutes(weekMinutes), label: L("deze week")),
-                    Metric(value: "\(store.completedCount)", label: L("blokken af")),
-                    Metric(value: "\(totalAttempts)", label: L("pogingen")),
-                ])
+        ScrollScreen {
+            FirstWeekOfferCard()
 
-                Card(title: L("Minuten per dag")) {
-                    Chart(lastSevenDays) { day in
-                        BarMark(
-                            x: .value("Dag", day.date, unit: .day),
-                            y: .value("Minuten", day.minutes)
-                        )
-                        // Monochroom: vandaag in inkt, de andere dagen in grijs (secondaryLabel,
-                        // minstens 3:1 tegen de kaart). Vandaag krijgt ook een waardelabel, zodat de
-                        // betekenis niet alleen van kleur afhangt (HIG › Charts › Color).
-                        .foregroundStyle(day.isToday ? AnyShapeStyle(.tint) : AnyShapeStyle(Color(uiColor: .secondaryLabel)))
-                        .cornerRadius(Theme.Radius.small / 2)
-                        .annotation(position: .top, alignment: .center) {
-                            Text(day.isToday ? String(day.minutes) : "")
-                                .font(.caption2.weight(.semibold))
-                                .monospacedDigit()
-                                .foregroundStyle(.primary)
-                        }
-                        .accessibilityLabel(day.date.formatted(Date.FormatStyle().weekday(.wide).locale(AppLanguage.locale)))
-                        .accessibilityValue(L("\(day.minutes) min", comment: "Duur in minuten, kort"))
-                        RuleMark(y: .value("Streakdoel", Streaks.dailyMinutes))
-                            .foregroundStyle(Color(uiColor: .secondaryLabel))
-                            .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
+            MetricRow(metrics: [
+                Metric(value: formatMinutes(weekMinutes), label: L("deze week")),
+                Metric(value: "\(store.completedCount)", label: L("blokken af")),
+                Metric(value: "\(totalAttempts)", label: L("pogingen")),
+            ])
+
+            Card(title: L("Minuten per dag")) {
+                Chart(lastSevenDays) { day in
+                    BarMark(
+                        x: .value("Dag", day.date, unit: .day),
+                        y: .value("Minuten", day.minutes)
+                    )
+                    // Monochroom: vandaag in inkt, de andere dagen in grijs (secondaryLabel,
+                    // minstens 3:1 tegen de kaart). Vandaag krijgt ook een waardelabel, zodat de
+                    // betekenis niet alleen van kleur afhangt (HIG › Charts › Color).
+                    .foregroundStyle(day.isToday ? AnyShapeStyle(.tint) : AnyShapeStyle(Color(uiColor: .secondaryLabel)))
+                    .cornerRadius(Theme.Radius.small / 2)
+                    .annotation(position: .top, alignment: .center) {
+                        Text(day.isToday ? String(day.minutes) : "")
+                            .font(.caption2.weight(.semibold))
+                            .monospacedDigit()
+                            .foregroundStyle(.primary)
                     }
-                    .chartXAxis {
-                        AxisMarks(values: .stride(by: .day)) { _ in
-                            AxisValueLabel(format: .dateTime.weekday(.narrow))
-                        }
-                    }
-                    .chartYAxis {
-                        AxisMarks(position: .trailing) { _ in
-                            AxisGridLine()
-                            AxisValueLabel()
-                        }
-                    }
-                    .frame(height: 180)
-                    .padding(.top, Theme.Spacing.xs)
-                    Text("Stippellijn: streakdoel van \(Streaks.dailyMinutes) minuten per dag.")
-                        .font(.footnote).foregroundStyle(.secondary)
+                    .accessibilityLabel(day.date.formatted(Date.FormatStyle().weekday(.wide).locale(AppLanguage.locale)))
+                    .accessibilityValue(L("\(day.minutes) min", comment: "Duur in minuten, kort"))
                 }
-
-                if !perSubject.isEmpty {
-                    Card(title: L("Per vak")) {
-                        ForEach(Array(perSubject.enumerated()), id: \.element.id) { index, item in
-                            if index > 0 { Divider() }
-                            LabeledContent(item.subject) {
-                                Text(formatMinutes(item.minutes)).monospacedDigit()
-                            }
-                            .padding(.vertical, Theme.Spacing.xxs)
-                        }
+                .chartXAxis {
+                    AxisMarks(values: .stride(by: .day)) { _ in
+                        AxisValueLabel(format: .dateTime.weekday(.narrow))
                     }
                 }
-
-                Card(title: L("Geschiedenis")) {
-                    if store.sessions.isEmpty {
-                        EmptyStateView(systemImage: "clock",
-                                       title: L("Nog geen blokken"),
-                                       message: L("Je afgeronde studieblokken verschijnen hier."))
-                    } else {
-                        ForEach(Array(store.sessions.prefix(30).enumerated()), id: \.element.id) { index, s in
-                            if index > 0 { Divider() }
-                            historyRow(s)
-                        }
+                .chartYAxis {
+                    AxisMarks(position: .trailing) { _ in
+                        AxisGridLine()
+                        AxisValueLabel()
                     }
                 }
-
-                Text("Schermtijd per app zie je in iOS-instellingen > Schermtijd. Apple geeft die cijfers niet direct aan apps.")
-                    .font(.footnote).foregroundStyle(.secondary)
-                    .padding(.horizontal, Theme.Spacing.xs)
-            }
-            .navigationTitle(L("Inzicht"))
-        }
-    }
-
-    private func historyDetail(_ s: StudySession) -> String {
-        let date = s.startedAt.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(AppLanguage.locale))
-        var parts = [date, L("\(s.focusedMinutes) min", comment: "Duur in minuten, kort")]
-        if !s.subject.isEmpty { parts.append(s.subject) }
-        if s.scheduled { parts.append(L("vaste tijd", comment: "Blok dat vanzelf startte door een vaste studietijd")) }
-        return parts.joined(separator: " · ")
-    }
-
-    private func historyRow(_ s: StudySession) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.m) {
-            Image(systemName: s.completed ? "checkmark.circle.fill" : "xmark.circle")
-                .foregroundStyle(s.completed ? .primary : .secondary)
-                .accessibilityLabel(s.completed ? L("Afgerond") : L("Gestopt"))
-            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                Text(s.task).font(.subheadline.weight(.medium))
-                Text(historyDetail(s))
+                .frame(height: 180)
+                .padding(.top, Theme.Spacing.xs)
+                Text("Elke dag met minstens \(WeekRhythm.studyDayMinutes) minuten telt voor je weekritme.")
                     .font(.footnote).foregroundStyle(.secondary)
             }
-            Spacer(minLength: Theme.Spacing.s)
-            if s.reward.xp > 0 {
-                Text("+\(s.reward.xp) XP").font(.footnote.weight(.medium)).foregroundStyle(.secondary).monospacedDigit()
+
+            PersonalInsightsCard()
+            TrendsCard()
+            GoalsInsightCard()
+
+            if !perSubject.isEmpty {
+                Card(title: L("Per vak")) {
+                    ForEach(Array(perSubject.enumerated()), id: \.element.id) { index, item in
+                        if index > 0 { Divider() }
+                        LabeledContent(item.subject) {
+                            Text(formatMinutes(item.minutes)).monospacedDigit()
+                        }
+                        .padding(.vertical, Theme.Spacing.xxs)
+                    }
+                }
             }
+
+            Card(title: L("Geschiedenis")) {
+                if store.sessions.isEmpty {
+                    EmptyStateView(systemImage: "clock",
+                                   title: L("Nog geen blokken"),
+                                   message: L("Je afgeronde studieblokken verschijnen hier."))
+                } else {
+                    ForEach(Array(visibleHistory.prefix(30).enumerated()), id: \.element.id) { index, s in
+                        if index > 0 { Divider() }
+                        HistoryRow(session: s)
+                    }
+                    if plus.isPlus, store.sessions.count > 30 {
+                        Divider()
+                        NavigationLink { FullHistoryView() } label: {
+                            Label("Alle \(store.sessions.count) blokken", systemImage: "list.bullet")
+                                .frame(maxWidth: .infinity, minHeight: Theme.Size.minTapTarget, alignment: .leading)
+                        }
+                    } else if !plus.isPlus, hiddenOlderCount > 0 {
+                        Divider()
+                        // Gratis: de laatste weken. Oudere blokken blijven bewaard en zitten in de export.
+                        Button { plus.offer(.lockedInsight) } label: {
+                            Label("\(hiddenOlderCount) oudere blokken bekijk je met Plus", systemImage: "lock.fill")
+                                .font(.subheadline)
+                                .frame(maxWidth: .infinity, minHeight: Theme.Size.minTapTarget, alignment: .leading)
+                        }
+                    }
+                }
+            }
+
+            Text("Schermtijd per app zie je in iOS-instellingen > Schermtijd. Apple geeft die cijfers niet direct aan apps.")
+                .font(.footnote).foregroundStyle(.secondary)
+                .padding(.horizontal, Theme.Spacing.xs)
         }
-        .padding(.vertical, Theme.Spacing.xs)
-        .accessibilityElement(children: .combine)
+        .navigationTitle(L("Inzicht"))
     }
+
+    /// Gratis: blokken van de laatste `PlusConfig.freeHistoryDays` dagen. Plus: alles.
+    private var visibleHistory: [StudySession] {
+        guard !plus.isPlus else { return store.sessions }
+        let cutoff = Calendar.current.date(byAdding: .day, value: -PlusConfig.freeHistoryDays, to: Date()) ?? .distantPast
+        return store.sessions.filter { $0.startedAt >= cutoff }
+    }
+
+    private var hiddenOlderCount: Int { store.sessions.count - visibleHistory.count }
 }

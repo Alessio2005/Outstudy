@@ -20,8 +20,9 @@ eerste controle.
 
 ## Hoe het werkt
 
-- Alle teksten staan in één String Catalog: `Sources/Shared/Localizable.xcstrings`. Die map wordt in alle vier de
-  targets gecompileerd (app, ActivityMonitor, ShieldConfiguration, ShieldAction), dus ook het blokkeerscherm en meldingen
+- Alle teksten staan in één String Catalog: `Sources/Shared/Localizable.xcstrings`. Die map wordt in alle
+  targets gecompileerd (app, ActivityMonitor, ShieldConfiguration, ShieldAction, OutstudyWidget), dus ook het
+  blokkeerscherm, de widget, de Live Activity en meldingen
   zijn vertaald.
 - In SwiftUI werkt `Text("Nederlandse tekst")` vanzelf. Overal waar een `String` nodig is (meldingen, foutmeldingen,
   extensies, `navigationTitle`, toegankelijkheidslabels) gebruik je `L("Nederlandse tekst", comment: "waar staat dit")`.
@@ -44,6 +45,10 @@ Instellingen. Een eigen keuze in de app is prettiger (studenten delen soms een i
 lezen die keuze niet automatisch. Daarom leest `L()` de App Group en kiest het juiste `.lproj`. Nadeel: teksten die iOS
 zelf toont (de appkiezer van Schermtijd, systeemmeldingen over toestemming) blijven in de iPhone-taal. Dat is acceptabel en
 staat in de voettekst bij de taalkeuze.
+
+De zinnen voor Siri en Opdrachten ("Herhaal laatste blok in Outstudy") staan apart in
+`Sources/FocusApp/Shortcuts/<taal>.lproj/AppShortcuts.strings` (Apple vereist daar `${applicationName}`; een
+catalogus kan pas vanaf iOS 17).
 
 ## Teksten toevoegen of wijzigen
 
