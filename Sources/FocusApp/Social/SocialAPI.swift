@@ -15,6 +15,9 @@ protocol SocialAPI: AnyObject {
     func login(username: String, password: String) async throws -> Me
     /// Trekt de sessie in op de server (als dat lukt) en wist de tokens op de telefoon (altijd).
     func logout() async
+    /// Inloggen met Apple of Google. Is het account nog niet gekoppeld, dan komt `SocialError.signupRequired`;
+    /// stuur dezelfde referentie dan opnieuw mee met `signup` om een account te maken.
+    func socialLogin(_ credential: SocialCredential, signup: SocialSignup?) async throws -> Me
     /// Uitloggen op alle apparaten, daarna ook hier.
     func logoutEverywhere() async throws
 
@@ -29,6 +32,9 @@ protocol SocialAPI: AnyObject {
     func exportData() async throws -> Data
     /// Verwijdert het account en alles wat de server erover weet. Daarna is de gebruiker uitgelogd.
     func deleteAccount(password: String) async throws
+    /// Verwijdert een Apple- of Google-account. Vraagt een verse login bij dezelfde aanbieder als bevestiging;
+    /// bij Apple wordt daarna de toegang van de app tot het Apple-account ingetrokken.
+    func deleteAccount(confirmedWith credential: SocialCredential) async throws
 
     func uploadStats(_ stats: StatsUpload) async throws
 
@@ -75,6 +81,10 @@ enum SocialError: LocalizedError, Equatable {
     case usernameTaken
     case usernameChangeLimit
     case accountUnavailable
+    /// Apple- of Google-account zonder Outstudy-account: eerst een gebruikersnaam kiezen.
+    case signupRequired
+    /// De server heeft inloggen met Apple of Google nog niet aan staan.
+    case socialLoginUnavailable
     case usernameNotAllowed
     case usernameRequired
     case ageRequirement
@@ -104,6 +114,8 @@ enum SocialError: LocalizedError, Equatable {
         case .usernameTaken: return L("Deze gebruikersnaam is al bezet.")
         case .usernameChangeLimit: return L("Je kunt je gebruikersnaam maar één keer per 30 dagen wijzigen.")
         case .accountUnavailable: return L("Dit account is geblokkeerd door de beheerder.")
+        case .signupRequired: return L("Kies eerst een gebruikersnaam.")
+        case .socialLoginUnavailable: return L("Inloggen met Apple of Google staat nog niet aan. Probeer het later opnieuw.")
         case .usernameNotAllowed: return L("Deze gebruikersnaam is niet toegestaan. Kies een andere.")
         case .usernameRequired: return L("Kies eerst een gebruikersnaam.")
         case .ageRequirement: return L("Een account kan vanaf 16 jaar. Jonger? Dan gebruik je Outstudy gewoon zonder account.")
@@ -136,6 +148,8 @@ enum SocialError: LocalizedError, Equatable {
         case "token_expired", "unauthorized": return .unauthorized
         case "validation_failed": return .validation(field: field, message: message)
         case "username_taken": return .usernameTaken
+        case "signup_required": return .signupRequired
+        case "social_login_unavailable": return .socialLoginUnavailable
         case "username_not_allowed": return .usernameNotAllowed
         case "username_change_limit": return .usernameChangeLimit
         case "account_unavailable": return .accountUnavailable

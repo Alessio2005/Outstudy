@@ -69,7 +69,7 @@ export function adminClient(): SupabaseClient {
 }
 
 /** Losse client zonder opgeslagen sessie, alleen om een wachtwoord te controleren. */
-function verifierClient(): SupabaseClient {
+export function verifierClient(): SupabaseClient {
   return createClient(env("SUPABASE_URL"), env("SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY"), clientOptions);
 }
 
