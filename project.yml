@@ -77,7 +77,7 @@ targets:
         # Die staat in Supabase > Project Settings > API Keys. Leeg = Vrienden staat uit (of demo in Debug).
         FOCUSBLOK_SUPABASE_KEY: "sb_publishable_KddEhXwRLAqrbQg3ypUgoA_K7qunS8-"
         # Google-client-ID (iOS), bijvoorbeeld 1234-abc.apps.googleusercontent.com. Leeg = geen Google-knop.
-        FOCUSBLOK_GOOGLE_CLIENT_ID: ""
+        FOCUSBLOK_GOOGLE_CLIENT_ID: "170161480963-6mcqsg1sn0b9chqaka6h319pme0s2u44.apps.googleusercontent.com"
       configs:
         # Debug-builds tonen een demo met nepvrienden zolang de sleutel leeg is.
         # Release (TestFlight/App Store) toont Vrienden pas als URL en publishable key zijn ingevuld.
