@@ -99,13 +99,13 @@ final class GoogleSignIn: NSObject, ASWebAuthenticationPresentationContextProvid
     private var session: ASWebAuthenticationSession?
 
     /// Het door Google voorgeschreven schema voor iOS-clients: het client-ID achterstevoren.
-    static func redirectScheme(for clientID: String) -> String {
+    nonisolated static func redirectScheme(for clientID: String) -> String {
         let suffix = ".apps.googleusercontent.com"
         let id = clientID.hasSuffix(suffix) ? String(clientID.dropLast(suffix.count)) : clientID
         return "com.googleusercontent.apps.\(id)"
     }
 
-    static func authorizationURL(clientID: String, challenge: String, nonceHash: String, state: String) -> URL {
+    nonisolated static func authorizationURL(clientID: String, challenge: String, nonceHash: String, state: String) -> URL {
         var components = URLComponents(string: "https://accounts.google.com/o/oauth2/v2/auth")!
         components.queryItems = [
             URLQueryItem(name: "client_id", value: clientID),
