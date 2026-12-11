@@ -2,7 +2,7 @@
 """Statische controle van project.yml: alle vier de targets (app + 3 extensies) vragen Family Controls en de
 App Group aan en hebben de bundle-ID's die in het Apple Developer-portaal staan. De widgetextensie heeft
 alleen de App Group en bewust GEEN Family Controls (daarvoor zou Apple de extensie apart moeten goedkeuren).
-Daarnaast Apple Health: alleen de app leest (HealthKit-entitlement plus leestekst), niemand schrijft, en nergens
+Daarnaast Apple Health: alleen de app leest (HealthKit-entitlement plus leestekst), de app vraagt nooit schrijftoestemming, en nergens
 iCloud (App Review-richtlijn 5.1.3). Draait zonder Xcode."""
 import re
 import sys
@@ -42,8 +42,10 @@ for name, block in blocks.items():
             errors.append("Focus: NSHealthShareUsageDescription (leestekst Apple Health) ontbreekt")
     elif has_healthkit:
         errors.append(f"{name}: extensies hebben geen Apple Health nodig")
-    if "NSHealthUpdateUsageDescription" in block:
-        errors.append(f"{name}: Outstudy schrijft niet naar Apple Health; haal NSHealthUpdateUsageDescription weg")
+    # NSHealthUpdateUsageDescription is verplicht voor de upload (App Store Connect), ook als de app
+    # niets schrijft. Dat de app geen schrijftoestemming vraagt, controleert de code (alleen toShare: []).
+    if name == "Focus" and "NSHealthUpdateUsageDescription:" not in block:
+        errors.append("Focus: NSHealthUpdateUsageDescription ontbreekt (App Store Connect weigert de upload zonder)")
     if re.search(r"com\.apple\.developer\.(icloud|ubiquity)", block):
         errors.append(f"{name}: geen iCloud-entitlement (gezondheidsgegevens mogen niet in iCloud, richtlijn 5.1.3(ii))")
 

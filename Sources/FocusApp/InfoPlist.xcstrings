@@ -54,6 +54,60 @@
           }
         }
       }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "comment": "Verplicht door App Store Connect bij de HealthKit-entitlement. Outstudy schrijft niet; de app vraagt nooit schrijftoestemming aan.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy schreibt nichts in Apple Health. iOS verlangt diesen Text trotzdem für Apps, die Apple Health nutzen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy never writes anything to Apple Health. iOS requires this text for apps that use Apple Health."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy nunca escribe nada en Apple Health. iOS exige este texto a las apps que usan Apple Health."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy n’écrit jamais rien dans Apple Health. iOS exige ce texte pour les apps qui utilisent Apple Health."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy non scrive mai nulla in Apple Health. iOS richiede questo testo per le app che usano Apple Health."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy schrijft nooit iets naar Apple Health. iOS vraagt deze tekst bij apps die Apple Health gebruiken."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Outstudy nunca grava nada no Apple Health. O iOS exige este texto para apps que usam o Apple Health."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy Apple Health'e hiçbir şey yazmaz. iOS, Apple Health kullanan uygulamalardan bu metni ister."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

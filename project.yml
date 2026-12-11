@@ -37,10 +37,12 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiresFullScreen: true
         ITSAppUsesNonExemptEncryption: false
-        # Apple Health: alleen lezen (slaap en stappen) voor het energiewoord op Vandaag. Er is bewust
-        # geen schrijftekst (Health Update): Outstudy schrijft nooit naar Apple Health.
+        # Apple Health: alleen lezen (slaap en stappen) voor het energiewoord op Vandaag. Outstudy schrijft
+        # nooit naar Apple Health en vraagt nooit schrijftoestemming, maar App Store Connect weigert een
+        # upload met de HealthKit-entitlement zonder schrijftekst (NSHealthUpdateUsageDescription).
         # Vertalingen staan in Sources/FocusApp/InfoPlist.xcstrings.
         NSHealthShareUsageDescription: Outstudy reads your sleep and steps from Apple Health to show your energy for today. This data stays on your iPhone.
+        NSHealthUpdateUsageDescription: Outstudy never writes anything to Apple Health. iOS requires this text for apps that use Apple Health.
         # Live Activity en Dynamic Island tijdens een studieblok (widgetextensie OutstudyWidget).
         NSSupportsLiveActivities: true
         # Vriendenserver (Supabase). Zonder URL of publishable key geen server; zie SocialConfig.swift.
