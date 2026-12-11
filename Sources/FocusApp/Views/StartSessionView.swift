@@ -3,6 +3,7 @@ import SwiftUI
 struct StartSessionView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
+    @EnvironmentObject private var energy: EnergyStore
     @Environment(\.dismiss) private var dismiss
 
     enum Mode: String, CaseIterable, Identifiable {
@@ -138,6 +139,16 @@ struct StartSessionView: View {
                         .listRowSeparator(.hidden)
                         Stepper(value: $minutes, in: 15...180, step: 5) {
                             Text("\(minutes) minuten")
+                        }
+                        // Optionele tip uit je slaap van vannacht. Verandert nooit zelf iets: jij tikt, jij kiest.
+                        if energy.showsCard, let tip = energy.reading?.suggestedBlockMinutes, tip != minutes {
+                            Button {
+                                Haptics.selection()
+                                minutes = tip
+                            } label: {
+                                Label(L("Tip uit je slaap: \(tip) min", comment: "Knop die de bloklengte op de tip zet"), systemImage: "lightbulb")
+                            }
+                            .font(.subheadline)
                         }
                     case .pomodoro:
                         Stepper(value: $focusMinutes, in: 15...60, step: 5) { Text("Focus: \(focusMinutes) min") }

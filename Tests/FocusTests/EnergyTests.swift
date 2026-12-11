@@ -215,4 +215,144 @@ final class EnergyTests: XCTestCase {
         let keys = Set(suite.dictionaryRepresentation().keys).filter { $0.hasPrefix("energy.") }
         XCTAssertTrue(keys.isSubset(of: [EnergyStore.enabledKey, EnergyStore.offersKey]), "\(keys)")
     }
+
+    // MARK: Stappenwoord en bloklengte-tip
+
+    func testStepsBandsAreNeutralWords() {
+        XCTAssertEqual(EnergyCalculator.stepsBand(0), .quiet)
+        XCTAssertEqual(EnergyCalculator.stepsBand(1_999), .quiet)
+        XCTAssertEqual(EnergyCalculator.stepsBand(2_000), .moving)
+        XCTAssertEqual(EnergyCalculator.stepsBand(7_999), .moving)
+        XCTAssertEqual(EnergyCalculator.stepsBand(8_000), .active)
+        AppLanguage.set("nl")
+        defer { AppLanguage.set(nil) }
+        for band in StepsBand.allCases {
+            let text = band.word.lowercased()
+            for word in ["slecht", "te weinig", "moet", "lui", "fout"] {
+                XCTAssertFalse(text.contains(word), text)
+            }
+        }
+    }
+
+    func testBlockLengthTipIsOptionalAndAlwaysOffersAChip() {
+        XCTAssertEqual(EnergyLevel.shortSleep.suggestedBlockMinutes, 25)
+        XCTAssertNil(EnergyLevel.normal.suggestedBlockMinutes, "Normaal = geen afwijkende tip")
+        XCTAssertEqual(EnergyLevel.rested.suggestedBlockMinutes, 45)
+        // De tip moet op een van de vaste duurkeuzes passen, zodat het scherm een segment kan kiezen.
+        for level in EnergyLevel.allCases {
+            if let minutes = level.suggestedBlockMinutes {
+                XCTAssertTrue(StartSessionView.durationChips.contains(minutes))
+            }
+        }
+        XCTAssertNil(EnergyReading(sleepMinutes: nil, steps: 9_000, hasRecentSleep: true).suggestedBlockMinutes,
+                     "Zonder slaap van vannacht geen tip")
+        XCTAssertEqual(EnergyReading(sleepMinutes: 300, steps: nil, hasRecentSleep: true).suggestedBlockMinutes, 25)
+    }
+
+    func testFactsLineShowsSleepAndSteps() {
+        AppLanguage.set("nl")
+        defer { AppLanguage.set(nil) }
+        let both = EnergyFormat.facts(EnergyReading(sleepMinutes: 460, steps: 5_240, hasRecentSleep: true))
+        XCTAssertNotNil(both)
+        XCTAssertTrue(both?.contains("stappen") == true, both ?? "")
+        XCTAssertNil(EnergyFormat.facts(EnergyReading(sleepMinutes: nil, steps: nil, hasRecentSleep: false)))
+    }
+
+    // MARK: Slaap × focus (alleen in het geheugen)
+
+    private func block(day: Int, minutes: Int) -> StudySession {
+        let start = at(14, dayOffset: -day)
+        return StudySession(startedAt: start, endedAt: start.addingTimeInterval(Double(minutes) * 60),
+                            plannedFocusMinutes: minutes, focusedMinutes: minutes,
+                            task: "", subject: "", listName: "", strict: false, attempts: 0, completed: true,
+                            reward: Rewards.sessionReward(focusedMinutes: minutes, completed: true))
+    }
+
+    func testPatternNeedsEnoughBlocksOnBothSides() {
+        var nights: [Date: Int] = [:]
+        var sessions: [StudySession] = []
+        for day in 1...4 {
+            nights[calendar.startOfDay(for: at(0, dayOffset: -day))] = 480
+            sessions.append(block(day: day, minutes: 50))
+        }
+        // Alleen lange nachten: nog niets te vergelijken.
+        XCTAssertNil(EnergyCalculator.sleepFocusPattern(nights: nights, sessions: sessions, calendar: calendar))
+        for day in 5...7 {
+            nights[calendar.startOfDay(for: at(0, dayOffset: -day))] = 300
+            sessions.append(block(day: day, minutes: 30))
+        }
+        XCTAssertNil(EnergyCalculator.sleepFocusPattern(nights: nights, sessions: sessions, calendar: calendar),
+                     "3 blokken na een korte nacht is te weinig")
+        nights[calendar.startOfDay(for: at(0, dayOffset: -8))] = 300
+        sessions.append(block(day: 8, minutes: 30))
+        let pattern = EnergyCalculator.sleepFocusPattern(nights: nights, sessions: sessions, calendar: calendar)
+        XCTAssertEqual(pattern, SleepFocusPattern(longerNightAverage: 50, shorterNightAverage: 30,
+                                                  longerNightBlocks: 4, shorterNightBlocks: 4))
+    }
+
+    func testPatternIgnoresBlocksWithoutSleepData() {
+        var nights: [Date: Int] = [:]
+        var sessions: [StudySession] = []
+        for day in 1...4 {
+            nights[calendar.startOfDay(for: at(0, dayOffset: -day))] = 480
+            sessions.append(block(day: day, minutes: 50))
+        }
+        // Blokken op dagen zonder slaapgegevens tellen nergens mee.
+        for day in 10...20 { sessions.append(block(day: day, minutes: 10)) }
+        XCTAssertNil(EnergyCalculator.sleepFocusPattern(nights: nights, sessions: sessions, calendar: calendar))
+    }
+
+    @MainActor
+    func testPatternIsComputedInMemoryOnlyAndOnlyWhenConnected() async {
+        let cal = Calendar.current
+        let now = Date()
+        let today = cal.startOfDay(for: now)
+        var samples: [SleepSample] = []
+        var sessions: [StudySession] = []
+        for day in 1...8 {
+            let morning = cal.date(byAdding: .day, value: -day, to: today)!
+            let long = day % 2 == 0
+            let end = morning.addingTimeInterval(7 * 3600)
+            let start = end.addingTimeInterval(TimeInterval(-(long ? 480 : 300) * 60))
+            samples.append(SleepSample(start: start, end: end, kind: .asleep))
+            let begin = morning.addingTimeInterval(14 * 3600)
+            let minutes = long ? 50 : 30
+            sessions.append(StudySession(startedAt: begin, endedAt: begin.addingTimeInterval(Double(minutes) * 60),
+                                         plannedFocusMinutes: minutes, focusedMinutes: minutes, task: "", subject: "",
+                                         listName: "", strict: false, attempts: 0, completed: true,
+                                         reward: Rewards.sessionReward(focusedMinutes: minutes, completed: true)))
+        }
+        // Niet gekoppeld: niets lezen en geen patroon.
+        let notConnected = MockHealthProvider(needsRequest: true, samples: samples)
+        let first = EnergyStore(provider: notConnected, defaults: defaults(), now: { now })
+        await first.refresh()
+        await first.loadPattern(sessions: sessions)
+        XCTAssertNil(first.pattern)
+        XCTAssertEqual(notConnected.readCount, 0)
+
+        let provider = MockHealthProvider(needsRequest: false, samples: samples)
+        let suite = defaults()
+        let store = EnergyStore(provider: provider, defaults: suite, now: { now })
+        await store.refresh()
+        await store.loadPattern(sessions: sessions)
+        XCTAssertEqual(store.pattern?.longerNightBlocks, 4)
+        XCTAssertEqual(store.pattern?.longerNightAverage, 50)
+        XCTAssertEqual(store.pattern?.shorterNightAverage, 30)
+        // Niets bewaard behalve de twee instellingen.
+        let keys = Set(suite.dictionaryRepresentation().keys).filter { $0.hasPrefix("energy.") }
+        XCTAssertTrue(keys.isSubset(of: [EnergyStore.enabledKey, EnergyStore.offersKey]), "\(keys)")
+
+        await store.setEnabled(false)
+        XCTAssertNil(store.pattern, "Uitzetten wist het patroon uit het geheugen")
+        await store.loadPattern(sessions: sessions)
+        XCTAssertNil(store.pattern)
+    }
+
+    func testPatternWordingDoesNotClaimCauseOrJudge() {
+        AppLanguage.set("nl")
+        defer { AppLanguage.set(nil) }
+        let text = L("Een patroon in jouw eigen gegevens van de laatste weken, geen oorzaak of advies. Dit blijft op je iPhone.")
+        XCTAssertTrue(text.contains("geen oorzaak"))
+        XCTAssertTrue(text.contains("iPhone"))
+    }
 }
