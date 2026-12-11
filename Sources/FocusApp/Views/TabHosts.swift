@@ -24,6 +24,10 @@ private struct OpenProfileKey: EnvironmentKey {
     static let defaultValue: () -> Void = {}
 }
 
+private struct OpenBlockingKey: EnvironmentKey {
+    static let defaultValue: () -> Void = {}
+}
+
 private struct OpenTabKey: EnvironmentKey {
     static let defaultValue: (AppTab) -> Void = { _ in }
 }
@@ -33,6 +37,12 @@ extension EnvironmentValues {
     var openProfile: () -> Void {
         get { self[OpenProfileKey.self] }
         set { self[OpenProfileKey.self] = newValue }
+    }
+
+    /// Opent het profielblad direct op Blokkeren (kies welke apps op slot gaan).
+    var openBlocking: () -> Void {
+        get { self[OpenBlockingKey.self] }
+        set { self[OpenBlockingKey.self] = newValue }
     }
 
     /// Wisselt naar een ander tabblad, bijv. van Vandaag naar Plannen.
@@ -54,6 +64,7 @@ struct ProfileButton: View {
                 .contentShape(Rectangle())
         }
         .accessibilityLabel(L("Profiel en instellingen"))
+        .accessibilityHint(L("Opent blokkeren, parkeerlijst, instellingen en privacy"))
     }
 }
 

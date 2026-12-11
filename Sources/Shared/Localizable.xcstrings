@@ -4575,6 +4575,110 @@
         }
       }
     },
+    "Begin met hetzelfde blok als de vorige keer.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beginne mit demselben Block wie beim letzten Mal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start the same block as last time."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empieza con el mismo bloque que la última vez."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commence avec le même bloc que la dernière fois."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inizia con lo stesso blocco dell'ultima volta."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comece com o mesmo bloco da última vez."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçen seferki bloğla başla."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begin met hetzelfde blok als de vorige keer."
+          }
+        }
+      }
+    },
+    "Begin met één klein blok": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beginne mit einem kleinen Block"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start with one small block"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empieza con un bloque pequeño"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commence par un petit bloc"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inizia con un piccolo blocco"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comece com um bloco pequeno"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Küçük bir blokla başla"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begin met één klein blok"
+          }
+        }
+      }
+    },
     "Begin- en eindtijd zijn gelijk. Kies een tijdvak van minstens %lld minuten.": {
       "localizations": {
         "de": {
@@ -8999,6 +9103,58 @@
         }
       }
     },
+    "Een extra blok is bonus. Rust mag ook: rustdagen tellen mee.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein zusätzlicher Block ist ein Bonus. Ruhe ist auch okay: Ruhetage zählen mit."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An extra block is a bonus. Rest is fine too: rest days count."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un bloque extra es un bonus. Descansar también vale: los días de descanso cuentan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un bloc de plus est un bonus. Se reposer est aussi très bien : les jours de repos comptent."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un blocco extra è un bonus. Anche riposare va bene: i giorni di riposo contano."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um bloco extra é bônus. Descansar também vale: dias de descanso contam."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fazladan bir blok bonustur. Dinlenmek de olur: dinlenme günleri sayılır."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een extra blok is bonus. Rust mag ook: rustdagen tellen mee."
+          }
+        }
+      }
+    },
     "Een streak-freeze heeft je streak gered": {
       "localizations": {
         "de": {
@@ -10812,6 +10968,58 @@
         }
       }
     },
+    "Ga verder waar je bleef": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mach da weiter, wo du aufgehört hast"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick up where you left off"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigue donde lo dejaste"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprends là où tu t'étais arrêté"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprendi da dove avevi lasciato"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue de onde parou"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaldığın yerden devam et"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ga verder waar je bleef"
+          }
+        }
+      }
+    },
     "Games": {
       "localizations": {
         "de": {
@@ -11276,6 +11484,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gebruikersnaam wijzigen"
+          }
+        }
+      }
+    },
+    "Gedachten die je tijdens een blok bewaart voor later.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gedanken, die du während eines Blocks für später aufhebst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thoughts you save during a block for later."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ideas que guardas durante un bloque para más tarde."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les idées que tu mets de côté pendant un bloc pour plus tard."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pensieri che metti da parte durante un blocco per dopo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pensamentos que você guarda durante um bloco para depois."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir blok sırasında sonrası için sakladığın düşünceler."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gedachten die je tijdens een blok bewaart voor later."
           }
         }
       }
@@ -12528,6 +12788,58 @@
         }
       }
     },
+    "Grafieken per dag en vak, pogingen en je geschiedenis.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagramme pro Tag und Fach, Versuche und dein Verlauf."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Charts per day and subject, attempts and your history."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gráficos por día y asignatura, intentos y tu historial."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graphiques par jour et par matière, tentatives et ton historique."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafici per giorno e materia, tentativi e la tua cronologia."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gráficos por dia e matéria, tentativas e seu histórico."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güne ve derse göre grafikler, denemeler ve geçmişin."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafieken per dag en vak, pogingen en je geschiedenis."
+          }
+        }
+      }
+    },
     "Groen": {
       "localizations": {
         "de": {
@@ -12889,6 +13201,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hoe kunnen we studenten helpen om tijdens het zelfstandig studeren praktische strategieën toe te passen, zodat hun telefoon hen minder afleidt?"
+          }
+        }
+      }
+    },
+    "Hoe lang?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie lange?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How long?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cuánto tiempo?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combien de temps ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quanto dura?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quanto tempo?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne kadar süre?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoe lang?"
           }
         }
       }
@@ -14766,6 +15130,58 @@
         }
       }
     },
+    "Je blokkeerlijst is nog leeg. Kies de apps en websites die je afleiden; zonder lijst kan een blok niet starten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Sperrliste ist noch leer. Wähle die Apps und Websites, die dich ablenken; ohne Liste kann kein Block starten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your block list is still empty. Choose the apps and websites that distract you; without a list a block can't start."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu lista de bloqueo sigue vacía. Elige las apps y sitios que te distraen; sin lista no puede empezar un bloque."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta liste de blocage est encore vide. Choisis les applis et sites qui te distraient ; sans liste, un bloc ne peut pas démarrer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tua lista di blocco è ancora vuota. Scegli le app e i siti che ti distraggono; senza lista un blocco non può iniziare."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua lista de bloqueio ainda está vazia. Escolha os apps e sites que distraem você; sem lista, um bloco não pode começar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engelleme listen hâlâ boş. Dikkatini dağıtan uygulama ve web sitelerini seç; liste olmadan blok başlayamaz."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je blokkeerlijst is nog leeg. Kies de apps en websites die je afleiden; zonder lijst kan een blok niet starten."
+          }
+        }
+      }
+    },
     "Je blokkeerlijsten, vaste studietijden en limieten": {
       "localizations": {
         "de": {
@@ -16110,6 +16526,58 @@
         }
       }
     },
+    "Je vaste studietijd loopt nu": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine feste Lernzeit läuft gerade"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your fixed study time is running now"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu horario fijo de estudio está en marcha"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton créneau d'étude fixe est en cours"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo orario di studio fisso è in corso"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu horário fixo de estudo está rolando agora"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sabit çalışma saatin şu an sürüyor"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je vaste studietijd loopt nu"
+          }
+        }
+      }
+    },
     "Je verdiende een streak-freeze": {
       "localizations": {
         "de": {
@@ -16942,6 +17410,58 @@
         }
       }
     },
+    "Kies een taak en zet je afleiding op slot": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle eine Aufgabe und sperre deine Ablenkungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a task and lock your distractions"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una tarea y bloquea tus distracciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisis une tâche et bloque tes distractions"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli un'attività e blocca le distrazioni"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha uma tarefa e bloqueie suas distrações"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir görev seç ve dikkatini dağıtanları kilitle"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies een taak en zet je afleiding op slot"
+          }
+        }
+      }
+    },
     "Kies eerst apps om te blokkeren. Zonder apps kan het blok niet starten.": {
       "localizations": {
         "de": {
@@ -17150,6 +17670,58 @@
         }
       }
     },
+    "Kies welke apps en websites op slot gaan.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle, welche Apps und Websites gesperrt werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose which apps and websites get locked."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige qué apps y sitios web se bloquean."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisis quelles applis et quels sites sont bloqués."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli quali app e siti web vengono bloccati."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha quais apps e sites ficam bloqueados."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hangi uygulama ve web sitelerinin kilitleneceğini seç."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies welke apps en websites op slot gaan."
+          }
+        }
+      }
+    },
     "Kies één concrete taak voor dit blok.": {
       "localizations": {
         "de": {
@@ -17198,6 +17770,110 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kies één concrete taak voor dit blok."
+          }
+        }
+      }
+    },
+    "Kies één taak en start. 25 minuten is genoeg: je apps gaan op slot tot het blok klaar is.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle eine Aufgabe und starte. 25 Minuten reichen: Deine Apps bleiben gesperrt, bis der Block fertig ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose one task and start. 25 minutes is enough: your apps stay locked until the block is done."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una tarea y empieza. 25 minutos bastan: tus apps quedan bloqueadas hasta que acabe el bloque."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisis une tâche et lance-toi. 25 minutes suffisent : tes applis restent bloquées jusqu'à la fin du bloc."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli un'attività e inizia. Bastano 25 minuti: le tue app restano bloccate fino alla fine del blocco."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha uma tarefa e comece. 25 minutos bastam: seus apps ficam travados até o fim do bloco."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir görev seç ve başla. 25 dakika yeterli: blok bitene kadar uygulamaların kilitli kalır."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies één taak en start. 25 minuten is genoeg: je apps gaan op slot tot het blok klaar is."
+          }
+        }
+      }
+    },
+    "Kies één taak en start. Je apps gaan op slot tot het blok klaar is.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle eine Aufgabe und starte. Deine Apps bleiben gesperrt, bis der Block fertig ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose one task and start. Your apps stay locked until the block is done."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una tarea y empieza. Tus apps quedan bloqueadas hasta que acabe el bloque."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisis une tâche et lance-toi. Tes applis restent bloquées jusqu'à la fin du bloc."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli un'attività e inizia. Le tue app restano bloccate fino alla fine del blocco."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha uma tarefa e comece. Seus apps ficam travados até o fim do bloco."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir görev seç ve başla. Blok bitene kadar uygulamaların kilitli kalır."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies één taak en start. Je apps gaan op slot tot het blok klaar is."
           }
         }
       }
@@ -17302,6 +17978,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Klaar om %@"
+          }
+        }
+      }
+    },
+    "Klaar voor een nieuw blok?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereit für einen neuen Block?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready for a new block?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Listo para un nuevo bloque?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prêt pour un nouveau bloc ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronto per un nuovo blocco?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronto para um novo bloco?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni bir blok için hazır mısın?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klaar voor een nieuw blok?"
           }
         }
       }
@@ -18500,6 +19228,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Meer"
+          }
+        }
+      }
+    },
+    "Meer opties": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere Optionen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More options"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más opciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus d'options"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altre opzioni"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais opções"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha fazla seçenek"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meer opties"
           }
         }
       }
@@ -21931,6 +22711,58 @@
         }
       }
     },
+    "Opent blokkeren, parkeerlijst, instellingen en privacy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet Sperren, Parkliste, Einstellungen und Datenschutz"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens blocking, parking list, settings and privacy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre bloqueo, lista de aparcados, ajustes y privacidad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvre blocage, liste de parking, réglages et confidentialité"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apre blocco, lista parcheggio, impostazioni e privacy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre bloqueio, lista de estacionados, ajustes e privacidade"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engelleme, park listesi, ayarlar ve gizliliği açar"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opent blokkeren, parkeerlijst, instellingen en privacy"
+          }
+        }
+      }
+    },
     "Opslaan is mislukt (%@): %@": {
       "localizations": {
         "de": {
@@ -22503,6 +23335,58 @@
         }
       }
     },
+    "Outstudy leest je slaap en stappen uit Apple Health en toont één woord: uitgerust, normaal of kort geslapen. Energie telt nooit mee voor XP, de ranglijst of vrienden.": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy leest je slaap en stappen uit Apple Health en toont één woord: uitgerust, normaal of kort geslapen. Energie telt nooit mee voor XP, de ranglijst of vrienden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy reads your sleep and steps from Apple Health and shows one word: well rested, normal or short night. Energy never counts towards XP, the leaderboard or friends."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy liest deinen Schlaf und deine Schritte aus Apple Health und zeigt ein Wort: ausgeruht, normal oder kurze Nacht. Energie zählt nie für XP, die Rangliste oder Freunde."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy lit ton sommeil et tes pas dans Apple Health et affiche un mot : en forme, normal ou nuit courte. L'énergie ne compte jamais pour les XP, le classement ou les amis."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy lee tu sueño y tus pasos de Apple Health y muestra una palabra: buen descanso, normal o noche corta. La energía nunca cuenta para XP, la clasificación ni los amigos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy legge il tuo sonno e i tuoi passi da Apple Health e mostra una parola: buon riposo, normale o notte breve. L'energia non conta mai per XP, classifica o amici."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Outstudy lê seu sono e seus passos do Apple Health e mostra uma palavra: bom descanso, normal ou noite curta. A energia nunca conta para XP, ranking ou amigos."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy, Apple Health'ten uykunu ve adımlarını okur ve tek bir kelime gösterir: dinlenmiş, normal veya kısa uyku. Enerji asla XP'ye, sıralamaya veya arkadaşlara sayılmaz."
+          }
+        }
+      }
+    },
     "Outstudy werkt zonder account, zonder advertenties en zonder analytics. Alles wat je invult blijft op deze telefoon. Zonder vriendenaccount stuurt Outstudy niets naar internet, ook niet naar de makers.": {
       "localizations": {
         "de": {
@@ -22551,6 +23435,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Outstudy werkt zonder account, zonder advertenties en zonder analytics. Alles wat je invult blijft op deze telefoon. Zonder vriendenaccount stuurt Outstudy niets naar internet, ook niet naar de makers."
+          }
+        }
+      }
+    },
+    "Outstudy zet apps op slot met Schermtijd van iOS. Zonder jouw toestemming kan er geen studieblok starten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy sperrt Apps mit der Bildschirmzeit von iOS. Ohne deine Erlaubnis kann kein Lernblock starten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy locks apps with iOS Screen Time. Without your permission no study block can start."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy bloquea apps con Tiempo de uso de iOS. Sin tu permiso no puede empezar ningún bloque."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy bloque les applis avec Temps d'écran d'iOS. Sans ton autorisation, aucun bloc ne peut démarrer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy blocca le app con Tempo di utilizzo di iOS. Senza il tuo permesso nessun blocco può iniziare."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Outstudy trava apps com o Tempo de Uso do iOS. Sem a sua permissão, nenhum bloco pode começar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy, uygulamaları iOS Ekran Süresi ile kilitler. İznin olmadan hiçbir çalışma bloğu başlayamaz."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy zet apps op slot met Schermtijd van iOS. Zonder jouw toestemming kan er geen studieblok starten."
           }
         }
       }
@@ -22967,6 +23903,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Parkeerlijst"
+          }
+        }
+      }
+    },
+    "Pas je seizoen en weekdoel aan": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passe deine Saison und dein Wochenziel an"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjust your season and weekly goal"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajusta tu temporada y tu objetivo semanal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajuste ta saison et ton objectif de la semaine"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifica la tua stagione e il tuo obiettivo settimanale"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajuste sua temporada e sua meta semanal"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sezonunu ve haftalık hedefini ayarla"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas je seizoen en weekdoel aan"
           }
         }
       }
@@ -23696,6 +24684,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pomodoro"
+          }
+        }
+      }
+    },
+    "Pomodoro: korte focusrondes met een pauze ertussen. Je apps gaan in de pauze vanzelf open en daarna weer dicht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomodoro: kurze Fokusrunden mit einer Pause dazwischen. Deine Apps öffnen sich in der Pause von selbst und sperren danach wieder."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomodoro: short focus rounds with a break in between. Your apps open by themselves during the break and lock again afterwards."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomodoro: rondas cortas de concentración con un descanso entre ellas. Tus apps se abren solas durante el descanso y se bloquean de nuevo después."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomodoro : de courtes séries de concentration avec une pause entre elles. Tes applis se débloquent d'elles-mêmes pendant la pause, puis se bloquent à nouveau."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomodoro: brevi round di concentrazione con una pausa in mezzo. Le tue app si sbloccano da sole durante la pausa e poi si bloccano di nuovo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomodoro: rodadas curtas de foco com uma pausa entre elas. Seus apps abrem sozinhos na pausa e travam de novo depois."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomodoro: aralarında mola olan kısa odak turları. Uygulamaların molada kendiliğinden açılır, sonra tekrar kilitlenir."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomodoro: korte focusrondes met een pauze ertussen. Je apps gaan in de pauze vanzelf open en daarna weer dicht."
           }
         }
       }
@@ -25885,6 +26925,58 @@
         }
       }
     },
+    "Sta blokkeren toe": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sperren erlauben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow blocking"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite el bloqueo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorise le blocage"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consenti il blocco"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permita o bloqueio"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engellemeye izin ver"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sta blokkeren toe"
+          }
+        }
+      }
+    },
     "Standaard gebruikt de app de taal van je iPhone. Kies je hier een andere taal, dan geldt die ook voor meldingen en het blokkeerscherm.": {
       "localizations": {
         "de": {
@@ -26037,6 +27129,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start 25 minuten"
+          }
+        }
+      }
+    },
+    "Start een blok, dan telt het mee voor je weekdoel.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starte einen Block, dann zählt er für dein Wochenziel."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start a block and it counts towards your weekly goal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empieza un bloque y contará para tu objetivo semanal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lance un bloc et il comptera pour ton objectif de la semaine."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvia un blocco e conterà per il tuo obiettivo settimanale."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comece um bloco e ele conta para a sua meta semanal."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir blok başlat, haftalık hedefine sayılsın."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start een blok, dan telt het mee voor je weekdoel."
           }
         }
       }
@@ -26770,6 +27914,58 @@
         }
       }
     },
+    "Strikt: stoppen kost 30 seconden wachten en een zin overtypen. Pauzetegoed is uit en geblokkeerde apps kun je niet verwijderen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Streng: Zum Beenden musst du 30 Sekunden warten und einen Satz abtippen. Pausenguthaben ist aus und gesperrte Apps lassen sich nicht löschen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strict: stopping takes 30 seconds of waiting and retyping a sentence. Break credit is off and blocked apps can't be deleted."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estricto: para parar hay que esperar 30 segundos y reescribir una frase. El crédito de descanso está desactivado y las apps bloqueadas no se pueden eliminar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strict : pour arrêter, il faut attendre 30 secondes et recopier une phrase. Le crédit de pause est désactivé et les applis bloquées ne peuvent pas être supprimées."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rigida: per fermarti devi aspettare 30 secondi e riscrivere una frase. Il credito pausa è disattivato e le app bloccate non si possono eliminare."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estrito: para parar, é preciso esperar 30 segundos e digitar uma frase. O crédito de pausa fica desligado e os apps bloqueados não podem ser excluídos."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıkı: Durdurmak için 30 saniye beklemek ve bir cümleyi yeniden yazmak gerekir. Mola kredisi kapalıdır ve engellenen uygulamalar silinemez."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strikt: stoppen kost 30 seconden wachten en een zin overtypen. Pauzetegoed is uit en geblokkeerde apps kun je niet verwijderen."
+          }
+        }
+      }
+    },
     "Strikte modus": {
       "localizations": {
         "de": {
@@ -26974,6 +28170,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Studeer telefoonvrij."
+          }
+        }
+      }
+    },
+    "Studeren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Study"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estudiar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étudier"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studio"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estudar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışma"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studeren"
           }
         }
       }
@@ -29526,6 +30774,110 @@
         }
       }
     },
+    "Vak en strikte modus. Je hoeft hier niets in te vullen om te starten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fach und strenger Modus. Zum Starten musst du hier nichts ausfüllen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subject and strict mode. You don't need to fill in anything here to start."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asignatura y modo estricto. No tienes que rellenar nada aquí para empezar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matière et mode strict. Tu n'as rien à remplir ici pour commencer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Materia e modalità rigida. Non devi compilare nulla qui per iniziare."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matéria e modo estrito. Você não precisa preencher nada aqui para começar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ders ve sıkı mod. Başlamak için burada hiçbir şey doldurman gerekmez."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vak en strikte modus. Je hoeft hier niets in te vullen om te starten."
+          }
+        }
+      }
+    },
+    "Vak, bijv. Statistiek": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fach, z. B. Statistik"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subject, e.g. Statistics"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asignatura, p. ej. Estadística"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matière, p. ex. Statistiques"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Materia, ad es. Statistica"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matéria, por ex. Estatística"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ders, ör. İstatistik"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vak, bijv. Statistiek"
+          }
+        }
+      }
+    },
     "Valsspelen met de cijfers": {
       "localizations": {
         "de": {
@@ -31971,6 +33323,58 @@
         }
       }
     },
+    "Vrij: één blok zonder pauzes, zo lang als jij kiest.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frei: ein Block ohne Pausen, so lang du willst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free: one block without breaks, as long as you choose."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libre: un solo bloque sin descansos, tan largo como elijas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libre : un seul bloc sans pause, aussi long que tu le choisis."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libero: un unico blocco senza pause, lungo quanto scegli tu."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Livre: um bloco sem pausas, pelo tempo que você escolher."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serbest: mola olmadan tek bir blok, seçtiğin kadar uzun."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrij: één blok zonder pauzes, zo lang als jij kiest."
+          }
+        }
+      }
+    },
     "Vul een geldig e-mailadres in.": {
       "localizations": {
         "de": {
@@ -34203,6 +35607,110 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zet 5 gedachten op je parkeerlijst"
+          }
+        }
+      }
+    },
+    "Zie elke dag op Vandaag hoe uitgerust je bent, op basis van je slaap. Outstudy leest alleen slaap en stappen, en alles blijft op je iPhone.": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zie elke dag op Vandaag hoe uitgerust je bent, op basis van je slaap. Outstudy leest alleen slaap en stappen, en alles blijft op je iPhone."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See how rested you are on Today every day, based on your sleep. Outstudy only reads sleep and steps, and everything stays on your iPhone."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieh jeden Tag unter Heute, wie ausgeruht du bist, basierend auf deinem Schlaf. Outstudy liest nur Schlaf und Schritte, und alles bleibt auf deinem iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vois chaque jour dans Aujourd'hui si tu es reposé·e, d'après ton sommeil. Outstudy lit seulement le sommeil et les pas, et tout reste sur ton iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mira cada día en Hoy cómo de descansado estás, según tu sueño. Outstudy solo lee el sueño y los pasos, y todo se queda en tu iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda ogni giorno in Oggi quanto sei riposato, in base al tuo sonno. Outstudy legge solo sonno e passi, e tutto resta sul tuo iPhone."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veja todo dia em Hoje como está seu descanso, com base no seu sono. O Outstudy lê apenas sono e passos, e tudo fica no seu iPhone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uykuna göre ne kadar dinlendiğini her gün Bugün'de gör. Outstudy yalnızca uyku ve adımları okur ve her şey iPhone'unda kalır."
+          }
+        }
+      }
+    },
+    "Zie hoe je geslapen hebt en krijg een voorstel voor je blokduur.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieh, wie du geschlafen hast, und erhalte einen Vorschlag für die Blocklänge."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See how you slept and get a suggestion for your block length."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mira cómo has dormido y recibe una sugerencia para la duración del bloque."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vois comment tu as dormi et reçois une suggestion de durée de bloc."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vedi come hai dormito e ricevi un suggerimento per la durata del blocco."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veja como você dormiu e receba uma sugestão de duração do bloco."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasıl uyuduğunu gör ve blok süresi için bir öneri al."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zie hoe je geslapen hebt en krijg een voorstel voor je blokduur."
           }
         }
       }

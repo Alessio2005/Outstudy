@@ -6,15 +6,29 @@ import SwiftUI
 struct MoreView: View {
     @EnvironmentObject private var social: SocialStore
     @Environment(\.dismiss) private var dismiss
+    /// Opent meteen Blokkeren, bijv. vanuit "Kies wat op slot gaat" op Vandaag.
+    @State private var showBlocking: Bool
+
+    init(opensBlocking: Bool = false) {
+        _showBlocking = State(initialValue: opensBlocking)
+    }
 
     var body: some View {
         NavigationStack {
             List {
                 PlusMoreSection()
                 Section {
-                    NavigationLink { BlockingView() } label: { Label("Blokkeren", systemImage: "lock") }
-                    NavigationLink { NotesView() } label: { Label("Parkeerlijst", systemImage: "tray") }
-                    NavigationLink { EnergySettingsView() } label: { Label("Energie", systemImage: "bed.double") }
+                    NavigationLink { BlockingView() } label: {
+                        ProfileRow(title: "Blokkeren", detail: "Kies welke apps en websites op slot gaan.", systemImage: "lock") // l10n-ok: LocalizedStringKey, SwiftUI vertaalt zelf
+                    }
+                    NavigationLink { NotesView() } label: {
+                        ProfileRow(title: "Parkeerlijst", detail: "Gedachten die je tijdens een blok bewaart voor later.", systemImage: "tray") // l10n-ok: LocalizedStringKey, SwiftUI vertaalt zelf
+                    }
+                    NavigationLink { EnergySettingsView() } label: {
+                        ProfileRow(title: "Energie", detail: "Zie hoe je geslapen hebt en krijg een voorstel voor je blokduur.", systemImage: "bed.double") // l10n-ok: LocalizedStringKey, SwiftUI vertaalt zelf
+                    }
+                } header: {
+                    Text("Studeren")
                 }
                 Section {
                     if social.isEnabled && social.isSignedIn {
@@ -27,6 +41,7 @@ struct MoreView: View {
             }
             .navigationTitle(L("Profiel"))
             .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(isPresented: $showBlocking) { BlockingView() }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Klaar") { dismiss() }
@@ -34,6 +49,25 @@ struct MoreView: View {
                 }
             }
         }
+    }
+}
+
+/// Regel in het profielblad met een korte uitleg eronder, zodat je weet wat je er vindt.
+private struct ProfileRow: View {
+    let title: LocalizedStringKey
+    let detail: LocalizedStringKey
+    let systemImage: String
+
+    var body: some View {
+        Label {
+            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                Text(title)
+                Text(detail).font(.footnote).foregroundStyle(.secondary)
+            }
+        } icon: {
+            Image(systemName: systemImage)
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 

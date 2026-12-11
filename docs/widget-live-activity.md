@@ -49,7 +49,7 @@ widget geeft een aanleiding om te starten.
   ring is `widgetAccentable`, zodat hij in de getinte en heldere weergave de accentkleur krijgt.
 - Startknop: massief inktvlak in kleur, omlijnd in getinte/heldere weergave (daar wordt alles één kleur).
 - Achtergrond via `containerBackground` (iOS 17+), zodat iOS hem kan weghalen in StandBy.
-- Privacy: taak en vak alleen als *taaknamen tonen* aan staat (Meer > Privacy); anders "Studieblok".
+- Privacy: taak en vak alleen als *taaknamen tonen* aan staat (Profiel > Privacy); anders "Studieblok".
   Het toegangsscherm is voor anderen zichtbaar (HIG: geen gevoelige informatie).
 - Taal: alle teksten via `L()`, dus de widget volgt ook de taalkeuze in de app (8 talen).
 
