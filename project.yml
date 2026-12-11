@@ -49,6 +49,8 @@ targets:
         FocusBlokSupabaseURL: $(FOCUSBLOK_SUPABASE_URL)
         FocusBlokSupabaseKey: $(FOCUSBLOK_SUPABASE_KEY)
         FocusBlokSocialDemo: $(FOCUSBLOK_SOCIAL_DEMO)
+        # "Doorgaan met Google": het OAuth-client-ID van het type iOS (geen geheim). Leeg = de Google-knop is verborgen.
+        FocusBlokGoogleClientID: $(FOCUSBLOK_GOOGLE_CLIENT_ID)
         # Uitnodigingslinks: focusblok://invite/CODE
         CFBundleURLTypes:
           - CFBundleURLName: nl.focusapp.focus.invite
@@ -58,6 +60,9 @@ targets:
       properties:
         com.apple.developer.family-controls: true
         com.apple.security.application-groups: [group.nl.focusapp.focus]
+        # "Doorgaan met Apple". Zet ook de capability Sign in with Apple aan bij de App ID nl.focusapp.focus
+        # in het Apple Developer-portaal; zonder die capability weigert het ondertekenen.
+        com.apple.developer.applesignin: [Default]
         # Alleen de app zelf leest Apple Health; de Schermtijd-extensies niet. Geen klinische gegevens
         # (access blijft leeg) en geen iCloud-entitlement (App Review-richtlijn 5.1.3(ii)).
         com.apple.developer.healthkit: true
@@ -71,6 +76,8 @@ targets:
         # Alleen de publishable key (sb_publishable_...), NOOIT de secret/service-role key.
         # Die staat in Supabase > Project Settings > API Keys. Leeg = Vrienden staat uit (of demo in Debug).
         FOCUSBLOK_SUPABASE_KEY: "sb_publishable_KddEhXwRLAqrbQg3ypUgoA_K7qunS8-"
+        # Google-client-ID (iOS), bijvoorbeeld 1234-abc.apps.googleusercontent.com. Leeg = geen Google-knop.
+        FOCUSBLOK_GOOGLE_CLIENT_ID: ""
       configs:
         # Debug-builds tonen een demo met nepvrienden zolang de sleutel leeg is.
         # Release (TestFlight/App Store) toont Vrienden pas als URL en publishable key zijn ingevuld.

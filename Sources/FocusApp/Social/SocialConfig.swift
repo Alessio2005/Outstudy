@@ -55,6 +55,18 @@ enum SocialConfig {
         return "\(version) (\(build))" // l10n-ok
     }
 
+    /// Het Google-client-ID (type iOS) voor "Doorgaan met Google". Zonder ID is die knop verborgen.
+    /// Ingesteld via `FOCUSBLOK_GOOGLE_CLIENT_ID` in project.yml. Het is geen geheim: het zit ook in de redirect-URL.
+    static var googleClientID: String? { googleClientID(info: Bundle.main.infoDictionary ?? [:]) }
+
+    static func googleClientID(info: [String: Any]) -> String? {
+        let id = (info["FocusBlokGoogleClientID"] as? String)?.trimmingCharacters(in: .whitespaces) ?? ""
+        return id.hasSuffix(".apps.googleusercontent.com") && id.count > ".apps.googleusercontent.com".count ? id : nil
+    }
+
+    /// Apple en Google tonen we alleen als er een server is (of de demo): zonder server is er geen account om te koppelen.
+    static var offersSocialLogin: Bool { mode != .disabled }
+
     /// Maakt de juiste API voor deze build.
     static func makeAPI() -> SocialAPI {
         switch mode {

@@ -32,6 +32,14 @@ for name, bundle_id in EXPECTED.items():
     if f"com.apple.security.application-groups: [{GROUP}]" not in block:
         errors.append(f"{name}: App Group {GROUP} ontbreekt")
 
+# Inloggen met Apple (richtlijn 4.8): alleen de app heeft de entitlement, de extensies niet.
+for name, block in blocks.items():
+    has_siwa = "com.apple.developer.applesignin" in block
+    if name == "Focus" and not has_siwa:
+        errors.append("Focus: com.apple.developer.applesignin ontbreekt (Doorgaan met Apple)")
+    elif name != "Focus" and has_siwa:
+        errors.append(f"{name}: extensies hebben Sign in with Apple niet nodig")
+
 # Apple Health: alleen lezen, alleen in de app.
 for name, block in blocks.items():
     has_healthkit = "com.apple.developer.healthkit: true" in block

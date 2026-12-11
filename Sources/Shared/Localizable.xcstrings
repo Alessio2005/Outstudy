@@ -8167,6 +8167,58 @@
         }
       }
     },
+    "Doorgaan met Google": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter mit Google"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue with Google"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar con Google"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer avec Google"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continua con Google"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doorgaan met Google"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar com o Google"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google ile devam et"
+          }
+        }
+      }
+    },
     "Doorgaan met studeren": {
       "localizations": {
         "de": {
@@ -13986,6 +14038,162 @@
         }
       }
     },
+    "Inloggen met Apple of Google is niet gelukt. Probeer het opnieuw.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Anmeldung mit Apple oder Google hat nicht geklappt. Versuche es noch einmal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signing in with Apple or Google didn't work. Try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo iniciar sesión con Apple o Google. Inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion avec Apple ou Google a échoué. Réessaie."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accesso con Apple o Google non riuscito. Riprova."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inloggen met Apple of Google is niet gelukt. Probeer het opnieuw."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível entrar com a Apple ou o Google. Tente de novo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple veya Google ile giriş yapılamadı. Tekrar dene."
+          }
+        }
+      }
+    },
+    "Inloggen met Apple of Google staat nog niet aan. Probeer het later opnieuw.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Anmeldung mit Apple oder Google ist noch nicht verfügbar. Versuche es später noch einmal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signing in with Apple or Google isn't available yet. Try again later."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar sesión con Apple o Google aún no está disponible. Inténtalo más tarde."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion avec Apple ou Google n'est pas encore disponible. Réessaie plus tard."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'accesso con Apple o Google non è ancora disponibile. Riprova più tardi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inloggen met Apple of Google staat nog niet aan. Probeer het later opnieuw."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrar com a Apple ou o Google ainda não está disponível. Tente de novo mais tarde."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple veya Google ile giriş henüz kullanılamıyor. Daha sonra tekrar dene."
+          }
+        }
+      }
+    },
+    "Inloggen met Google": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Google anmelden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with Google"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar sesión con Google"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se connecter avec Google"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accedi con Google"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inloggen met Google"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrar com o Google"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google ile giriş yap"
+          }
+        }
+      }
+    },
     "Instellingen": {
       "localizations": {
         "de": {
@@ -14554,6 +14762,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Je antwoorden uit de introductie (wat je afleidt, wanneer je studeert, je weekdoel) en je laatste en volgende geplande blok"
+          }
+        }
+      }
+    },
+    "Je Apple- of Google-account heeft nog geen Outstudy-account. Je gebruikersnaam is het enige wat vrienden van je zien; gebruik liever niet je volledige naam.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Apple- oder Google-Konto hat noch kein Outstudy-Konto. Dein Benutzername ist das Einzige, was Freunde von dir sehen; nutze am besten nicht deinen vollständigen Namen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Apple or Google account doesn't have an Outstudy account yet. Your username is the only thing friends see of you; preferably don't use your full name."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu cuenta de Apple o Google aún no tiene una cuenta de Outstudy. Tu nombre de usuario es lo único que ven tus amigos; mejor no uses tu nombre completo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton compte Apple ou Google n'a pas encore de compte Outstudy. Ton nom d'utilisateur est la seule chose que tes amis voient de toi ; évite d'utiliser ton nom complet."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo account Apple o Google non ha ancora un account Outstudy. Il nome utente è l'unica cosa che i tuoi amici vedono di te; meglio non usare il tuo nome completo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je Apple- of Google-account heeft nog geen Outstudy-account. Je gebruikersnaam is het enige wat vrienden van je zien; gebruik liever niet je volledige naam."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua conta da Apple ou do Google ainda não tem uma conta do Outstudy. Seu nome de usuário é a única coisa que seus amigos veem; de preferência, não use seu nome completo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple veya Google hesabının henüz bir Outstudy hesabı yok. Arkadaşların senden yalnızca kullanıcı adını görür; tam adını kullanmamanı öneririz."
           }
         }
       }
@@ -15794,6 +16054,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Je level en je XP-bonus (die hangen af van Schermtijd-gegevens)"
+          }
+        }
+      }
+    },
+    "Je logt in met Apple of Google. Er is dus geen wachtwoord om te wijzigen of te vergeten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du meldest dich mit Apple oder Google an, also gibt es kein Passwort zum Ändern oder Vergessen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You sign in with Apple or Google, so there's no password to change or forget."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicias sesión con Apple o Google, así que no hay contraseña que cambiar u olvidar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu te connectes avec Apple ou Google : il n'y a donc pas de mot de passe à changer ou à oublier."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accedi con Apple o Google, quindi non c'è nessuna password da cambiare o dimenticare."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je logt in met Apple of Google. Er is dus geen wachtwoord om te wijzigen of te vergeten."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você entra com a Apple ou o Google, então não há senha para trocar ou esquecer."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple veya Google ile giriş yapıyorsun, yani değiştirecek ya da unutacak bir parola yok."
           }
         }
       }
@@ -18868,6 +19180,58 @@
         }
       }
     },
+    "Met Apple of Google log je in zonder wachtwoord. Outstudy krijgt je naam of e-mailadres niet te zien en bewaart ze niet. Liever niet? Gebruik hieronder een gebruikersnaam en wachtwoord.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Apple oder Google meldest du dich ohne Passwort an. Outstudy sieht deinen Namen oder deine E-Mail-Adresse nicht und speichert sie nicht. Lieber nicht? Nutze unten einen Benutzernamen und ein Passwort."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With Apple or Google you sign in without a password. Outstudy doesn't see or store your name or email address. Rather not? Use a username and password below."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con Apple o Google inicias sesión sin contraseña. Outstudy no ve ni guarda tu nombre ni tu correo electrónico. ¿Prefieres no usarlo? Usa abajo un nombre de usuario y una contraseña."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec Apple ou Google, tu te connectes sans mot de passe. Outstudy ne voit ni ne conserve ton nom ou ton adresse e-mail. Tu préfères éviter ? Utilise un nom d'utilisateur et un mot de passe ci-dessous."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con Apple o Google accedi senza password. Outstudy non vede né conserva il tuo nome o il tuo indirizzo e-mail. Preferisci evitare? Usa qui sotto un nome utente e una password."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met Apple of Google log je in zonder wachtwoord. Outstudy krijgt je naam of e-mailadres niet te zien en bewaart ze niet. Liever niet? Gebruik hieronder een gebruikersnaam en wachtwoord."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com a Apple ou o Google você entra sem senha. O Outstudy não vê nem guarda seu nome ou e-mail. Prefere não usar? Use abaixo um nome de usuário e uma senha."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple veya Google ile parolasız giriş yaparsın. Outstudy adını veya e-posta adresini görmez ve saklamaz. İstemezsen aşağıdaki kullanıcı adı ve parolayı kullan."
+          }
+        }
+      }
+    },
     "Met dank aan iedereen die meedeed aan onze interviews en brainstormsessie.": {
       "localizations": {
         "de": {
@@ -21457,6 +21821,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Om de app te verbeteren houdt Outstudy alleen op deze iPhone bij of je de eerste stappen zet: vragen beantwoord, apps gekozen, eerste blok gestart en afgerond, volgend blok gepland, en of je op dag 1 en 7 terugkwam. Zonder inhoud. Er gaat niets automatisch naar de makers."
+          }
+        }
+      }
+    },
+    "Om je account te verwijderen log je opnieuw in met Apple of Google. Bij Apple trekken we ook de toegang van Outstudy tot je Apple-account in. Verwijderen gebeurt direct en kan niet ongedaan worden gemaakt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Löschen deines Kontos meldest du dich erneut mit Apple oder Google an. Bei Apple widerrufen wir auch den Zugriff von Outstudy auf dein Apple-Konto. Das Löschen erfolgt sofort und kann nicht rückgängig gemacht werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To delete your account, sign in again with Apple or Google. With Apple we also revoke Outstudy's access to your Apple account. Deleting happens immediately and can't be undone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para eliminar tu cuenta, vuelve a iniciar sesión con Apple o Google. Con Apple también revocamos el acceso de Outstudy a tu cuenta de Apple. La eliminación es inmediata y no se puede deshacer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour supprimer ton compte, reconnecte-toi avec Apple ou Google. Avec Apple, nous révoquons aussi l'accès d'Outstudy à ton compte Apple. La suppression est immédiate et irréversible."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per eliminare il tuo account, accedi di nuovo con Apple o Google. Con Apple revochiamo anche l'accesso di Outstudy al tuo account Apple. L'eliminazione è immediata e non si può annullare."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Om je account te verwijderen log je opnieuw in met Apple of Google. Bij Apple trekken we ook de toegang van Outstudy tot je Apple-account in. Verwijderen gebeurt direct en kan niet ongedaan worden gemaakt."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para excluir sua conta, entre de novo com a Apple ou o Google. Com a Apple, também revogamos o acesso do Outstudy à sua conta da Apple. A exclusão é imediata e não pode ser desfeita."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabını silmek için Apple veya Google ile yeniden giriş yap. Apple'da Outstudy'nin Apple hesabına erişimini de iptal ederiz. Silme hemen gerçekleşir ve geri alınamaz."
           }
         }
       }
