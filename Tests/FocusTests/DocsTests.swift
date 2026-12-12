@@ -41,4 +41,47 @@ final class DocsTests: XCTestCase {
             XCTAssertFalse(text.contains("More >"), "\(path) noemt nog More > …; gebruik Profile > …")
         }
     }
+
+    // MARK: App Store- en privacydocumentatie (december 2026)
+
+    func testAppStorePrivacyDocMatchesTheAccountBuild() throws {
+        let doc = try read("docs/app-store-privacy.md")
+        XCTAssertTrue(doc.contains("**Yes**"), "De Release-build heeft accountfuncties: het antwoord is Yes")
+        XCTAssertFalse(doc.contains("→ **No, we do not collect data from this app.**"))
+        for type in ["User ID", "Contacts", "Product Interaction", "Other User Content"] {
+            XCTAssertTrue(doc.contains(type), "App Privacy-type \(type) ontbreekt")
+        }
+    }
+
+    func testMetadataDocDoesNotDescribeRemovedFeatures() throws {
+        let doc = try read("docs/app-store-metadata.md")
+        XCTAssertFalse(doc.contains("laat je plant groeien"), "De plant bestaat niet meer")
+        XCTAssertFalse(doc.contains("grow your plant"))
+        XCTAssertFalse(doc.contains("the app is in Dutch"), "De app heeft acht talen")
+        for language in ["Nederlands", "Engels", "Duits", "Frans", "Spaans", "Italiaans", "Portugees", "Turks"] {
+            XCTAssertTrue(doc.contains(language), "Metadata noemt \(language) niet")
+        }
+    }
+
+    func testPlusDocSeparatesLocalFunnelFromMissingPaywallMetering() throws {
+        let doc = try read("docs/plus.md")
+        XCTAssertFalse(doc.contains("Let op: er is nog geen meting in de app"))
+        XCTAssertTrue(doc.contains("Funnel.swift"))
+        XCTAssertTrue(doc.contains("geen meting van de betaalmuur"))
+    }
+
+    func testPrivacyPolicyCoversGroupsAndSocialSignIn() throws {
+        let doc = try read("docs/privacy.md")
+        XCTAssertTrue(doc.contains("Studiegroepjes"))
+        XCTAssertTrue(doc.contains("Study groups"))
+        XCTAssertTrue(doc.contains("Apple of Google"))
+    }
+
+    func testEveryAppLinkTargetIsMentionedInTheReleaseChecklist() throws {
+        let checklist = try read("docs/release-checklist.md")
+        XCTAssertTrue(checklist.contains("AppLinks.swift"))
+        for doc in ["README.md", "docs/release-checklist.md", "docs/app-store-screenshots.md", "docs/docs-audit.md"] {
+            XCTAssertFalse(try read(doc).isEmpty, "\(doc) ontbreekt")
+        }
+    }
 }

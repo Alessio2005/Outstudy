@@ -1,3 +1,7 @@
+> **Historisch document (stand 5 december 2026).** Dit plan en de PR-nummers zijn uitgevoerd of vervallen (Supabase is gekozen en gemerged, PR 8 is gesloten).
+> Wat nu geldt: [architectuur-besluit.md](architectuur-besluit.md), [release-checklist.md](release-checklist.md). Verwijzingen naar `FOCUSBLOK_API_BASE_URL`
+> betekenen nu `FOCUSBLOK_SUPABASE_URL` en `FOCUSBLOK_SUPABASE_KEY`.
+
 # Productie fase 1: architectuur en backend
 
 Stand van zaken op 5 december 2026. Legenda: **gedaan** (afgerond en gecontroleerd), **klopt** (al in orde,

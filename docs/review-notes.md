@@ -31,13 +31,14 @@ HOW TO TEST BLOCKING
 1. Complete the short onboarding.
 2. Tap "Give Screen Time permission" and approve the system prompt (Family Controls, individual authorization).
 3. Go to Blocking > New list, choose any apps (e.g. Safari or a category) and save.
-4. On Home, start a study block (set 1 minute for a quick test). Opening a blocked app shows the Outstudy shield.
+4. On Today, tap "Start study block" (set a short duration for a quick test). Opening a blocked app shows the Outstudy shield.
 A block can only start after Screen Time permission is granted and the list contains at least one app.
+Real blocking does not work in the simulator; please test on a physical iPhone.
+The app is available in Dutch, English, German, French, Spanish, Italian, Brazilian Portuguese and Turkish and follows the iPhone language.
 
-FRIENDS LEADERBOARD (OPTIONAL ACCOUNT, 16+)
-The app is in Dutch; Dutch button labels are given in quotes.
-All core features work without an account. An account is only used for a leaderboard with friends.
-Open it via Rewards ("Beloningen") > "Vrienden" (top right) or More ("Meer") > "Vrienden en ranglijst", then sign in with the demo account
+FRIENDS, LEADERBOARD AND STUDY GROUPS (OPTIONAL ACCOUNT, 16+)
+All core features work without an account. An account is only used for friends, a leaderboard and study groups.
+Open the "Samen" tab ("Together" in English), tap "Sign in" and use the demo account
 (username review_demo, password in Sign-In Information). The demo account already has two friends,
 demo_lisa and demo_noah, with scores for this week.
 - Report a user: in the friends list, swipe left on a name or touch and hold it, then "Rapporteer".
@@ -49,6 +50,17 @@ demo_lisa and demo_noah, with scores for this week.
   impersonation of staff or Apple). Reports reach a moderator immediately and are handled within 24 hours.
   Contact address: see the support URL.
 Feel free to report or block the demo users; the demo is reset automatically every night.
+
+SIGN-IN OPTIONS
+Besides username and password, an account can be created or used with "Continue with Apple" and "Continue with Google". Neither
+provider gives us an email address or name (no email or name scope is requested); we only store the provider's stable user ID.
+Deleting the account (Account > "Account verwijderen") asks for a fresh Apple/Google sign-in and revokes the Apple token.
+The demo account review_demo uses username and password.
+
+STUDY GROUPS (Samen)
+A group has at most 4 places and an owner; only friends can be invited and they must accept. Members only see usernames, the focus
+minutes a member chooses to share and, if that member turns it on per group, that they are in a block (start and end time only).
+Group names go through the same filter as usernames; groups can be reported like users.
 
 There is no chat, no photos and no free text visible to other users. Friends only see each other's username
 and, if each user opts in, focus minutes, focus XP and streak.
@@ -71,12 +83,20 @@ word for today's energy on the Today tab ("Well rested", "Normal" or "Short nigh
   leaderboard.
 - The app states that it is not a medical device and gives no medical advice (Profile > Energy).
 
+OUTSTUDY PLUS (OPTIONAL SUBSCRIPTION)
+[Include this section only if the subscriptions are submitted with this version.]
+Plus adds exam mode, goals per subject, personal insights, trends and full history. Blocking apps (Screen Time) is always free and
+never requires a purchase. Plus is offered on the paywall: Profile > "Outstudy Plus", or by tapping a blurred insight on Progress >
+Insights, or by adding an exam in Profile > "Tentamens en doelen". The paywall shows the exact App Store price, the trial and the first
+charge date before the buy button, has a close button, "Herstel aankopen" (restore purchases), "Code inwisselen" (redeem code), terms
+and privacy links. Test purchases with a Sandbox account. The paywall is never shown during onboarding.
+
 No ads, no tracking, no third-party analytics. Encryption: HTTPS only (exempt).
 ```
 
 ## Controle vóór indienen
 
-- [ ] Versie met `FOCUSBLOK_API_BASE_URL` ingevuld (anders is Vrienden in Release verborgen en klopt deze tekst niet)
+- [ ] Build met `FOCUSBLOK_SUPABASE_URL` en `FOCUSBLOK_SUPABASE_KEY` ingevuld (staat nu in `project.yml`; anders is Vrienden in Release verborgen en klopt deze tekst niet)
 - [ ] Inloggen met `review_demo` werkt in de TestFlight-build
 - [ ] Leaderboard toont drie namen bij *Deze week*
 - [ ] Menupaden in de tekst kloppen met het definitieve design (PR 9)

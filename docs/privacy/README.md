@@ -1,14 +1,19 @@
 # Privacy en wetgeving (productie fase 3)
 
-*5 december 2026. Conceptwerk voor de versie met account, vrienden en leaderboard op Supabase (EU, Frankfurt). Geen
-juridisch advies: laat de teksten bij twijfel nalezen (bijv. door de juridische hulp van Saxion of het Juridisch
-Loket).*
+*5 december 2026, bijgewerkt 12 december 2026. Werk voor de versie met account, vrienden, Samen en Apple/Google-login op Supabase
+(EU, Frankfurt). Geen juridisch advies: laat de teksten bij twijfel nalezen (bijv. door de juridische hulp van Saxion of het
+Juridisch Loket).*
+
+**Stand 12 december 2026.** De definitieve privacyverklaring is [`../privacy.md`](../privacy.md) (NL en EN, versie 2026-12). Het
+concept `privacyverklaring-account.md` is daarin opgegaan en is nu een verwijzing. In `privacy.md` zijn op 12 december
+studiegroepjes (Samen), Apple/Google-login, de Plus-opmerking en het verwijderen via Apple/Google toegevoegd. 👤 Lees dat na voordat
+je publiceert; of dit een nieuwe `privacyVersion` (nu `2026-12` in `SocialConfig.swift`) vraagt, beslis jij.
 
 | Bestand | Wat | Checklistpunt |
 |---|---|---|
-| [privacyverklaring-account.md](privacyverklaring-account.md) | Definitieve privacyverklaring NL + EN (vervangt `docs/privacy.md` bij de release met account) | Privacyverklaring |
+| [`../privacy.md`](../privacy.md) | **Privacyverklaring NL + EN** (versie met account; dit is de tekst voor de privacy-URL). `privacyverklaring-account.md` is alleen nog een verwijzing | Privacyverklaring |
 | [app-privacy-labels.md](app-privacy-labels.md) | App Store-labels, verschil met wat nu in App Store Connect staat, controle `PrivacyInfo.xcprivacy` per target | Labels, privacy manifest |
-| [`../compliance/PrivacyInfo-met-account.xcprivacy`](../compliance/PrivacyInfo-met-account.xcprivacy) | Manifest voor de app-target bij de release met account (bijgewerkt) | Privacy manifest |
+| [`../compliance/PrivacyInfo-met-account.xcprivacy`](../compliance/PrivacyInfo-met-account.xcprivacy) | Manifest voor de app-target bij de release met account. **Nog niet in de app-target gebruikt**: zie [../app-store-privacy.md](../app-store-privacy.md) | Privacy manifest |
 | [`../voorwaarden.md`](../voorwaarden.md), [`../support.md`](../support.md) | Gebruiksvoorwaarden NL + EN en supportpagina, afgestemd op Supabase (geen e-mail) | Voorwaarden en contact |
 | [bewaartermijnen.md](bewaartermijnen.md) + [bewaartermijnen-voorstel.sql](bewaartermijnen-voorstel.sql) | Alle termijnen, bevindingen in PR 10 en SQL-voorstel (pg_cron) | Bewaartermijnen |
 | [testplan-rechten.md](testplan-rechten.md) | Testplan exporteren, corrigeren, verwijderen + gevonden gaten | Rechten testen |
@@ -22,7 +27,10 @@ dezelfde paragraafnummers.
 
 ## Invullijst
 
-Dit moet Alessio (eventueel met Isabelle en Ties) beslissen of invullen. Ik heb niets gegokt.
+Dit moet Alessio (eventueel met Isabelle en Ties) beslissen of invullen. Er is niets gegokt. Op 12 december staan in `privacy.md` een
+verantwoordelijke, adres en e-mailadres ingevuld (punt 1, 2 en 4); of de overige punten (5 t/m 9) zijn afgehandeld staat niet in de
+repository, dus loop ze na. Het ingevulde e-mailadres is een studentenmailadres van Saxion: kies een adres dat niet verloopt als
+je de opleiding verlaat (punt 4).
 
 1. **Wie is verantwoordelijk?** Aanbeveling: **Alessio alleen**, omdat de app onder zijn Apple-developeraccount in de
    App Store staat. Isabelle en Ties blijven als makers genoemd. Kies je voor alle drie samen, dan is een korte
