@@ -277,7 +277,7 @@ final class WeeklyReviewTests: XCTestCase {
         let next = try XCTUnwrap(cal.nextDate(after: from, matching: WeeklyReview.trigger(for: .evening), matchingPolicy: .nextTime))
         XCTAssertEqual(cal.component(.weekday, from: next), 1)
         XCTAssertEqual(cal.component(.hour, from: next), 19)
-        XCTAssertEqual(cal.dateComponents([.day], from: from, to: next).day, 3)
+        XCTAssertEqual(cal.dateComponents([.day], from: from, to: next).day, 4) // woensdag 12:00 tot zondag 19:00
     }
 
     func testOnlyRealPermissionAllowsScheduling() {
