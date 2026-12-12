@@ -10,6 +10,38 @@ review-contactgegevens. Die staan wel live in App Store Connect (zie punt 9 in d
 Deze audit hoort bij het playbook in `docs/app-store-connect-growth.md` (andere thread). Waar dit document en het
 playbook verschillen, wint dit document voor wat **nu live staat**.
 
+## 0. Wijzigingen die daarna zijn doorgevoerd (12 december 2026, op verzoek van Alessio)
+
+Alles hieronder is **opgeslagen als concept** in App Store Connect. Er is **niets ingediend** bij App Review en er is
+niets live. De tabellen verderop beschrijven de toestand **vóór** deze wijzigingen, tenzij anders vermeld.
+
+| Wat | Nieuwe waarde |
+|---|---|
+| Keywords NL | `studeren,student,pomodoro,blokkeren,schermtijd,concentratie,huiswerk,tentamen,timer,afleiding` ("focus" vervangen door "student": "focus" staat al in de naam) |
+| Keywords EN | `study,student,pomodoro,app blocker,screen time,concentration,homework,exam,timer,distraction` |
+| Keywords FR | `réviser,étudiant,pomodoro,bloquer apps,temps d'écran,concentration,devoirs,examen,minuteur` |
+| Keywords IT | `studiare,studente,pomodoro,bloccare app,tempo di utilizzo,concentrazione,compiti,esame,timer` |
+| Beschrijving (8 talen) | Eén alinea "Apple Gezondheid (optioneel)" onderaan toegevoegd: alleen lezen, slaap en stappen, data blijft op de iPhone, geen medisch hulpmiddel (richtlijn 2.5.1). **Geen Plus-tekst en geen prijs**, omdat Plus nog niet is ingediend. |
+| Review-notities | Secties *Sign-in options* (Apple en Google) en *Apple Health* uit `docs/review-notes.md` toegevoegd. Wachtwoord en contactgegevens ongewijzigd. |
+| Vrijgave | Van "automatisch na goedkeuring" naar **handmatig vrijgeven**. |
+| Abonnementsgroep | `Outstudy Plus` (groep-ID 22695945). Weergavenaam "Outstudy Plus" in 8 talen, appnaam standaard. |
+| `nl.focusapp.focus.plus.yearly` | Apple-ID 6846428366, 1 jaar, **€ 24,99** (basis Nederland), automatische omrekening naar 175 landen, **gratis proef van 2 weken** voor alle 175 landen vanaf 12 dec 2026 zonder einddatum. Weergavenaam en beschrijving in 8 talen, review-notitie ingevuld. Family Sharing uit. |
+| `nl.focusapp.focus.plus.monthly` | Apple-ID 6846429451, 1 maand, **€ 3,99** (basis Nederland), 175 landen, geen proef. Weergavenaam en beschrijving in 8 talen, review-notitie ingevuld. Family Sharing uit. |
+
+Let op:
+
+- **Productcodes zijn definitief.** Een product-ID kan na verwijderen niet opnieuw worden gebruikt.
+- **Niveaus:** jaar staat op niveau 1 en maand op niveau 2 (dus maand naar jaar is een upgrade). `docs/plus.md` noemt
+  "hetzelfde niveau"; ik heb het Apple-standaardgedrag gelaten. Pas aan als je liever gelijke niveaus wilt.
+- **Automatische omrekening:** Apple rekent de € 24,99 zelf om. Voorbeelden uit het overzicht: Verenigde Staten
+  $ 22,99, Canada CAD 29,99, Australië AUD 39,99. Dat zijn Apples prijspunten, geen gekozen optimum. Controleer ze per land.
+- **Niet gedaan:** *Billing Grace Period* (16 dagen) staat nog uit. De bevestigingsstap bevat een verklaring over
+  je Paid Applications-overeenkomst; die moet Alessio zelf bevestigen.
+- **Niet gedaan:** screenshot voor de abonnementsreview (paywall), Paid Apps Agreement, belasting en bank, DSA,
+  Content Rights, screenshots van de app, build koppelen en indienen.
+- **Niet gedaan:** Plus-regel (prijs, proef, verlenging, links) in de beschrijving. Die hoort er pas in als je Plus
+  indient; `docs/plus.md` stap 8 en `docs/aso-strategy.md` (PR 48) hebben de tekst.
+
 ## 1. Belangrijkste conclusies
 
 1. **Plus kan nog niet gekocht worden.** Er bestaat geen abonnementsgroep, geen abonnement en geen in-app-aankoop
