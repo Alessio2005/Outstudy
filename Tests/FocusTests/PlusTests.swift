@@ -1,4 +1,5 @@
 import XCTest
+import UserNotifications
 @testable import Focus
 
 private func session(_ start: Date, minutes: Int, subject: String = "", completed: Bool = true) -> StudySession {
@@ -70,15 +71,32 @@ final class PaywallTextTests: XCTestCase {
 
     func testFinePrintShowsPriceDateReminderAndFreeBlocking() {
         let date = day(2027, 4, 15)
-        let lines = PaywallText.finePrint(pricePerPeriod: "€ 24,99 per jaar", firstCharge: date, remindDaysBefore: 2) // l10n-ok
+        let lines = PaywallText.finePrint(pricePerPeriod: "€ 24,99 per jaar", firstCharge: date, reminder: .scheduled(daysBefore: 2)) // l10n-ok
         XCTAssertTrue(lines[0].contains("€ 24,99 per jaar"), "Prijs staat in de eerste regel, direct boven de knop")
         XCTAssertTrue(lines[0].contains(PaywallText.date(date)), "Datum van de eerste afschrijving staat erbij")
         XCTAssertTrue(lines.contains { $0.contains("herinnering") })
         XCTAssertEqual(lines.last, "Blokkeren blijft altijd gratis.")
     }
 
+    func testFinePrintPromisesNoReminderUnlessNotificationsAreAllowed() {
+        let date = day(2027, 4, 15)
+        func lines(_ status: UNAuthorizationStatus) -> [String] {
+            PaywallText.finePrint(pricePerPeriod: "€ 24,99 per jaar", firstCharge: date, // l10n-ok
+                                  reminder: TrialReminder.promise(for: status))
+        }
+        for status: UNAuthorizationStatus in [.authorized, .provisional, .ephemeral] {
+            XCTAssertTrue(lines(status).contains("We sturen je 2 dagen van tevoren een herinnering."), "\(status.rawValue)")
+        }
+        // Nog niet gekozen: geen belofte, alleen de aankondiging dat we het na het starten vragen.
+        XCTAssertFalse(lines(.notDetermined).contains { $0.hasPrefix("We sturen je") })
+        XCTAssertTrue(lines(.notDetermined).contains("Na het starten vragen we of we je een herinnering mogen sturen."))
+        // Geweigerd: helemaal niets over een herinnering.
+        XCTAssertFalse(lines(.denied).contains { $0.contains("herinnering") })
+        XCTAssertEqual(lines(.denied).first, lines(.authorized).first, "Prijsregel blijft gelijk")
+    }
+
     func testFinePrintWithoutTrialSaysPaymentIsToday() {
-        let lines = PaywallText.finePrint(pricePerPeriod: "€ 3,99 per maand", firstCharge: nil, remindDaysBefore: 2) // l10n-ok
+        let lines = PaywallText.finePrint(pricePerPeriod: "€ 3,99 per maand", firstCharge: nil, reminder: .scheduled(daysBefore: 2)) // l10n-ok
         XCTAssertTrue(lines[0].contains("€ 3,99 per maand"))
         XCTAssertFalse(lines.contains { $0.contains("herinnering") }, "Zonder proef geen herinnering beloven")
     }
@@ -163,16 +181,143 @@ final class ExamPlannerTests: XCTestCase {
     }
 }
 
+final class TrialReminderTests: XCTestCase {
+    func testOnlyAllowedStatusesCanDeliver() {
+        XCTAssertTrue(TrialReminder.canDeliver(.authorized))
+        XCTAssertTrue(TrialReminder.canDeliver(.provisional))
+        XCTAssertTrue(TrialReminder.canDeliver(.ephemeral))
+        XCTAssertFalse(TrialReminder.canDeliver(.notDetermined))
+        XCTAssertFalse(TrialReminder.canDeliver(.denied))
+    }
+
+    func testPromisePerStatus() {
+        XCTAssertEqual(TrialReminder.promise(for: .authorized, daysBefore: 2), .scheduled(daysBefore: 2))
+        XCTAssertEqual(TrialReminder.promise(for: .provisional, daysBefore: 2), .scheduled(daysBefore: 2))
+        XCTAssertEqual(TrialReminder.promise(for: .ephemeral, daysBefore: 2), .scheduled(daysBefore: 2))
+        XCTAssertEqual(TrialReminder.promise(for: .notDetermined), .asksAfterStart)
+        XCTAssertEqual(TrialReminder.promise(for: .denied), .none)
+    }
+
+    func testReminderComesTwoDaysBeforeAtTenInTheMorning() {
+        let end = day(2027, 4, 15, 14)
+        let fire = TrialReminder.fireDate(trialEnd: end, willAutoRenew: true, daysBefore: 2, now: day(2027, 4, 1), calendar: utc)
+        XCTAssertEqual(fire, day(2027, 4, 13, 10))
+    }
+
+    func testReminderFallsBackToExactTimeWhenMorningHasPassed() {
+        let end = day(2027, 4, 15, 14)
+        let fire = TrialReminder.fireDate(trialEnd: end, willAutoRenew: true, daysBefore: 2, now: day(2027, 4, 13, 12), calendar: utc)
+        XCTAssertEqual(fire, day(2027, 4, 13, 14))
+    }
+
+    func testNoReminderWhenCancelledOrTooLate() {
+        let end = day(2027, 4, 15, 14)
+        XCTAssertNil(TrialReminder.fireDate(trialEnd: end, willAutoRenew: false, now: day(2027, 4, 1), calendar: utc),
+                     "Opgezegd: er wordt niets afgeschreven, dus geen herinnering")
+        XCTAssertNil(TrialReminder.fireDate(trialEnd: end, willAutoRenew: true, daysBefore: 2, now: day(2027, 4, 14), calendar: utc),
+                     "Het moment is al voorbij")
+    }
+}
+
+final class PlusEntitlementTests: XCTestCase {
+    private let now = day(2027, 5, 1)
+
+    func testActiveAndTrialCount() {
+        XCTAssertTrue(PlusEntitlement.grants(expirationDate: day(2027, 6, 1), revoked: false, inGracePeriod: false, now: now))
+        XCTAssertTrue(PlusEntitlement.grants(expirationDate: nil, revoked: false, inGracePeriod: false, now: now))
+    }
+
+    func testExpiredDoesNotCountUnlessInGracePeriod() {
+        XCTAssertFalse(PlusEntitlement.grants(expirationDate: day(2027, 4, 20), revoked: false, inGracePeriod: false, now: now))
+        XCTAssertTrue(PlusEntitlement.grants(expirationDate: day(2027, 4, 20), revoked: false, inGracePeriod: true, now: now),
+                      "Respijtperiode telt als actief")
+    }
+
+    func testRevokedNeverCounts() {
+        XCTAssertFalse(PlusEntitlement.grants(expirationDate: day(2027, 6, 1), revoked: true, inGracePeriod: false, now: now))
+        XCTAssertFalse(PlusEntitlement.grants(expirationDate: day(2027, 4, 20), revoked: true, inGracePeriod: true, now: now))
+    }
+}
+
+final class PlusAccessTests: XCTestCase {
+    func testFreeAndPlusRules() {
+        XCTAssertTrue(PlusAccess.allows(.examCountdown, hasPlus: false))
+        for feature in PlusFeature.allCases where feature != .examCountdown {
+            XCTAssertFalse(PlusAccess.allows(feature, hasPlus: false), "\(feature) vraagt Plus")
+            XCTAssertTrue(PlusAccess.allows(feature, hasPlus: true))
+        }
+    }
+}
+
+@MainActor
+final class StudyPlanGatingTests: XCTestCase {
+    private func makeStore() -> (StudyPlanStore, URL) {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        return (StudyPlanStore(folder: folder), folder)
+    }
+
+    func testFreeUserCanAddExamButGetsDefaultGoal() {
+        let (store, folder) = makeStore()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        XCTAssertEqual(store.save(Exam(subject: "Statistiek", date: Date(), goalMinutes: 5 * 60), hasPlus: false), .saved)
+        XCTAssertEqual(store.exams.first?.goalMinutes, Exam.defaultGoalMinutes, "Eigen uren-doel is Plus")
+    }
+
+    func testFreeUserEditKeepsExistingGoalFromPlusDays() {
+        let (store, folder) = makeStore()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        var exam = Exam(subject: "Statistiek", date: Date(), goalMinutes: 8 * 60)
+        store.save(exam, hasPlus: true)
+        // Plus verloopt; de gebruiker wijzigt de naam en probeert het doel te veranderen.
+        exam.subject = "Statistiek 2"
+        exam.goalMinutes = 1 * 60
+        store.save(exam, hasPlus: false)
+        XCTAssertEqual(store.exams.count, 1)
+        XCTAssertEqual(store.exams.first?.subject, "Statistiek 2")
+        XCTAssertEqual(store.exams.first?.goalMinutes, 8 * 60, "Bestaand doel blijft staan")
+    }
+
+    func testFreeUserCannotAddOrEditSubjectGoal() {
+        let (store, folder) = makeStore()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        XCTAssertEqual(store.save(SubjectGoal(subject: "Statistiek", weeklyMinutes: 120), hasPlus: false), .requiresPlus)
+        XCTAssertTrue(store.goals.isEmpty)
+
+        var goal = SubjectGoal(subject: "Statistiek", weeklyMinutes: 120)
+        XCTAssertEqual(store.save(goal, hasPlus: true), .saved)
+        goal.weeklyMinutes = 600
+        XCTAssertEqual(store.save(goal, hasPlus: false), .requiresPlus)
+        XCTAssertEqual(store.goals.first?.weeklyMinutes, 120, "Zonder Plus verandert er niets")
+    }
+
+    func testDataSurvivesWhenPlusLapsesAndDeletingStaysFree() {
+        let (store, folder) = makeStore()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let goal = SubjectGoal(subject: "Statistiek", weeklyMinutes: 120)
+        store.save(Exam(subject: "Statistiek", date: Date(), goalMinutes: 8 * 60), hasPlus: true)
+        store.save(goal, hasPlus: true)
+
+        let reloaded = StudyPlanStore(folder: folder) // zoals na een herstart zonder Plus
+        XCTAssertEqual(reloaded.exams.count, 1)
+        XCTAssertEqual(reloaded.exams.first?.goalMinutes, 8 * 60)
+        XCTAssertEqual(reloaded.goals.count, 1)
+
+        reloaded.delete(goal)
+        reloaded.delete(reloaded.exams[0])
+        XCTAssertTrue(reloaded.exams.isEmpty && reloaded.goals.isEmpty, "Verwijderen vraagt nooit Plus")
+    }
+}
+
 @MainActor
 final class StudyPlanStoreTests: XCTestCase {
     func testSaveLoadAndOneGoalPerSubject() throws {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: folder) }
         let store = StudyPlanStore(folder: folder)
-        store.save(Exam(subject: "  Statistiek ", date: Date(), goalMinutes: 600))
-        store.save(SubjectGoal(subject: "Statistiek", weeklyMinutes: 120))
-        store.save(SubjectGoal(subject: "statistiek", weeklyMinutes: 180))
-        store.save(Exam(subject: "   ", date: Date(), goalMinutes: 600))
+        store.save(Exam(subject: "  Statistiek ", date: Date(), goalMinutes: 600), hasPlus: true)
+        store.save(SubjectGoal(subject: "Statistiek", weeklyMinutes: 120), hasPlus: true)
+        store.save(SubjectGoal(subject: "statistiek", weeklyMinutes: 180), hasPlus: true)
+        store.save(Exam(subject: "   ", date: Date(), goalMinutes: 600), hasPlus: true)
 
         let reloaded = StudyPlanStore(folder: folder)
         XCTAssertEqual(reloaded.exams.count, 1, "Lege vakken worden niet bewaard")

@@ -120,13 +120,18 @@ enum PaywallText {
     }
 
     /// De kleine tekst boven de knop: exacte prijs, datum van de eerste afschrijving en hoe je opzegt.
-    static func finePrint(pricePerPeriod: String, firstCharge: Date?, remindDaysBefore: Int?) -> [String] {
+    static func finePrint(pricePerPeriod: String, firstCharge: Date?, reminder: TrialReminder.Promise) -> [String] {
         var lines: [String] = []
         if let firstCharge {
             lines.append(L("Gratis tot \(date(firstCharge)). Daarna \(pricePerPeriod), tot je opzegt.",
                            comment: "Betaalmuur: proefperiode. Eerst datum, dan prijs per periode"))
-            if let remindDaysBefore {
-                lines.append(L("We sturen je \(remindDaysBefore) dagen van tevoren een herinnering.", comment: "Betaalmuur"))
+            switch reminder {
+            case .scheduled(let days):
+                lines.append(L("We sturen je \(days) dagen van tevoren een herinnering.", comment: "Betaalmuur"))
+            case .asksAfterStart:
+                lines.append(L("Na het starten vragen we of we je een herinnering mogen sturen.", comment: "Betaalmuur: meldingen zijn nog niet gekozen"))
+            case .none:
+                break
             }
             lines.append(L("Opzeggen kan altijd in je Apple-account, ook tijdens de proefperiode.", comment: "Betaalmuur"))
         } else {

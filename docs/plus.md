@@ -8,15 +8,36 @@ limieten, weekoverzicht van 7 dagen, vrienden en ranglijst. Niets daarvan vraagt
 
 | Functie | Gratis | Plus | Waar in de app |
 | --- | --- | --- | --- |
-| Tentamenmodus: aftelling, uren-doel, plan per vak ("vandaag nog 40 min") | – | ✓ | Profiel > Tentamens en doelen; kaart op Vandaag |
-| Doelen per vak per week | – | ✓ | Profiel > Tentamens en doelen; Inzicht |
+| Tentamen toevoegen en wijzigen (vak en datum, aftelling, weekraster) | ✓ | ✓ | Plannen; Profiel > Tentamens en doelen |
+| Eigen uren-doel per tentamen (standaard 20 uur) | – | ✓ | Profiel > Tentamens en doelen |
+| Kaart "Tentamens" op Vandaag met wat vandaag nog moet | – | ✓ | Vandaag |
+| Doelen per vak per week (toevoegen en wijzigen) | – | ✓ | Profiel > Tentamens en doelen; Inzicht |
 | Persoonlijke inzichten: beste dagdeel, sterkste dag | vervaagd (eigen data) | ✓ | Inzicht |
 | Trends: minuten per week (12 weken), verschil met de 4 weken ervoor | vervaagd (eigen data) | ✓ | Inzicht |
 | Geschiedenis | laatste 28 dagen | alles, per maand | Inzicht > Alle blokken |
 | Slaap × focus | – | ✓ (alleen als Apple Health is gekoppeld; op het toestel berekend, niet bewaard) | – |
 
 Oudere blokken, tentamens en doelen blijven altijd bewaard en zitten altijd in de export, ook zonder Plus. Verloopt
-Plus, dan blijft alles staan; alleen bewerken en de kaart op Vandaag vragen weer Plus.
+Plus, dan blijft alles staan en zichtbaar; verwijderen kan altijd. Alleen een eigen uren-doel kiezen, doelen per vak
+toevoegen of wijzigen en de kaart op Vandaag vragen weer Plus.
+
+### Eén bron voor gratis versus Plus
+
+`Sources/FocusApp/Plus/PlusAccess.swift` (`PlusFeature`, `PlusAccess.allows`) is de enige tabel. Schermen en opslag
+vragen er allebei naar: `StudyPlanStore.save(_:hasPlus:)` dwingt de regel ook af als een scherm hem vergeet. Zonder Plus
+krijgt een nieuw tentamen het standaarddoel (20 uur), houdt een bestaand tentamen zijn doel, en doet een doel per vak
+niets (`.requiresPlus`). De tabel staat in `PlusAccessTests`, het gedrag van de opslag in `StudyPlanGatingTests`.
+
+Productkeuze (verifieer dit in App Store Connect-teksten en screenshots): een tentamen met aftelling is gratis, omdat
+Plannen dat al zo toonde en de code het standaarddoel "tentamenmodus (Plus)" noemt. Wil je ook het toevoegen achter Plus,
+zet dan `.examCountdown` op `requiresPlus` in `PlusAccess.swift` en laat `PlanView` de betaalmuur openen.
+
+### Eén bron voor "heeft deze gebruiker Plus?"
+
+`PlusStore.isPlus`, gevoed door `Transaction.currentEntitlements` (alleen door Apple geverifieerd, alleen onze
+product-id's, niet ingetrokken). Een verlopen transactie telt alleen mee in de respijtperiode
+(`PlusEntitlement.grants`). Bij het starten worden eerst de rechten gelezen en daarna pas de prijzen, zodat Plus niet op
+het netwerk wacht. `Transaction.updates` (verlenging, opzegging, terugbetaling) ververst de stand direct.
 
 ## Wanneer de betaalmuur verschijnt
 
@@ -24,7 +45,7 @@ Nooit in de onboarding. Alleen op deze momenten (strategie § 11):
 
 1. **Eerste weekoverzicht**: na 7 dagen sinds het eerste blok en 3 afgeronde blokken staat bovenaan Inzicht één rustige
    kaart "Je eerste week zit erop" met een knop naar Plus. Wegklikken = verdwijnt voorgoed (één keer per moment).
-2. **Tentamen of doel toevoegen** zonder Plus.
+2. **Eigen uren-doel of doel per vak** kiezen zonder Plus (een tentamen toevoegen is gratis).
 3. **Tikken op een vervaagd inzicht**, vervaagde trends of "oudere blokken".
 4. Zelf via **Profiel > Outstudy Plus**.
 
@@ -43,8 +64,12 @@ Vertrouwensregels, allemaal in de code en deels in tests (`PaywallTextTests`):
 - Prijsanker is een echte vergelijking: "€ 2,08 per maand" en "48% voordeliger" (t.o.v. 12 x € 3,99 = € 47,88).
   Geen doorgestreepte "van"-prijs, geen nep-aftelling, geen "nog maar 2 plekken".
 - Sluitknop (xmark, VoiceOver "Sluit") altijd linksboven; vegen naar beneden sluit ook.
-- Herinnering 2 dagen voor het einde van de proef (lokale melding). Staan meldingen uit, dan belooft de
-  betaalmuur geen herinnering.
+- Herinnering 2 dagen voor het einde van de proef (lokale melding, 10:00 die dag). De betaalmuur belooft alleen een
+  herinnering als meldingen echt aan staan (`TrialReminder.promise`): toegestaan, voorlopig of tijdelijk = belofte;
+  nog niet gekozen = "na het starten vragen we of we je een herinnering mogen sturen" (geen belofte, en alleen na een
+  aankoop met proef vragen we toestemming); geweigerd = niets. De melding wordt alleen ingepland als iOS hem mag tonen,
+  opnieuw gepland bij het starten en als de app weer actief wordt (bijvoorbeeld nadat je meldingen aanzet) en geschrapt
+  als je opzegt, het abonnement eindigt of terugbetaald wordt.
 - "Opzeggen kan altijd in je Apple-account, ook tijdens de proefperiode." en "Blokkeren blijft altijd gratis."
 - Herstel aankopen, Code inwisselen, Voorwaarden en Privacy op het scherm; Apple's eigen bevestigscherm.
 - Kopen uitgeschakeld (bijv. Schermtijd-beperking)? Dan een uitleg in plaats van een knop.
@@ -62,7 +87,8 @@ Alles staat in `Sources/FocusApp/Plus/PlusConfig.swift`:
   `freeHistoryDays`) staan er ook, voor test 5 ("na 10 blokken" tegen "eerste weekoverzicht").
 - Proefduur (test 4: 7 of 14 dagen) stel je in App Store Connect in bij het product; de app leest die zelf uit.
 
-Let op: er is nog geen meting in de app (fase 1, "privacyvriendelijk meten"). Tot die er is, kun je de variant niet
+Let op: de lokale funnel (`Funnel.swift`) meet activatie (eerste blokken), maar er is nog geen meting van de betaalmuur
+zelf: weergave, gekozen plan, aankoop of herstel (fase 1, "privacyvriendelijk meten"). Tot die er is, kun je de variant niet
 koppelen aan conversie. Met weinig gebruikers is een voor/na-vergelijking per onderwijsperiode betrouwbaarder.
 
 ## Lokaal testen
@@ -71,9 +97,25 @@ koppelen aan conversie. Met weinig gebruikers is een voor/na-vergelijking per on
   Nederlandse storefront. Het Xcode-schema gebruikt dit bestand bij Run; je kunt dan kopen zonder App Store Connect.
 - In Xcode: Debug > StoreKit > Manage Transactions om aankopen te wissen, proef te laten aflopen of te verlengen.
 - `-plusDemo YES` (Debug) doet alsof Plus aan staat; `-plusVariant b` forceert variant B.
-- Tests: `PlusTests.swift` (teksten, planner, inzichten, opslag). Kopen zelf is niet in CI te testen:
+- Tests: `PlusTests.swift` (teksten, planner, inzichten, opslag, Plus-regels, herinnering en rechten). Kopen zelf is niet in CI te testen:
   `SKTestSession` werkt niet op de simulators van GitHub Actions (SKInternalErrorDomain Code=3). Test kopen,
   herstellen, opzeggen en het aflopen van de proef dus handmatig in Xcode en daarna in TestFlight (Sandbox).
+
+## Handmatig testen (kan niet in CI)
+
+Met `StoreKit/Outstudy.storekit` in Xcode (Debug > StoreKit > Manage Transactions) en daarna TestFlight met een Sandbox-account:
+
+1. Kopen met proef, kopen zonder proef (maand), annuleren in het Apple-scherm, "Vraag om te kopen" (in behandeling).
+2. Herstellen op een tweede toestel of na verwijderen van de app; herstellen zonder abonnement (melding "Geen Plus-abonnement").
+3. Proef laten aflopen, opzeggen tijdens de proef (herinnering verdwijnt), terugbetalen/intrekken (Plus gaat uit).
+4. Respijtperiode: betaling laten mislukken met Billing Grace Period aan; Plus moet blijven, de datum in Profiel > Outstudy Plus
+   toont dan geen "verlengt op" in het verleden.
+5. Meldingen per status: toegestaan (belofte staat op de betaalmuur, melding staat in de lijst), nog niet gekozen (tekst
+   "na het starten vragen we"), geweigerd (geen herinneringsregel, geen melding). Zet na een proefaankoop meldingen aan in
+   iOS-instellingen en open de app: de herinnering wordt dan alsnog gepland.
+6. Plus laten aflopen met bestaande tentamens en doelen: alles blijft zichtbaar en zit in de export; een eigen uren-doel
+   en doelen per vak wijzigen vragen weer Plus; verwijderen kan altijd; tentamen toevoegen op Plannen blijft gratis.
+7. Actieve abonnee: nergens een verkoop-betaalmuur; "Abonnement beheren" werkt.
 
 ## Voor Alessio: aanmaken in App Store Connect
 

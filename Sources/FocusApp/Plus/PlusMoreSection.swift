@@ -20,7 +20,8 @@ struct PlusMoreSection: View {
                 ? L("Gratis tot \(PaywallText.date(trialEnd)), daarna verlengt het vanzelf.")
                 : L("Gratis tot \(PaywallText.date(trialEnd)). Je hebt opgezegd; er wordt niets afgeschreven.")
         }
-        guard let end = plus.activeTransaction?.expirationDate else { return nil }
+        // Verlopen datum (respijtperiode: Apple probeert de betaling nog) laten we weg i.p.v. "verlengt op" in het verleden.
+        guard let end = plus.activeTransaction?.expirationDate, end > Date() else { return nil }
         return plus.willAutoRenew
             ? L("Verlengt op \(PaywallText.date(end)).")
             : L("Loopt af op \(PaywallText.date(end)). Je hebt opgezegd.")
