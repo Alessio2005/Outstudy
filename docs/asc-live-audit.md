@@ -159,9 +159,9 @@ advertenties, geen tracking"). Open punten:
 6. Pas na de eerste weken op echte cijfers (App Analytics, TestFlight) keywords, ondertitel en prijsvarianten
    aanpassen.
 
-## 7. Indienen: stand van zaken (12 december, avond)
+## 7. Indienen: stand van zaken (12 december, nacht)
 
-- Build 17 (1.0.0) is aan versie 1.0 gekoppeld en opgeslagen. Niets is ingediend.
-- "Add for Review" op de versie wordt geblokkeerd door: *You must upload a screenshot for 13-inch iPad displays.* De repo is bedoeld als iPhone-only (`TARGETED_DEVICE_FAMILY: "1"` op projectniveau), maar ASC ziet build 17 als iPad-geschikt. De oorzaak is niet geverifieerd.
-- Voorgestelde fix (in deze branch): `TARGETED_DEVICE_FAMILY: "1"` expliciet per target (app en vier extensies). Daarna een nieuwe TestFlight-build starten, die aan 1.0 koppelen, en de versie, de maand- en jaarabonnementen en de groep samen indienen.
-- Het concept-indienpakket bevat nu alleen het maandabonnement; versie en jaarabonnement moeten er nog bij.
+- Build 18 (1.0.0, gemaakt met de iPhone-only fix uit deze branch) is aan versie 1.0 gekoppeld. De melding over een 13-inch iPad-screenshot is daarmee weg.
+- Het concept-indienpakket bevat vier items: iOS-app 1.0 (build 18), het maand- en het jaarabonnement, en de abonnementsgroep Outstudy Plus. Apple toont geen waarschuwingen meer en de knop "Submit for Review" is actief.
+- Er is nog niets ingediend; dat wacht op een expliciete ja van Alessio.
+- Nog open: DAC7 (Business, Missing Info) en het Small Business Program, beide door Alessio zelf.
