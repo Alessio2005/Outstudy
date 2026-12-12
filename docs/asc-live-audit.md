@@ -158,3 +158,10 @@ advertenties, geen tracking"). Open punten:
 5. Koppel een build en dien 1.0 in samen met de abonnementen. Kies handmatige vrijgave.
 6. Pas na de eerste weken op echte cijfers (App Analytics, TestFlight) keywords, ondertitel en prijsvarianten
    aanpassen.
+
+## 7. Indienen: stand van zaken (12 december, avond)
+
+- Build 17 (1.0.0) is aan versie 1.0 gekoppeld en opgeslagen. Niets is ingediend.
+- "Add for Review" op de versie wordt geblokkeerd door: *You must upload a screenshot for 13-inch iPad displays.* De repo is bedoeld als iPhone-only (`TARGETED_DEVICE_FAMILY: "1"` op projectniveau), maar ASC ziet build 17 als iPad-geschikt. De oorzaak is niet geverifieerd.
+- Voorgestelde fix (in deze branch): `TARGETED_DEVICE_FAMILY: "1"` expliciet per target (app en vier extensies). Daarna een nieuwe TestFlight-build starten, die aan 1.0 koppelen, en de versie, de maand- en jaarabonnementen en de groep samen indienen.
+- Het concept-indienpakket bevat nu alleen het maandabonnement; versie en jaarabonnement moeten er nog bij.
