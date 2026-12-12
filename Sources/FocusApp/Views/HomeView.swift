@@ -1,4 +1,6 @@
+import FamilyControls
 import SwiftUI
+import UIKit
 
 /// Tab Vandaag: in drie seconden weten wat je nu moet doen.
 /// Weekring (uren van je weekdoel), energie van vandaag, het volgende blok en je plek bij vrienden.
@@ -27,7 +29,12 @@ struct HomeView: View {
     private func perform(_ action: NextStep.Action) {
         switch action {
         case .requestPermission:
-            Task { await screenTime.requestAuthorization() }
+            if screenTime.authorizationStatus == .denied {
+                // iOS toont de vraag niet opnieuw; de enige weg is Instellingen.
+                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            } else {
+                Task { await screenTime.requestAuthorization() }
+            }
         case .openBlocking:
             openBlocking()
         case .repeatLast:
@@ -56,7 +63,12 @@ struct HomeView: View {
                 .padding(.horizontal, Theme.Spacing.xs)
 
                 // De ene volgende stap in één zin (zie NextStep): toestemming, apps kiezen, eerste blok, herhalen.
-                NextStepCard(step: nextStep, lastBlock: store.prefs.lastBlock, perform: perform)
+                NextStepCard(step: nextStep, lastBlock: store.prefs.lastBlock,
+                             firstBlockMinutes: store.prefs.firstBlockMinutes,
+                             tip: store.prefs.challenge?.tip,
+                             permissionDenied: screenTime.authorizationStatus == .denied,
+                             permissionError: screenTime.isAuthorized ? nil : screenTime.lastError,
+                             perform: perform)
 
                 if store.currentSeason.isExamWeek(Date()) {
                     // Toetsweek: rustiger scherm, alleen wat je nu nodig hebt.
@@ -167,10 +179,22 @@ struct HomeView: View {
 struct NextStepCard: View {
     let step: NextStep
     let lastBlock: LastBlock?
+    /// Duur van het eerste blok volgens je onboarding (15 minuten als beginnen lastig is).
+    var firstBlockMinutes = BlockLength.defaultMinutes
+    /// Je persoonlijke tip uit de onboarding, alleen bij het eerste blok.
+    var tip: String?
+    /// iOS heeft Schermtijd geweigerd: de vraag komt niet terug en Instellingen is de weg.
+    var permissionDenied = false
+    /// Waarom de toestemmingsvraag niet lukte.
+    var permissionError: String?
     let perform: (NextStep.Action) -> Void
 
     private var content: (icon: String, title: String, message: String, button: String?) {
         switch step {
+        case .allowBlocking where permissionDenied:
+            return ("lock.shield", L("Schermtijd staat uit voor Outstudy"),
+                    L("iOS heeft de toestemming niet gegeven of ingetrokken. Zet Schermtijd voor Outstudy aan in Instellingen, of ga nu verder zonder: dan start er nog geen studieblok."),
+                    L("Open Instellingen"))
         case .allowBlocking:
             return ("lock.shield", L("Sta blokkeren toe"),
                     L("Outstudy zet apps op slot met Schermtijd van iOS. Zonder jouw toestemming kan er geen studieblok starten."),
@@ -181,7 +205,7 @@ struct NextStepCard: View {
                     L("Kies apps"))
         case .firstBlock:
             return ("play.circle", L("Begin met één klein blok"),
-                    L("Kies één taak en start. 25 minuten is genoeg: je apps gaan op slot tot het blok klaar is."), nil)
+                    L("Kies één taak en start. \(firstBlockMinutes) minuten is genoeg: je apps gaan op slot tot het blok klaar is."), nil)
         case .plannedBlockNow:
             return ("clock", L("Je vaste studietijd loopt nu"),
                     L("Start een blok, dan telt het mee voor je weekdoel."), nil)
@@ -204,6 +228,16 @@ struct NextStepCard: View {
             Label(c.title, systemImage: c.icon).font(.headline)
             Text(c.message).font(.subheadline).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
+            if step == .firstBlock, let tip {
+                Label(tip, systemImage: "lightbulb")
+                    .font(.footnote).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if step == .allowBlocking, let permissionError {
+                Text(verbatim: permissionError)
+                    .font(.footnote).foregroundStyle(Theme.Colors.critical)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             if let button = c.button, let action = step.action {
                 Button(button) { perform(action) }
                     .compactPrimaryButtonStyle()

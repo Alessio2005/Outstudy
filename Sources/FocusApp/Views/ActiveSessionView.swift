@@ -77,6 +77,16 @@ struct ActiveSessionView: View {
                 .frame(width: 280, height: 280)
                 .padding(.bottom, Theme.Spacing.s)
 
+                // Eerlijk tijdens het blok: lukte iets niet (bijv. de bewaking op de achtergrond), dan staat het hier.
+                if let error = store.lastError {
+                    Card {
+                        Label(error, systemImage: "exclamationmark.triangle")
+                            .font(.subheadline)
+                            .foregroundStyle(Theme.Colors.warning)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+
                 Card {
                     infoRow(session.task, systemImage: "checklist", primary: true)
                     if !session.subject.isEmpty {

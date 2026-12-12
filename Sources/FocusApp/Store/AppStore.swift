@@ -194,6 +194,9 @@ final class AppStore: ObservableObject {
             lastError = L("Studieblok niet gestart: geef Schermtijd-toestemming en kies apps in je blokkeerlijst.")
             return
         }
+        // Een oude foutmelding hoort niet bij dit blok: begin schoon, zodat alles wat er nu verschijnt
+        // (zoals een mislukte achtergrondbewaking) ook echt bij dit blok hoort.
+        lastError = nil
         let session = ActiveSession(
             startedAt: Date(), plan: plan,
             task: InputLimits.clean(task, to: InputLimits.task),

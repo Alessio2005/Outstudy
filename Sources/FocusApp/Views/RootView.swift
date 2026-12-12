@@ -16,7 +16,9 @@ struct RootView: View {
             } else if store.profile.onboardingDone {
                 MainTabs()
             } else {
-                OnboardingView()
+                let canStart = screenTime.isAuthorized && store.lists.contains(where: \.hasSelection)
+                OnboardingView(resumeAt: OnboardingSlide.resume(from: store.prefs.onboardingStep, canStartFirstBlock: canStart),
+                               prefs: store.prefs, list: store.firstList)
             }
         }
         .tint(store.theme.color)
