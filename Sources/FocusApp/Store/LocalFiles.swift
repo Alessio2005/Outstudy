@@ -52,14 +52,21 @@ enum LocalFiles {
         return url
     }
 
-    /// Verwijdert alle exports, ook die van oudere versies (die stonden los in de tijdelijke map).
+    /// Export van het online account (vrienden en groepen), zie `SocialStore.exportFile()`. Die wordt na het
+    /// delen opgeruimd, maar blijft staan als de app tijdens het delen wordt afgesloten.
+    static let accountExportFileName = "Outstudy-account-export.json" // l10n-ok
+
+    /// Verwijdert alle exports, ook die van oudere versies (die stonden los in de tijdelijke map) en een
+    /// achtergebleven account-export.
     static func removeExports() throws {
         let fm = FileManager.default
         let legacy = fm.temporaryDirectory.appendingPathComponent(exportFileName)
-        for url in [exportFolder, legacy] where fm.fileExists(atPath: url.path) {
+        let account = fm.temporaryDirectory.appendingPathComponent(accountExportFileName)
+        let all = [exportFolder, legacy, account]
+        for url in all where fm.fileExists(atPath: url.path) {
             try fm.removeItem(at: url)
         }
-        if fm.fileExists(atPath: exportFolder.path) || fm.fileExists(atPath: legacy.path) {
+        if all.contains(where: { fm.fileExists(atPath: $0.path) }) {
             throw CocoaError(.fileWriteUnknown)
         }
     }

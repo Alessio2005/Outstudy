@@ -18,9 +18,14 @@ struct StudyPrefs: Codable, Equatable {
     var blockMinutes: Int?
     var examHorizon: ExamHorizon?
     var company: StudyCompany?
+    /// Wekelijkse herinnering om je week te bekijken. Alleen `true` nadat de gebruiker die zelf aanzette.
+    var weeklyReview: Bool?
 
     /// Weekdoel in uren. Zonder antwoord: 5 uur (een rustige start voor de meeste studenten).
     var weeklyGoal: Int { weeklyGoalHours ?? WeeklyGoal.defaultHours }
+
+    /// Staat de wekelijkse herinnering aan? Zonder keuze: uit.
+    var weeklyReviewOn: Bool { weeklyReview ?? false }
 }
 
 // `LastBlock` staat in Sources/WidgetShared/WidgetBridge.swift (gedeeld met de widget).

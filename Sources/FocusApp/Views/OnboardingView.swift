@@ -100,6 +100,7 @@ struct OnboardingView: View {
             }
             #endif
             store.noteAppOpened()
+            store.updateFunnel { $0.noteOnboardingReached(slide.number) }
         }
     }
 
@@ -462,7 +463,20 @@ struct OnboardingView: View {
 
     private func go(to next: OnboardingSlide) {
         saveAnswers()
+        recordProgress(from: slide, to: next)
         withAnimation(Theme.Motion.animation(reduceMotion: reduceMotion)) { slide = next }
+    }
+
+    /// Lokale meting per stap: bereikt, en bij een vraag of je antwoordde of oversloeg.
+    /// Alleen het stapnummer en of er een antwoord was; nooit wát je antwoordde.
+    private func recordProgress(from: OnboardingSlide, to next: OnboardingSlide) {
+        let answered = isAnswered(from)
+        store.updateFunnel {
+            $0.noteOnboardingReached(next.number)
+            if from.isQuestion, next.rawValue > from.rawValue {
+                $0.noteOnboardingLeft(from.number, answered: answered)
+            }
+        }
     }
 
     private func advance() {

@@ -4887,6 +4887,58 @@
         }
       }
     },
+    "Bekijk wat je deze week deed en plan een rustig volgend blok.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieh dir an, was du diese Woche geschafft hast, und plane in Ruhe den nächsten Block."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look back at what you did this week and plan a calm next block."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mira lo que hiciste esta semana y planifica con calma tu próximo bloque."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regarde ce que tu as fait cette semaine et planifie tranquillement ton prochain bloc."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda cosa hai fatto questa settimana e pianifica con calma il prossimo blocco."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bekijk wat je deze week deed en plan een rustig volgend blok."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veja o que você fez esta semana e planeje com calma o próximo bloco."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu hafta neler yaptığına bak ve bir sonraki bloğu sakince planla."
+          }
+        }
+      }
+    },
     "Bellen en berichten van iOS zelf blijven altijd werken.": {
       "localizations": {
         "de": {
@@ -6083,6 +6135,58 @@
         }
       }
     },
+    "Blokken eerder gestopt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Früher beendete Blöcke"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocks stopped early"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloques detenidos antes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocs arrêtés plus tôt"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocchi interrotti prima"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokken eerder gestopt"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocos encerrados antes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erken durdurulan bloklar"
+          }
+        }
+      }
+    },
     "Blokken gestart": {
       "localizations": {
         "de": {
@@ -7225,6 +7329,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "De week loopt van maandag tot en met zondag."
+          }
+        }
+      }
+    },
+    "De wekelijkse herinnering kon niet worden ingepland: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die wöchentliche Erinnerung konnte nicht geplant werden: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The weekly reminder could not be scheduled: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo programar el recordatorio semanal: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le rappel hebdomadaire n'a pas pu être programmé : %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è stato possibile programmare il promemoria settimanale: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De wekelijkse herinnering kon niet worden ingepland: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível agendar o lembrete semanal: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haftalık hatırlatma planlanamadı: %@"
           }
         }
       }
@@ -13153,6 +13309,58 @@
       },
       "comment": "Naam van de opdracht (Siri, Opdrachten, widget)"
     },
+    "Herinneringen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnerungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminders"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordatorios"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rappels"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promemoria"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herinneringen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lembretes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatırlatmalar"
+          }
+        }
+      }
+    },
     "Hoe kunnen we studenten helpen om tijdens het zelfstandig studeren praktische strategieën toe te passen, zodat hun telefoon hen minder afleidt?": {
       "localizations": {
         "de": {
@@ -16838,6 +17046,58 @@
         }
       }
     },
+    "Je week in Outstudy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Woche in Outstudy"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your week in Outstudy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu semana en Outstudy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta semaine dans Outstudy"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tua settimana in Outstudy"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je week in Outstudy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua semana no Outstudy"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy'de haftan"
+          }
+        }
+      }
+    },
     "Je wordt op alle andere apparaten uitgelogd.": {
       "localizations": {
         "de": {
@@ -19488,6 +19748,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Meldingen kunnen op je vergrendelscherm verschijnen. Daarom staat je taak standaard niet in meldingen en op het blokkeerscherm. Je kunt dat aanzetten in Instellingen > Privacy."
+          }
+        }
+      }
+    },
+    "Meldingen staan uit voor Outstudy. Zet ze aan in de iOS-instellingen om deze herinnering te krijgen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilungen sind für Outstudy ausgeschaltet. Schalte sie in den iOS-Einstellungen ein, um diese Erinnerung zu erhalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are off for Outstudy. Turn them on in iOS Settings to get this reminder."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las notificaciones están desactivadas para Outstudy. Actívalas en los ajustes de iOS para recibir este recordatorio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les notifications sont désactivées pour Outstudy. Active-les dans les réglages iOS pour recevoir ce rappel."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le notifiche sono disattivate per Outstudy. Attivale nelle impostazioni di iOS per ricevere questo promemoria."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldingen staan uit voor Outstudy. Zet ze aan in de iOS-instellingen om deze herinnering te krijgen."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As notificações estão desativadas para o Outstudy. Ative-as nos Ajustes do iOS para receber este lembrete."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy için bildirimler kapalı. Bu hatırlatmayı almak için iOS Ayarları'ndan aç."
           }
         }
       }
@@ -22659,6 +22971,58 @@
         }
       }
     },
+    "Open iOS-instellingen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS-Einstellungen öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open iOS Settings"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir los ajustes de iOS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les réglages iOS"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri le impostazioni di iOS"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open iOS-instellingen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir os Ajustes do iOS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS Ayarları'nı aç"
+          }
+        }
+      }
+    },
     "Opent blokkeren, parkeerlijst, instellingen en privacy": {
       "localizations": {
         "de": {
@@ -24528,6 +24892,110 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plan volgend blok"
+          }
+        }
+      }
+    },
+    "Plus gekozen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus gewählt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus chosen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus elegido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus choisi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus scelto"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus gekozen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus escolhido"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus seçildi"
+          }
+        }
+      }
+    },
+    "Plus-pagina voor het eerst bekeken": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus-Seite zum ersten Mal angesehen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus page viewed for the first time"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Página de Plus vista por primera vez"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page Plus consultée pour la première fois"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagina Plus vista per la prima volta"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus-pagina voor het eerst bekeken"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Página do Plus vista pela primeira vez"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus sayfası ilk kez görüntülendi"
           }
         }
       }
@@ -26869,6 +27337,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sta blokkeren toe"
+          }
+        }
+      }
+    },
+    "Staat standaard uit. Eén melding per week, op zondag, zonder taak of cijfers erin. Je kunt hem hier altijd weer uitzetten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardmäßig aus. Eine Mitteilung pro Woche, sonntags, ohne Aufgabe oder Zahlen. Du kannst sie hier jederzeit wieder ausschalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off by default. One notification per week, on Sunday, with no task or numbers in it. You can always turn it off again here."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivado por defecto. Una notificación por semana, el domingo, sin tarea ni cifras. Siempre puedes desactivarla aquí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivé par défaut. Une notification par semaine, le dimanche, sans tâche ni chiffres. Tu peux toujours la désactiver ici."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disattivato di default. Una notifica a settimana, la domenica, senza attività né numeri. Puoi sempre disattivarla qui."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Staat standaard uit. Eén melding per week, op zondag, zonder taak of cijfers erin. Je kunt hem hier altijd weer uitzetten."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desativado por padrão. Uma notificação por semana, no domingo, sem tarefa nem números. Você pode desativá-la aqui quando quiser."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varsayılan olarak kapalı. Haftada bir bildirim, pazar günü, içinde görev veya sayı olmadan. Buradan istediğin zaman kapatabilirsin."
           }
         }
       }
@@ -34567,6 +35087,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weekend"
+          }
+        }
+      }
+    },
+    "Weekoverzicht-herinnering": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnerung an die Wochenübersicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly review reminder"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordatorio del resumen semanal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rappel du bilan hebdomadaire"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promemoria del riepilogo settimanale"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekoverzicht-herinnering"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lembrete do resumo semanal"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haftalık özet hatırlatması"
           }
         }
       }

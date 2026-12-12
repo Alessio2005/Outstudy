@@ -141,6 +141,7 @@ struct SettingsView: View {
     @State private var exportURL: URL?
     @State private var showTaskName = false
     @State private var wipeMessage: String?
+    @State private var reviewNeedsSettings = false
 
     private var statusText: String {
         switch screenTime.authorizationStatus {
@@ -159,6 +160,32 @@ struct SettingsView: View {
                     Button("Toestemming vragen") { Task { await screenTime.requestAuthorization() } }
                 }
                 Button("Meldingen toestaan") { AppStore.requestNotificationPermission() }
+            }
+
+            Section {
+                Toggle("Weekoverzicht-herinnering", isOn: Binding(
+                    get: { store.prefs.weeklyReviewOn },
+                    set: { on in
+                        Task {
+                            let isOn = await store.setWeeklyReview(on)
+                            reviewNeedsSettings = on && !isOn
+                        }
+                    }
+                ))
+                if reviewNeedsSettings {
+                    Text("Meldingen staan uit voor Outstudy. Zet ze aan in de iOS-instellingen om deze herinnering te krijgen.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    Button("Open iOS-instellingen") {
+                        if let url = URL(string: UIApplication.openSettingsURLString) {
+                            UIApplication.shared.open(url)
+                        }
+                    }
+                }
+            } header: {
+                Text("Herinneringen")
+            } footer: {
+                Text("Staat standaard uit. Eén melding per week, op zondag, zonder taak of cijfers erin. Je kunt hem hier altijd weer uitzetten.")
             }
 
             Section {

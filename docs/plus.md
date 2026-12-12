@@ -62,8 +62,12 @@ Alles staat in `Sources/FocusApp/Plus/PlusConfig.swift`:
   `freeHistoryDays`) staan er ook, voor test 5 ("na 10 blokken" tegen "eerste weekoverzicht").
 - Proefduur (test 4: 7 of 14 dagen) stel je in App Store Connect in bij het product; de app leest die zelf uit.
 
-Let op: er is nog geen meting in de app (fase 1, "privacyvriendelijk meten"). Tot die er is, kun je de variant niet
-koppelen aan conversie. Met weinig gebruikers is een voor/na-vergelijking per onderwijsperiode betrouwbaarder.
+Meting: de app telt lokaal (`funnel.json`, alleen op de iPhone) hoe vaak een betaalmuur openging per moment,
+welk plan werd gekozen en wat de aankoop- en herstelpoging opleverde (zie `docs/meetplan.md`). Dat zijn tellers;
+er gaat niets automatisch naar een server. Wat lokaal niet te meten is (terugkerende betalingen, opzeggen,
+refunds) lees je in App Store Connect. Een prijsvariant vergelijken kan pas als je weet hoeveel gebruikers de
+betaalmuur zagen en wat ze daarna deden; met weinig gebruikers is een voor/na-vergelijking per onderwijsperiode
+betrouwbaarder dan een A/B-test.
 
 ## Lokaal testen
 
