@@ -172,14 +172,23 @@ final class OnboardingFlowTests: XCTestCase {
     func testBlockLengthBecomesTheDefaultBlock() {
         let prefs = StudyPrefs(blockMinutes: 45)
         XCTAssertEqual(prefs.defaultBlockMinutes, 45)
-        XCTAssertEqual(prefs.firstBlockMinutes, 45)
+        XCTAssertEqual(prefs.firstBlockMinutes, 25, "Het eerste blok is nooit langer dan 25 minuten")
+    }
+
+    func testFirstBlockIsCappedAtTwentyFiveMinutesForEveryChosenLength() {
+        for minutes in BlockLength.options {
+            let prefs = StudyPrefs(blockMinutes: minutes)
+            XCTAssertEqual(prefs.defaultBlockMinutes, minutes, "De gekozen duur blijft de standaard voor volgende blokken")
+            XCTAssertEqual(prefs.firstBlockMinutes, min(minutes, StudyPrefs.firstBlockMaxMinutes))
+            XCTAssertLessThanOrEqual(prefs.firstBlockMinutes, 25)
+        }
     }
 
     func testStrugglingToStartGivesAShortFirstBlock() {
         XCTAssertEqual(StudyPrefs(challenge: .starting, blockMinutes: 60).firstBlockMinutes, 15)
         XCTAssertEqual(StudyPrefs(challenge: .starting).firstBlockMinutes, 15)
         // Een gekozen duur korter dan 15 minuten bestaat niet, maar het eerste blok wordt nooit langer.
-        XCTAssertEqual(StudyPrefs(challenge: .focus, blockMinutes: 60).firstBlockMinutes, 60)
+        XCTAssertEqual(StudyPrefs(challenge: .focus, blockMinutes: 60).firstBlockMinutes, 25)
         XCTAssertEqual(StudyPrefs(challenge: .starting, blockMinutes: 60).defaultBlockMinutes, 60)
     }
 

@@ -70,8 +70,9 @@ struct PaywallView: View {
             }
         }
         .task {
-            plus.markShown(moment)
+            plus.paywallAppeared(moment)
             await plus.loadProducts()
+            if plus.loadState == .failed { plus.recordPricesFailed() }
             let settings = await UNUserNotificationCenter.current().notificationSettings()
             notificationsDenied = settings.authorizationStatus == .denied
         }

@@ -90,7 +90,7 @@ supabase/                            Database-migraties, filters en Edge Functio
 Sources/ActivityMonitor/             Extensie die op de achtergrond blokkeert en vrijgeeft (DeviceActivityMonitor)
 Sources/ShieldConfiguration/         Extensie voor het uiterlijk van het blokkeerscherm
 Sources/ShieldAction/                Extensie die pogingen op het blokkeerscherm telt
-Sources/Shared/                      Code die app en extensies delen, plus PrivacyInfo.xcprivacy voor alle vier
+Sources/Shared/                      Code die app en extensies delen, plus het lege PrivacyInfo.xcprivacy voor de extensies (de app heeft een eigen in Sources/FocusApp)
 Tests/FocusTests/                    Unit-tests (invoerlimieten, planning, privacyteksten, wissen, beloningen, vertalingen, Samen, Plus, energie)
 docs/privacy.md                      Privacyverklaring (Nederlands en Engels)
 docs/app-store-privacy.md            Wat je invult bij App Privacy in App Store Connect

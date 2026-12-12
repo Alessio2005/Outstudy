@@ -19,6 +19,24 @@ struct FunnelLog: Codable, Equatable {
         case firstBlockCompleted
         case nextBlockPlanned
         case thirdBlockCompleted
+        /// Eerste keer dat de Plus-betaalmuur openging (geen onderdeel van de onboarding).
+        case paywallShown
+        /// Iemand weigerde Schermtijd, of iOS gaf een fout bij de toestemming.
+        case screenTimeDenied
+        /// Eerste Plus-aankoop met een gratis proefperiode.
+        case trialStarted
+        /// Eerste Plus-aankoop zonder proefperiode (betaald vanaf dag één).
+        case purchased
+    }
+
+    /// Wat er na een tik op de aankoopknop gebeurde. Zonder bedragen en zonder Apple-account.
+    enum PurchaseOutcome: String, CaseIterable {
+        case trialStarted, purchased, cancelled, pending, unverified, failed
+    }
+
+    /// Uitkomst van "Herstel aankopen".
+    enum RestoreOutcome: String, CaseIterable {
+        case restored, nothingFound, failed
     }
 
     /// Eerste keer openen (of de eerste keer meten bij iemand die de app al had).
@@ -34,8 +52,17 @@ struct FunnelLog: Codable, Equatable {
     /// Seconden van "Start studieblok" tot het blok liep, laatste 20 keer.
     var startDurations: [Int] = []
 
+    /// Tellers per gebeurtenis, bijvoorbeeld `paywallShown.addExam.a` of `purchaseResult.cancelled`.
+    /// Alleen tellers; de sleutels komen uit vaste lijsten (moment, variant, plan, uitkomst), nooit
+    /// uit invoer van de gebruiker. Optioneel zodat een oud `funnel.json` zonder dit veld gewoon laadt.
+    var counts: [String: Int]?
+    /// Hoogste onboardingscherm (1 t/m 12) dat iemand bereikte. Optioneel om dezelfde reden.
+    var furthestOnboardingSlide: Int?
+
     static let maxStartDurations = 20
     static let maxTrackedDay = 60
+    /// Bovengrens aan aparte tellers, voor het geval er ooit per ongeluk vrije tekst in een sleutel komt.
+    static let maxCounters = 64
 
     func has(_ step: Step) -> Bool { steps[step.rawValue] != nil }
 
@@ -78,6 +105,58 @@ struct FunnelLog: Codable, Equatable {
         if blocksCompleted >= 3 { mark(.thirdBlockCompleted, at: date) }
     }
 
+    // MARK: Plus, Schermtijd en onboarding
+
+    func count(_ key: String) -> Int { counts?[key] ?? 0 }
+
+    mutating func increment(_ key: String) {
+        var current = counts ?? [:]
+        guard current[key] != nil || current.count < Self.maxCounters else { return }
+        current[key, default: 0] += 1
+        counts = current
+    }
+
+    /// De betaalmuur ging open. `moment` is de ruwe waarde van `PaywallMoment`, `variant` de prijsvariant
+    /// (a/b) die deze installatie ziet: de noemer voor "kopen per variant".
+    mutating func paywallShown(moment: String, variant: String, at date: Date = Date()) {
+        mark(.paywallShown, at: date)
+        increment("paywallShown.\(moment).\(variant)")
+    }
+
+    /// De gebruiker tikte op de aankoopknop van een optie (`yearly` of `monthly`).
+    mutating func purchaseTapped(plan: String, variant: String) {
+        increment("purchaseTapped.\(plan).\(variant)")
+    }
+
+    mutating func purchaseFinished(_ outcome: PurchaseOutcome, at date: Date = Date()) {
+        increment("purchaseResult.\(outcome.rawValue)")
+        switch outcome {
+        case .trialStarted: mark(.trialStarted, at: date)
+        case .purchased: mark(.purchased, at: date)
+        default: break
+        }
+    }
+
+    mutating func restoreFinished(_ outcome: RestoreOutcome) {
+        increment("restoreResult.\(outcome.rawValue)")
+    }
+
+    /// Prijzen laden mislukte op het moment dat de betaalmuur ze nodig had.
+    mutating func pricesFailedToLoad() {
+        increment("pricesLoadFailed")
+    }
+
+    mutating func screenTimeDenied(at date: Date = Date()) {
+        mark(.screenTimeDenied, at: date)
+        increment("screenTimeDenied")
+    }
+
+    /// Onthoudt het hoogste onboardingscherm (nummer 1 t/m 12), om te zien waar mensen stoppen.
+    mutating func reachedOnboardingSlide(_ number: Int) {
+        guard number > (furthestOnboardingSlide ?? 0) else { return }
+        furthestOnboardingSlide = number
+    }
+
     /// Dag sinds de eerste keer openen (0 = dezelfde kalenderdag).
     func dayNumber(_ date: Date, calendar: Calendar = .current) -> Int? {
         guard let startedAt else { return nil }
@@ -106,7 +185,7 @@ struct FunnelLog: Codable, Equatable {
 
     /// Anonieme samenvatting om zelf te delen. Geen datums, geen inhoud, geen toestel-id.
     struct Summary: Encodable, Equatable {
-        var schema = 1
+        var schema = 2
         var existingUser: Bool
         /// Minuten na de eerste keer openen, per stap die gebeurde.
         var stepsMinutesAfterFirstOpen: [String: Int]
@@ -117,6 +196,10 @@ struct FunnelLog: Codable, Equatable {
         var blocksStarted: Int
         var blocksCompleted: Int
         var medianSecondsToStart: Int?
+        /// Plus en Schermtijd: tellers per gebeurtenis (alleen aantallen, zie `FunnelLog.counts`).
+        var counts: [String: Int]
+        /// Hoogste onboardingscherm (1 t/m 12) dat iemand bereikte.
+        var furthestOnboardingSlide: Int?
     }
 
     var summary: Summary {
@@ -133,7 +216,9 @@ struct FunnelLog: Codable, Equatable {
             returnedDay30: activeDays.contains(30),
             blocksStarted: blocksStarted,
             blocksCompleted: blocksCompleted,
-            medianSecondsToStart: medianStartSeconds
+            medianSecondsToStart: medianStartSeconds,
+            counts: counts ?? [:],
+            furthestOnboardingSlide: furthestOnboardingSlide
         )
     }
 

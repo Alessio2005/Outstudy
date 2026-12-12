@@ -1,0 +1,42 @@
+{
+  "Plus-aanbod bekeken": {
+    "nl": "Plus-aanbod bekeken",
+    "en": "Plus offer viewed",
+    "de": "Plus-Angebot angesehen",
+    "fr": "Offre Plus consultée",
+    "es": "Oferta de Plus vista",
+    "it": "Offerta Plus vista",
+    "pt-BR": "Oferta do Plus vista",
+    "tr": "Plus teklifi görüldü"
+  },
+  "Schermtijd geweigerd": {
+    "nl": "Schermtijd geweigerd",
+    "en": "Screen Time declined",
+    "de": "Bildschirmzeit abgelehnt",
+    "fr": "Temps d'écran refusé",
+    "es": "Tiempo de uso rechazado",
+    "it": "Tempo di utilizzo rifiutato",
+    "pt-BR": "Tempo de Uso recusado",
+    "tr": "Ekran Süresi reddedildi"
+  },
+  "Proefperiode gestart": {
+    "nl": "Proefperiode gestart",
+    "en": "Free trial started",
+    "de": "Testzeitraum gestartet",
+    "fr": "Essai gratuit commencé",
+    "es": "Prueba gratuita iniciada",
+    "it": "Prova gratuita iniziata",
+    "pt-BR": "Teste grátis iniciado",
+    "tr": "Ücretsiz deneme başladı"
+  },
+  "Plus gekocht": {
+    "nl": "Plus gekocht",
+    "en": "Plus purchased",
+    "de": "Plus gekauft",
+    "fr": "Plus acheté",
+    "es": "Plus comprado",
+    "it": "Plus acquistato",
+    "pt-BR": "Plus comprado",
+    "tr": "Plus satın alındı"
+  }
+}

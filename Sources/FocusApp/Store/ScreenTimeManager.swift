@@ -11,6 +11,8 @@ final class ScreenTimeManager: ObservableObject {
     @Published private(set) var rules: [FocusRule]
     @Published private(set) var activeBlocks: Set<UUID>
     @Published var lastError: String?
+    /// Wordt aangeroepen als iemand de Schermtijd-toestemming weigert of iOS een fout geeft (lokale funnel).
+    var onAuthorizationDenied: (() -> Void)?
 
     private let center = DeviceActivityCenter()
     private var cancellables = Set<AnyCancellable>()
@@ -57,6 +59,7 @@ final class ScreenTimeManager: ObservableObject {
             lastError = nil
         } catch {
             lastError = L("Toestemming mislukt: \(error.localizedDescription)")
+            onAuthorizationDenied?()
         }
         refresh()
     }

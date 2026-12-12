@@ -10,7 +10,9 @@ Controleer dit opnieuw zodra er een SDK, analytics, crashrapportage van derden o
    - Reden: Apple telt gegevens die alleen op het toestel worden verwerkt en niet van het toestel worden verstuurd,
      niet als *collected*. Outstudy verstuurt niets.
    - Het label in de App Store wordt dan **Data Not Collected**.
-3. **Tracking**: geen. De privacy manifest (`Sources/Shared/PrivacyInfo.xcprivacy`) zegt `NSPrivacyTracking = false`.
+3. **Tracking**: geen. De privacy manifests (`Sources/FocusApp/PrivacyInfo.xcprivacy` voor de app en `Sources/Shared/PrivacyInfo.xcprivacy` voor de extensies) zeggen `NSPrivacyTracking = false`.
+4. **Let op:** punt 2 geldt alleen voor een build zonder Supabase-server. De Release-build heeft er een (`project.yml`), dus daar
+   geldt *Yes* met de vier typen uit [privacy/app-privacy-labels.md](privacy/app-privacy-labels.md) tabel 1, en het app-manifest zegt hetzelfde.
 
 Let op: crashrapporten en statistieken die Apple zelf verzamelt bij gebruikers die dat delen (*Share With App Developers*)
 hoef je niet op te geven, zolang je geen eigen crash-SDK toevoegt.
@@ -33,5 +35,5 @@ Verplaatst en bijgewerkt voor de Supabase-versie: zie [privacy/app-privacy-label
 Kort: **User ID, Contacts, Product Interaction, Other User Content**; Email Address niet zolang er geen e-mail is.
 Ook niet met "Doorgaan met Apple/Google": we vragen geen e-mailadres of naam en bewaren alleen de vaste aanbieder-ID
 (valt onder User ID; zie [social-login.md](social-login.md)).
-Privacybeleid-URL `https://alessio2005.github.io/focus-ios/privacy` met de tekst uit
+Privacybeleid-URL `https://alessio2005.github.io/Outstudy/privacy` met de tekst uit
 [privacy/privacyverklaring-account.md](privacy/privacyverklaring-account.md).

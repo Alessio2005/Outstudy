@@ -27,6 +27,8 @@ final class PlusStore: ObservableObject {
     /// Het actieve abonnement, voor Meer > Outstudy Plus.
     @Published private(set) var activeTransaction: StoreKit.Transaction?
     @Published private(set) var willAutoRenew = true
+    /// Kon de verlengstatus bij Apple worden gelezen? Zo niet, dan zegt `willAutoRenew` niets.
+    private(set) var renewalStatusKnown = false
     /// Mag de proefperiode nog (alleen voor wie nog nooit een proef in deze groep had)?
     @Published private(set) var trialEligible = true
     @Published private(set) var purchasing = false
@@ -36,6 +38,10 @@ final class PlusStore: ObservableObject {
     @Published var paywall: PaywallMoment?
 
     let variant = PlusConfig.variant
+
+    /// Schrijft een gebeurtenis in de lokale funnel (alleen op dit toestel, zie `FunnelLog`). Wordt in
+    /// `FocusApp` aan `AppStore.updateFunnel` gekoppeld; zonder koppeling gebeurt er niets.
+    var funnelRecorder: ((_ change: (inout FunnelLog) -> Void) -> Void)?
     private var updates: Task<Void, Never>?
 
     /// Laatst bekende stand, zodat de app offline meteen goed start. StoreKit controleert daarna.
@@ -123,17 +129,22 @@ final class PlusStore: ObservableObject {
         }
         purchasing = true
         defer { purchasing = false }
+        let variantID = variant.id
+        funnelRecorder? { $0.purchaseTapped(plan: plan.rawValue, variant: variantID) }
         do {
             let result = try await product.purchase()
             switch result {
             case .success(let verification):
                 guard case .verified(let transaction) = verification else {
+                    funnelRecorder? { $0.purchaseFinished(.unverified) }
                     message = L("Apple kon deze aankoop niet bevestigen. Je hebt nog geen Plus; probeer het later opnieuw.")
                     return false
                 }
                 await transaction.finish()
                 await refreshEntitlements()
-                if transaction.offerType == .introductory {
+                let startedTrial = transaction.offerType == .introductory
+                funnelRecorder? { $0.purchaseFinished(startedTrial ? .trialStarted : .purchased) }
+                if startedTrial {
                     // De betaalmuur belooft een herinnering voor het einde van de proef.
                     _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])
                     await scheduleTrialReminder()
@@ -141,14 +152,17 @@ final class PlusStore: ObservableObject {
                 Haptics.success()
                 return isPlus
             case .pending:
+                funnelRecorder? { $0.purchaseFinished(.pending) }
                 message = L("Je aankoop wacht op goedkeuring (bijvoorbeeld via Vraag om te kopen). Plus gaat aan zodra die er is.")
                 return false
             case .userCancelled:
+                funnelRecorder? { $0.purchaseFinished(.cancelled) }
                 return false
             @unknown default:
                 return false
             }
         } catch {
+            funnelRecorder? { $0.purchaseFinished(.failed) }
             message = L("Kopen lukte niet: \(error.localizedDescription)")
             return false
         }
@@ -161,10 +175,13 @@ final class PlusStore: ObservableObject {
         } catch {
             // Annuleren van de inlogvraag is geen fout om te melden.
             if case StoreKitError.userCancelled? = error as? StoreKitError { return }
+            funnelRecorder? { $0.restoreFinished(.failed) }
             message = L("Herstellen lukte niet: \(error.localizedDescription)")
             return
         }
         await refreshEntitlements()
+        let restored = isPlus
+        funnelRecorder? { $0.restoreFinished(restored ? .restored : .nothingFound) }
         message = isPlus
             ? L("Plus is hersteld.")
             : L("Geen Plus-abonnement gevonden bij dit Apple-account.")
@@ -184,6 +201,7 @@ final class PlusStore: ObservableObject {
                 best = transaction
             }
         }
+        if best == nil { best = await gracePeriodTransaction() }
         activeTransaction = best
         var active = best != nil
         #if DEBUG
@@ -193,6 +211,7 @@ final class PlusStore: ObservableObject {
         UserDefaults.standard.set(active, forKey: Self.cacheKey)
 
         willAutoRenew = true
+        renewalStatusKnown = false
         var product = best.flatMap { b in products.values.first { $0.id == b.productID } }
         if product == nil, let best {
             product = (try? await Product.products(for: [best.productID]))?.first
@@ -202,6 +221,7 @@ final class PlusStore: ObservableObject {
                 if case .verified(let renewal) = status.renewalInfo, case .verified(let t) = status.transaction,
                    t.originalID == best.originalID {
                     willAutoRenew = renewal.willAutoRenew
+                    renewalStatusKnown = true
                 }
             }
         }
@@ -218,26 +238,79 @@ final class PlusStore: ObservableObject {
 
     static let trialReminderID = "plus.trialReminder" // l10n-ok
 
-    /// Plant (of schrapt) de herinnering twee dagen voor het einde van de proef. Veilig om vaak
-    /// aan te roepen: de melding heeft een vaste id en wordt telkens vervangen.
+    /// Plant of schrapt de herinnering twee dagen voor het einde van de proef. Veilig om vaak aan te
+    /// roepen: de melding heeft een vaste id en wordt telkens vervangen. Een bestaande herinnering wordt
+    /// alleen gewist als zeker is dat ze niet meer klopt (`TrialReminder`); laden de producten niet
+    /// (bijvoorbeeld zonder internet bij het opstarten), dan blijft ze staan.
     func scheduleTrialReminder() async {
         let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: [Self.trialReminderID])
-        guard let end = trialEndDate, willAutoRenew,
-              let product = activeTransaction.flatMap({ t in products.values.first { $0.id == t.productID } }),
-              let date = Calendar.current.date(byAdding: .day, value: -PlusConfig.trialReminderDaysBefore, to: end),
-              date > Date() else { return }
-        let content = UNMutableNotificationContent()
-        content.title = L("Je proefperiode van Plus eindigt bijna", comment: "Titel van melding")
-        content.body = PaywallText.trialReminderBody(price: product.displayPrice,
-                                                     period: product.subscription.map { PlanPeriod($0.subscriptionPeriod) },
-                                                     chargeDate: end)
-        content.sound = .default
-        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: date.timeIntervalSinceNow, repeats: false)
-        try? await center.add(UNNotificationRequest(identifier: Self.trialReminderID, content: content, trigger: trigger))
+        var product = activeTransaction.flatMap { t in products.values.first { $0.id == t.productID } }
+        if product == nil, let transaction = activeTransaction, transaction.offerType == .introductory {
+            product = (try? await Product.products(for: [transaction.productID]))?.first
+        }
+        let plan = TrialReminder.plan(trialEnd: trialEndDate, willAutoRenew: willAutoRenew,
+                                      renewalKnown: renewalStatusKnown, priceKnown: product != nil)
+        switch plan {
+        case .keepExisting:
+            return
+        case .cancel:
+            center.removePendingNotificationRequests(withIdentifiers: [Self.trialReminderID])
+        case .schedule(let date):
+            guard let end = trialEndDate, let product else { return }
+            let content = UNMutableNotificationContent()
+            content.title = L("Je proefperiode van Plus eindigt bijna", comment: "Titel van melding")
+            content.body = PaywallText.trialReminderBody(price: product.displayPrice,
+                                                         period: product.subscription.map { PlanPeriod($0.subscriptionPeriod) },
+                                                         chargeDate: end)
+            content.sound = .default
+            let trigger = UNTimeIntervalNotificationTrigger(timeInterval: date.timeIntervalSinceNow, repeats: false)
+            // Zelfde id: dit vervangt een bestaande herinnering.
+            try? await center.add(UNNotificationRequest(identifier: Self.trialReminderID, content: content, trigger: trigger))
+        }
+    }
+
+    // MARK: Respijtperiode
+
+    /// Een abonnement in de respijtperiode (de betaling mislukte, Apple probeert het nog) moet gewoon Plus
+    /// blijven geven. Dit wordt alleen gebruikt als `currentEntitlements` niets actiefs vond, dus het kan
+    /// bestaande kopers nooit Plus ontnemen; het geeft alleen in dit ene geval Plus terug.
+    /// Te verifiëren in Sandbox (Xcode: Transaction Manager of een Sandbox-account met "Billing Grace Period").
+    private func gracePeriodTransaction() async -> StoreKit.Transaction? {
+        var groups = Set(products.values.compactMap { $0.subscription?.subscriptionGroupID })
+        if groups.isEmpty {
+            let ids = Array(PlusConfig.allProductIDs)
+            if let found = try? await Product.products(for: ids) {
+                groups = Set(found.compactMap { $0.subscription?.subscriptionGroupID })
+            }
+        }
+        for group in groups {
+            guard let statuses = try? await Product.SubscriptionInfo.status(for: group) else { continue }
+            for status in statuses where status.state == .inGracePeriod {
+                if case .verified(let transaction) = status.transaction,
+                   PlusConfig.allProductIDs.contains(transaction.productID),
+                   transaction.revocationDate == nil {
+                    return transaction
+                }
+            }
+        }
+        return nil
     }
 
     // MARK: Momenten
+
+    /// De betaalmuur is zichtbaar geworden: onthoudt het moment en telt het in de lokale funnel
+    /// (niet voor wie al Plus heeft).
+    func paywallAppeared(_ moment: PaywallMoment) {
+        markShown(moment)
+        guard !isPlus else { return }
+        let variantID = variant.id
+        funnelRecorder? { $0.paywallShown(moment: moment.rawValue, variant: variantID) }
+    }
+
+    /// De betaalmuur kon na het laden geen prijzen tonen.
+    func recordPricesFailed() {
+        funnelRecorder? { $0.pricesFailedToLoad() }
+    }
 
     /// Een automatisch aanbod (zoals het weekoverzicht) komt hooguit één keer per moment.
     func hasShown(_ moment: PaywallMoment) -> Bool {

@@ -164,12 +164,13 @@ niet het blokkeren zelf.
 
 ## P. Privacy
 
-### P-1 Privacy manifest · ⏳ (sjabloon klaar)
-Nu: `Sources/Shared/PrivacyInfo.xcprivacy` zegt *geen verzamelde gegevens* (klopt voor de huidige app).
-Zodra het account er is, moet de **app**-target een manifest hebben met de verzamelde gegevens. Sjabloon:
-[compliance/PrivacyInfo-met-account.xcprivacy](compliance/PrivacyInfo-met-account.xcprivacy).
-Let op: het huidige bestand staat in `Sources/Shared` en komt dus ook in de extensies; die verzamelen niets. Bij de
-overstap: sjabloon naar `Sources/FocusApp/PrivacyInfo.xcprivacy` en het gedeelde bestand alleen nog in de extensies.
+### P-1 Privacy manifest · ✅ in de code (labels in App Store Connect: 👤 controleren)
+De **app**-target heeft een eigen manifest met de verzamelde gegevens (User ID, Contacts, Product Interaction, Other User
+Content): `Sources/FocusApp/PrivacyInfo.xcprivacy`. `project.yml` sluit het lege gedeelde manifest
+(`Sources/Shared/PrivacyInfo.xcprivacy`) uit voor de app, zodat er één manifest per bundel is; de extensies en de widget
+houden het lege bestand, want zij verzamelen niets. Dit klopt met de Release-build, die een Supabase-URL heeft. De labels in
+App Store Connect moeten hiermee gelijk zijn (zie [privacy/app-privacy-labels.md](privacy/app-privacy-labels.md) tabel 1).
+Het oude sjabloon staat nog in [compliance/PrivacyInfo-met-account.xcprivacy](compliance/PrivacyInfo-met-account.xcprivacy).
 Voegt de backend-thread een SDK toe (Firebase, Supabase-SDK, Sentry …), dan moet die SDK een eigen manifest + signature
 hebben (Apple's lijst [commonly used SDKs](https://developer.apple.com/support/third-party-SDK-requirements/)).
 Keychain en URLSession zijn geen Required Reason API's.
@@ -289,12 +290,12 @@ Alleen als de app zelf eigen encryptie gaat doen (bijv. end-to-end met een eigen
 
 ### M-2 Ondersteunings-URL · 🟡
 [support.md](support.md) staat klaar (FAQ, contact, account verwijderen, melden). Wordt na publicatie
-`https://alessio2005.github.io/focus-ios/support` (dezelfde URL als in de app, `AppLinks.swift`).
+`https://alessio2005.github.io/Outstudy/support` (dezelfde URL als in de app, `AppLinks.swift`).
 **Alessio.** Akkoord geven om `docs/` via GitHub Pages te publiceren (repo is publiek; Settings > Pages > Branch `main`,
 map `/docs`), daarna de URL invullen bij *App Information > Support URL*. Werkt de URL niet, dan wordt de app afgekeurd (2.1).
 
 ### M-3 Privacybeleid-URL · 🟡
-Idem: `https://alessio2005.github.io/focus-ios/privacy`.
+Idem: `https://alessio2005.github.io/Outstudy/privacy`.
 
 ### M-4 Screenshots
 - Alleen iPhone: upload de **6,9-inch** set (1320 × 2868 of 1290 × 2796 px, staand, PNG/JPEG zonder transparantie),
