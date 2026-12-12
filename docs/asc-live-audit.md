@@ -41,10 +41,15 @@ Let op:
   onschadelijk zolang de app zelf niet in China staat.
 - **Business gecontroleerd (alleen lezen):** Paid Apps Agreement en Free Apps Agreement actief, Rabobank-rekening en beide
   belastingformulieren actief, DSA-handelaarsstatus "In Review". **DAC7 staat op "Missing Info"** en moet Alessio zelf invullen.
-- **Nog open voor Alessio:** DAC7, screenshot voor de abonnementsreview (paywall), screenshots van de app,
-  Content Rights, build koppelen en indienen.
-- **Niet gedaan:** Plus-regel (prijs, proef, verlenging, links) in de beschrijving. Die hoort er pas in als je Plus
-  indient; `docs/plus.md` stap 8 en `docs/aso-strategy.md` (PR 48) hebben de tekst.
+- **Later toegevoegd (12 dec, op verzoek van Alessio):** *Content Rights* = "geen content van derden" (de repo bevat
+  geen licentieplichtige content van anderen; gebruikersnamen in de ranglijst zijn content van de gebruikers zelf).
+  Screenshots uit de branch `design-screenshots` (bare simulatorbeelden van `main`, 1206 x 2622): **8 per taal voor NL, EN en DE**,
+  in de volgorde Vandaag, Nieuw studieblok, Actief blok, Resultaat, Voortgang, Plannen, Widget en Live Activity, Samen. Het
+  beeld "Tentamens" (15) is weggelaten omdat het identiek is aan Vandaag. **FR, ES, IT, PT-BR en TR hebben nog geen eigen
+  screenshots**; ze tonen wellicht de Nederlandse set (niet bevestigd). Het blokkeerscherm ontbreekt, omdat dat niet in de
+  simulator te maken is. Het paywallbeeld (EN, € 24,99, € 3,99, 14 dagen gratis) staat als reviewscreenshot bij beide abonnementen.
+- **Nog open voor Alessio:** DAC7, build koppelen en indienen. De screenshots zijn werkbaar maar kaal (geen bijschriften):
+  zie `docs/aso-strategy.md` (PR 48) §8 voor de verkoopversie.
 
 ## 1. Belangrijkste conclusies
 
