@@ -33,7 +33,7 @@ iOS-code van PR 7 (`Sources/FocusApp/Social/`). Apple-definities:
 
 **Tracking:** nee. Geen SDK's van derden die tracken, geen advertenties, geen koppeling met data van anderen.
 
-**Privacy Policy URL:** `https://alessio2005.github.io/focus-ios/privacy` (pas na Alessio's akkoord publiceren, met de
+**Privacy Policy URL:** `https://alessio2005.github.io/Outstudy/privacy` (pas na Alessio's akkoord publiceren, met de
 tekst van [privacyverklaring-account.md](privacyverklaring-account.md)). Verandert de appnaam of het domein, dan ook
 `AppLinks.swift` en deze URL aanpassen.
 
@@ -60,11 +60,18 @@ wanneer je de versie mét account indient. Tot die tijd blijft "Data Not Collect
 
 ## 3. Privacy manifest (PrivacyInfo.xcprivacy) per target
 
-### Huidige stand (PR 5/7)
+### Huidige stand (december 2026, groei-implementatie)
 
-Eén manifest in `Sources/Shared/PrivacyInfo.xcprivacy`. Omdat `Sources/Shared` in alle vier de targets zit, krijgt
-elke bundel een kopie: `Focus` (app), `ActivityMonitor`, `ShieldConfiguration`, `ShieldAction`. Inhoud: geen tracking,
-geen verzamelde gegevens, Required Reason API *UserDefaults* (`1C8F.1` App Group, `CA92.1` eigen app).
+De app-target heeft nu een eigen manifest met de vier typen uit tabel 1 (`Sources/FocusApp/PrivacyInfo.xcprivacy`) en
+`project.yml` sluit het gedeelde manifest voor de app uit (stap 1 en 2 hieronder zijn gedaan; stap 3 en 4 blijven handwerk bij
+het indienen). De extensies en de widget houden `Sources/Shared/PrivacyInfo.xcprivacy`: geen tracking, geen verzamelde
+gegevens, Required Reason API *UserDefaults* (`1C8F.1` App Group, `CA92.1` eigen app). Niet op een Mac gebouwd of in Xcode
+gecontroleerd; de CI-stap *Check privacy manifests* controleert alle bundels.
+
+### Stand van PR 5/7 (voor de overstap)
+
+Eén manifest in `Sources/Shared/PrivacyInfo.xcprivacy`. Omdat `Sources/Shared` in alle targets zat, kreeg
+elke bundel een kopie. Inhoud: geen tracking, geen verzamelde gegevens, Required Reason API *UserDefaults*.
 
 ### Controle van de code (branch van PR 7, 5 december 2026)
 
@@ -107,5 +114,4 @@ Alleen de **app-target** verzamelt gegevens; de drie extensies hebben geen netwe
    *Generate Privacy Report*. Het rapport moet precies de vier typen uit tabel 1 tonen.
 4. Houd manifest en App Store Connect-labels gelijk (tabel 1). Komt e-mail terug: in beide Email Address toevoegen.
 
-Dit is bewust nog niet in `project.yml` gedaan: zolang de Release-build geen server-URL heeft, verzamelt de app niets
-en moet het manifest leeg blijven.
+Dit is nu wel gedaan: de Release-build heeft een server-URL (`project.yml`), dus het app-manifest noemt de gegevens.

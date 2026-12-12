@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Privacy manifest van de app-target (Focus). De drie Schermtijd-extensies en de widget houden het
+  lege manifest uit Sources/Shared/PrivacyInfo.xcprivacy: zij hebben geen netwerkcode en verzamelen niets.
+  project.yml sluit dat gedeelde bestand uit voor de app-target, anders zou de app twee manifesten krijgen.
+
+  Waarom dit manifest gegevens noemt: de Release-build heeft een Supabase-URL en publishable key
+  (project.yml), dus accounts, vrienden en het leaderboard staan aan. De lijst hieronder moet gelijk
+  blijven aan de App Privacy-labels in App Store Connect (docs/privacy/app-privacy-labels.md, tabel 1):
+  User ID, Contacts, Product Interaction en Other User Content, allemaal App Functionality, gekoppeld
+  aan de gebruiker, geen tracking. Er is geen e-mailadres of naam: ook Apple- en Google-login leveren
+  die niet aan Outstudy (docs/social-login.md). Komt e-mail terug, voeg
+  NSPrivacyCollectedDataTypeEmailAddress hier en in App Store Connect toe.
+  Betalingen en Plus lopen via StoreKit (Apple); de lokale funnel (funnel.json) verlaat het toestel niet.
+  Schermtijd-selecties, taken en Apple Health-gegevens verlaten het toestel ook niet.
+  supabase-swift (als die ooit wordt gebruikt) levert een eigen manifest mee.
+-->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array>
+		<dict>
+			<!-- account-ID en gebruikersnaam (screen name) -->
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeUserID</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<!-- vriendenlijst (sociale graaf) -->
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeContacts</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<!-- LeaderboardStats: focusminuten per dag, totaal, focus-XP, streak -->
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeProductInteraction</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<!-- toelichting en reden bij een melding (rpc/report_user, max 500 tekens) -->
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeOtherUserContent</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>1C8F.1</string>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

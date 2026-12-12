@@ -67,6 +67,10 @@ struct FunnelView: View {
         case .firstBlockCompleted: return L("Eerste blok afgerond")
         case .nextBlockPlanned: return L("Volgend blok gepland")
         case .thirdBlockCompleted: return L("Drie blokken afgerond")
+        case .paywallShown: return L("Plus-aanbod bekeken")
+        case .screenTimeDenied: return L("Schermtijd geweigerd")
+        case .trialStarted: return L("Proefperiode gestart")
+        case .purchased: return L("Plus gekocht")
         }
     }
 }

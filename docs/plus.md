@@ -109,7 +109,7 @@ Claude maakt hier niets aan. Volgorde:
    (Screen Time) is always free and never requires a purchase."
 8. **App-beschrijving** (alle talen): voeg onderaan toe "Outstudy Plus: € 24,99 per jaar (14 dagen gratis) of
    € 3,99 per maand. Verlengt automatisch tot je opzegt in je Apple-account. Voorwaarden:
-   https://alessio2005.github.io/focus-ios/voorwaarden · Privacy: https://alessio2005.github.io/focus-ios/privacy".
+   https://alessio2005.github.io/Outstudy/voorwaarden · Privacy: https://alessio2005.github.io/Outstudy/privacy".
    Of zet de standaard-EULA van Apple in het veld License Agreement. (App Review 3.1.2.)
 9. **Voorwaarden** (`docs/voorwaarden.md`): een kort artikel over het abonnement (prijs, proef, automatische
    verlenging, opzeggen via Apple, terugbetaling via Apple) toevoegen voordat je indient.

@@ -42,6 +42,12 @@ struct FocusApp: App {
                         _ = social.handle(url: url)
                     }
                 }
+                // Metingen blijven op dit toestel: Plus en Schermtijd schrijven in dezelfde lokale funnel
+                // (`funnel.json`) als de onboarding. Er gaat niets naar internet.
+                .onAppear {
+                    plus.funnelRecorder = { change in store.updateFunnel(change) }
+                    screenTime.onAuthorizationDenied = { store.updateFunnel { $0.screenTimeDenied() } }
+                }
                 // Outstudy Plus: prijzen ophalen en controleren of het abonnement nog loopt.
                 .task {
                     await plus.loadProducts()

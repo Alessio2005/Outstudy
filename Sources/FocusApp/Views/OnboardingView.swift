@@ -86,6 +86,7 @@ struct OnboardingView: View {
         .onAppear {
             list = store.firstList
             draft = store.prefs
+            store.updateFunnel { $0.reachedOnboardingSlide(slide.number) }
             #if DEBUG
             if ScreenshotMode.isOn {
                 draft.distraction = draft.distraction ?? .social
@@ -462,6 +463,8 @@ struct OnboardingView: View {
 
     private func go(to next: OnboardingSlide) {
         saveAnswers()
+        // Alleen het hoogste scherm dat iemand bereikte, om te zien waar mensen stoppen (lokale funnel).
+        store.updateFunnel { $0.reachedOnboardingSlide(next.number) }
         withAnimation(Theme.Motion.animation(reduceMotion: reduceMotion)) { slide = next }
     }
 

@@ -20,7 +20,11 @@ targets:
     platform: iOS
     sources:
       - Sources/FocusApp
-      - Sources/Shared
+      # Het gedeelde (lege) privacymanifest blijft bij de extensies; de app heeft haar eigen manifest in
+      # Sources/FocusApp/PrivacyInfo.xcprivacy. Twee manifesten in één bundel geeft een buildfout.
+      - path: Sources/Shared
+        excludes:
+          - PrivacyInfo.xcprivacy
       # Widget en Live Activity: gedeelde gegevens en de weergaven (ook voor screenshots in Debug).
       - Sources/WidgetShared
       - Sources/OutstudyWidget/Views

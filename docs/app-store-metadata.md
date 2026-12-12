@@ -135,8 +135,8 @@ Made by students at Saxion University of Applied Sciences, Deventer.
 | Veld | Waarde | Status |
 |---|---|---|
 | Categorie | Primair *Productiviteit*, secundair *Onderwijs* | 👤 |
-| Support-URL | `https://alessio2005.github.io/focus-ios/support` (werkt pas na GitHub Pages, PR 6) | 👤 |
-| Privacybeleid-URL | `https://alessio2005.github.io/focus-ios/privacy` | 👤 |
+| Support-URL | `https://alessio2005.github.io/Outstudy/support` (werkt pas na GitHub Pages, PR 6) | 👤 |
+| Privacybeleid-URL | `https://alessio2005.github.io/Outstudy/privacy` | 👤 |
 | Copyright | `2026 Alessio [achternaam]` | 👤 |
 | Screenshots | 6,9"/6,5"-iPhone verplicht; route via CI in PR 9 | 👤 |
 | App Privacy | Bij de accountversie: *Email Address* eruit (v2 heeft geen e-mail), *User ID*, *Product Interaction* en *Other User Content* (gebruikersnaam, meldingen) erin; publiceren pas bij indienen van de versie met account (zie fase 3, PR 12) | 👤 |

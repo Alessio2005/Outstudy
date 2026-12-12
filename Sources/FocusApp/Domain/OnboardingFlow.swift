@@ -125,10 +125,17 @@ extension StudyPrefs {
     /// Standaardduur van een nieuw blok.
     var defaultBlockMinutes: Int { blockMinutes ?? BlockLength.defaultMinutes }
 
-    /// Duur van het eerste blok in de onboarding: kort voor wie moeite heeft met beginnen.
+    /// Duur van het eerste blok in de onboarding: nooit langer dan 25 minuten, ook niet als iemand
+    /// 45, 60 of 90 minuten als gewone blokduur koos, en 15 minuten voor wie moeite heeft met beginnen.
+    /// Een eerste succes telt zwaarder dan de gewenste duur; de gekozen duur blijft de standaard voor
+    /// alle volgende blokken (`defaultBlockMinutes`).
     var firstBlockMinutes: Int {
-        challenge == .starting ? min(defaultBlockMinutes, StudyChallenge.startingBlockMinutes) : defaultBlockMinutes
+        let capped = min(defaultBlockMinutes, Self.firstBlockMaxMinutes)
+        return challenge == .starting ? min(capped, StudyChallenge.startingBlockMinutes) : capped
     }
+
+    /// Bovengrens voor het eerste blok in de onboarding.
+    static let firstBlockMaxMinutes = 25
 
     /// De ranglijst staat op Vandaag, tenzij je liever alleen studeert.
     var showsRankOnHome: Bool { company != .solo }
