@@ -35,10 +35,14 @@ Let op:
   "hetzelfde niveau"; ik heb het Apple-standaardgedrag gelaten. Pas aan als je liever gelijke niveaus wilt.
 - **Automatische omrekening:** Apple rekent de € 24,99 zelf om. Voorbeelden uit het overzicht: Verenigde Staten
   $ 22,99, Canada CAD 29,99, Australië AUD 39,99. Dat zijn Apples prijspunten, geen gekozen optimum. Controleer ze per land.
-- **Niet gedaan:** *Billing Grace Period* (16 dagen) staat nog uit. De bevestigingsstap bevat een verklaring over
-  je Paid Applications-overeenkomst; die moet Alessio zelf bevestigen.
-- **Niet gedaan:** screenshot voor de abonnementsreview (paywall), Paid Apps Agreement, belasting en bank, DSA,
-  Content Rights, screenshots van de app, build koppelen en indienen.
+- **Later toegevoegd (12 dec, na akkoord van Alessio):** *Billing Grace Period* aan, 16 dagen, alle verlengingen,
+  productie en sandbox. Appprijs **gratis** (basis Nederland, EUR 0,00). Beschikbaarheid **174 landen, zonder
+  China-vasteland** (de China-compliance staat nog op "Missing Info"). Het abonnement is wel in 175 landen ingesteld; dat is
+  onschadelijk zolang de app zelf niet in China staat.
+- **Business gecontroleerd (alleen lezen):** Paid Apps Agreement en Free Apps Agreement actief, Rabobank-rekening en beide
+  belastingformulieren actief, DSA-handelaarsstatus "In Review". **DAC7 staat op "Missing Info"** en moet Alessio zelf invullen.
+- **Nog open voor Alessio:** DAC7, screenshot voor de abonnementsreview (paywall), screenshots van de app,
+  Content Rights, build koppelen en indienen.
 - **Niet gedaan:** Plus-regel (prijs, proef, verlenging, links) in de beschrijving. Die hoort er pas in als je Plus
   indient; `docs/plus.md` stap 8 en `docs/aso-strategy.md` (PR 48) hebben de tekst.
 
