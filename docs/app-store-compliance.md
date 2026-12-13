@@ -1,6 +1,12 @@
 # App Store-compliance Outstudy
 
-*Bijgewerkt: 5 december 2026 · geldt voor Outstudy 1.x mét de geplande uitbreidingen (account, vriendenleaderboard, nieuw design).*
+*Opgesteld 5 december 2026 voor de geplande uitbreidingen; **12 december 2026 gedeeltelijk bijgewerkt** (zie hieronder).*
+
+> **Stand 12 december 2026.** Veel regels hieronder zijn geschreven vóór de bouw en hun statuskolom (⏳) is niet bijgehouden. Account (optioneel),
+> verwijderen in de app, Apple- én Google-login, Samen, meldingen en blokkeren zijn in de code aanwezig (`Sources/FocusApp/Social/`,
+> `supabase/`). Wat ik tegen de code heb nagelopen en gecorrigeerd: P-1 (manifest wijkt af van het label), P-2, P-3, M-1, M-2/M-3 (URL) en
+> M-6 (talen). De overige statussen zijn **niet** opnieuw beoordeeld; gebruik voor de actuele stand
+> [release-checklist.md](release-checklist.md) en [docs-audit.md](docs-audit.md).
 
 Deze checklist loopt de [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) (versie oktober 2026),
 de Apple-documentatie en de AVG na. Per eis staat de **status**, **wat er gedaan is** en **wat Alessio zelf moet doen**
@@ -164,30 +170,23 @@ niet het blokkeren zelf.
 
 ## P. Privacy
 
-### P-1 Privacy manifest · ⏳ (sjabloon klaar)
-Nu: `Sources/Shared/PrivacyInfo.xcprivacy` zegt *geen verzamelde gegevens* (klopt voor de huidige app).
-Zodra het account er is, moet de **app**-target een manifest hebben met de verzamelde gegevens. Sjabloon:
-[compliance/PrivacyInfo-met-account.xcprivacy](compliance/PrivacyInfo-met-account.xcprivacy).
-Let op: het huidige bestand staat in `Sources/Shared` en komt dus ook in de extensies; die verzamelen niets. Bij de
-overstap: sjabloon naar `Sources/FocusApp/PrivacyInfo.xcprivacy` en het gedeelde bestand alleen nog in de extensies.
-Voegt de backend-thread een SDK toe (Firebase, Supabase-SDK, Sentry …), dan moet die SDK een eigen manifest + signature
-hebben (Apple's lijst [commonly used SDKs](https://developer.apple.com/support/third-party-SDK-requirements/)).
-Keychain en URLSession zijn geen Required Reason API's.
-Gecontroleerd en uitgewerkt (incl. `project.yml`-excludes en supabase-swift-manifest): [privacy/app-privacy-labels.md](privacy/app-privacy-labels.md) §3.
+### P-1 Privacy manifest · ⚠️ wijkt af (12 december 2026)
+Op `main` heeft de **app** nog het gedeelde manifest (`Sources/Shared/PrivacyInfo.xcprivacy`) met *geen verzamelde gegevens*, terwijl de
+Release-build een Supabase-URL heeft en met account vier typen verstuurt. Het sjabloon
+[compliance/PrivacyInfo-met-account.xcprivacy](compliance/PrivacyInfo-met-account.xcprivacy) is niet overgenomen. Dit moet vóór indienen
+worden rechtgezet; uitwerking en controlestappen: [app-store-privacy.md](app-store-privacy.md) en
+[privacy/app-privacy-labels.md](privacy/app-privacy-labels.md) §3. Keychain en URLSession zijn geen Required Reason API's; de app heeft
+geen SDK's van derden.
 
 ### P-2 App Privacy-labels · 👤
-Zie [app-store-privacy.md](app-store-privacy.md), deel 2 (met account). Supabase-versie (v2, geen e-mail): User ID (gebruikersnaam
-en account-ID), Contacten (vriendenlijst = sociale graaf), Productinteractie (focusminuten per dag, totaal, focus-XP,
-streak), Other User Content (toelichting bij meldingen). Geen e-mailadres zolang er geen e-mail is. Details en verschil met
-App Store Connect: [privacy/app-privacy-labels.md](privacy/app-privacy-labels.md). Alles
-*App Functionality*, *Linked to the user*, **geen** tracking. Zolang de versie zonder account in de winkel staat: *Data Not
-Collected*. **Ingevuld op 5 december 2026 maar nog NIET gepubliceerd**: publiceer pas (App Privacy > Publish) als de versie
-met account wordt ingediend, en vul eerst de Privacy Policy URL in.
+Juiste antwoord nu: *Yes* met **User ID, Contacts, Product Interaction, Other User Content** (App Functionality, linked, geen tracking), geen
+Email Address. Volgens de laatst bekende ASC-audit (12 december 2026, niet gecontroleerd) staat dit al zo gepubliceerd. *Data Not Collected*
+geldt niet meer, omdat de Release-build de accountfuncties bevat. Zie [app-store-privacy.md](app-store-privacy.md).
 
 ### P-3 Privacyverklaring · 🟡 👤
-`docs/privacy.md` klopt voor de huidige app. Voor de versie met account staat een concept klaar in
-[privacy/privacyverklaring-account.md](privacy/privacyverklaring-account.md): welke gegevens, doel, grondslag, bewaartermijn, verwerker,
-doorgifte, rechten, minimumleeftijd. Vervang `privacy.md` door die tekst in dezelfde release als het account.
+`docs/privacy.md` is de privacyverklaring voor de versie met account (NL en EN: gegevens, doel, grondslag, bewaartermijn, verwerker,
+doorgifte, rechten, minimumleeftijd) en is op 12 december bijgewerkt met Samen en Apple/Google-login. Het concept
+`privacy/privacyverklaring-account.md` is daarin opgegaan.
 In de app staat een link naar de online verklaring (*Profiel > Privacy > Volledige privacyverklaring* en *Over*).
 **Alessio.** Invullijst in [privacy/README.md](privacy/README.md#invullijst) afwerken, publiceren (na akkoord), URL invullen in App Store Connect (*App Privacy >
 Privacy Policy URL*).
@@ -258,7 +257,7 @@ Advies voor Outstudy **met** vriendenleaderboard:
 | Advertising | Nee |
 | Contests | **Infrequent** (vriendenleaderboard = wedstrijd om ranglijst volgens Apple's definitie) |
 | Loot boxes / gambling / simulated gambling | Nee |
-| Health or Wellness Topics | Nee. **Met Apple Health (energiewoord uit slaap) opnieuw bekijken**: waarschijnlijk *Infrequent*; controleer bij het indienen welke leeftijdsklasse daaruit komt |
+| Health or Wellness Topics | Open. **Met Apple Health (energiewoord uit slaap) opnieuw bekijken**: waarschijnlijk *Infrequent*; controleer bij het indienen welke leeftijdsklasse daaruit komt |
 
 Uitkomst naar verwachting **4+** (UGC valt in de 4+-klasse volgens Apple's tabel). Wil je het voorzichtiger, dan mag je
 handmatig een hogere klasse kiezen; dat is niet verplicht. Komt er chat of een openbare feed bij, dan opnieuw invullen
@@ -277,10 +276,9 @@ Alleen als de app zelf eigen encryptie gaat doen (bijv. end-to-end met een eigen
 ## M. Metadata en productpagina · 👤
 
 ### M-1 Teksten
-- **Naam** (max. 30): `Outstudy – studeer zonder afleiding` is te lang; bijvoorbeeld `Outstudy`.
-- **Ondertitel** (max. 30): `Telefoonvrij studeren` .
+- **Naam, ondertitel, beschrijving, trefwoorden:** zie [app-store-metadata.md](app-store-metadata.md) (acht talen, nagelopen tegen de code). De regels hieronder zijn de eisen, niet de tekst.
 - **Beschrijving**: noem dat Schermtijd-toestemming nodig is, dat blokken lokaal werken, dat een account **optioneel** is
-  (alleen voor het vriendenleaderboard) en dat Outstudy geen schermtijd met vrienden deelt.
+  (alleen voor vrienden, ranglijst en Samen) en dat Outstudy geen schermtijd met vrienden deelt.
 - **Trefwoorden** (max. 100 tekens, komma's, geen spaties nodig, geen merknamen van anderen zoals Instagram/TikTok).
 - Geen prijzen, "gratis" of "#1" in afbeeldingen (2.3.14, sinds oktober 2026). Geen Apple-logo's of iPhone-frames met
   Apple-merk zonder hun richtlijnen.
@@ -288,13 +286,14 @@ Alleen als de app zelf eigen encryptie gaat doen (bijv. end-to-end met een eigen
 - **Copyright**: `2026 Alessio, Isabelle en Ties`.
 
 ### M-2 Ondersteunings-URL · 🟡
-[support.md](support.md) staat klaar (FAQ, contact, account verwijderen, melden). Wordt na publicatie
-`https://alessio2005.github.io/focus-ios/support` (dezelfde URL als in de app, `AppLinks.swift`).
+[support.md](support.md) staat klaar (FAQ, contact, account verwijderen, melden). Moet de URL uit `AppLinks.support` worden
+(nu `https://alessio2005.github.io/focus-ios/support`). De repository heet inmiddels `Outstudy` met Pages-homepage `https://alessio2005.github.io/Outstudy/`;
+of het oude pad werkt is niet gecontroleerd, zie [release-checklist.md](release-checklist.md) §A.
 **Alessio.** Akkoord geven om `docs/` via GitHub Pages te publiceren (repo is publiek; Settings > Pages > Branch `main`,
 map `/docs`), daarna de URL invullen bij *App Information > Support URL*. Werkt de URL niet, dan wordt de app afgekeurd (2.1).
 
 ### M-3 Privacybeleid-URL · 🟡
-Idem: `https://alessio2005.github.io/focus-ios/privacy`.
+Idem, `AppLinks.privacyPolicy`.
 
 ### M-4 Screenshots
 - Alleen iPhone: upload de **6,9-inch** set (1320 × 2868 of 1290 × 2796 px, staand, PNG/JPEG zonder transparantie),
@@ -307,14 +306,14 @@ Idem: `https://alessio2005.github.io/focus-ios/privacy`.
 **NL.** De app is vertaald in 8 talen: Nederlands, Engels, Duits, Frans, Spaans, Italiaans, Portugees (Brazilië) en
 Turks. Dat staat in `CFBundleLocalizations`, dus de App Store toont die talen op de productpagina. Apple eist dan
 **geen** vertaalde productpagina, maar het helpt wel: zet in App Store Connect per taal een naam, ondertitel, beschrijving
-en trefwoorden (voorstellen in [localization.md](localization.md#app-store-teksten--app-store-metadata)). De
+en trefwoorden (voorstellen in [app-store-metadata.md](app-store-metadata.md)). De
 privacyverklaring is Nederlands en Engels; voor de andere talen is de Engelse versie de officiële. Screenshots per taal
 zijn optioneel (zonder eigen set gebruikt Apple de primaire taal).
 **Alessio.** Pas na akkoord: talen toevoegen in App Store Connect en teksten invullen. Claude verandert daar niets zonder toestemming.
 
 **EN.** The app ships in 8 languages (nl, en, de, fr, es, it, pt-BR, tr), declared in `CFBundleLocalizations`, so the
 App Store lists them. Apple does **not** require a localized product page, but adding name, subtitle, description and
-keywords per language (proposals in [localization.md](localization.md)) improves search. The privacy policy is available
+keywords per language (proposals in [app-store-metadata.md](app-store-metadata.md)) improves search. The privacy policy is available
 in Dutch and English; English is the reference version for all other languages. Per-language screenshots are optional.
 
 ### M-5 Geen verborgen functies · ✅

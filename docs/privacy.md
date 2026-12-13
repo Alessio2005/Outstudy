@@ -1,6 +1,6 @@
 # Privacyverklaring Outstudy (versie met account)
 
-*Versie 2026-12 · laatst bijgewerkt: 10 december 2026 · [English version below](#privacy-policy-outstudy-version-with-account)*
+*Versie 2026-12 · laatst bijgewerkt: 12 december 2026 · [English version below](#privacy-policy-outstudy-version-with-account)*
 
 
 ---
@@ -12,10 +12,10 @@ gebruikt, waar die staan, hoe lang we ze bewaren en wat je rechten zijn.
 ## 1. In het kort
 
 - **Zonder account** blijft alles op je iPhone. Outstudy stuurt dan niets naar internet.
-- **Een account is optioneel** en alleen nodig voor vrienden en het leaderboard. Je moet daarvoor **16 jaar of ouder** zijn.
+- **Een account is optioneel** en alleen nodig voor vrienden, het leaderboard en studiegroepjes (Samen). Je moet daarvoor **16 jaar of ouder** zijn. Je kunt je aanmelden met een gebruikersnaam en wachtwoord, of met Apple of Google.
 - Met een account bewaren we op onze server alleen wat daarvoor nodig is: je **gebruikersnaam**, een **beveiligde
-  versie van je wachtwoord**, je **vrienden** en alleen de **cijfers die jij zelf deelt** (gefocuste minuten, focus-XP,
-  streak). Delen staat standaard **uit**.
+  versie van je wachtwoord** (of bij Apple/Google de vaste aanbieder-ID), je **vrienden en studiegroepjes** en alleen de
+  **cijfers die jij zelf deelt** (gefocuste minuten, focus-XP, streak). Delen staat standaard **uit**.
 - We vragen **geen e-mailadres, geen echte naam, geen geboortedatum en geen telefoonnummer**.
 - **Nooit** naar de server: welke apps je blokkeert, je schermtijd, hoe vaak je een geblokkeerde app probeerde te
   openen, je taken, vakken en parkeerlijst. Die gegevens komen deels van Apple's Schermtijd en blijven op je telefoon.
@@ -40,7 +40,7 @@ Gegevens die alleen op je iPhone staan, verwerken wij niet: daar heb je zelf de 
 | Pogingen | hoe vaak je tijdens een blok een geblokkeerde app probeerde te openen | Feedback en beloningen |
 | Parkeerlijst | "mail docent over deadline" | Gedachten die je tijdens een blok parkeert |
 | Blokkeerlijsten en regels | naam van de lijst, vaste studietijden, dagelijkse limieten | Bepalen wat wanneer op slot gaat |
-| Voortgang en instellingen | XP, munten, streak, prestaties, thema | Beloningen en weergave |
+| Voortgang en instellingen | XP, level, seizoenen, weekritme, prestaties, records en weergave-instellingen | Voortgang en weergave |
 | Introductie en planning | wat je afleidt, wanneer je meestal studeert, weekdoel, laatste blok, volgend gepland blok | Tip bij de appkiezer, weekdoel, "Herhaal laatste blok", melding voor je volgende blok |
 | Eerste stappen | of en wanneer je bijv. je eerste blok afrondde (in minuten na de eerste keer openen), aantal gestarte en afgeronde blokken, of je op dag 1, 7 en 30 terugkwam | De app verbeteren. Blijft op je iPhone; je kunt zelf een anonieme samenvatting delen via *Profiel > Privacy > Eerste stappen* |
 | Inlogsessie (alleen met account) | toegangs- en verversingstoken | Ingelogd blijven |
@@ -56,6 +56,8 @@ mee; die back-up valt onder jouw eigen Apple-account.
 
 **Meldingen en blokkeerscherm.** Outstudy stuurt alleen lokale meldingen. De naam van je taak staat standaard niet in
 meldingen en op het blokkeerscherm, omdat anderen die kunnen zien. Je kunt dat aanzetten in *Profiel > Instellingen > Privacy*.
+
+**Outstudy Plus.** Een abonnement koop en beheer je bij Apple. Outstudy bewaart op de iPhone alleen of Plus actief is, ontvangt je Apple-account of betaalgegevens niet en stuurt niets over je abonnement naar onze server.
 
 **Toestemmingen.** *Schermtijd* (nodig om apps te blokkeren), *Meldingen* (optioneel) en *Gezondheid* (optioneel,
 alleen lezen). Je kunt ze allemaal intrekken in de iOS-instellingen.
@@ -87,11 +89,13 @@ hebt afgerond.
 | **Wachtwoord** | Inloggen. We bewaren alleen een onomkeerbare hash (bcrypt), nooit het wachtwoord zelf | Overeenkomst (1b) | Idem |
 | Intern inlogadres (`<account-ID>@users.focusblok.invalid`) | Technisch nodig voor de inlogdienst. Het is geen e-mailadres: er kan geen mail heen | Overeenkomst (1b) | Idem |
 | Bevestiging 16+ (tijdstip) en akkoord met de privacyverklaring (versie) | Aantonen dat je 16+ hebt bevestigd en welke versie je zag | Wettelijke plicht (1c) en gerechtvaardigd belang (1f) | Idem |
+| Bij inloggen met **Apple of Google**: de vaste gebruikers-ID van die aanbieder (geen e-mailadres, geen naam) en, bij Apple, een token waarmee we bij verwijderen van je account de toegang van de app bij Apple kunnen intrekken | Inloggen; je account verwijderen en de koppeling intrekken | Overeenkomst (1b) en gerechtvaardigd belang (1f) | Tot je je account verwijdert |
 | Tijdzone (bijv. `Europe/Amsterdam`) | Week en maand van het leaderboard op de juiste dag laten beginnen | Overeenkomst (1b) | Idem |
 | Instellingen voor delen, datum van laatste naamswijziging | Je keuzes onthouden; naam max. 1× per 30 dagen wijzigen | Overeenkomst (1b) | Idem |
 | **Gefocuste minuten per dag** (alleen als je die deelt) | Leaderboard per week en maand | Overeenkomst (1b) | **62 dagen**, daarna automatisch gewist. Delen uit = direct gewist |
 | Totaal gefocuste minuten, **focus-XP** (1 punt per gefocuste minuut), **streak** (alleen als je die deelt) | Leaderboard | Overeenkomst (1b) | Tot je delen uitzet (dan direct gewist) of je account verwijdert |
 | **Vrienden**, vriendverzoeken, geblokkeerde gebruikers | Leaderboard tonen aan wie jij kiest; contact voorkomen met wie jij blokkeert | Overeenkomst (1b) | Tot jij of de ander het weghaalt of een account verwijderd wordt. Open verzoeken: **30 dagen** |
+| **Studiegroepjes** (Samen): groepsnaam, weekdoel, wie lid of uitgenodigd is en of je live delen voor dat groepje aanzet. Daarbij, alleen als je dat aanzet, **wanneer je een blok doet** (begin en verwachte eindtijd; nooit je taak, vak of apps) | Samen studeren met je groepje | Overeenkomst (1b) | Tot je het groepje of je account verwijdert. "Nu aan het studeren" verdwijnt bij stoppen, uiterlijk een uur na de eindtijd. Open uitnodigingen: **30 dagen** |
 | Uitnodigingscode (we bewaren alleen een hash) | Vrienden toevoegen met een code | Overeenkomst (1b) | **7 dagen** |
 | **Meldingen** die jij doet of die over jou gaan (reden, eventuele toelichting, gebruikersnaam op dat moment) | Misbruik tegengaan, een veilige dienst | Gerechtvaardigd belang (1f) | Tot **180 dagen** na afhandeling |
 | Verbanning (tijdstip) | Voorkomen dat een verbannen account weer meedoet | Gerechtvaardigd belang (1f) | Zolang het account bestaat |
@@ -100,9 +104,9 @@ hebt afgerond.
 | Beveiligingslogboek van de inlogdienst (inloggen, uitloggen, wachtwoord wijzigen; met IP-adres) | Beveiliging, inbraak onderzoeken | Gerechtvaardigd belang (1f) | **30 dagen** |
 | Logboek van verzoeken aan de server (tijdstip, IP-adres, wat er werd opgevraagd) | Beveiliging en storingen | Gerechtvaardigd belang (1f) | **1 dag**, door onze hostingpartij |
 
-**Wat zien anderen?** Andere gebruikers zien alleen je **gebruikersnaam**: je vrienden, wie een vriendverzoek met jou
-heeft openstaan, en wie je gebruikersnaam precies intypt. Je **vrienden** zien daarnaast alleen de cijfers die jij
-deelt. Niemand ziet je wachtwoord, tijdzone, sessies of meldingen.
+**Wat zien anderen?** Andere gebruikers zien alleen je **gebruikersnaam**: je vrienden, je groepsleden, wie een vriendverzoek of
+groepsuitnodiging met jou heeft openstaan, en wie je gebruikersnaam precies intypt. Je **vrienden en groepsleden** zien daarnaast
+alleen de cijfers die jij deelt (en per groepje of je nu een blok doet, als je dat aanzet). Niemand ziet je wachtwoord, tijdzone, sessies of meldingen.
 
 **Gerechtvaardigd belang.** Waar we ons daarop baseren (beveiliging, misbruik tegengaan, moderatie), hebben we
 afgewogen dat het belang van een veilige dienst zwaarder weegt, omdat het om weinig gegevens gaat die we kort bewaren
@@ -144,7 +148,7 @@ een account van iemand jonger dan 16 is, dan verwijderen we het.
 |---|---|
 | **Inzage en meenemen** (art. 15 en 20) | In de app: *Account > Download mijn gegevens* geeft een JSON-bestand met alles wat de server over je heeft. *Profiel > Instellingen > Exporteer mijn gegevens* geeft de gegevens op je telefoon |
 | **Corrigeren** (art. 16) | Gebruikersnaam wijzigen in *Account* (max. 1× per 30 dagen). Delen per cijfer aan of uit. Je tijdzone volgt je iPhone. Verkeerde cijfers worden bij de volgende synchronisatie overschreven |
-| **Verwijderen** (art. 17) | *Account > Account verwijderen* (met je wachtwoord). Je account, gebruikersnaam, vriendschappen, verzoeken, blokkades, cijfers, sessies en meldingen over jou worden **direct** verwijderd. Meldingen die jij deed blijven zonder jouw naam bestaan tot 180 dagen na afhandeling. Back-ups: zie 6. Gegevens op je telefoon wis je met *Alle gegevens wissen* of door de app te verwijderen |
+| **Verwijderen** (art. 17) | *Account > Account verwijderen* (met je wachtwoord, of bij Apple/Google met een nieuwe login bij die aanbieder). Je account, gebruikersnaam, vriendschappen, groepslidmaatschappen, verzoeken, blokkades, cijfers, sessies en meldingen over jou worden **direct** verwijderd. Meldingen die jij deed blijven zonder jouw naam bestaan tot 180 dagen na afhandeling. Back-ups: zie 6. Gegevens op je telefoon wis je met *Alle gegevens wissen* of door de app te verwijderen |
 | **Beperking en bezwaar** (art. 18 en 21) | Mail ons. Bezwaar tegen verwerking op basis van gerechtvaardigd belang (beveiliging, moderatie) |
 | **Toestemming intrekken** | Delen van cijfers zet je zelf uit; die cijfers wissen we dan direct |
 
@@ -185,7 +189,7 @@ student project (Saxion University of Applied Sciences, Deventer, the Netherland
 ## 1. Summary
 
 - **Without an account** everything stays on your iPhone and Outstudy sends nothing over the internet.
-- **An account is optional** and only needed for friends and the leaderboard. You must be **16 or older**.
+- **An account is optional** and only needed for friends, the leaderboard and study groups (Samen/Together). You must be **16 or older**. You can sign up with a username and password, or with Apple or Google.
 - With an account our server stores only what that needs: your **username**, a **protected form of your password**,
   your **friends** and only the **numbers you choose to share** (focus minutes, focus XP, streak). Sharing is **off** by
   default.
@@ -207,7 +211,7 @@ on your iPhone is not processed by us.
 Your optional nickname; study sessions (task, subject, date, times, duration, completed or not); how often you tried to
 open a blocked app; parking list notes; block lists, scheduled study times and limits; progress and settings; your onboarding answers (what distracts you, when you usually study, weekly goal), last
 and next planned block; whether and when you completed first steps such as your first block (in minutes after first
-launch, never sent anywhere; you can share an anonymous summary yourself); and, with
+launch, never sent anywhere; you can share an anonymous summary yourself); your Plus status (a purchase is made and managed with Apple; Outstudy only keeps whether Plus is active, and sends nothing about it to our server); and, with
 an account, your sign-in session (stored in the iOS Keychain on this device only, not synced to iCloud). Outstudy
 cannot see which apps you select (Screen Time only provides encrypted tokens) and does not read your per-app screen time.
 Your task name is hidden in notifications and on the shield screen by default.
@@ -231,10 +235,12 @@ about your sleep or health, talk to your doctor.
 | **Password** (only a one-way bcrypt hash) | Sign in | Contract (1b) | Same |
 | Internal sign-in address (`<account ID>@users.focusblok.invalid`, not a real mailbox) | Technical requirement of the sign-in service | Contract (1b) | Same |
 | 16+ confirmation (time) and accepted policy version | Show that you confirmed 16+ and which version you saw | Legal obligation (1c), legitimate interest (1f) | Same |
+| With **Apple or Google** sign-in: that provider's stable user ID (no email, no name) and, for Apple, a token we use only to revoke the app's access at Apple when you delete your account | Sign in; delete your account and revoke the link | Contract (1b), legitimate interest (1f) | Until you delete your account |
 | Time zone, sharing settings, date of last username change | Correct week/month boundaries; remember your choices | Contract (1b) | Same |
 | **Focus minutes per day** (only if shared) | Weekly and monthly leaderboard | Contract (1b) | **62 days**; deleted immediately when you stop sharing |
 | Total focus minutes, **focus XP**, **streak** (only if shared) | Leaderboard | Contract (1b) | Until you stop sharing or delete your account |
 | **Friends**, friend requests, blocked users | Show the leaderboard to the people you choose | Contract (1b) | Until removed; open requests **30 days** |
+| **Study groups** (Samen): group name, weekly goal, who is a member or invited, and whether you turned on live sharing for that group. If you turn it on, **when you are in a block** (start and expected end time; never your task, subject or apps) | Study together with your group | Contract (1b) | Until you delete the group or your account. "Studying now" disappears when you stop, at most one hour after the end time. Open invitations: **30 days** |
 | Invite code (hash only) | Add friends with a code | Contract (1b) | **7 days** |
 | **Reports** you make or that concern you | Prevent abuse | Legitimate interest (1f) | Up to **180 days** after handling |
 | Ban (time) | Keep banned accounts out | Legitimate interest (1f) | As long as the account exists |
@@ -243,7 +249,7 @@ about your sleep or health, talk to your doctor.
 | Security log of the sign-in service (with IP address) | Security | Legitimate interest (1f) | **30 days** |
 | Server request logs (time, IP address, request) | Security and troubleshooting | Legitimate interest (1f) | **1 day**, kept by our hosting provider |
 
-Other users only see your **username**; your **friends** also see the numbers you share. A filter rejects offensive
+Other users only see your **username**; your **friends and group members** also see the numbers you share (and, if you turn it on, whether you are in a block). A filter rejects offensive
 usernames; reports are reviewed by a person. No other automated decision-making takes place.
 
 ## 5. Where is the data and who helps us?
@@ -272,7 +278,7 @@ are younger, use Outstudy without an account. If we learn that an account belong
 - **Access and portability:** *Account > Download my data* (server data, JSON) and *Profile > Settings > Export my data*
   (data on your phone).
 - **Rectification:** change your username in *Account* (once every 30 days); turn sharing on or off per number.
-- **Erasure:** *Account > Delete account* (with your password) deletes your account, username, friendships, requests,
+- **Erasure:** *Account > Delete account* (with your password, or with a fresh Apple/Google sign-in) deletes your account, username, friendships, group memberships, requests,
   blocks, numbers, sessions and reports about you **immediately**. Reports you made remain without your name until 180
   days after handling. Backups: see 6. Delete data on your phone with *Delete all data* or by removing the app.
 - **Restriction and objection:** email us.

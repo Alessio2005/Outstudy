@@ -26,7 +26,7 @@ Persoonsgegevens.
 | Doel | Account aanmaken, inloggen, ingelogd blijven, uitloggen op alle apparaten |
 | Grondslag | Art. 6 lid 1b (overeenkomst); 16+-bevestiging en akkoordversie ook 1c/1f |
 | Betrokkenen | Gebruikers met een account (16+) |
-| Gegevens | Account-ID, gebruikersnaam, intern inlogadres (`<id>@users.focusblok.invalid`), bcrypt-hash van wachtwoord, aanmaak- en inlogtijden, 16+-tijdstip, akkoordversie, tijdzone, instellingen, `last_active_at`, sessies (IP, user agent, tijden), refresh tokens |
+| Gegevens | Account-ID, gebruikersnaam, intern inlogadres (`<id>@users.focusblok.invalid`), bcrypt-hash van wachtwoord (niet bij Apple/Google-accounts), aanmaak- en inlogtijden, 16+-tijdstip, akkoordversie, tijdzone, instellingen, `last_active_at`, sessies (IP, user agent, tijden), refresh tokens. **Bij inloggen met Apple of Google (`private.social_identities`):** aanbieder en vaste gebruikers-ID (`sub`), en bij Apple een refresh token dat alleen dient om de toegang bij Apple in te trekken als het account wordt verwijderd (geen e-mail, geen naam) |
 | Ontvangers | Supabase (verwerker) |
 | Doorgifte buiten EER | Mogelijk toegang door Supabase Pte. Ltd. (Singapore) en Supabase, Inc. (VS) voor beheer en support; waarborg: SCC's (module 2) in de Supabase-DPA |
 | Bewaartermijn | Tot verwijderen, of 24 maanden na laatste activiteit; sessies 180 dagen zonder verversen; auth-auditlog 30 dagen |
@@ -43,6 +43,18 @@ Persoonsgegevens.
 | Ontvangers | Supabase; andere gebruikers zien alleen gebruikersnaam (en vrienden de gedeelde cijfers) |
 | Doorgifte buiten EER | Als V1 |
 | Bewaartermijn | Dagcijfers 62 dagen; overige cijfers tot delen uit; open verzoeken 30 dagen; uitnodiging 7 dagen; rest tot verwijderen |
+
+### V2b. Samen: studiegroepjes
+
+| | |
+|---|---|
+| Doel | Samen studeren in een groepje van maximaal 4 plekken met een gezamenlijk weekdoel |
+| Grondslag | Art. 6 lid 1b (overeenkomst) |
+| Betrokkenen | Gebruikers met een account (16+) die een groepje maken of erin zitten |
+| Gegevens | Groepsnaam (door dezelfde filter als gebruikersnamen), weekdoel, leden en uitnodigingen met rol en status, per groepje de keuze om live te delen, en "nu aan het studeren" (begin en verwachte eindtijd; geen taak, vak of apps; `public.study_groups`, `study_group_members`, `study_presence`) |
+| Ontvangers | Supabase (verwerker); andere leden van het groepje zien gebruikersnaam en de cijfers die jij deelt |
+| Bewaartermijn | Tot het groepje of account verwijderd wordt; "studeert nu" weg bij stoppen en uiterlijk een uur na de eindtijd; open uitnodigingen 30 dagen (`private.cleanup_samen`, elk kwartier) |
+| Export | `export_my_data` bevat `studyGroups` en `studyPresence` |
 
 ### V3. Moderatie en misbruik tegengaan
 

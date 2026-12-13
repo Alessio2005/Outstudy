@@ -22,6 +22,9 @@ verwerkingsregister. Verandert een termijn, pas dan alle drie aan.*
 | Back-ups | Supabase-platform | Free: **geen** automatische back-ups. Pro: **7 dagen** | Supabase; eigen back-ups (fase 1) moeten zelf een termijn krijgen | 👤 keuze fase 1 |
 | pg_cron-logboek (geen persoonsgegevens) | `cron.job_run_details` | 30 dagen | `run_retention` | ➕ voorstel |
 | Moderatienotificatie (webhook) | externe dienst (bijv. Discord) | Volgens die dienst; bevat reden en gebruikersnaam | handmatig opruimen, of geen webhook gebruiken | 👤 |
+| Studiegroepjes (Samen) | `public.study_groups`, `study_group_members` | Tot het groepje of het account verwijderd wordt; open uitnodigingen **30 dagen**; laatste lid weg = groepje weg | RPC's + `private.cleanup_samen()` (pg_cron `outstudy-samen-cleanup`, elk kwartier) | ✅ migratie `20261207180000` |
+| "Nu aan het studeren" | `public.study_presence` | Weg bij stoppen, uiterlijk **1 uur** na de eindtijd | `private.cleanup_samen()` | ✅ migratie `20261207180000` |
+| Koppeling Apple/Google (aanbieder, `sub`, bij Apple refresh token) | `private.social_identities` | Tot het account verwijderd wordt (cascade); bij Apple wordt het token bij verwijderen ingetrokken | `delete-account` | ✅ migratie `20261211130000` |
 | Gegevens op de iPhone | App Group | Tot de gebruiker ze wist of de app verwijdert | app | ✅ |
 
 Legenda: ✅ werkt in de code · ➕ voorstel in [`bewaartermijnen-voorstel.sql`](bewaartermijnen-voorstel.sql) · 👤 actie

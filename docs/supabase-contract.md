@@ -2,8 +2,7 @@
 
 Vervangt het REST-contract van de eigen FastAPI-backend (PR 8, `backend/docs/api.md`). De iOS-app praat
 rechtstreeks met Supabase: **Auth** voor inloggen, **PostgREST-RPC** voor alles wat met vrienden en cijfers te maken
-heeft, en drie **Edge Functions** voor wat een server nodig heeft (account aanmaken, wachtwoord wijzigen, account
-wissen). Alle regels (wie wat mag zien, limieten, validatie) zitten in de database en Edge Functions, niet in de app.
+heeft, en vier **Edge Functions** voor wat een server nodig heeft (`register`, `social-login`, `change-password`, `delete-account`). Alle regels (wie wat mag zien, limieten, validatie) zitten in de database en Edge Functions, niet in de app.
 
 ## Verbinding
 
@@ -12,20 +11,20 @@ wissen). Alle regels (wie wat mag zien, limieten, validatie) zitten in de databa
 | Project | `focusblok`, regio `eu-central-1` (Frankfurt) |
 | URL | `https://efrcliycffavngstleqh.supabase.co` |
 | Sleutel in de app | **alleen** de publishable key (`sb_publishable_…`). Nooit de secret/service-role key |
-| Client | [`supabase-swift`](https://github.com/supabase/supabase-swift) v2 (pin een versie in `Package.resolved`), of rechtstreeks HTTPS |
+| Client | De app gebruikt **geen** SDK: `SupabaseSocialAPI` (`Sources/FocusApp/Social/`) spreekt rechtstreeks HTTPS met `URLSession` (geen packages in `project.yml`). Een SDK is mogelijk, maar zou een eigen privacy manifest meebrengen |
 | Headers bij rechtstreeks HTTPS | `apikey: <publishable key>` en, na inloggen, `Authorization: Bearer <access token>` |
 
 De publishable key mag in de app (hij geeft zonder ingelogde gebruiker alleen toegang tot `resolve_login` en de
-Edge Function `register`). Zet URL en sleutel in `project.yml` als build settings, net als nu
-`FOCUSBLOK_API_BASE_URL`, zodat Release zonder waarden de Vrienden-functie verbergt.
+Edge Function `register`). URL en sleutel staan in `project.yml` als build settings (`FOCUSBLOK_SUPABASE_URL`, `FOCUSBLOK_SUPABASE_KEY`) en komen via `Info.plist` in
+`SocialConfig`. Zonder geldige waarden (en zonder demo) is de Vrienden-functie verborgen; met waarden, zoals nu in `project.yml`, is hij ook in
+Release aan.
 
 ## Sessies en tokens
 
 - Supabase Auth geeft een **access token (JWT, 15 minuten)** en een **refresh token** dat bij elk gebruik roteert;
-  hergebruik van een oud refresh token trekt de sessie in. `supabase-swift` ververst automatisch.
-- Bewaar de sessie in de Keychain met `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly` (geef `supabase-swift`
-  een eigen `AuthLocalStorage` die de bestaande `KeychainTokenStore` gebruikt). Geen iCloud-sync.
-- Uitloggen: `auth.signOut()` (dit apparaat) of `auth.signOut(scope: .global)` (alle apparaten).
+  hergebruik van een oud refresh token trekt de sessie in. De app ververst zelf via `grant_type=refresh_token`.
+- De sessie staat in de Keychain met `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly` (`KeychainTokenStore`). Geen iCloud-sync.
+- Uitloggen: alleen dit apparaat of alle apparaten, via Supabase Auth.
 
 ## Account
 
@@ -47,6 +46,14 @@ Regels: gebruikersnaam 3-20 tekens `a-z 0-9 _ .`, niet beginnen met `_`/`.` of e
 maakt er kleine letters van; gereserveerde en aanstootgevende namen (ook l33t) worden geweigerd. Wachtwoord 12-128
 tekens, geen samenstellingseisen, niet makkelijk te raden (toetsenbord- en alfabetreeksen, herhaling, veelgebruikte woorden),
 minstens 4 verschillende tekens, mag de gebruikersnaam niet bevatten. `isAtLeast16` moet `true` zijn (AVG art. 8). Onbekende velden geven 400.
+
+### Inloggen met Apple of Google
+
+`POST /functions/v1/social-login` (alleen `apikey`-header). De app stuurt het ID-token van Apple of Google plus een nonce mee; de functie
+controleert het token en geeft een gewone Supabase-sessie terug. Onbekend token: `404 signup_required`; de app vraagt dan een gebruikersnaam,
+16+ en akkoord met de privacyverklaring en stuurt hetzelfde token opnieuw. `get_me` geeft `signInMethod` (`password`, `apple` of `google`).
+Het volledige ontwerp, de bewaarde gegevens en wat je moet instellen staan in [social-login.md](social-login.md); migratie
+`20261211130000_social_sign_in.sql`.
 
 ### Inloggen met gebruikersnaam
 
@@ -75,7 +82,7 @@ is het account kwijt (de app werkt gewoon lokaal door). Zie `docs/supabase-backe
 | Delen aan/uit, tijdzone | `PATCH /rest/v1/account_settings?user_id=eq.<mijn id>` met `{share_focus_minutes?, share_xp?, share_streak?, time_zone?}` | `204`. **Delen uitzetten wist die cijfers direct.** Onbekende tijdzone: `400` |
 | Gebruikersnaam wijzigen | `rpc/change_username {p_username}` | `200 Me`; `409 username_taken` (body `{code, message}`), `409 username_change_limit` (1× per 30 dagen), `422 username_not_allowed`, `429 rate_limited` (10 pogingen per uur) |
 | Wachtwoord wijzigen | `POST /functions/v1/change-password {currentPassword, newPassword}` (Bearer) | `200 {status:"changed"}`. **Alle** sessies stoppen; log opnieuw in met het nieuwe wachtwoord. `401 invalid_credentials` bij fout huidig wachtwoord |
-| Account verwijderen | `POST /functions/v1/delete-account {password}` (Bearer) | `204`. Wist alles definitief (zie hieronder). Daarna lokale sessie wissen |
+| Account verwijderen | `POST /functions/v1/delete-account {password}` (Bearer), of voor een Apple/Google-account `{provider, idToken, nonce}` met een verse login | `204`. Wist alles definitief (zie hieronder). Daarna lokale sessie wissen |
 | Gegevens exporteren | `rpc/export_my_data` | `200` JSON met alles wat de server over je heeft (AVG art. 15/20), ook `account.lastActiveAt` en `sessions` (tijden, IP-adres, user agent) |
 
 Gebruik **niet** `auth.update(user: .init(password:))` rechtstreeks: de Edge Function controleert ook het huidige

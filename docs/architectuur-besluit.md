@@ -1,5 +1,7 @@
 # Architectuurbesluit 1: backend op Supabase
 
+*Stand 12 december 2026: het besluit is uitgevoerd. Onderaan staat wat daarvan nu in de code staat en wat niet opnieuw is gecontroleerd.*
+
 - **Status:** besloten door Alessio op 5 december 2026
 - **Vervangt:** eigen FastAPI-backend op Hetzner (PR 8, branch `claude/project-thread-coyrtz`)
 - **Uitwerking:** PR 10 (`supabase/`, `docs/supabase-backend.md`, `docs/supabase-contract.md`)
@@ -7,7 +9,7 @@
 ## Besluit
 
 De online functies van Outstudy (account, vrienden, ranglijst, melden en blokkeren) draaien op **Supabase**:
-Postgres met Row Level Security, Supabase Auth en drie Edge Functions, in project `focusblok` in regio
+Postgres met Row Level Security, Supabase Auth en vier Edge Functions (`register`, `social-login`, `change-password`, `delete-account`), in project `focusblok` in regio
 **eu-central-1 (Frankfurt)**. We draaien geen eigen server. De app werkt zonder account volledig lokaal;
 de online functies blijven optioneel.
 
@@ -46,14 +48,23 @@ Zie [productie-fase1.md](productie-fase1.md) voor de stappen.
 
 ## Wat er met de FastAPI-backend gebeurt
 
-- **PR 8 sluiten zonder mergen** zodra PR 10 in `main` staat. De branch blijft bestaan als referentie
-  (datamodel, threat model, tests); niets uit `backend/` komt in `main`.
-- **Projectbestanden** `backend/HETZNER-stappenplan.md`, `backend/api-contract-v1.md` en `backend/openapi.json`
-  verplaatsen naar een map `archief/` (pas na akkoord van Alessio). Het nieuwe contract is
-  `docs/supabase-contract.md`.
-- **De app** spreekt in PR 7 nog het FastAPI-contract (`HTTPSocialAPI`). Dat moet om naar Supabase
-  (supabase-swift of directe REST/RPC-aanroepen met de publishable key). Tot die tijd staat Vrienden in Release
-  uit, dus de App Store-versie heeft geen halve functie.
+- **PR 8 (FastAPI) is gesloten zonder te mergen** en PR 10 (Supabase) is gemerged. Er is geen `backend/`-map in `main`; de branch van PR 8
+  is alleen nog referentie (datamodel, threat model, tests).
+- **De app** praat nu met Supabase: `Sources/FocusApp/Social/SupabaseSocialAPI.swift` (rechtstreeks HTTPS met `URLSession`, **geen**
+  `supabase-swift`-SDK en geen andere dependency in `project.yml`), met de publishable key en URL uit `project.yml`. `HTTPSocialAPI`
+  bestaat niet meer.
+- **Vrienden staat in Release aan.** `SocialConfig.mode` is `.live` zodra URL en publishable key zijn ingevuld, en `project.yml` vult die in
+  voor alle builds. De eerdere zin "tot die tijd staat Vrienden in Release uit" geldt dus niet meer. Gevolg voor de privacylabels en het
+  privacy manifest: zie [app-store-privacy.md](app-store-privacy.md).
+- Sinds het besluit zijn toegevoegd: studiegroepjes (Samen, migratie `20261207180000`) en inloggen met Apple of Google (Edge Function
+  `social-login`, migratie `20261211130000`, zie [social-login.md](social-login.md)).
+- Het kernprincipe is niet veranderd: de app werkt zonder account volledig lokaal en zonder netwerk; online functies zijn optioneel.
+
+## Wat niet opnieuw is gecontroleerd (12 december 2026)
+
+De regio (Frankfurt, `eu-central-1`), de status van het project, het plan (Free of Pro), back-ups, de ondertekende DPA, de
+subverwerkerslijst en tweestapsverificatie op het Supabase-dashboard zijn op 5 december vastgesteld of staan niet in de repository. Deze
+documentatie heeft ze niet opnieuw bij Supabase nagekeken. 👤 Zie [release-checklist.md](release-checklist.md) §D.
 
 ## Wanneer we dit besluit herzien
 

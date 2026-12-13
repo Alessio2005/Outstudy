@@ -20,7 +20,7 @@ Er zijn twee manieren:
    - Klik op *Team-sleutel genereren*, naam `GitHub`, toegang **Admin** (waarom: zie *Waarom een Admin-sleutel?* hieronder).
    - Download het `.p8`-bestand. Dat kan maar één keer, bewaar het goed.
    - Noteer de **Key ID** (naast de sleutel) en de **Issuer ID** (boven de lijst).
-4. **Secrets in GitHub**: open https://github.com/Alessio2005/focus-ios/settings/secrets/actions en maak met
+4. **Secrets in GitHub**: open https://github.com/Alessio2005/Outstudy/settings/secrets/actions en maak met
    *New repository secret* deze vier aan:
 
    | Naam | Waarde |
@@ -36,7 +36,7 @@ Er zijn twee manieren:
 
 1. **UDID van je iPhone**: sluit je iPhone aan op je pc en open [iMazing](https://imazing.com) of [3uTools](https://www.3u.com).
    Het UDID staat bij de toestelgegevens (lange code van 25 of 40 tekens).
-2. **Build starten**: ga naar https://github.com/Alessio2005/focus-ios/actions, kies **iPhone-build (ondertekend)** > *Run workflow*.
+2. **Build starten**: ga naar https://github.com/Alessio2005/Outstudy/actions, kies **iPhone-build (ondertekend)** > *Run workflow*.
    Kies `development`, plak je UDID en klik op *Run workflow*. Het UDID hoeft alleen de eerste keer.
 3. Na ongeveer 5 minuten staat onderaan de run het artifact **Outstudy-iPhone**. Download en unzip het.
 4. **Installeren**: sleep de `.ipa` in iMazing (*Apps beheren* > *Installeren*) of 3uTools (*Apps* > *IPA installeren*).

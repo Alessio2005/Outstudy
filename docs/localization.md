@@ -15,6 +15,12 @@
 | `pt-BR` | Portugees (Brazilië) | `pt` en `pt-PT` vallen ook hierop terug |
 | `tr` | Turks | |
 
+**Stand op 12 december 2026 (nagelopen in de catalogus):** `Localizable.xcstrings` bevat 1126 sleutels. 1122 daarvan zijn te
+vertalen en hebben een vertaling in alle acht talen; de overige vier (`%lld`, `%@ · %@`, `•` en `%lld/%lld`) zijn bewust niet te
+vertalen. `InfoPlist.xcstrings` (de Apple Health-teksten die iOS toont) is ook in alle acht talen. `LocalizationTests` bewaakt dit
+in CI. Wat dit **niet** bewijst: dat een moedertaalspreker de vertalingen heeft nagelopen. Dat is niet gebeurd; laat dit
+vóór de lancering doen voor de teksten die de meeste gebruikers zien (onboarding, blokkeerscherm, betaalmuur).
+
 Rechts-naar-links (Arabisch, Hebreeuws) volgt later. SwiftUI spiegelt de layout dan zelf; de pseudo-screenshot is de
 eerste controle.
 
@@ -60,8 +66,13 @@ catalogus kan pas vanaf iOS 17).
    een korte knop/tab te lang wordt, of er een zichtbare tekst zonder `L()` in de code staat. Geen zichtbare tekst
    (bijvoorbeeld een id)? Zet `// l10n-ok` achter de regel.
 
-Screenshots: de screenshots-job maakt sets in `nl`, `nl` donker, `en`, `de` en een **pseudo-taal** (Engels met elke tekst
-dubbel, `-NSDoubleLocalizedStrings YES`) om afgekapte teksten te vinden.
+Screenshots: de screenshots-job (alleen bij een handmatige start van `ios-build.yml`) maakt sets in `nl`, `nl` donker, `en`, `de` en
+een **pseudo-taal** (Engels met elke tekst dubbel, `-NSDoubleLocalizedStrings YES`) om afgekapte teksten te vinden. **Frans, Spaans,
+Italiaans, Portugees (Brazilië) en Turks hebben geen eigen screenshotset**; voeg die toe aan de `for lang in …`-regel in de workflow
+vóór je ze in ASC gebruikt. Zie [app-store-screenshots.md](app-store-screenshots.md).
+
+Let op bij de taalkeuze in de screenshots: de workflow zet iOS op Nederlands en kiest de app-taal met `-appLanguage`. Zo test je ook dat
+de keuze in de app voorrang krijgt, maar systeemteksten (bijvoorbeeld een toestemmingsvraag) blijven dan Nederlands.
 
 ## Woordenlijst
 
@@ -83,31 +94,11 @@ Let op: in het Duits is *Sperrbildschirm* het vergrendelscherm van de iPhone; he
 
 ## App Store-teksten / App Store metadata
 
-Voorstellen, nog **niet** ingevuld in App Store Connect (alleen na akkoord van Alessio). De naam is `Outstudy` (gekozen 6 december 2026, voorheen FocusBlok); in App Store Connect bijvoorbeeld
-`Outstudy: Focus vs Friends` (max. 30 tekens). Ondertitel max. 30 tekens, trefwoorden max. 100 tekens, geen
-merknamen van anderen.
-
-| Taal | Ondertitel | Trefwoorden |
-|---|---|---|
-| nl | Studeer meer dan je vrienden | studeren,focus,pomodoro,blokkeren,schermtijd,concentratie,huiswerk,tentamen,timer,afleiding |
-| en | Focus more than your friends | study,focus,pomodoro,app blocker,screen time,concentration,homework,exam,timer,distraction |
-| de | Lern mehr als deine Freunde | lernen,fokus,pomodoro,apps sperren,bildschirmzeit,konzentration,hausaufgaben,prüfung,timer |
-| fr | Révise plus que tes amis | réviser,focus,pomodoro,bloquer apps,temps d'écran,concentration,devoirs,examen,minuteur |
-| es | Estudia más que tus amigos | estudiar,concentración,pomodoro,bloquear apps,tiempo de uso,deberes,examen,temporizador |
-| it | Studia più dei tuoi amici | studiare,focus,pomodoro,bloccare app,tempo di utilizzo,concentrazione,compiti,esame,timer |
-| pt-BR | Estude mais que seus amigos | estudar,foco,pomodoro,bloquear apps,tempo de uso,concentração,lição,prova,timer,distração |
-| tr | Arkadaşlarından çok çalış | ders,odak,pomodoro,uygulama engelle,ekran süresi,konsantrasyon,ödev,sınav,zamanlayıcı |
-
-Beschrijving (begin, per taal aan te vullen vanuit de Nederlandse tekst in [app-store-compliance.md](app-store-compliance.md#m-1-teksten)):
-
-- **nl** Plan een studieblok met één concrete taak. Outstudy zet afleidende apps op slot tot het blok klaar is.
-- **en** Plan a study block with one clear task. Outstudy locks distracting apps until the block is done.
-- **de** Plane einen Lernblock mit einer klaren Aufgabe. Outstudy sperrt ablenkende Apps, bis der Block geschafft ist.
-- **fr** Planifie un bloc d'étude avec une tâche précise. Outstudy verrouille les apps qui te distraient jusqu'à la fin.
-- **es** Planifica un bloque de estudio con una tarea concreta. Outstudy bloquea las apps que te distraen hasta que acabe.
-- **it** Pianifica un blocco di studio con un compito preciso. Outstudy blocca le app che ti distraggono fino alla fine.
-- **pt-BR** Planeje um bloco de estudo com uma tarefa clara. O Outstudy bloqueia apps que distraem até o bloco terminar.
-- **tr** Tek ve net bir görevle bir çalışma bloğu planla. Outstudy, blok bitene kadar dikkat dağıtan uygulamaları kilitler.
+Naam, ondertitel, promotietekst, beschrijving en leeftijdsclassificatie staan op **één plek**: [app-store-metadata.md](app-store-metadata.md).
+Houd ze daar bij, niet hier, zodat de talen niet uiteenlopen. Niets daarvan is door deze documentatie in App Store Connect ingevuld.
+Bij een nieuwe taal: voeg hem toe aan `CFBundleLocalizations` in `project.yml`, aan de catalogus, aan
+`Sources/FocusApp/Shortcuts/<taal>.lproj/AppShortcuts.strings`, aan `InfoPlist.xcstrings`, aan de screenshots-job en aan ASC (inclusief
+de weergavenaam en beschrijving van de abonnementen, zie [plus.md](plus.md)).
 
 ## English summary
 

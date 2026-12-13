@@ -1,5 +1,8 @@
 # Outstudy Plus
 
+*Nagelopen tegen de code op `main` op 12 december 2026. Dit document beschrijft de **bedoelde** regels en wat de **code** nu doet. Het bewijst niet wat er in App Store
+Connect (ASC) staat.*
+
 Abonnement dat draait om inzicht en planning (strategie § 10, 11 en fase 3). **Blokkeren blijft altijd gratis**
 (App Review 4.10): focusblokken, blokkade, strikte modus, pauzetegoed, parkeerlijst, blokkeerlijsten, vaste tijden,
 limieten, weekoverzicht van 7 dagen, vrienden en ranglijst. Niets daarvan vraagt Plus.
@@ -56,7 +59,7 @@ Wie al Plus heeft, krijgt de betaalmuur nooit te zien (HIG: geen nieuw abonnemen
 Volgorde (van boven naar beneden): echte vervaagde grafiek uit de eigen blokken, kop, drie voordelen, twee opties
 (Jaar voorgeselecteerd, Maand), kleine tekst, knop, links.
 
-Vertrouwensregels, allemaal in de code en deels in tests (`PaywallTextTests`):
+Vertrouwensregels in de code, deels in tests (`PaywallTextTests` in `PlusTests.swift`):
 
 - De **exacte prijs en de datum van de eerste afschrijving** staan in gewone tekst **direct boven de knop**:
   "Gratis tot 24 december 2026. Daarna € 24,99 per jaar, tot je opzegt."
@@ -94,6 +97,11 @@ refunds) lees je in App Store Connect. Een prijsvariant vergelijken kan pas als 
 betaalmuur zagen en wat ze daarna deden; met weinig gebruikers is een voor/na-vergelijking per onderwijsperiode
 betrouwbaarder dan een A/B-test.
 
+Wat ASC zelf kan tonen (buiten de app): proefstarts, conversies en verlengingen per product in *App Analytics* en
+*Subscriptions*. Dat zijn geaggregeerde cijfers van Apple. Komt er meting naar buiten, dan alleen opt-in, en pas na een
+aanpassing van [privacy.md](privacy.md) en het label ([app-store-privacy.md](app-store-privacy.md)). Variant B
+(€ 34,99, gewicht 0) blijft uit tot er genoeg gebruikers zijn om te vergelijken.
+
 ## Lokaal testen
 
 - `StoreKit/Outstudy.storekit` bevat de drie producten (jaar A met 14 dagen gratis, jaar B, maand) in de
@@ -120,15 +128,21 @@ Met `StoreKit/Outstudy.storekit` in Xcode (Debug > StoreKit > Manage Transaction
    en doelen per vak wijzigen vragen weer Plus; verwijderen kan altijd; tentamen toevoegen op Plannen blijft gratis.
 7. Actieve abonnee: nergens een verkoop-betaalmuur; "Abonnement beheren" werkt.
 
-## Voor Alessio: aanmaken in App Store Connect
+## Voor Alessio: aanmaken of controleren in App Store Connect
 
-Claude maakt hier niets aan. Volgorde:
+Deze documentatie maakt niets aan en controleert niets in ASC. Volgens de laatst bekende audit (12 december 2026, niet door deze
+documentatie gecontroleerd) zijn de abonnementsgroep en de twee producten als **concept** aangemaakt en nog niet ingediend;
+bevestig dat zelf. Zijn ze er niet, maak ze dan aan in deze volgorde. **Product-ID's zijn definitief**: een ID kan na verwijderen niet
+opnieuw worden gebruikt.
 
 1. **Overeenkomst Betaalde apps** (Business > Agreements): ondertekenen en bank- en belastinggegevens invullen.
    Zonder actieve overeenkomst laden de producten niet, ook niet in TestFlight.
 2. **Abonnementsgroep** (App > Monetization > Subscriptions): referentienaam `Outstudy Plus`.
    Groepsweergavenaam per taal: "Outstudy Plus" (alle 8 talen gelijk).
-3. **Abonnementen** in die groep, allebei op hetzelfde niveau (level 1):
+3. **Abonnementen** in die groep. Kies het niveau bewust: bij verschillende niveaus is wisselen van maand naar jaar een upgrade en
+   andersom een downgrade; bij gelijke niveaus gelden andere regels. (Het bedoelde ontwerp was gelijk niveau; de audit meldt jaar op
+   niveau 1 en maand op niveau 2 volgens Apples standaard.) Productgegevens volgens de repository-configuratie, geen bewijs dat ze
+   live bestaan:
 
    | Product-ID | Referentienaam | Duur | Prijs (basis: Nederland) | Introductieaanbod |
    | --- | --- | --- | --- | --- |
@@ -147,18 +161,21 @@ Claude maakt hier niets aan. Volgorde:
    - pt-BR: "Outstudy Plus – Anual/Mensal"; "Insights, modo prova e todo o seu histórico."
    - tr: "Outstudy Plus – Yıllık/Aylık"; "İçgörüler, sınav modu ve tüm geçmişin."
 5. **Family Sharing**: uit laten (kan later niet meer uit als het eenmaal aan staat).
-6. **Billing Grace Period** (App > Subscriptions > Billing Grace Period): aanzetten, 16 dagen. De app telt een
-   abonnement in respijt als actief.
+6. **Billing Grace Period** (App > Subscriptions > Billing Grace Period): aanzetten, 16 dagen. Of de app iemand in respijt als
+   Plus-gebruiker behandelt is niet geverifieerd (zie *Handmatig testen*, punt 4); test het in Sandbox.
 7. **Review-informatie** per product: screenshot van de betaalmuur (CI maakt `paywall` in de screenshots-job) en de
    notitie: "Plus unlocks exam mode, subject goals, personal insights, trends and full history. Blocking apps
    (Screen Time) is always free and never requires a purchase."
 8. **App-beschrijving** (alle talen): voeg onderaan toe "Outstudy Plus: € 24,99 per jaar (14 dagen gratis) of
-   € 3,99 per maand. Verlengt automatisch tot je opzegt in je Apple-account. Voorwaarden:
-   https://alessio2005.github.io/focus-ios/voorwaarden · Privacy: https://alessio2005.github.io/focus-ios/privacy".
+   € 3,99 per maand. Verlengt automatisch tot je opzegt in je Apple-account. Voorwaarden: `<AppLinks.terms>` · Privacy:
+   `<AppLinks.privacyPolicy>`" (gebruik exact de URL's uit `AppLinks.swift`; controleer eerst dat ze bereikbaar zijn, zie
+   [release-checklist.md](release-checklist.md) §A). Controleer prijzen en proefduur tegen ASC; de tekst staat ook in
+   [app-store-metadata.md](app-store-metadata.md) §3.
    Of zet de standaard-EULA van Apple in het veld License Agreement. (App Review 3.1.2.)
-9. **Voorwaarden** (`docs/voorwaarden.md`): een kort artikel over het abonnement (prijs, proef, automatische
-   verlenging, opzeggen via Apple, terugbetaling via Apple) toevoegen voordat je indient.
-10. **Privacylabels**: niet aanpassen. Aankopen blijven bij Apple en op de iPhone; Outstudy stuurt niets over Plus
-    naar een server.
+9. **Voorwaarden** (`docs/voorwaarden.md`): bevatten op 12 december **geen** artikel over het abonnement. Voeg er een toe (prijs en
+   proef uit de App Store, automatische verlenging, opzeggen en terugbetaling via Apple), of gebruik Apple's standaard-EULA in het
+   veld *License Agreement*. Laat dit door een jurist of de hulp van Saxion nalezen; dit document geeft geen juridische garantie. 👤
+10. **Privacylabels**: voor Plus zelf niets toevoegen. Aankopen blijven bij Apple en op de iPhone; Outstudy stuurt niets over Plus
+    naar een server. (De labels voor het account staan in [app-store-privacy.md](app-store-privacy.md).)
 11. **Indienen**: de producten gaan mee met de eerstvolgende appversie ("In-App Purchases and Subscriptions" bij
     de versie aanvinken). Eerst in TestFlight testen met een Sandbox-account.

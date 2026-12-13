@@ -56,8 +56,8 @@ gecompileerd door GitHub Actions op macOS: er is geen Mac nodig.
 - Leest alleen slaap en stappen, alleen-lezen en pas nadat je dat toestaat; Outstudy bewaart die gegevens niet en geeft er geen XP voor
 
 **Outstudy Plus (abonnement)**
-- Blokkeren, Pomodoro, strikte modus, vaste tijden, vrienden en energie blijven gratis. Plus voegt tentamenmodus, doelen per vak,
-  persoonlijke inzichten en volledige geschiedenis toe, zie [docs/plus.md](docs/plus.md)
+- Blokkeren, Pomodoro, strikte modus, vaste tijden, vrienden, Samen en energie blijven gratis. Plus voegt tentamenmodus, doelen per vak,
+  persoonlijke inzichten, trends en volledige geschiedenis toe, zie [docs/plus.md](docs/plus.md). Prijzen komen uit de App Store, niet uit de code
 
 **Widget, Live Activity en Siri**
 - Weekring-widget, Live Activity en Dynamic Island met de lopende timer, en een Opdracht "Herhaal laatste blok", zie
@@ -75,39 +75,45 @@ gecompileerd door GitHub Actions op macOS: er is geen Mac nodig.
 - Scherm *Profiel > Privacy en je gegevens* legt uit wat er wordt bewaard, waar, en hoe back-ups werken
 - Invoerlimieten: naam 30, taak 150, vak 60, notitie 500 en lijstnaam 40 tekens
 
-**Overig**: onboarding, licht/donker/systeem, naam voor de begroeting, credits en 8 talen (Nederlands, Engels, Duits, Frans,
+**Overig**: onboarding in 12 stappen (de meeste vragen zijn optioneel; geen account, betaalmuur of Apple Health vóór je eerste blok), licht/donker/systeem, naam voor de begroeting, credits en 8 talen (Nederlands, Engels, Duits, Frans,
 Spaans, Italiaans, Portugees (Brazilië) en Turks; zie [docs/localization.md](docs/localization.md)).
 
 ## Structuur
 
 ```
-project.yml                          XcodeGen-configuratie (maakt Focus.xcodeproj)
-Sources/FocusApp/                    De app: Domain (beloningen, planning, volgende stap), Store (opslag, Schermtijd), Views (schermen),
-                                     Social (account, vrienden, Samen), Plus (abonnement, tentamens), Health (energie), Intents (Siri), Assets
+project.yml                          XcodeGen-configuratie (maakt Focus.xcodeproj); iOS 16.0 of nieuwer, alleen iPhone, versie 1.0.0
+Sources/FocusApp/                    De app: Domain (beloningen, planning, volgende stap, onboarding, lokale funnel), Store (opslag, Schermtijd),
+                                     Views (schermen), Social (account, vrienden, Samen), Plus (abonnement, tentamens, betaalmuur),
+                                     Health (energie), Intents (Siri), Shortcuts (Siri-zinnen per taal), Assets
 Sources/OutstudyWidget/              Widget en Live Activity
 Sources/WidgetShared/                Gedeeld tussen app en widget
-supabase/                            Database-migraties, filters en Edge Functions voor de online functies
 Sources/ActivityMonitor/             Extensie die op de achtergrond blokkeert en vrijgeeft (DeviceActivityMonitor)
 Sources/ShieldConfiguration/         Extensie voor het uiterlijk van het blokkeerscherm
 Sources/ShieldAction/                Extensie die pogingen op het blokkeerscherm telt
-Sources/Shared/                      Code die app en extensies delen, plus PrivacyInfo.xcprivacy voor alle vier
-Tests/FocusTests/                    Unit-tests (invoerlimieten, planning, privacyteksten, wissen, beloningen, vertalingen, Samen, Plus, energie)
-docs/privacy.md                      Privacyverklaring (Nederlands en Engels)
-docs/app-store-privacy.md            Wat je invult bij App Privacy in App Store Connect
-.github/workflows/ios-build.yml      Simulator-build, controle privacy manifests en unit-tests
+Sources/Shared/                      Code die app en extensies delen: String Catalog (Localizable.xcstrings) en PrivacyInfo.xcprivacy
+StoreKit/Outstudy.storekit           Lokale StoreKit-configuratie voor Plus (alleen om te testen in Xcode)
+supabase/                            Database-migraties, filters, tests en Edge Functions voor de online functies
+Tests/FocusTests/                    Unit-tests (onboarding, planning, volgende stap, beloningen, Plus, energie, Samen, vrienden, inloggen,
+                                     vertalingen, widget, privacyteksten en deze documentatie)
+docs/                                Documentatie, zie "Documentatie" hieronder
+scripts/                             Hulpscripts (vertalingen, merk, apparaat registreren, controles)
+.github/workflows/ios-build.yml      Simulator-build, controle van privacy manifests en unit-tests; met de hand ook screenshots en vertaalsynchronisatie
 .github/workflows/ios-iphone.yml     Ondertekende build voor je iPhone of upload naar TestFlight
-scripts/register_device.rb           Registreert een iPhone (UDID) in je Apple Developer-account
+.github/workflows/beveiligingsscan.yml, supabase-security.yml, supabase-backup.yml   Beveiligingsscan, backendtests en nachtelijke back-up
 ```
 
 App en extensies delen gegevens via App Group `group.nl.focusapp.focus`. Bundle-ID's: `nl.focusapp.focus` en
-`nl.focusapp.focus.ActivityMonitor`, `.ShieldConfiguration` en `.ShieldAction`.
+`nl.focusapp.focus.ActivityMonitor`, `.ShieldConfiguration`, `.ShieldAction` en `.OutstudyWidget`.
 
 ## Bouwen en testen
 
 Push naar `main`, open een pull request of start de workflow handmatig onder **Actions > Build iOS App > Run workflow**.
 De workflow genereert het Xcode-project met XcodeGen, bouwt een simulator-build zonder signing, controleert dat de app en
 alle drie de extensies een geldige privacy manifest bevatten, draait de unit-tests in een iPhone-simulator en zet
-`Focus.app` klaar als artifact **Focus-iOS-Build**.
+`Focus.app` klaar als artifact **Focus-iOS-Build**. Bij een handmatige start maakt de workflow ook screenshots
+(NL licht en donker, EN, DE en een pseudo-taal; zie [docs/app-store-screenshots.md](docs/app-store-screenshots.md)) en synchroniseert hij de
+vertaalcatalogus ([docs/localization.md](docs/localization.md)). Er is geen Mac nodig, maar ook geen lokale testrun: de
+GitHub Actions-uitkomst is de eerste controle.
 
 ## Op je iPhone en in TestFlight
 
@@ -118,9 +124,30 @@ de bundle-ID's.
 
 ## Privacy
 
-Zie [docs/privacy.md](docs/privacy.md) en in de app *Profiel > Privacy en je gegevens*. De privacyverklaring voor de versie met
-account staat in [docs/privacy/](docs/privacy/README.md). Let op: [docs/app-store-privacy.md](docs/app-store-privacy.md) beschrijft nog
-de versie zonder account (*Data Not Collected*) en moet vóór de release opnieuw worden nagelopen voor de accountfuncties.
+- Zonder account blijft alles op de telefoon en stuurt Outstudy niets naar internet. Met een account (optioneel, vanaf 16 jaar,
+  alleen voor vrienden, ranglijst en Samen) staan de gegevens uit [docs/privacy.md](docs/privacy.md) in Supabase (Frankfurt).
+- De Release-build bevat de Supabase-URL en publishable key (`project.yml`), dus de accountfuncties zijn in een Release-build zichtbaar.
+  Daarom is *Data Not Collected* **niet** meer juist: App Store Connect hoort *Yes* te hebben met vier typen (User ID, Contacts,
+  Product Interaction, Other User Content). Zie [docs/app-store-privacy.md](docs/app-store-privacy.md) en
+  [docs/privacy/app-privacy-labels.md](docs/privacy/app-privacy-labels.md).
+- Lokale meting (*Profiel > Privacy > Eerste stappen*): activatie en terugkeer, alleen op het toestel, nooit automatisch verstuurd.
+  Er is **nog geen** meting van de betaalmuur of aankopen; zie [docs/plus.md](docs/plus.md#meting-wat-er-wel-en-niet-is).
+- In de app: *Profiel > Privacy en je gegevens*. Privacyverklaring: [docs/privacy.md](docs/privacy.md) (NL en EN). Overzicht van het
+  privacywerk: [docs/privacy/](docs/privacy/README.md).
+
+## Documentatie
+
+| Document | Waarvoor |
+| --- | --- |
+| [docs/release-checklist.md](docs/release-checklist.md) | Wat er vóór indienen moet kloppen, met de handmatige stappen voor Alessio apart |
+| [docs/app-store-metadata.md](docs/app-store-metadata.md) | Naam, ondertitel, beschrijving, trefwoorden, leeftijdsclassificatie en positionering |
+| [docs/app-store-screenshots.md](docs/app-store-screenshots.md) | Volgorde van het App Store-verhaal en hoe je de screenshots maakt |
+| [docs/app-store-privacy.md](docs/app-store-privacy.md) | Wat je invult bij App Privacy |
+| [docs/plus.md](docs/plus.md) | Outstudy Plus: gratis tegenover Plus, betaalmuur, producten, meting |
+| [docs/localization.md](docs/localization.md) | Acht talen, String Catalog, vertaalwerkwijze |
+| [docs/architectuur-besluit.md](docs/architectuur-besluit.md), [docs/supabase-backend.md](docs/supabase-backend.md), [docs/supabase-contract.md](docs/supabase-contract.md) | Backend op Supabase |
+| [docs/review-notes.md](docs/review-notes.md) | Notities en demo-account voor App Review |
+| [docs/docs-audit.md](docs/docs-audit.md) | Controle van deze documentatie tegen de code (12 december 2026) |
 
 ## Wat (nog) niet kan
 
@@ -128,6 +155,9 @@ de versie zonder account (*Data Not Collected*) en moet vóór de release opnieu
 - iOS laat apps Niet storen niet automatisch aanzetten (de Android-versie kan dat wel). Gebruik een iOS-focusmodus.
 - Schermtijd per app tonen in de app vereist een apart DeviceActivityReport-rapport; dat zit er nog niet in.
 - Losse studieblokken uit je geschiedenis verwijderen kan nog niet; alles wissen wel.
+- Kopen, herstellen en een verlopen proefperiode van Plus zijn niet in CI te testen (`SKTestSession` werkt niet op GitHub-simulators):
+  dat gaat handmatig in Xcode (StoreKit-configuratie) en TestFlight (Sandbox).
+- De repository bewijst niet wat er in App Store Connect staat (producten, prijzen, metadata, labels). Zie de release-checklist.
 
 ## Licentie
 

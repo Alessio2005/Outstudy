@@ -1,6 +1,6 @@
 # Outstudy-backend op Supabase
 
-Vervangt de eigen FastAPI + Postgres-backend voor Hetzner (PR 8). Zelfde functies en eisen, maar zonder eigen
+Vervangt de eigen FastAPI + Postgres-backend voor Hetzner (PR 8, gesloten zonder te mergen). Zelfde functies en eisen, maar zonder eigen
 server: Supabase (Postgres, Auth, Edge Functions) in de EU-regio Frankfurt. Contract voor de app:
 [`supabase-contract.md`](supabase-contract.md).
 
@@ -9,13 +9,14 @@ server: Supabase (Postgres, Auth, Edge Functions) in de EU-regio Frankfurt. Cont
 | Pad | Inhoud |
 |---|---|
 | `supabase/migrations/` | Schema, RLS, functies, woordfilter, bewaartermijnen (pg_cron) |
-| `supabase/functions/register`, `change-password`, `delete-account` | Edge Functions (Deno, `supabase-js` 2.120.0 gepind) |
+| `supabase/functions/register`, `social-login`, `change-password`, `delete-account` | Edge Functions (Deno, `supabase-js` 2.120.0 gepind) |
 | `supabase/functions/_shared/` | Gedeelde code en de wachtwoordcontrole (`passwords.ts`) |
 | `supabase/tests/database/rls.test.sql` | 48 pgTAP-tests: RLS, rechten, cascade bij verwijderen |
 | `supabase/tests/e2e_api.py` | 55 controles van begin tot eind tegen de lokale stack (Auth + REST + Edge Functions) |
 | `supabase/scripts/seed_demo.sql` | Demo-accounts voor App Review (elke nacht ververst door `private.refresh_review_demo`) |
 | `supabase/filters/` | Bron en testset van het gebruikersnaamfilter; `scripts/username_filter.py` genereert migratie, Swift-lijsten en tests |
 | `supabase/tests/database/block_report.test.sql` | Blokkeren en melden van begin tot eind (34 pgTAP-tests) |
+| `supabase/tests/database/samen.test.sql`, `social_sign_in.test.sql`, `retention.test.sql`, `security.test.sql`, `performance.test.sql`, `change_username.test.sql`, `username_filter.test.sql` | Overige pgTAP-tests: studiegroepjes, Apple/Google-login, bewaartermijnen, beveiliging, indexen, naamwijziging, naamfilter. De aantallen in deze tabel zijn niet opnieuw geteld; draai `supabase test db` voor de actuele stand |
 | `supabase/config.jsonc` | Lokale instellingen; spiegelt wat in het dashboard moet staan |
 
 ## Ontwerpkeuzes
@@ -113,13 +114,13 @@ psql "$DB_URL" -v demo_password='…' -f supabase/scripts/seed_demo.sql
 
 1. **E-mail en wachtwoord vergeten.** v2 heeft geen e-mail. Toevoegen kan met een eigen SMTP-dienst in de EU
    (bijv. Scaleway TEM of Brevo) en een Edge Function die een herstellink stuurt. Kies of dat vóór de lancering moet.
-2. **Sign in with Apple** kan later via de Apple-provider van Supabase Auth.
+2. **Sign in with Apple en Google** zijn gebouwd via de Edge Function `social-login` (geen Auth-provider; zie [social-login.md](social-login.md)).
 3. **Uitnodigingslink** (`https://…/i/CODE`) vraagt een eigen domein met Universal Links; nu alleen een code.
 
-## Wat er van PR 8 (Hetzner) weg kan
+## Wat er van PR 8 (Hetzner) weg kan (stand 12 december 2026: de map `backend/` staat niet in `main`)
 
 Alles in `backend/` (FastAPI-code, Alembic, Docker, Caddy, `deploy/`, `HETZNER.md`) en de kopie
 `/mnt/project-files/backend/HETZNER-stappenplan.md`. Herbruikt en hierheen verhuisd: datamodel, woordfilter,
 wachtwoordregels, limieten, leaderboard- en privacyregels, demo-accounts en bewaartermijnen. Het threat model van
 PR 8 blijft als achtergrond nuttig; de Supabase-specifieke maatregelen staan hierboven. Voorstel: PR 8 sluiten
-zonder mergen zodra deze PR is goedgekeurd.
+zonder mergen zodra deze PR is goedgekeurd. (Gedaan: PR 8 is gesloten zonder te mergen.)
