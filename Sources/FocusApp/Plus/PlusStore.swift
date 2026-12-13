@@ -36,6 +36,8 @@ final class PlusStore: ObservableObject {
     @Published var paywall: PaywallMoment?
 
     let variant = PlusConfig.variant
+    /// Lokale meting (alleen tellers op dit toestel, zie `PaywallEvent`). Wordt in `FocusApp` gekoppeld.
+    var onFunnelEvent: (@MainActor (PaywallEvent) -> Void)?
     private var updates: Task<Void, Never>?
 
     /// Laatst bekende stand, zodat de app offline meteen goed start. StoreKit controleert daarna.
@@ -118,9 +120,13 @@ final class PlusStore: ObservableObject {
     @discardableResult
     func purchase(_ plan: PlusPlan) async -> Bool {
         guard let product = products[plan], !purchasing else {
-            if products[plan] == nil { message = L("Deze optie is nu niet beschikbaar. Probeer het later opnieuw.") }
+            if products[plan] == nil {
+                message = L("Deze optie is nu niet beschikbaar. Probeer het later opnieuw.")
+                onFunnelEvent?(.purchaseResult(.unavailable))
+            }
             return false
         }
+        onFunnelEvent?(.purchaseStarted(plan: plan.rawValue))
         purchasing = true
         defer { purchasing = false }
         do {
@@ -129,10 +135,12 @@ final class PlusStore: ObservableObject {
             case .success(let verification):
                 guard case .verified(let transaction) = verification else {
                     message = L("Apple kon deze aankoop niet bevestigen. Je hebt nog geen Plus; probeer het later opnieuw.")
+                    onFunnelEvent?(.purchaseResult(.unverified))
                     return false
                 }
                 await transaction.finish()
                 await refreshEntitlements()
+                onFunnelEvent?(.purchaseResult(transaction.offerType == .introductory ? .successTrial : .success))
                 if transaction.offerType == .introductory {
                     // De betaalmuur belooft een herinnering voor het einde van de proef.
                     _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])
@@ -142,14 +150,18 @@ final class PlusStore: ObservableObject {
                 return isPlus
             case .pending:
                 message = L("Je aankoop wacht op goedkeuring (bijvoorbeeld via Vraag om te kopen). Plus gaat aan zodra die er is.")
+                onFunnelEvent?(.purchaseResult(.pending))
                 return false
             case .userCancelled:
+                onFunnelEvent?(.purchaseResult(.cancelled))
                 return false
             @unknown default:
+                onFunnelEvent?(.purchaseResult(.failed))
                 return false
             }
         } catch {
             message = L("Kopen lukte niet: \(error.localizedDescription)")
+            onFunnelEvent?(.purchaseResult(.failed))
             return false
         }
     }
@@ -162,9 +174,11 @@ final class PlusStore: ObservableObject {
             // Annuleren van de inlogvraag is geen fout om te melden.
             if case StoreKitError.userCancelled? = error as? StoreKitError { return }
             message = L("Herstellen lukte niet: \(error.localizedDescription)")
+            onFunnelEvent?(.restoreResult(.failed))
             return
         }
         await refreshEntitlements()
+        onFunnelEvent?(.restoreResult(isPlus ? .restored : .nothingFound))
         message = isPlus
             ? L("Plus is hersteld.")
             : L("Geen Plus-abonnement gevonden bij dit Apple-account.")
@@ -267,6 +281,14 @@ final class PlusStore: ObservableObject {
         UserDefaults.standard.bool(forKey: "plus.shown.\(moment.rawValue)") // l10n-ok
     }
 
+    /// Wist alle "al getoond"-merkjes van betaalmomenten (bij "Alle gegevens wissen").
+    nonisolated static func clearShownMarkers() {
+        let defaults = UserDefaults.standard
+        for key in defaults.dictionaryRepresentation().keys where key.hasPrefix("plus.shown.") { // l10n-ok
+            defaults.removeObject(forKey: key)
+        }
+    }
+
     func markShown(_ moment: PaywallMoment) {
         UserDefaults.standard.set(true, forKey: "plus.shown.\(moment.rawValue)") // l10n-ok
     }
@@ -275,6 +297,8 @@ final class PlusStore: ObservableObject {
     /// aan een abonnee; die zou denken dat het abonnement verlopen is).
     func offer(_ moment: PaywallMoment) {
         guard !isPlus else { return }
+        // Alleen tellen als de betaalmuur echt opengaat, niet bij een tweede aanroep voor hetzelfde moment.
+        if paywall != moment { onFunnelEvent?(.viewed(moment: moment.rawValue, variant: variant.id)) }
         paywall = moment
     }
 }

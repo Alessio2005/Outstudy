@@ -46,6 +46,9 @@ struct FocusApp: App {
                 // Outstudy Plus: prijzen ophalen en controleren of het abonnement nog loopt.
                 // Eerst de rechten (lokaal en snel), dan de prijzen (netwerk): Plus hoeft niet op het netwerk te wachten.
                 .task {
+                    // Lokale meting van betaalmuur en aankoop: alleen tellers op dit toestel.
+                    let appStore = store
+                    plus.onFunnelEvent = { [weak appStore] event in appStore?.updateFunnel { $0.record(event) } }
                     await plus.refreshEntitlements()
                     await plus.loadProducts()
                 }

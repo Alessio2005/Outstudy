@@ -192,6 +192,7 @@ final class AppStore: ObservableObject {
         // gekozen apps start het daarom niet; het startscherm legt uit wat er nog nodig is.
         guard Self.canBlock, list.hasSelection else {
             lastError = L("Studieblok niet gestart: geef Schermtijd-toestemming en kies apps in je blokkeerlijst.")
+            updateFunnel { $0.startFailed() }
             return
         }
         // Een oude foutmelding hoort niet bij dit blok: begin schoon, zodat alles wat er nu verschijnt
@@ -338,6 +339,7 @@ final class AppStore: ObservableObject {
         for run in FocusShared.takePendingRuns() { record(run) }
         rollOverSeason()
         noteAppOpened()
+        Task { await reconcileWeeklyReview() }
         publishWidgets()
         objectWillChange.send()
     }
@@ -373,7 +375,11 @@ final class AppStore: ObservableObject {
         )
         result.sessionStart = session.startedAt
         lastResult = result
-        if completed { updateFunnel { $0.blockCompleted() } }
+        if completed {
+            updateFunnel { $0.blockCompleted(focusedMinutes: minutes) }
+        } else {
+            updateFunnel { $0.blockEndedEarly() }
+        }
         LiveActivityController.endAll(summaryAttempts: attempts)
         publishWidgets()
     }
@@ -387,6 +393,12 @@ final class AppStore: ObservableObject {
             planned: minutes, focused: minutes, attempts: run.attempts, strict: false, completed: true, scheduled: true
         )
         if lastResult == nil { lastResult = result }
+        // Een vaste studietijd is ook een gestart en afgerond blok. De controle hierboven
+        // (`sessions.contains`) zorgt dat een herstart of dubbele melding niet dubbel telt.
+        updateFunnel {
+            $0.blockStarted(secondsToStart: nil, at: run.start)
+            $0.blockCompleted(at: run.end, focusedMinutes: minutes)
+        }
     }
 
     private func award(task: String, subject: String, listName: String, start: Date, end: Date,
@@ -436,6 +448,10 @@ final class AppStore: ObservableObject {
     }
 
     func updateFunnel(_ change: (inout FunnelLog) -> Void) {
+        // De meting begint bij de eerste wijziging, en bestaande gebruikers (onboarding al af vóór
+        // de meting) worden daar altijd als zodanig gemarkeerd, ook als een blok eerder dan
+        // `noteAppOpened` wordt afgerond.
+        funnel.begin(at: Date(), existingUser: profile.onboardingDone)
         change(&funnel)
         saveFunnel()
     }
@@ -477,6 +493,61 @@ final class AppStore: ObservableObject {
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
         nc.add(UNNotificationRequest(identifier: Self.nextBlockNotificationID, content: content, trigger: trigger))
+    }
+
+    // MARK: Wekelijkse herinnering (optioneel)
+
+    /// Zet de wekelijkse herinnering aan of uit. Toestemming voor meldingen wordt pas gevraagd als je
+    /// dit aanzet. Geeft terug of de herinnering daarna aan staat: `false` na aanzetten betekent
+    /// dat iOS geen meldingen toestaat (dan blijft de instelling uit en leggen we uit hoe het kan).
+    @discardableResult
+    func setWeeklyReview(_ on: Bool) async -> Bool {
+        let nc = UNUserNotificationCenter.current()
+        if on {
+            // Een fout of weigering telt als "geen toestemming"; de echte stand lezen we hieronder.
+            _ = try? await nc.requestAuthorization(options: [.alert, .badge])
+            let status = await nc.notificationSettings().authorizationStatus
+            guard WeeklyReview.isDeliverable(status) else {
+                updatePrefs { $0.weeklyReview = false }
+                return false
+            }
+            updatePrefs { $0.weeklyReview = true }
+            await scheduleWeeklyReview()
+            return true
+        }
+        updatePrefs { $0.weeklyReview = false }
+        nc.removePendingNotificationRequests(withIdentifiers: [WeeklyReview.notificationID])
+        return false
+    }
+
+    /// Bij het openen van de app: de herinnering klopt weer met de instelling en met wat iOS toestaat.
+    func reconcileWeeklyReview() async {
+        let nc = UNUserNotificationCenter.current()
+        let status = await nc.notificationSettings().authorizationStatus
+        switch WeeklyReview.action(enabled: prefs.weeklyReviewOn, deliverable: WeeklyReview.isDeliverable(status)) {
+        case .schedule:
+            await scheduleWeeklyReview()
+        case .cancel:
+            nc.removePendingNotificationRequests(withIdentifiers: [WeeklyReview.notificationID])
+        case .disable:
+            updatePrefs { $0.weeklyReview = false }
+            nc.removePendingNotificationRequests(withIdentifiers: [WeeklyReview.notificationID])
+        }
+    }
+
+    /// Eén herhalende melding op zondag, zonder taak of cijfers erin. Dezelfde id vervangt de vorige.
+    private func scheduleWeeklyReview() async {
+        let nc = UNUserNotificationCenter.current()
+        nc.removePendingNotificationRequests(withIdentifiers: [WeeklyReview.notificationID])
+        let content = UNMutableNotificationContent()
+        content.title = L("Je week in Outstudy", comment: "Titel van de optionele wekelijkse melding")
+        content.body = L("Bekijk wat je deze week deed en plan een rustig volgend blok.", comment: "Tekst van de optionele wekelijkse melding")
+        let trigger = UNCalendarNotificationTrigger(dateMatching: WeeklyReview.trigger(for: prefs.studyMoment), repeats: true)
+        do {
+            try await nc.add(UNNotificationRequest(identifier: WeeklyReview.notificationID, content: content, trigger: trigger))
+        } catch {
+            lastError = L("De wekelijkse herinnering kon niet worden ingepland: \(error.localizedDescription)")
+        }
     }
 
     func cancelPlannedBlock() {
@@ -657,6 +728,9 @@ final class AppStore: ObservableObject {
         lastError = nil
         prefs = StudyPrefs()
         funnel = FunnelLog()
+        // Merkjes in UserDefaults ("deze betaalmuur is al getoond") horen bij de gegevens en gaan mee.
+        // De prijsvariant-loting en de taalkeuze blijven: dat zijn geen gegevens over jou.
+        PlusStore.clearShownMarkers()
 
         if !leftovers.isEmpty {
             let error = WipeError(leftovers: leftovers)

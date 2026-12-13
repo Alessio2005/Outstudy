@@ -113,6 +113,7 @@ struct OnboardingView: View {
             }
             #endif
             store.noteAppOpened()
+            store.updateFunnel { $0.noteOnboardingReached(slide.number) }
         }
     }
 
@@ -566,6 +567,7 @@ struct OnboardingView: View {
         // Onthoud de stap, zodat een gesloten app bij het volgende openen hier verdergaat.
         store.updatePrefs { $0.onboardingStep = next.rawValue }
         startError = nil
+        recordProgress(from: slide, to: next)
         withAnimation(Theme.Motion.animation(reduceMotion: reduceMotion)) { slide = next }
         // VoiceOver: meld dat het scherm veranderd is, zodat de focus naar de nieuwe titel gaat.
         UIAccessibility.post(notification: .screenChanged, argument: nil)
@@ -574,6 +576,18 @@ struct OnboardingView: View {
     private func openSystemSettings() {
         if let url = URL(string: UIApplication.openSettingsURLString) {
             UIApplication.shared.open(url)
+        }
+    }
+
+    /// Lokale meting per stap: bereikt, en bij een vraag of je antwoordde of oversloeg.
+    /// Alleen het stapnummer en of er een antwoord was; nooit wát je antwoordde.
+    private func recordProgress(from: OnboardingSlide, to next: OnboardingSlide) {
+        let answered = isAnswered(from)
+        store.updateFunnel {
+            $0.noteOnboardingReached(next.number)
+            if from.isQuestion, next.rawValue > from.rawValue {
+                $0.noteOnboardingLeft(from.number, answered: answered)
+            }
         }
     }
 
