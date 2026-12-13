@@ -11,9 +11,24 @@ struct StudyPrefs: Codable, Equatable {
     var lastBlock: LastBlock?
     /// Tijdstip van het volgende blok dat de gebruiker op het resultaatscherm plande.
     var nextPlanned: Date?
+    // Uitgebreide onboarding (12 stappen). Allemaal optioneel: een overgeslagen vraag blijft nil.
+    var level: StudyLevel?
+    var challenge: StudyChallenge?
+    /// Gewenste standaardduur van een blok, in minuten.
+    var blockMinutes: Int?
+    var examHorizon: ExamHorizon?
+    var company: StudyCompany?
+    /// Stap van de onboarding (`OnboardingSlide.rawValue`) waar je was, zodat je na het sluiten van
+    /// de app verdergaat waar je bleef. Leeg zodra de onboarding klaar is.
+    var onboardingStep: Int?
+    /// Wekelijkse herinnering om je week te bekijken. Alleen `true` nadat de gebruiker die zelf aanzette.
+    var weeklyReview: Bool?
 
     /// Weekdoel in uren. Zonder antwoord: 5 uur (een rustige start voor de meeste studenten).
     var weeklyGoal: Int { weeklyGoalHours ?? WeeklyGoal.defaultHours }
+
+    /// Staat de wekelijkse herinnering aan? Zonder keuze: uit.
+    var weeklyReviewOn: Bool { weeklyReview ?? false }
 }
 
 // `LastBlock` staat in Sources/WidgetShared/WidgetBridge.swift (gedeeld met de widget).

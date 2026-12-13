@@ -8,6 +8,8 @@ final class MockSocialAPI: SocialAPI {
         var me: Me
         var password: String
         var stats = StatsUpload()
+        /// Alleen bij een Apple- of Google-account: "apple:<id>" of "google:<id>". In de mock is het ID-token zelf het ID.
+        var socialSubject: String?
     }
 
     private(set) var accounts: [UUID: Account] = [:]
@@ -144,6 +146,31 @@ final class MockSocialAPI: SocialAPI {
         return account.me
     }
 
+    func socialLogin(_ credential: SocialCredential, signup: SocialSignup?) async throws -> Me {
+        try await pause()
+        let subject = Self.subject(of: credential)
+        if let account = accounts.values.first(where: { $0.socialSubject == subject }) {
+            currentUserID = account.me.id
+            return account.me
+        }
+        guard let signup else { throw SocialError.signupRequired }
+        guard signup.isAtLeast16 else { throw SocialError.ageRequirement }
+        if let problem = SocialValidation.usernameProblem(signup.username) { throw SocialError.validation(field: "username", message: problem) }
+        if UsernameFilter.problem(signup.username) != nil { throw SocialError.usernameNotAllowed }
+        let name = SocialValidation.normalizedUsername(signup.username)
+        if accounts.values.contains(where: { $0.me.username == name }) { throw SocialError.usernameTaken }
+        let id = addUser(username: name, password: UUID().uuidString)
+        accounts[id]!.socialSubject = subject
+        accounts[id]!.me.signInMethod = credential.provider == .apple ? .apple : .google
+        currentUserID = id
+        seedDemo(for: id)
+        return accounts[id]!.me
+    }
+
+    private static func subject(of credential: SocialCredential) -> String {
+        "\(credential.provider.rawValue):\(credential.idToken)"
+    }
+
     func logout() async {
         currentUserID = nil
     }
@@ -209,7 +236,18 @@ final class MockSocialAPI: SocialAPI {
     func deleteAccount(password: String) async throws {
         try await pause()
         let id = try requireUser()
-        guard accounts[id]!.password == password else { throw SocialError.invalidCredentials }
+        guard accounts[id]!.socialSubject == nil, accounts[id]!.password == password else { throw SocialError.invalidCredentials }
+        removeAccount(id)
+    }
+
+    func deleteAccount(confirmedWith credential: SocialCredential) async throws {
+        try await pause()
+        let id = try requireUser()
+        guard accounts[id]!.socialSubject == Self.subject(of: credential) else { throw SocialError.invalidCredentials }
+        removeAccount(id)
+    }
+
+    private func removeAccount(_ id: UUID) {
         accounts[id] = nil
         friendships[id] = nil
         for key in friendships.keys { friendships[key]?[id] = nil }

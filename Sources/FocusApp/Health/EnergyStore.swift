@@ -22,6 +22,8 @@ final class EnergyStore: ObservableObject {
     static let maxOffers = 2
 
     @Published private(set) var reading: EnergyReading?
+    /// Slaap × focus van de laatste weken. Alleen in het geheugen, nooit opgeslagen of verstuurd.
+    @Published private(set) var pattern: SleepFocusPattern?
     @Published private(set) var access: Access = .unavailable
     @Published private(set) var isEnabled: Bool
 
@@ -72,11 +74,13 @@ final class EnergyStore: ObservableObject {
         guard provider.isAvailable else {
             access = .unavailable
             reading = nil
+            pattern = nil
             return
         }
         access = await provider.needsAuthorizationRequest() ? .notConnected : .requested
         guard isEnabled, access == .requested else {
             reading = nil
+            pattern = nil
             return
         }
         let date = now()
@@ -87,6 +91,34 @@ final class EnergyStore: ObservableObject {
         reading = EnergyReading(sleepMinutes: EnergyCalculator.sleepMinutes(samples, in: night),
                                 steps: steps,
                                 hasRecentSleep: EnergyCalculator.sleepMinutes(samples, in: week) != nil)
+    }
+
+    /// Aantal nachten dat we terugkijken voor het patroon tussen slaap en focus.
+    static let patternDays = 42
+
+    /// Berekent het patroon tussen slaap en focus uit de blokken van de laatste weken. Leest alleen
+    /// slaap, bewaart niets en doet niets als Energie uitstaat of Apple Health niet gekoppeld is.
+    func loadPattern(sessions: [StudySession]) async {
+        guard provider.isAvailable, isEnabled, access == .requested else {
+            pattern = nil
+            return
+        }
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: now())
+        guard let first = calendar.date(byAdding: .day, value: -Self.patternDays, to: today) else { return }
+        let range = DateInterval(start: EnergyCalculator.nightWindow(for: first, calendar: calendar).start,
+                                 end: EnergyCalculator.nightWindow(for: today, calendar: calendar).end)
+        guard let samples = try? await provider.sleepSamples(in: range) else {
+            pattern = nil
+            return
+        }
+        var nights: [Date: Int] = [:]
+        for offset in 0...Self.patternDays {
+            guard let day = calendar.date(byAdding: .day, value: offset, to: first) else { continue }
+            let window = EnergyCalculator.nightWindow(for: day, calendar: calendar)
+            if let minutes = EnergyCalculator.sleepMinutes(samples, in: window) { nights[day] = minutes }
+        }
+        pattern = EnergyCalculator.sleepFocusPattern(nights: nights, sessions: sessions, calendar: calendar)
     }
 
     // MARK: Koppelen
@@ -118,6 +150,7 @@ final class EnergyStore: ObservableObject {
         defaults.removeObject(forKey: Self.offersKey)
         isEnabled = true
         reading = nil
+        pattern = nil
     }
 }
 

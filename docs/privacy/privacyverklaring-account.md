@@ -57,7 +57,7 @@ Schermtijd-extensies kunnen lezen). Je inlogsessie staat in de beveiligde iOS-sl
 mee; die back-up valt onder jouw eigen Apple-account.
 
 **Meldingen en blokkeerscherm.** Outstudy stuurt alleen lokale meldingen. De naam van je taak staat standaard niet in
-meldingen en op het blokkeerscherm, omdat anderen die kunnen zien. Je kunt dat aanzetten in *Meer > Instellingen > Privacy*.
+meldingen en op het blokkeerscherm, omdat anderen die kunnen zien. Je kunt dat aanzetten in *Profiel > Instellingen > Privacy*.
 
 **Toestemmingen.** *Schermtijd* (nodig om apps te blokkeren) en *Meldingen* (optioneel). Je kunt beide intrekken in de
 iOS-instellingen.
@@ -130,7 +130,7 @@ een account van iemand jonger dan 16 is, dan verwijderen we het.
 
 | Recht | Hoe |
 |---|---|
-| **Inzage en meenemen** (art. 15 en 20) | In de app: *Account > Download mijn gegevens* geeft een JSON-bestand met alles wat de server over je heeft. *Meer > Instellingen > Exporteer mijn gegevens* geeft de gegevens op je telefoon |
+| **Inzage en meenemen** (art. 15 en 20) | In de app: *Account > Download mijn gegevens* geeft een JSON-bestand met alles wat de server over je heeft. *Profiel > Instellingen > Exporteer mijn gegevens* geeft de gegevens op je telefoon |
 | **Corrigeren** (art. 16) | Gebruikersnaam wijzigen in *Account* (max. 1× per 30 dagen). Delen per cijfer aan of uit. Je tijdzone volgt je iPhone. Verkeerde cijfers worden bij de volgende synchronisatie overschreven |
 | **Verwijderen** (art. 17) | *Account > Account verwijderen* (met je wachtwoord). Je account, gebruikersnaam, vriendschappen, verzoeken, blokkades, cijfers, sessies en meldingen over jou worden **direct** verwijderd. Meldingen die jij deed blijven zonder jouw naam bestaan tot 180 dagen na afhandeling. Back-ups: zie 6. Gegevens op je telefoon wis je met *Alle gegevens wissen* of door de app te verwijderen |
 | **Beperking en bezwaar** (art. 18 en 21) | Mail ons. Bezwaar tegen verwerking op basis van gerechtvaardigd belang (beveiliging, moderatie) |
@@ -245,7 +245,7 @@ are younger, use Outstudy without an account. If we learn that an account belong
 
 ## 8. Your rights
 
-- **Access and portability:** *Account > Download my data* (server data, JSON) and *More > Settings > Export my data*
+- **Access and portability:** *Account > Download my data* (server data, JSON) and *Profile > Settings > Export my data*
   (data on your phone).
 - **Rectification:** change your username in *Account* (once every 30 days); turn sharing on or off per number.
 - **Erasure:** *Account > Delete account* (with your password) deletes your account, username, friendships, requests,

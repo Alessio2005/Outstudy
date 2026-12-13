@@ -7,9 +7,9 @@ import UIKit
 /// - Standaardcomponenten (NavigationStack, TabView, List, Form, toolbars) zodat iOS zelf
 ///   Liquid Glass, Dynamic Type, dark mode en toegankelijkheid regelt. Geen eigen achtergrond
 ///   achter tab- of navigatiebalken.
-/// - Monochroom: zwart, wit en donkergrijs. De accentkleur (`AccentColor`) is inkt: bijna zwart
-///   in licht, bijna wit in donker. Geen groen of andere kleuren; alleen systeemrood voor fouten
-///   en destructieve acties.
+/// - Merkpalet: navy, indigo (acties, selectie) en mint (gelukt, voortgang, energie) op warm
+///   off-white, met een eigen donkere variant. Kleur heeft altijd een functie en nooit alleen:
+///   er staat een symbool of tekst bij. Systeemrood voor fouten en destructieve acties.
 /// - Liquid Glass alleen op de zwevende laag (tab- en navigatiebalk doen dat zelf, plus
 ///   `.glassSurface()` en `.glassButtonStyle()` voor eigen zwevende bediening). Nooit op kaarten
 ///   of lijstrijen.
@@ -21,44 +21,62 @@ enum Theme {
 
     // MARK: Kleuren
 
-    /// Monochroom palet: zwart, wit en donkergrijs, met Liquid Glass op de zwevende laag.
-    /// Er is geen merkkleur meer. De accentkleur is "inkt": bijna zwart in licht, bijna wit in donker.
-    /// Contrast (WCAG): inkt #1C1C1E op wit 17,0:1; #F2F2F7 op zwart 18,6:1 en op #1C1C1E 15,4:1.
+    /// Merkpalet: navy, indigo en mint op warm off-white. Kleur heeft altijd een functie:
+    /// indigo = acties en selectie, mint = gelukt, voortgang en energie, rood = fouten.
+    /// Betekenis hangt nooit alleen aan kleur; er staat altijd een symbool of tekst bij.
+    ///
+    /// Contrast (WCAG 2.2 AA, tekst 4,5:1, grote tekst en symbolen 3:1):
+    /// - navy #19233A op off-white #F7F6F2 en op wit: 14,5:1 en 15,2:1
+    /// - wit op indigo #4F46E5: 6,3:1 (hoofdknop licht)
+    /// - donker: navy #0F1626 op #8B8AF5 (hoofdknop donker) 7,4:1; #F4F3EE op #19233A 13,5:1
+    /// - mint-tekst licht #1F7A63 op wit 5,2:1 en op off-white 4,8:1; mint donker #5FD0B2 op #19233A 7,5:1
+    /// - secundaire tekst licht #5B6478 op off-white 5,4:1; donker #A7AEC0 op #19233A 7,0:1
     enum Colors {
-        /// Inkt: hoofdacties, geselecteerde tab, voortgang. Volgt het gekozen monochrome thema.
+        /// Rauwe merkkleuren, voor logo, illustratie en achtergronden. Gebruik voor UI de rollen hieronder.
+        static let brandNavy = Color(hex: 0x19233A)
+        static let brandIndigo = Color(hex: 0x4F46E5)
+        static let brandMint = Color(hex: 0x50BFA2)
+        static let brandOffWhite = Color(hex: 0xF7F6F2)
+
+        /// Indigo: hoofdacties, geselecteerde tab, voortgang. Volgt `AccentColor` (licht #4F46E5, donker #8B8AF5).
         static let accent = Color.accentColor
-        /// Tekst en symbolen bovenop een vlak in de accentkleur (wit op zwart, zwart op wit).
-        static let onAccent = Color(uiColor: .systemBackground)
+        /// Tekst en symbolen bovenop een vlak in de accentkleur (wit op indigo, navy op lichtindigo).
+        static let onAccent = Color.dynamic(light: 0xFFFFFF, dark: 0x0F1626)
+        /// Zachte tint van de accentkleur voor een geselecteerde kaart of chip (nooit de enige aanwijzing).
+        static let accentSoft = Color.dynamic(light: 0xEBEAFC, dark: 0x262B55)
 
-        /// Achtergrond van een scherm: lichtgrijs (#F2F2F7) in licht, zwart in donker.
-        static let background = Color(uiColor: .systemGroupedBackground)
-        /// Vlak van een kaart of rij: wit in licht, donkergrijs (#1C1C1E) in donker.
-        static let surface = Color(uiColor: .secondarySystemGroupedBackground)
+        /// Achtergrond van een scherm: warm off-white in licht, diep navy in donker.
+        static let background = Color.dynamic(light: 0xF7F6F2, dark: 0x0F1626)
+        /// Vlak van een kaart of rij: wit in licht, navy in donker.
+        static let surface = Color.dynamic(light: 0xFFFFFF, dark: 0x19233A)
         /// Vlak binnen een kaart (spoor van een ring, tegel, tag).
-        static let fill = Color(uiColor: .tertiarySystemFill)
+        static let fill = Color.dynamic(light: 0xEDEBE4, dark: 0x263250)
         static let separator = Color(uiColor: .separator)
+        /// Rand van een niet-gekozen keuzekaart. 3:1 tegen de achtergrond, zodat de vorm zichtbaar blijft.
+        static let outline = Color.dynamic(light: 0x8C93A3, dark: 0x6B7590)
 
-        static let primaryText = Color.primary
-        static let secondaryText = Color.secondary
+        static let primaryText = Color.dynamic(light: 0x19233A, dark: 0xF4F3EE)
+        static let secondaryText = Color.dynamic(light: 0x5B6478, dark: 0xA7AEC0)
         static let tertiaryText = Color(uiColor: .tertiaryLabel)
 
-        /// Aan-stand van een schakelaar. In donker grijs (#636366) in plaats van wit, zodat de
-        /// witte knop zichtbaar blijft (knop op spoor 3,6:1). In licht inkt.
-        static let toggleOn = Color(uiColor: UIColor { traits in
-            traits.userInterfaceStyle == .dark
-                ? UIColor(red: 0x63 / 255, green: 0x63 / 255, blue: 0x66 / 255, alpha: 1)
-                : UIColor(red: 0x1C / 255, green: 0x1C / 255, blue: 0x1E / 255, alpha: 1)
-        })
+        /// Mint als vlak, ring of symbool (niet voor kleine tekst op wit).
+        static let mint = Color.dynamic(light: 0x50BFA2, dark: 0x5FD0B2)
+        /// Mint voor tekst: donkerder in licht, zodat er 4,5:1 contrast is.
+        static let mintText = Color.dynamic(light: 0x1F7A63, dark: 0x5FD0B2)
+        /// Zachte mint-tint voor een kaart met goed nieuws (met symbool en tekst erbij).
+        static let mintSoft = Color.dynamic(light: 0xE3F5EF, dark: 0x1B3A3A)
+
+        /// Aan-stand van een schakelaar.
+        static let toggleOn = Color.dynamic(light: 0x4F46E5, dark: 0x6D6AF0)
 
         /// Vlak van de glazen hoofdknop in een toolbar (iOS 26, `.confirmationAction`). iOS zet daar
-        /// witte tekst op; in donker is inkt bijna wit, dus daar donkergrijs (#636366, wit erop 5,7:1).
-        static let toolbarProminent = toggleOn
+        /// witte tekst op; wit op #4F46E5 is 6,3:1, in licht en in donker.
+        static let toolbarProminent = Color(hex: 0x4F46E5)
 
-        /// Gelukt: geen groen meer. Gebruik inkt met een symbool (`checkmark.circle.fill`), zodat
-        /// betekenis nooit alleen van kleur afhangt.
-        static let positive = Color.primary
-        /// Waarschuwing: ook monochroom, altijd met een symbool (`exclamationmark.triangle`).
-        static let warning = Color.primary
+        /// Gelukt: mint met een symbool (`checkmark.circle.fill`), zodat betekenis nooit alleen van kleur afhangt.
+        static let positive = mintText
+        /// Waarschuwing: amber, altijd met een symbool (`exclamationmark.triangle`). Licht 5,0:1, donker 9:1.
+        static let warning = Color.dynamic(light: 0xB45309, dark: 0xF5B65B)
         /// Alleen voor fouten en destructieve acties (systeemrood, zoals in elke Apple-app).
         static let critical = Color(uiColor: .systemRed)
     }
@@ -103,15 +121,17 @@ enum Theme {
 
     /// Tekststijlen. Gebruik altijd deze of de standaard SwiftUI-stijlen; ze schalen mee met Dynamic Type.
     enum Typography {
-        static let screenTitle = Font.largeTitle.bold()
+        static let screenTitle = Font.system(.largeTitle, design: .rounded).weight(.bold)
+        /// Grote, vriendelijke titel voor onboarding en lege toestanden.
+        static let display = Font.system(.largeTitle, design: .rounded).weight(.bold)
         static let sectionTitle = Font.headline
         static let body = Font.body
         static let secondary = Font.subheadline
         static let caption = Font.footnote
         /// Grote getallen in een metriek (bijv. "45 min").
-        static let metric = Font.title2.weight(.semibold)
+        static let metric = Font.system(.title2, design: .rounded).weight(.semibold)
         /// Grote getallen bovenaan een scherm (bijv. eigen score in het leaderboard).
-        static let metricLarge = Font.largeTitle.weight(.semibold)
+        static let metricLarge = Font.system(.largeTitle, design: .rounded).weight(.semibold)
     }
 
     // MARK: Animatie
@@ -119,6 +139,8 @@ enum Theme {
     enum Motion {
         static let standard = Animation.easeInOut(duration: 0.25)
         static let gentle = Animation.spring(response: 0.4, dampingFraction: 0.9)
+        /// Keuze die "inklikt": korte veer, voor selectie van kaarten en chips.
+        static let select = Animation.spring(response: 0.3, dampingFraction: 0.75)
 
         /// Geeft `nil` terug als Reduce Motion aan staat, zodat er geen beweging is.
         static func animation(_ animation: Animation = standard, reduceMotion: Bool) -> Animation? {
@@ -214,8 +236,7 @@ struct MonochromeToggleStyle: ToggleStyle {
     }
 }
 
-/// Hoofdknop: een massief vlak in inkt met tekst in de omgekeerde kleur (zwart met wit, of
-/// wit met zwart). Volgens de HIG kleur je bij een hoofdactie het vlak, niet het label.
+/// Hoofdknop: een massief indigo vlak met witte tekst (in donker lichtindigo met navy tekst). Volgens de HIG kleur je bij een hoofdactie het vlak, niet het label.
 struct InkButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
 
@@ -228,5 +249,35 @@ struct InkButtonStyle: ButtonStyle {
             .background(Theme.Colors.accent, in: Capsule())
             .opacity(isEnabled ? (configuration.isPressed ? 0.75 : 1) : 0.35)
             .contentShape(Capsule())
+    }
+}
+
+
+// MARK: - Kleurhulpen
+
+extension Color {
+    /// Kleur uit een hexwaarde (sRGB), bijv. `Color(hex: 0x4F46E5)`.
+    init(hex: UInt32, opacity: Double = 1) {
+        self.init(.sRGB,
+                  red: Double((hex >> 16) & 0xFF) / 255,
+                  green: Double((hex >> 8) & 0xFF) / 255,
+                  blue: Double(hex & 0xFF) / 255,
+                  opacity: opacity)
+    }
+
+    /// Kleur die met licht en donker meeverandert (zonder asset-catalogus).
+    static func dynamic(light: UInt32, dark: UInt32) -> Color {
+        Color(uiColor: UIColor { traits in
+            UIColor(hex: traits.userInterfaceStyle == .dark ? dark : light)
+        })
+    }
+}
+
+extension UIColor {
+    convenience init(hex: UInt32) {
+        self.init(red: CGFloat((hex >> 16) & 0xFF) / 255,
+                  green: CGFloat((hex >> 8) & 0xFF) / 255,
+                  blue: CGFloat(hex & 0xFF) / 255,
+                  alpha: 1)
     }
 }

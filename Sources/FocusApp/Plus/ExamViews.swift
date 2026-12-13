@@ -31,9 +31,7 @@ struct ExamsView: View {
             if !plus.isPlus {
                 Section {
                     PlusLockedRow(title: L("Tentamenmodus hoort bij Plus"),
-                                  message: plan.exams.isEmpty && plan.goals.isEmpty
-                                      ? L("Tel af naar je tentamen, krijg een plan per vak en stel doelen per week.")
-                                      : L("Je tentamens en doelen blijven bewaard. Met Plus kun je ze weer bijwerken en zie je je plan op Vandaag.")) {
+                                  message: L("Tentamens toevoegen is gratis. Met Plus kies je zelf je uren-doel, stel je doelen per vak in en zie je je plan op Vandaag. Wat je al hebt, blijft bewaard.")) {
                         plus.offer(.addExam)
                     }
                 }
@@ -110,7 +108,8 @@ struct ExamsView: View {
     }
 
     private func add(_ kind: PendingAdd) {
-        guard plus.isPlus else {
+        // Een tentamen toevoegen is gratis; een doel per vak vraagt Plus.
+        guard PlusAccess.allows(kind == .exam ? .examCountdown : .subjectGoals, hasPlus: plus.isPlus) else {
             pendingAdd = kind
             plus.offer(.addExam)
             return
@@ -129,7 +128,7 @@ struct ExamsView: View {
     }
 
     private func edit(_ exam: Exam) {
-        if plus.isPlus { editingExam = exam } else { plus.offer(.addExam) }
+        editingExam = exam
     }
 }
 
@@ -257,6 +256,7 @@ private struct SubjectField: View {
 struct ExamEditor: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var plan: StudyPlanStore
+    @EnvironmentObject private var plus: PlusStore
     @Environment(\.dismiss) private var dismiss
     @State var exam: Exam
     let isNew: Bool
@@ -277,8 +277,23 @@ struct ExamEditor: View {
                 }
                 Section {
                     DatePicker("Datum", selection: $exam.date, in: (isNew ? tomorrow : .distantPast)..., displayedComponents: .date)
-                    Stepper(value: hours, in: 1...200) {
-                        Text("Doel: \(hours.wrappedValue) uur studeren")
+                    if PlusAccess.allows(.examGoalHours, hasPlus: plus.isPlus) {
+                        Stepper(value: hours, in: 1...200) {
+                            Text("Doel: \(hours.wrappedValue) uur studeren")
+                        }
+                    } else {
+                        // Eigen uren-doel is Plus. Het standaarddoel blijft zichtbaar. Geen betaalmuur in dit
+                        // scherm (twee sheets kunnen niet); de banner op het overzicht leidt naar Plus.
+                        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                            HStack {
+                                Text("Doel: \(hours.wrappedValue) uur studeren")
+                                Spacer(minLength: Theme.Spacing.s)
+                                Image(systemName: "lock.fill").foregroundStyle(.secondary).accessibilityHidden(true)
+                            }
+                            Text("Een eigen uren-doel kiezen hoort bij Plus.")
+                                .font(.footnote).foregroundStyle(.secondary)
+                        }
+                        .accessibilityElement(children: .combine)
                     }
                 } header: {
                     Text("Tentamen")
@@ -302,7 +317,7 @@ struct ExamEditor: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Bewaar") {
-                        plan.save(exam)
+                        plan.save(exam, hasPlus: plus.isPlus)
                         Haptics.success()
                         dismiss()
                     }
@@ -317,6 +332,7 @@ struct ExamEditor: View {
 struct GoalEditor: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var plan: StudyPlanStore
+    @EnvironmentObject private var plus: PlusStore
     @Environment(\.dismiss) private var dismiss
     @State var goal: SubjectGoal
     let isNew: Bool
@@ -351,7 +367,12 @@ struct GoalEditor: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Bewaar") {
-                        plan.save(goal)
+                        if plan.save(goal, hasPlus: plus.isPlus) == .requiresPlus {
+                            // Plus liep af terwijl dit scherm open stond: niets bewaard, wel uitleg.
+                            dismiss()
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { plus.offer(.addExam) }
+                            return
+                        }
                         Haptics.success()
                         dismiss()
                     }
@@ -375,7 +396,7 @@ struct ExamTodayCard: View {
 
     var body: some View {
         let upcoming = Array(ExamPlanner.upcoming(plan.exams).prefix(2))
-        if plus.isPlus, !upcoming.isEmpty {
+        if PlusAccess.allows(.examTodayCard, hasPlus: plus.isPlus), !upcoming.isEmpty {
             Card {
                 HStack(alignment: .firstTextBaseline) {
                     Text("Tentamens").font(Theme.Typography.sectionTitle).accessibilityAddTraits(.isHeader)

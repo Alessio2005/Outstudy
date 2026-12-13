@@ -64,6 +64,23 @@ final class SupabaseSocialAPI: SocialAPI {
         return try await signIn(email: email, password: password, fallbackID: nil, username: username)
     }
 
+    func socialLogin(_ credential: SocialCredential, signup: SocialSignup?) async throws -> Me {
+        struct Body: Encodable {
+            var provider: String
+            var idToken, nonce: String
+            var authorizationCode: String?
+            var username: String?
+            var isAtLeast16: Bool?
+            var acceptedPrivacyVersion: String?
+        }
+        let body = Body(provider: credential.provider.rawValue, idToken: credential.idToken, nonce: credential.nonce,
+                        authorizationCode: credential.authorizationCode,
+                        username: signup?.username, isAtLeast16: signup?.isAtLeast16,
+                        acceptedPrivacyVersion: signup == nil ? nil : SocialConfig.privacyVersion)
+        let data = try await perform("POST", "functions/v1/social-login", body: Self.encoder.encode(body), auth: false)
+        return try await finishSignIn(Self.decode(TokenResponse.self, from: data), fallbackID: nil, username: signup?.username)
+    }
+
     func logout() async {
         if tokens.load() != nil {
             // Lukt dit niet (geen netwerk), dan verloopt de sessie vanzelf op de server.
@@ -118,6 +135,14 @@ final class SupabaseSocialAPI: SocialAPI {
 
     func deleteAccount(password: String) async throws {
         try await perform("POST", "functions/v1/delete-account", body: Self.encoder.encode(["password": password]))
+        tokens.clear()
+    }
+
+    func deleteAccount(confirmedWith credential: SocialCredential) async throws {
+        struct Body: Encodable { var provider: String; var idToken: String; var nonce: String }
+        try await perform("POST", "functions/v1/delete-account",
+                          body: Self.encoder.encode(Body(provider: credential.provider.rawValue,
+                                                         idToken: credential.idToken, nonce: credential.nonce)))
         tokens.clear()
     }
 
@@ -222,7 +247,10 @@ final class SupabaseSocialAPI: SocialAPI {
     private func signIn(email: String, password: String, fallbackID: UUID?, username: String?) async throws -> Me {
         let data = try await perform("POST", "auth/v1/token", query: [URLQueryItem(name: "grant_type", value: "password")],
                                      body: Self.encoder.encode(["email": email, "password": password]), auth: false)
-        let token = try Self.decode(TokenResponse.self, from: data)
+        return try await finishSignIn(Self.decode(TokenResponse.self, from: data), fallbackID: fallbackID, username: username)
+    }
+
+    private func finishSignIn(_ token: TokenResponse, fallbackID: UUID?, username: String?) async throws -> Me {
         guard let id = token.user?.id ?? fallbackID else { throw SocialError.unexpectedResponse }
         // Eerst de tokens bewaren (met een voorlopig profiel), dan het echte profiel ophalen.
         let placeholder = tokens.load()?.me ?? Me(id: id, username: username ?? "", createdAt: Date(), sharing: SharingSettings())

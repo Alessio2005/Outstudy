@@ -35,7 +35,7 @@ hierboven.
 **Hoe verwijder ik mijn account?**
 In de app: *Account > Account verwijderen*. Je account, gebruikersnaam, vrienden en scores worden direct verwijderd
 (back-ups: zie de privacyverklaring). Je studiegegevens op je telefoon blijven staan; die wis je via
-*Meer > Instellingen > Alle gegevens wissen*. Heb je de app niet meer of ben je je wachtwoord kwijt? We hebben geen
+*Profiel > Instellingen > Alle gegevens wissen*. Heb je de app niet meer of ben je je wachtwoord kwijt? We hebben geen
 e-mailadres van je en kunnen dus niet controleren of een account van jou is. Een account dat 24 maanden niet is
 gebruikt, verwijderen we automatisch. Mail ons gerust als je hulp nodig hebt.
 

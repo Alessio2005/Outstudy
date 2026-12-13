@@ -83,7 +83,7 @@ struct MetricRow: View {
 // MARK: - Knoppen
 
 extension View {
-    /// Grote hoofdknop over de volle breedte (één per scherm): massief inkt, omgekeerde tekst.
+    /// Grote hoofdknop over de volle breedte (één per scherm): massief indigo, witte tekst.
     func primaryButtonStyle() -> some View {
         buttonStyle(InkButtonStyle())
     }
@@ -95,7 +95,7 @@ extension View {
             .buttonBorderShape(.capsule)
     }
 
-    /// Kleine hoofdknop in een kaart (bijv. "Geef toegang"). Zelfde inkt als de grote hoofdknop.
+    /// Kleine hoofdknop in een kaart (bijv. "Geef toegang"). Zelfde indigo als de grote hoofdknop.
     func compactPrimaryButtonStyle() -> some View {
         buttonStyle(InkButtonStyle())
             .font(.subheadline.weight(.semibold))
@@ -127,7 +127,7 @@ struct PrimaryButtonLabel: View {
 
 // MARK: - Lijstrijen
 
-/// Rij met een SF Symbol in inkt, een titel en een uitleg. Voor onboarding en uitleg.
+/// Rij met een SF Symbol in de accentkleur, een titel en een uitleg. Voor onboarding en uitleg.
 struct FeatureRow: View {
     let systemImage: String
     let title: String
@@ -329,4 +329,136 @@ func formatMinutes(_ minutes: Int) -> String {
     return minutes >= 60
         ? L("\(minutes / 60) u \(minutes % 60) m", comment: "Duur in uren en minuten, kort")
         : L("\(minutes) min", comment: "Duur in minuten, kort")
+}
+
+
+// MARK: - Keuzekaart
+
+/// Grote keuzekaart voor onboarding en instellingen: symbool, titel, korte uitleg.
+/// Gekozen = indigo rand, zachte indigo vulling en een vinkje (nooit alleen kleur).
+/// Niet gekozen = neutrale rand. Werkt voor enkele en meervoudige keuze; de aanroeper bepaalt dat.
+struct SelectableCard: View {
+    let title: String
+    var subtitle: String?
+    var systemImage: String?
+    let isSelected: Bool
+    let action: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        Button {
+            Haptics.selection()
+            action()
+        } label: {
+            HStack(spacing: Theme.Spacing.m) {
+                if let systemImage {
+                    Image(systemName: systemImage)
+                        .font(.title3)
+                        .foregroundStyle(isSelected ? Theme.Colors.accent : Theme.Colors.secondaryText)
+                        .frame(width: 32)
+                        .accessibilityHidden(true)
+                }
+                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                    Text(title)
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Theme.Colors.primaryText)
+                        .multilineTextAlignment(.leading)
+                    if let subtitle {
+                        Text(subtitle)
+                            .font(.subheadline)
+                            .foregroundStyle(Theme.Colors.secondaryText)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                Spacer(minLength: Theme.Spacing.s)
+                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    .font(.title3)
+                    .foregroundStyle(isSelected ? Theme.Colors.accent : Theme.Colors.outline)
+                    .accessibilityHidden(true)
+            }
+            .padding(.horizontal, Theme.Spacing.l)
+            .padding(.vertical, Theme.Spacing.m)
+            .frame(maxWidth: .infinity, minHeight: Theme.Size.minTapTarget + Theme.Spacing.s, alignment: .leading)
+            .background(isSelected ? Theme.Colors.accentSoft : Theme.Colors.surface,
+                        in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
+                    .strokeBorder(isSelected ? Theme.Colors.accent : Theme.Colors.outline.opacity(0.35),
+                                  lineWidth: isSelected ? 2 : 1)
+            )
+            .contentShape(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+            .animation(Theme.Motion.animation(Theme.Motion.select, reduceMotion: reduceMotion), value: isSelected)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+// MARK: - Uitleg en status
+
+/// Klein (i)-knopje dat een korte uitleg toont in een alert-achtig blad. Voor aanvullende uitleg
+/// op de plek waar iemand die nodig heeft; essentiële uitleg hoort gewoon in de tekst zelf.
+struct InfoButton: View {
+    let title: String
+    let message: String
+    @State private var shown = false
+
+    var body: some View {
+        Button {
+            Haptics.tap()
+            shown = true
+        } label: {
+            Image(systemName: "info.circle")
+                .font(.body)
+                .foregroundStyle(Theme.Colors.secondaryText)
+                .frame(minWidth: Theme.Size.minTapTarget, minHeight: Theme.Size.minTapTarget)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(L("Meer uitleg: \(title)", comment: "VoiceOver bij een infoknop"))
+        .alert(title, isPresented: $shown) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(message)
+        }
+    }
+}
+
+/// Kleine status-pil met symbool en tekst (bijv. "Nu", "Gekoppeld"). Kleur is nooit het enige signaal.
+struct StatusPill: View {
+    enum Tone { case accent, positive, neutral }
+
+    let text: String
+    var systemImage: String?
+    var tone: Tone = .accent
+
+    private var background: Color {
+        switch tone {
+        case .accent: return Theme.Colors.accent
+        case .positive: return Theme.Colors.mintSoft
+        case .neutral: return Theme.Colors.fill
+        }
+    }
+
+    private var foreground: Color {
+        switch tone {
+        case .accent: return Theme.Colors.onAccent
+        case .positive: return Theme.Colors.positive
+        case .neutral: return Theme.Colors.secondaryText
+        }
+    }
+
+    var body: some View {
+        HStack(spacing: Theme.Spacing.xs) {
+            if let systemImage {
+                Image(systemName: systemImage).font(.caption.weight(.bold)).accessibilityHidden(true)
+            }
+            Text(text).font(.footnote.weight(.semibold))
+        }
+        .foregroundStyle(foreground)
+        .padding(.horizontal, Theme.Spacing.s)
+        .padding(.vertical, Theme.Spacing.xxs)
+        .background(background, in: Capsule())
+    }
 }

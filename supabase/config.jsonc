@@ -187,7 +187,8 @@
   "functions": {
     "register": { "verify_jwt": false },
     "change-password": { "verify_jwt": false },
-    "delete-account": { "verify_jwt": false }
+    "delete-account": { "verify_jwt": false },
+    "social-login": { "verify_jwt": false }
   },
 
   "auth": {

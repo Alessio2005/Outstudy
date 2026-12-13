@@ -20,6 +20,8 @@ struct AuthView: View {
     @State private var error: String?
     @State private var info: String?
     @State private var choosingSharing = false
+    /// Apple- of Google-account zonder Outstudy-account: eerst een gebruikersnaam kiezen.
+    @State private var pendingSocial: SocialCredential?
 
     private enum Field { case username, password }
     @FocusState private var focus: Field?
@@ -45,6 +47,8 @@ struct AuthView: View {
         NavigationStack {
             if choosingSharing {
                 SharingSettingsView(isOnboarding: true) { dismiss() }
+            } else if let credential = pendingSocial {
+                SocialSignupView(credential: credential, onCreated: { choosingSharing = true }, onCancel: { pendingSocial = nil })
             } else {
                 form
             }
@@ -55,6 +59,16 @@ struct AuthView: View {
 
     private var form: some View {
         Form {
+            if SocialConfig.offersSocialLogin {
+                Section {
+                    SocialLoginButtons(disabled: busy) { handleSocial($0) }
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets(top: Theme.Spacing.xs, leading: 0, bottom: Theme.Spacing.xs, trailing: 0))
+                } footer: {
+                    Text("Met Apple of Google log je in zonder wachtwoord. Outstudy krijgt je naam of e-mailadres niet te zien en bewaart ze niet. Liever niet? Gebruik hieronder een gebruikersnaam en wachtwoord.")
+                }
+            }
+
             if mode == .register {
                 Section {
                     TextField("Gebruikersnaam", text: $username)
@@ -149,6 +163,34 @@ struct AuthView: View {
             Button("OK", role: .cancel) {}
         }
         .onAppear { focus = .username }
+    }
+
+    private func handleSocial(_ result: Result<SocialCredential, SocialLoginError>) {
+        switch result {
+        case let .failure(failure):
+            if failure != .cancelled {
+                Haptics.warning()
+                error = failure.localizedDescription
+            }
+        case let .success(credential):
+            busy = true
+            error = nil
+            Task {
+                defer { busy = false }
+                do {
+                    try await social.socialLogin(credential)
+                    Haptics.success()
+                    await social.syncStats(store.leaderboardStats, force: true)
+                    dismiss()
+                } catch SocialError.signupRequired {
+                    // Nieuw bij Outstudy: eerst een gebruikersnaam kiezen en de voorwaarden accepteren.
+                    pendingSocial = credential
+                } catch {
+                    Haptics.warning()
+                    self.error = error.localizedDescription
+                }
+            }
+        }
     }
 
     private func submit() {

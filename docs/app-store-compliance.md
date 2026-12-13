@@ -78,6 +78,13 @@ een **third-party of social login** (Google, Facebook enz.) gebruikt voor het ho
 moet Sign in with Apple (of gelijkwaardig) er ook bij. Kies je zelf voor Sign in with Apple, dan moet de backend bij
 accountverwijdering de tokens intrekken via de [Sign in with Apple REST API](https://developer.apple.com/documentation/signinwithapplerestapi/revoke-tokens).
 
+**Bijgewerkt (december 2026): Apple én Google zijn er nu.** Outstudy biedt "Doorgaan met Google" aan, dus "Doorgaan met
+Apple" staat er altijd naast (standaardknop van Apple, `SignInWithAppleButton`). Het account met gebruikersnaam en
+wachtwoord blijft bestaan. Apple en Google geven alleen een vaste ID; we vragen geen naam of e-mailadres (Apple:
+`requestedScopes = []`, Google: alleen scope `openid`) en bewaren die niet, dus de privacyverklaring en de labels
+(geen Email Address) blijven kloppen. Bij het verwijderen vraagt de app een verse Apple- of Google-login; de server
+verwijdert het account en trekt bij Apple het token in (`revoke`). Zie [social-login.md](social-login.md).
+
 ### A-4 Wachtwoorden en inlogveiligheid · ⏳
 Zie de eisen aan de backend hieronder (Argon2id, TLS, rate limiting, geen wachtwoord in logs).
 App: velden met `textContentType(.username)`, `.newPassword`/`.password` zodat iCloud-sleutelhanger werkt; tokens in de
@@ -181,7 +188,7 @@ met account wordt ingediend, en vul eerst de Privacy Policy URL in.
 `docs/privacy.md` klopt voor de huidige app. Voor de versie met account staat een concept klaar in
 [privacy/privacyverklaring-account.md](privacy/privacyverklaring-account.md): welke gegevens, doel, grondslag, bewaartermijn, verwerker,
 doorgifte, rechten, minimumleeftijd. Vervang `privacy.md` door die tekst in dezelfde release als het account.
-In de app staat een link naar de online verklaring (*Meer > Privacy > Volledige privacyverklaring* en *Over*).
+In de app staat een link naar de online verklaring (*Profiel > Privacy > Volledige privacyverklaring* en *Over*).
 **Alessio.** Invullijst in [privacy/README.md](privacy/README.md#invullijst) afwerken, publiceren (na akkoord), URL invullen in App Store Connect (*App Privacy >
 Privacy Policy URL*).
 
@@ -379,7 +386,7 @@ en de moderatiemailbox van 10.*
 4. **Niet alleen kleur**: status (af / gestopt, ranglijstpositie) ook met tekst of icoon.
 5. **Reduce Motion**: animaties uit of vervangen door fade als `accessibilityReduceMotion` aan staat.
 6. **Raakvlakken** minimaal 44 × 44 pt.
-7. Privacy-, voorwaarden- en supportlinks bereikbaar laten (nu in *Meer > Privacy* en *Over*); account verwijderen
+7. Privacy-, voorwaarden- en supportlinks bereikbaar laten (nu in *Profiel > Privacy* en *Over*); account verwijderen
    vindbaar in *Account*.
 8. App-icoon en screenshots zonder prijzen of tekst als "gratis" (2.3.14).
 

@@ -25,8 +25,13 @@ struct SharingSettings: Codable, Equatable {
     }
 }
 
+/// Hoe je inlogt. Oudere sessies op de telefoon kennen dit veld nog niet; dat is een wachtwoordaccount.
+enum SignInMethod: String, Codable, Equatable {
+    case password, apple, google
+}
+
 /// Het eigen account.
-/// Er is geen e-mailadres: inloggen gaat met gebruikersnaam en wachtwoord.
+/// Er is geen e-mailadres: inloggen gaat met gebruikersnaam en wachtwoord, of met Apple of Google (zonder wachtwoord).
 struct Me: Codable, Equatable {
     var id: UUID
     var username: String
@@ -35,6 +40,10 @@ struct Me: Codable, Equatable {
     var sharing: SharingSettings
     var usernameChangedAt: Date?
     var acceptedPrivacyVersion: String?
+    var signInMethod: SignInMethod?
+
+    /// Heeft dit account een wachtwoord? Apple- en Google-accounts niet.
+    var hasPassword: Bool { (signInMethod ?? .password) == .password }
 }
 
 /// Wat andere gebruikers van je zien: alleen je gebruikersnaam.

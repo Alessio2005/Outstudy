@@ -38,9 +38,15 @@ struct AccountView: View {
                 }
 
                 Section {
-                    NavigationLink("Wachtwoord wijzigen") { ChangePasswordView() }
+                    if me.hasPassword {
+                        NavigationLink("Wachtwoord wijzigen") { ChangePasswordView() }
+                    }
                     Button("Uitloggen") { confirmLogout = true }
                     Button("Uitloggen op alle apparaten") { confirmLogoutAll = true }
+                } footer: {
+                    if !me.hasPassword {
+                        Text("Je logt in met Apple of Google. Er is dus geen wachtwoord om te wijzigen of te vergeten.")
+                    }
                 }
 
                 Section {
@@ -250,10 +256,12 @@ struct ChangePasswordView: View {
     }
 }
 
-/// Account verwijderen in de app (App Store-richtlijn 5.1.1(v)). Vraagt het wachtwoord ter bevestiging.
+/// Account verwijderen in de app (App Store-richtlijn 5.1.1(v)). Vraagt het wachtwoord ter bevestiging;
+/// bij een Apple- of Google-account een nieuwe login bij dezelfde aanbieder (en Apple trekt de toegang in).
 struct DeleteAccountView: View {
     @EnvironmentObject private var social: SocialStore
     @State private var password = ""
+    @State private var socialCredential: SocialCredential?
     @State private var confirm = false
     @State private var busy = false
     @State private var error: String?
@@ -270,22 +278,44 @@ struct DeleteAccountView: View {
                 Label("Je studieblokken, XP, streak en instellingen", systemImage: "iphone")
             }
             Section {
-                SecureField("Wachtwoord", text: $password).textContentType(.password)
+                if let method = social.me?.signInMethod, !(social.me?.hasPassword ?? true) {
+                    SocialLoginButtons(intent: .confirm, only: method == .apple ? .apple : .google, disabled: busy) { result in
+                        switch result {
+                        case let .success(credential):
+                            socialCredential = credential
+                            confirm = true
+                        case let .failure(failure):
+                            if failure != .cancelled { error = failure.localizedDescription }
+                        }
+                    }
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
+                } else {
+                    SecureField("Wachtwoord", text: $password).textContentType(.password)
+                }
             } footer: {
+                if social.me?.hasPassword == false {
+                    Text("Om je account te verwijderen log je opnieuw in met Apple of Google. Bij Apple trekken we ook de toegang van Outstudy tot je Apple-account in. Verwijderen gebeurt direct en kan niet ongedaan worden gemaakt.")
+                } else {
                 Text("Verwijderen gebeurt direct en kan niet ongedaan worden gemaakt. Meldingen die je over anderen deed, bewaren we zonder je naam zolang dat nodig is voor de veiligheid van andere gebruikers.")
+                }
             }
             if let error {
                 Section { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(Theme.Colors.critical) }
             }
-            Section {
-                Button(role: .destructive) { confirm = true } label: {
-                    HStack {
-                        Spacer()
-                        if busy { ProgressView() } else { Text("Verwijder mijn account").fontWeight(.semibold) }
-                        Spacer()
+            if social.me?.hasPassword ?? true {
+                Section {
+                    Button(role: .destructive) { confirm = true } label: {
+                        HStack {
+                            Spacer()
+                            if busy { ProgressView() } else { Text("Verwijder mijn account").fontWeight(.semibold) }
+                            Spacer()
+                        }
                     }
+                    .disabled(password.isEmpty || busy)
                 }
-                .disabled(password.isEmpty || busy)
+            } else if busy {
+                Section { HStack { Spacer(); ProgressView(); Spacer() } }
             }
         }
         .navigationTitle(L("Account verwijderen"))
@@ -301,7 +331,12 @@ struct DeleteAccountView: View {
         Task {
             defer { busy = false }
             do {
-                try await social.deleteAccount(password: password)
+                if let credential = socialCredential {
+                    try await social.deleteAccount(confirmedWith: credential)
+                    socialCredential = nil
+                } else {
+                    try await social.deleteAccount(password: password)
+                }
                 password = ""
                 Haptics.success()
                 // AccountView sluit zichzelf zodra je uitgelogd bent.

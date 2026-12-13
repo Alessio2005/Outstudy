@@ -1,4 +1,6 @@
+import FamilyControls
 import SwiftUI
+import UIKit
 
 /// Tab Vandaag: in drie seconden weten wat je nu moet doen.
 /// Weekring (uren van je weekdoel), energie van vandaag, het volgende blok en je plek bij vrienden.
@@ -8,7 +10,39 @@ struct HomeView: View {
     @EnvironmentObject private var screenTime: ScreenTimeManager
     @EnvironmentObject private var studyPlan: StudyPlanStore
     @Environment(\.openTab) private var openTab
+    @Environment(\.openBlocking) private var openBlocking
     @State private var showStart = ScreenshotMode.screen == "start"
+    /// Gevuld als je op "Herhaal laatste blok" tikte: het startscherm staat dan al ingevuld.
+    @State private var repeatBlock: LastBlock?
+
+    private var nextStep: NextStep {
+        let goal = store.thisWeek.goalMinutes
+        return NextStep.resolve(.init(
+            screenTimeAuthorized: screenTime.isAuthorized,
+            listHasSelection: store.lists.contains(where: \.hasSelection),
+            hasFinishedBlock: !store.sessions.isEmpty,
+            plannedBlockNow: WeekPlan.nextBlock(rules: screenTime.rules)?.isNow() ?? false,
+            weekGoalReached: goal > 0 && store.thisWeek.minutes >= goal,
+            hasLastBlock: store.prefs.lastBlock != nil))
+    }
+
+    private func perform(_ action: NextStep.Action) {
+        switch action {
+        case .requestPermission:
+            if screenTime.authorizationStatus == .denied {
+                // iOS toont de vraag niet opnieuw; de enige weg is Instellingen.
+                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            } else {
+                Task { await screenTime.requestAuthorization() }
+            }
+        case .openBlocking:
+            openBlocking()
+        case .repeatLast:
+            Haptics.tap()
+            repeatBlock = store.prefs.lastBlock
+            showStart = true
+        }
+    }
 
     private var greeting: String {
         let hour = Calendar.current.component(.hour, from: Date())
@@ -28,14 +62,13 @@ struct HomeView: View {
                 }
                 .padding(.horizontal, Theme.Spacing.xs)
 
-                if !screenTime.isAuthorized {
-                    NoticeCard(systemImage: "lock.shield",
-                               title: L("Schermtijd-toegang nodig"),
-                               message: L("Outstudy heeft toestemming nodig om apps te blokkeren tijdens je studieblok."),
-                               actionTitle: L("Toestemming geven")) {
-                        Task { await screenTime.requestAuthorization() }
-                    }
-                }
+                // De ene volgende stap in één zin (zie NextStep): toestemming, apps kiezen, eerste blok, herhalen.
+                NextStepCard(step: nextStep, lastBlock: store.prefs.lastBlock,
+                             firstBlockMinutes: store.prefs.firstBlockMinutes,
+                             tip: store.prefs.challenge?.tip,
+                             permissionDenied: screenTime.authorizationStatus == .denied,
+                             permissionError: screenTime.isAuthorized ? nil : screenTime.lastError,
+                             perform: perform)
 
                 if store.currentSeason.isExamWeek(Date()) {
                     // Toetsweek: rustiger scherm, alleen wat je nu nodig hebt.
@@ -60,6 +93,16 @@ struct HomeView: View {
                 // Energie uit Apple Health; verschijnt alleen als het gekoppeld is en er slaap is.
                 EnergyCard()
 
+                // Gekozen in de onboarding: een tentamen op komst, maar nog niets ingesteld.
+                if store.prefs.suggestsExamSetup(hasExams: !studyPlan.upcomingExams.isEmpty) {
+                    NoticeCard(systemImage: "calendar.badge.clock",
+                               title: L("Tentamen op komst"),
+                               message: L("Zet je tentamen in je plan. Dan zie je het terug op Vandaag."),
+                               actionTitle: L("Naar Plannen")) {
+                        openTab(.plan)
+                    }
+                }
+
                 NextBlockCard(block: WeekPlan.nextBlock(rules: screenTime.rules),
                               exam: studyPlan.upcomingExams.first { $0.daysUntil() <= 21 }) {
                     openTab(.plan)
@@ -68,7 +111,7 @@ struct HomeView: View {
                 // Tentamenmodus (Plus): wat je vandaag nog moet doen voor je eerstvolgende tentamen.
                 ExamTodayCard()
 
-                if !store.currentSeason.isExamWeek(Date()) {
+                if !store.currentSeason.isExamWeek(Date()) && store.prefs.showsRankOnHome {
                     RankSummaryCard(openLeaderboard: { openTab(.together) })
                 }
 
@@ -110,11 +153,13 @@ struct HomeView: View {
             .floatingBottomBar {
                 Button {
                     Haptics.tap()
+                    repeatBlock = nil
                     showStart = true
                 } label: {
                     PrimaryButtonLabel(L("Start studieblok"), systemImage: "play.fill")
                 }
                 .primaryButtonStyle()
+                .accessibilityHint(L("Kies een taak en zet je afleiding op slot"))
                 .padding(.horizontal, Theme.Spacing.screen)
                 .padding(.bottom, Theme.Spacing.s)
                 .frame(maxWidth: 600)
@@ -122,7 +167,82 @@ struct HomeView: View {
             .navigationTitle(L("Vandaag"))
             .profileToolbar()
             .sheet(isPresented: $showStart) {
-                StartSessionView()
+                StartSessionView(prefill: repeatBlock)
+            }
+        }
+    }
+}
+
+// MARK: - Volgende stap
+
+/// Eén kaart bovenaan Vandaag die zegt wat je nu het beste kunt doen, met zo nodig één knop.
+struct NextStepCard: View {
+    let step: NextStep
+    let lastBlock: LastBlock?
+    /// Duur van het eerste blok volgens je onboarding (15 minuten als beginnen lastig is).
+    var firstBlockMinutes = BlockLength.defaultMinutes
+    /// Je persoonlijke tip uit de onboarding, alleen bij het eerste blok.
+    var tip: String?
+    /// iOS heeft Schermtijd geweigerd: de vraag komt niet terug en Instellingen is de weg.
+    var permissionDenied = false
+    /// Waarom de toestemmingsvraag niet lukte.
+    var permissionError: String?
+    let perform: (NextStep.Action) -> Void
+
+    private var content: (icon: String, title: String, message: String, button: String?) {
+        switch step {
+        case .allowBlocking where permissionDenied:
+            return ("lock.shield", L("Schermtijd staat uit voor Outstudy"),
+                    L("iOS heeft de toestemming niet gegeven of ingetrokken. Zet Schermtijd voor Outstudy aan in Instellingen, of ga nu verder zonder: dan start er nog geen studieblok."),
+                    L("Open Instellingen"))
+        case .allowBlocking:
+            return ("lock.shield", L("Sta blokkeren toe"),
+                    L("Outstudy zet apps op slot met Schermtijd van iOS. Zonder jouw toestemming kan er geen studieblok starten."),
+                    L("Toestemming geven"))
+        case .chooseApps:
+            return ("lock", L("Kies wat op slot gaat"),
+                    L("Je blokkeerlijst is nog leeg. Kies de apps en websites die je afleiden; zonder lijst kan een blok niet starten."),
+                    L("Kies apps"))
+        case .firstBlock:
+            return ("play.circle", L("Begin met één klein blok"),
+                    L("Kies één taak en start. \(firstBlockMinutes) minuten is genoeg: je apps gaan op slot tot het blok klaar is."), nil)
+        case .plannedBlockNow:
+            return ("clock", L("Je vaste studietijd loopt nu"),
+                    L("Start een blok, dan telt het mee voor je weekdoel."), nil)
+        case .weekGoalReached:
+            return ("checkmark.circle", L("Weekdoel gehaald"),
+                    L("Een extra blok is bonus. Rust mag ook: rustdagen tellen mee."), nil)
+        case .repeatLast:
+            return ("arrow.counterclockwise", L("Ga verder waar je bleef"),
+                    lastBlock?.summary ?? L("Begin met hetzelfde blok als de vorige keer."),
+                    L("Herhaal laatste blok"))
+        case .startBlock:
+            return ("play.circle", L("Klaar voor een nieuw blok?"),
+                    L("Kies één taak en start. Je apps gaan op slot tot het blok klaar is."), nil)
+        }
+    }
+
+    var body: some View {
+        let c = content
+        Card {
+            Label(c.title, systemImage: c.icon).font(.headline)
+            Text(c.message).font(.subheadline).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            if step == .firstBlock, let tip {
+                Label(tip, systemImage: "lightbulb")
+                    .font(.footnote).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if step == .allowBlocking, let permissionError {
+                Text(verbatim: permissionError)
+                    .font(.footnote).foregroundStyle(Theme.Colors.critical)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let button = c.button, let action = step.action {
+                Button(button) { perform(action) }
+                    .compactPrimaryButtonStyle()
+                    .frame(minHeight: Theme.Size.minTapTarget)
+                    .padding(.top, Theme.Spacing.xs)
             }
         }
     }

@@ -10,6 +10,7 @@ struct FocusApp: App {
     @StateObject private var plus = PlusStore()
     @StateObject private var studyPlan = StudyPlanStore()
     /// Gekozen taal (leeg = volg iOS). Bij een wissel wordt de hele interface opnieuw opgebouwd.
+    @Environment(\.scenePhase) private var scenePhase
     @AppStorage(AppLanguage.groupKey, store: FocusShared.defaults) private var language = ""
 
     init() {
@@ -43,9 +44,17 @@ struct FocusApp: App {
                     }
                 }
                 // Outstudy Plus: prijzen ophalen en controleren of het abonnement nog loopt.
+                // Eerst de rechten (lokaal en snel), dan de prijzen (netwerk): Plus hoeft niet op het netwerk te wachten.
                 .task {
-                    await plus.loadProducts()
+                    // Lokale meting van betaalmuur en aankoop: alleen tellers op dit toestel.
+                    let appStore = store
+                    plus.onFunnelEvent = { [weak appStore] event in appStore?.updateFunnel { $0.record(event) } }
                     await plus.refreshEntitlements()
+                    await plus.loadProducts()
+                }
+                // Meldingen kunnen in Instellingen zijn aangezet: dan alsnog de herinnering voor het einde van de proef plannen.
+                .onChange(of: scenePhase) { phase in
+                    if phase == .active { Task { await plus.scheduleTrialReminder() } }
                 }
         }
     }

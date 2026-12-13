@@ -5,6 +5,9 @@ import Foundation
 
 /// Een tentamen met een datum en een doel in studie-uren voor dat vak.
 struct Exam: Codable, Equatable, Identifiable {
+    /// Uren-doel van een tentamen zonder eigen keuze (20 uur).
+    static let defaultGoalMinutes = 20 * 60
+
     var id = UUID()
     /// Vak zoals het ook bij studieblokken heet ("Statistiek"). Blokken met dit vak tellen mee.
     var subject: String
@@ -12,7 +15,7 @@ struct Exam: Codable, Equatable, Identifiable {
     var date: Date
     /// Doel: zoveel minuten wil je in totaal voor dit tentamen studeren.
     /// Standaard 20 uur; aanpassen kan in de tentamenmodus (Plus).
-    var goalMinutes: Int = 20 * 60
+    var goalMinutes: Int = Exam.defaultGoalMinutes
     /// Blokken vanaf deze dag tellen mee. Standaard de dag waarop je het tentamen toevoegde.
     var countFrom: Date = Date()
 }

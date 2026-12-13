@@ -1,0 +1,452 @@
+{
+ "%lld van %lld": {
+  "nl": "%lld van %lld",
+  "en": "%lld of %lld",
+  "de": "%lld von %lld",
+  "fr": "%lld sur %lld",
+  "es": "%lld de %lld",
+  "it": "%lld di %lld",
+  "pt-BR": "%lld de %lld",
+  "tr": "%lld / %lld"
+ },
+ "Terug": {
+  "nl": "Terug",
+  "en": "Back",
+  "de": "Zurück",
+  "fr": "Retour",
+  "es": "Atrás",
+  "it": "Indietro",
+  "pt-BR": "Voltar",
+  "tr": "Geri"
+ },
+ "Maak mijn plan": {
+  "nl": "Maak mijn plan",
+  "en": "Make my plan",
+  "de": "Meinen Plan erstellen",
+  "fr": "Créer mon plan",
+  "es": "Crear mi plan",
+  "it": "Crea il mio piano",
+  "pt-BR": "Criar meu plano",
+  "tr": "Planımı oluştur"
+ },
+ "Start %lld minuten": {
+  "nl": "Start %lld minuten",
+  "en": "Start %lld minutes",
+  "de": "%lld Minuten starten",
+  "fr": "Démarrer %lld minutes",
+  "es": "Empezar %lld minutos",
+  "it": "Avvia %lld minuti",
+  "pt-BR": "Iniciar %lld minutos",
+  "tr": "%lld dakikayı başlat"
+ },
+ "Probeer nu %lld minuten": {
+  "nl": "Probeer nu %lld minuten",
+  "en": "Try %lld minutes now",
+  "de": "Probier jetzt %lld Minuten",
+  "fr": "Essaie %lld minutes maintenant",
+  "es": "Prueba %lld minutos ahora",
+  "it": "Prova ora %lld minuti",
+  "pt-BR": "Experimente %lld minutos agora",
+  "tr": "Şimdi %lld dakika dene"
+ },
+ "Acht korte vragen maken Outstudy persoonlijk. Je kunt elke vraag overslaan, en alles blijft op je iPhone.": {
+  "nl": "Acht korte vragen maken Outstudy persoonlijk. Je kunt elke vraag overslaan, en alles blijft op je iPhone.",
+  "en": "Eight short questions make Outstudy personal. You can skip any question, and everything stays on your iPhone.",
+  "de": "Acht kurze Fragen machen Outstudy persönlich. Du kannst jede Frage überspringen, und alles bleibt auf deinem iPhone.",
+  "fr": "Huit questions rapides personnalisent Outstudy. Tu peux passer chaque question, et tout reste sur ton iPhone.",
+  "es": "Ocho preguntas breves personalizan Outstudy. Puedes saltarte cualquiera, y todo se queda en tu iPhone.",
+  "it": "Otto brevi domande rendono Outstudy personale. Puoi saltare ogni domanda e tutto resta sul tuo iPhone.",
+  "pt-BR": "Oito perguntas rápidas personalizam o Outstudy. Você pode pular qualquer uma, e tudo fica no seu iPhone.",
+  "tr": "Sekiz kısa soru Outstudy'yi sana göre uyarlar. İstediğin soruyu atlayabilirsin, her şey iPhone'unda kalır."
+ },
+ "MBO": {
+  "nl": "MBO",
+  "en": "Vocational (MBO)",
+  "de": "MBO",
+  "fr": "MBO",
+  "es": "MBO",
+  "it": "MBO",
+  "pt-BR": "MBO",
+  "tr": "MBO"
+ },
+ "HBO": {
+  "nl": "HBO",
+  "en": "Applied sciences (HBO)",
+  "de": "HBO",
+  "fr": "HBO",
+  "es": "HBO",
+  "it": "HBO",
+  "pt-BR": "HBO",
+  "tr": "HBO"
+ },
+ "Universiteit": {
+  "nl": "Universiteit",
+  "en": "University",
+  "de": "Universität",
+  "fr": "Université",
+  "es": "Universidad",
+  "it": "Università",
+  "pt-BR": "Universidade",
+  "tr": "Üniversite"
+ },
+ "Anders": {
+  "nl": "Anders",
+  "en": "Other",
+  "de": "Anderes",
+  "fr": "Autre",
+  "es": "Otro",
+  "it": "Altro",
+  "pt-BR": "Outro",
+  "tr": "Diğer"
+ },
+ "Beginnen": {
+  "nl": "Beginnen",
+  "en": "Getting started",
+  "de": "Anfangen",
+  "fr": "Commencer",
+  "es": "Empezar",
+  "it": "Cominciare",
+  "pt-BR": "Começar",
+  "tr": "Başlamak"
+ },
+ "Gefocust blijven": {
+  "nl": "Gefocust blijven",
+  "en": "Staying focused",
+  "de": "Konzentriert bleiben",
+  "fr": "Rester concentré",
+  "es": "Mantener el foco",
+  "it": "Restare concentrato",
+  "pt-BR": "Manter o foco",
+  "tr": "Odakta kalmak"
+ },
+ "Je studie plannen": {
+  "nl": "Je studie plannen",
+  "en": "Planning my studies",
+  "de": "Mein Studium planen",
+  "fr": "Planifier mes études",
+  "es": "Planificar mis estudios",
+  "it": "Pianificare lo studio",
+  "pt-BR": "Planejar meus estudos",
+  "tr": "Çalışmayı planlamak"
+ },
+ "Druk van tentamens": {
+  "nl": "Druk van tentamens",
+  "en": "Exam pressure",
+  "de": "Prüfungsdruck",
+  "fr": "Pression des examens",
+  "es": "Presión de los exámenes",
+  "it": "Pressione degli esami",
+  "pt-BR": "Pressão das provas",
+  "tr": "Sınav baskısı"
+ },
+ "Je eerste blok is kort: 15 minuten. Beginnen is het moeilijkst, en een klein begin telt al.": {
+  "nl": "Je eerste blok is kort: 15 minuten. Beginnen is het moeilijkst, en een klein begin telt al.",
+  "en": "Your first block is short: 15 minutes. Starting is the hardest part, and a small start already counts.",
+  "de": "Dein erster Block ist kurz: 15 Minuten. Anfangen ist am schwersten, und ein kleiner Anfang zählt schon.",
+  "fr": "Ton premier bloc est court : 15 minutes. Commencer est le plus dur, et un petit début compte déjà.",
+  "es": "Tu primer bloque es corto: 15 minutos. Empezar es lo más difícil, y un comienzo pequeño ya cuenta.",
+  "it": "Il tuo primo blocco è breve: 15 minuti. Iniziare è la parte più difficile e anche un piccolo inizio conta.",
+  "pt-BR": "Seu primeiro bloco é curto: 15 minutos. Começar é o mais difícil, e um começo pequeno já conta.",
+  "tr": "İlk bloğun kısa: 15 dakika. Başlamak en zor kısımdır ve küçük bir başlangıç bile sayılır."
+ },
+ "Je apps gaan op slot en alles wat je te binnen schiet zet je op de parkeerlijst. Zo blijf je zitten.": {
+  "nl": "Je apps gaan op slot en alles wat je te binnen schiet zet je op de parkeerlijst. Zo blijf je zitten.",
+  "en": "Your apps get locked and anything that pops into your head goes on the parking list. That keeps you at it.",
+  "de": "Deine Apps werden gesperrt, und alles, was dir einfällt, kommt auf die Parkliste. So bleibst du dran.",
+  "fr": "Tes applis sont verrouillées et tout ce qui te passe par la tête va sur la liste de parking. Tu restes ainsi dans le bloc.",
+  "es": "Tus apps se bloquean y todo lo que se te ocurra va a la lista de aparcados. Así sigues con lo tuyo.",
+  "it": "Le tue app vengono bloccate e tutto ciò che ti viene in mente va nella lista parcheggio. Così resti sul pezzo.",
+  "pt-BR": "Seus apps são bloqueados e tudo o que vier à cabeça vai para a lista de estacionamento. Assim você não perde o foco.",
+  "tr": "Uygulamaların kilitlenir, aklına gelen her şey park listesine gider. Böylece işine devam edersin."
+ },
+ "Plan je volgende blok meteen na elk blok. Dan hoef je niet meer te kiezen wanneer.": {
+  "nl": "Plan je volgende blok meteen na elk blok. Dan hoef je niet meer te kiezen wanneer.",
+  "en": "Plan your next block right after each block. Then you never have to decide when.",
+  "de": "Plane deinen nächsten Block direkt nach jedem Block. Dann musst du nie mehr entscheiden, wann.",
+  "fr": "Planifie ton prochain bloc juste après chaque bloc. Plus besoin de choisir quand.",
+  "es": "Planifica tu siguiente bloque justo después de cada bloque. Así no tienes que decidir cuándo.",
+  "it": "Pianifica il blocco successivo subito dopo ogni blocco. Così non devi più scegliere quando.",
+  "pt-BR": "Planeje seu próximo bloco logo após cada bloco. Assim você não precisa decidir quando.",
+  "tr": "Bir sonraki bloğunu her bloktan hemen sonra planla. Böylece ne zaman yapacağına karar vermen gerekmez."
+ },
+ "Kleine blokken met rust ertussen. Een gemiste dag kost niets.": {
+  "nl": "Kleine blokken met rust ertussen. Een gemiste dag kost niets.",
+  "en": "Small blocks with rest in between. A missed day costs nothing.",
+  "de": "Kleine Blöcke mit Pausen dazwischen. Ein verpasster Tag kostet nichts.",
+  "fr": "De petits blocs avec du repos entre les deux. Un jour manqué ne coûte rien.",
+  "es": "Bloques pequeños con descanso entre ellos. Un día perdido no cuesta nada.",
+  "it": "Blocchi piccoli con pause in mezzo. Un giorno saltato non costa nulla.",
+  "pt-BR": "Blocos pequenos com descanso entre eles. Um dia perdido não custa nada.",
+  "tr": "Aralarda dinlenmeli küçük bloklar. Kaçırılan bir gün hiçbir şeye mal olmaz."
+ },
+ "Binnen 2 weken": {
+  "nl": "Binnen 2 weken",
+  "en": "Within 2 weeks",
+  "de": "Innerhalb von 2 Wochen",
+  "fr": "Dans les 2 semaines",
+  "es": "En menos de 2 semanas",
+  "it": "Entro 2 settimane",
+  "pt-BR": "Em até 2 semanas",
+  "tr": "2 hafta içinde"
+ },
+ "Over 2 tot 6 weken": {
+  "nl": "Over 2 tot 6 weken",
+  "en": "In 2 to 6 weeks",
+  "de": "In 2 bis 6 Wochen",
+  "fr": "Dans 2 à 6 semaines",
+  "es": "En 2 a 6 semanas",
+  "it": "Tra 2 e 6 settimane",
+  "pt-BR": "Em 2 a 6 semanas",
+  "tr": "2 ila 6 hafta sonra"
+ },
+ "Geen tentamens": {
+  "nl": "Geen tentamens",
+  "en": "No exams",
+  "de": "Keine Prüfungen",
+  "fr": "Pas d'examens",
+  "es": "Sin exámenes",
+  "it": "Nessun esame",
+  "pt-BR": "Sem provas",
+  "tr": "Sınav yok"
+ },
+ "Alleen": {
+  "nl": "Alleen",
+  "en": "On my own",
+  "de": "Allein",
+  "fr": "Seul",
+  "es": "Solo",
+  "it": "Da solo",
+  "pt-BR": "Sozinho",
+  "tr": "Tek başıma"
+ },
+ "Met vrienden": {
+  "nl": "Met vrienden",
+  "en": "With friends",
+  "de": "Mit Freunden",
+  "fr": "Avec des amis",
+  "es": "Con amigos",
+  "it": "Con gli amici",
+  "pt-BR": "Com amigos",
+  "tr": "Arkadaşlarla"
+ },
+ "Wat voor opleiding doe je?": {
+  "nl": "Wat voor opleiding doe je?",
+  "en": "What kind of study do you do?",
+  "de": "Was für ein Studium machst du?",
+  "fr": "Quel type d'études fais-tu ?",
+  "es": "¿Qué tipo de estudios haces?",
+  "it": "Che tipo di studi fai?",
+  "pt-BR": "Que tipo de curso você faz?",
+  "tr": "Nasıl bir eğitim alıyorsun?"
+ },
+ "Daar stemmen we je weekdoel op af.": {
+  "nl": "Daar stemmen we je weekdoel op af.",
+  "en": "We use it to match your weekly goal.",
+  "de": "Darauf stimmen wir dein Wochenziel ab.",
+  "fr": "On adapte ton objectif de la semaine en conséquence.",
+  "es": "Ajustamos tu objetivo semanal a ello.",
+  "it": "Ci adattiamo il tuo obiettivo settimanale.",
+  "pt-BR": "Ajustamos sua meta semanal a isso.",
+  "tr": "Haftalık hedefini buna göre ayarlarız."
+ },
+ "Daar stemmen we je blokkeerlijst en tips op af.": {
+  "nl": "Daar stemmen we je blokkeerlijst en tips op af.",
+  "en": "We use it to tune your block list and tips.",
+  "de": "Darauf stimmen wir deine Sperrliste und Tipps ab.",
+  "fr": "On adapte ta liste de blocage et les conseils en conséquence.",
+  "es": "Ajustamos tu lista de bloqueo y los consejos a ello.",
+  "it": "Ci adattiamo la lista di blocco e i consigli.",
+  "pt-BR": "Ajustamos sua lista de bloqueio e as dicas a isso.",
+  "tr": "Engelleme listeni ve ipuçlarını buna göre ayarlarız."
+ },
+ "Wat is het lastigst aan studeren?": {
+  "nl": "Wat is het lastigst aan studeren?",
+  "en": "What is hardest about studying?",
+  "de": "Was fällt dir beim Lernen am schwersten?",
+  "fr": "Qu'est-ce qui est le plus dur dans les études ?",
+  "es": "¿Qué es lo más difícil de estudiar?",
+  "it": "Qual è la cosa più difficile dello studio?",
+  "pt-BR": "O que é mais difícil no estudo?",
+  "tr": "Çalışırken en zor olan ne?"
+ },
+ "Kies wat het meest op jou lijkt.": {
+  "nl": "Kies wat het meest op jou lijkt.",
+  "en": "Pick what sounds most like you.",
+  "de": "Wähle, was am ehesten auf dich zutrifft.",
+  "fr": "Choisis ce qui te ressemble le plus.",
+  "es": "Elige lo que más se parezca a ti.",
+  "it": "Scegli ciò che ti somiglia di più.",
+  "pt-BR": "Escolha o que mais combina com você.",
+  "tr": "Sana en çok uyanı seç."
+ },
+ "Daar plannen we je volgende blok op.": {
+  "nl": "Daar plannen we je volgende blok op.",
+  "en": "We plan your next block around it.",
+  "de": "Danach planen wir deinen nächsten Block.",
+  "fr": "On planifie ton prochain bloc à ce moment.",
+  "es": "Planificamos tu siguiente bloque en ese momento.",
+  "it": "Pianifichiamo il prossimo blocco in quel momento.",
+  "pt-BR": "Planejamos seu próximo bloco nesse horário.",
+  "tr": "Bir sonraki bloğunu buna göre planlarız."
+ },
+ "Hoe lang kun je meestal gefocust blijven?": {
+  "nl": "Hoe lang kun je meestal gefocust blijven?",
+  "en": "How long can you usually stay focused?",
+  "de": "Wie lange kannst du dich meist konzentrieren?",
+  "fr": "Combien de temps peux-tu généralement rester concentré ?",
+  "es": "¿Cuánto tiempo sueles poder mantener el foco?",
+  "it": "Per quanto tempo riesci di solito a restare concentrato?",
+  "pt-BR": "Por quanto tempo você costuma conseguir manter o foco?",
+  "tr": "Genellikle ne kadar süre odaklanabilirsin?"
+ },
+ "Dit wordt de standaardduur van een blok. Je past hem bij elk blok aan als je wilt.": {
+  "nl": "Dit wordt de standaardduur van een blok. Je past hem bij elk blok aan als je wilt.",
+  "en": "This becomes the default length of a block. You can change it for any block.",
+  "de": "Das wird die Standarddauer eines Blocks. Du kannst sie bei jedem Block ändern.",
+  "fr": "Ce sera la durée par défaut d'un bloc. Tu peux la modifier pour chaque bloc.",
+  "es": "Será la duración predeterminada de un bloque. Puedes cambiarla en cada bloque.",
+  "it": "Sarà la durata predefinita di un blocco. Puoi cambiarla per ogni blocco.",
+  "pt-BR": "Essa será a duração padrão de um bloco. Você pode mudá-la em cada bloco.",
+  "tr": "Bu, bir bloğun varsayılan süresi olur. İstediğin blokta değiştirebilirsin."
+ },
+ "Een haalbaar doel werkt beter dan een groot doel.": {
+  "nl": "Een haalbaar doel werkt beter dan een groot doel.",
+  "en": "A doable goal works better than a big one.",
+  "de": "Ein erreichbares Ziel funktioniert besser als ein großes.",
+  "fr": "Un objectif réaliste marche mieux qu'un grand objectif.",
+  "es": "Un objetivo alcanzable funciona mejor que uno grande.",
+  "it": "Un obiettivo realistico funziona meglio di uno grande.",
+  "pt-BR": "Uma meta realista funciona melhor do que uma grande.",
+  "tr": "Ulaşılabilir bir hedef, büyük bir hedeften daha iyi işler."
+ },
+ "Suggestie bij %@: %lld uur": {
+  "nl": "Suggestie bij %@: %lld uur",
+  "en": "Suggestion for %@: %lld hours",
+  "de": "Vorschlag für %@: %lld Stunden",
+  "fr": "Suggestion pour %@ : %lld heures",
+  "es": "Sugerencia para %@: %lld horas",
+  "it": "Suggerimento per %@: %lld ore",
+  "pt-BR": "Sugestão para %@: %lld horas",
+  "tr": "%@ için öneri: %lld saat"
+ },
+ "Wanneer is je volgende tentamen?": {
+  "nl": "Wanneer is je volgende tentamen?",
+  "en": "When is your next exam?",
+  "de": "Wann ist deine nächste Prüfung?",
+  "fr": "Quand est ton prochain examen ?",
+  "es": "¿Cuándo es tu próximo examen?",
+  "it": "Quando è il tuo prossimo esame?",
+  "pt-BR": "Quando é sua próxima prova?",
+  "tr": "Bir sonraki sınavın ne zaman?"
+ },
+ "Komt er een aan, dan helpt Vandaag je het in te stellen.": {
+  "nl": "Komt er een aan, dan helpt Vandaag je het in te stellen.",
+  "en": "If one is coming up, Today helps you set it up.",
+  "de": "Steht eine an, hilft dir Heute, sie einzutragen.",
+  "fr": "S'il y en a un à venir, Aujourd'hui t'aide à le configurer.",
+  "es": "Si hay uno próximo, Hoy te ayuda a configurarlo.",
+  "it": "Se ce n'è uno in arrivo, Oggi ti aiuta a impostarlo.",
+  "pt-BR": "Se houver uma chegando, o Hoje ajuda você a configurá-la.",
+  "tr": "Yaklaşan bir sınav varsa Bugün onu ayarlamana yardım eder."
+ },
+ "Studeer je liever alleen of samen?": {
+  "nl": "Studeer je liever alleen of samen?",
+  "en": "Do you prefer studying alone or together?",
+  "de": "Lernst du lieber allein oder zusammen?",
+  "fr": "Tu préfères étudier seul ou à plusieurs ?",
+  "es": "¿Prefieres estudiar solo o acompañado?",
+  "it": "Preferisci studiare da solo o insieme?",
+  "pt-BR": "Você prefere estudar sozinho ou junto?",
+  "tr": "Tek başına mı, birlikte mi çalışmayı seversin?"
+ },
+ "Kies je alleen, dan houden we de ranglijst van Vandaag weg. Vrienden toevoegen kan altijd.": {
+  "nl": "Kies je alleen, dan houden we de ranglijst van Vandaag weg. Vrienden toevoegen kan altijd.",
+  "en": "If you pick alone, we keep the leaderboard off Today. You can always add friends later.",
+  "de": "Wenn du allein wählst, blenden wir die Rangliste auf Heute aus. Freunde hinzufügen geht immer.",
+  "fr": "Si tu choisis seul, on masque le classement dans Aujourd'hui. Tu peux toujours ajouter des amis.",
+  "es": "Si eliges solo, ocultamos la clasificación en Hoy. Siempre puedes añadir amigos.",
+  "it": "Se scegli da solo, nascondiamo la classifica da Oggi. Puoi sempre aggiungere amici.",
+  "pt-BR": "Se escolher sozinho, escondemos o ranking no Hoje. Você sempre pode adicionar amigos.",
+  "tr": "Tek başına seçersen sıralamayı Bugün'den kaldırırız. Arkadaş eklemek her zaman mümkün."
+ },
+ "Jouw studieplan": {
+  "nl": "Jouw studieplan",
+  "en": "Your study plan",
+  "de": "Dein Lernplan",
+  "fr": "Ton plan d'étude",
+  "es": "Tu plan de estudio",
+  "it": "Il tuo piano di studio",
+  "pt-BR": "Seu plano de estudo",
+  "tr": "Çalışma planın"
+ },
+ "Dit stelt Outstudy voor je in. Je kunt het bij elk blok aanpassen.": {
+  "nl": "Dit stelt Outstudy voor je in. Je kunt het bij elk blok aanpassen.",
+  "en": "This is what Outstudy sets up for you. You can adjust it for every block.",
+  "de": "Das richtet Outstudy für dich ein. Du kannst es bei jedem Block anpassen.",
+  "fr": "Voici ce qu'Outstudy configure pour toi. Tu peux l'ajuster à chaque bloc.",
+  "es": "Esto es lo que Outstudy configura para ti. Puedes ajustarlo en cada bloque.",
+  "it": "Ecco cosa imposta Outstudy per te. Puoi modificarlo a ogni blocco.",
+  "pt-BR": "É isso que o Outstudy configura para você. Você pode ajustar a cada bloco.",
+  "tr": "Outstudy senin için bunları ayarlar. Her blokta değiştirebilirsin."
+ },
+ "Standaard blokduur": {
+  "nl": "Standaard blokduur",
+  "en": "Default block length",
+  "de": "Standard-Blockdauer",
+  "fr": "Durée de bloc par défaut",
+  "es": "Duración de bloque habitual",
+  "it": "Durata blocco predefinita",
+  "pt-BR": "Duração padrão do bloco",
+  "tr": "Varsayılan blok süresi"
+ },
+ "%lld uur per week": {
+  "nl": "%lld uur per week",
+  "en": "%lld hours a week",
+  "de": "%lld Stunden pro Woche",
+  "fr": "%lld heures par semaine",
+  "es": "%lld horas por semana",
+  "it": "%lld ore a settimana",
+  "pt-BR": "%lld horas por semana",
+  "tr": "Haftada %lld saat"
+ },
+ "Voorgesteld volgend blok": {
+  "nl": "Voorgesteld volgend blok",
+  "en": "Suggested next block",
+  "de": "Vorgeschlagener nächster Block",
+  "fr": "Prochain bloc suggéré",
+  "es": "Siguiente bloque sugerido",
+  "it": "Prossimo blocco suggerito",
+  "pt-BR": "Próximo bloco sugerido",
+  "tr": "Önerilen sonraki blok"
+ },
+ "Tentamen op komst": {
+  "nl": "Tentamen op komst",
+  "en": "Exam coming up",
+  "de": "Prüfung steht an",
+  "fr": "Examen à venir",
+  "es": "Examen próximo",
+  "it": "Esame in arrivo",
+  "pt-BR": "Prova chegando",
+  "tr": "Yaklaşan sınav"
+ },
+ "Zet je tentamen in je plan. Dan zie je het terug op Vandaag.": {
+  "nl": "Zet je tentamen in je plan. Dan zie je het terug op Vandaag.",
+  "en": "Add your exam to your plan. Then you'll see it on Today.",
+  "de": "Trag deine Prüfung in deinen Plan ein. Dann siehst du sie auf Heute.",
+  "fr": "Ajoute ton examen à ton plan. Tu le retrouveras dans Aujourd'hui.",
+  "es": "Añade tu examen a tu plan. Así lo verás en Hoy.",
+  "it": "Aggiungi l'esame al tuo piano. Lo vedrai in Oggi.",
+  "pt-BR": "Adicione sua prova ao plano. Assim você a vê no Hoje.",
+  "tr": "Sınavını planına ekle. Bugün'de görürsün."
+ },
+ "Naar Plannen": {
+  "nl": "Naar Plannen",
+  "en": "Go to Plan",
+  "de": "Zu Planen",
+  "fr": "Aller à Planifier",
+  "es": "Ir a Planificar",
+  "it": "Vai a Pianifica",
+  "pt-BR": "Ir para Planejar",
+  "tr": "Planla'ya git"
+ }
+}

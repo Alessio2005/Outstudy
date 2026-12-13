@@ -30,6 +30,11 @@ struct EnergyCard: View {
                                 Text(level.hint)
                                     .font(Theme.Typography.secondary)
                                     .foregroundStyle(.secondary)
+                                if let facts = EnergyFormat.facts(reading) {
+                                    Text(facts)
+                                        .font(Theme.Typography.caption)
+                                        .foregroundStyle(.secondary)
+                                }
                             } else {
                                 // Geen slaap van vannacht: neutraal, geen fout of verwijt.
                                 Text(L("Nog geen slaap van afgelopen nacht in Apple Health."))
@@ -64,7 +69,7 @@ struct HealthConnectCard: View {
                 Label(L("Klaar. Als er slaapgegevens zijn, zie je je energie op Vandaag."), systemImage: "checkmark")
                     .font(Theme.Typography.secondary)
             } else {
-                Text(L("Zie elke dag op Vandaag hoe uitgerust je bent, op basis van je slaap. Outstudy leest alleen slaap en stappen, en alles blijft op je iPhone."))
+                Text(L("Zie op Vandaag hoe uitgerust je bent en welke bloklengte daarbij past. Outstudy leest alleen je slaap en stappen, schrijft niets naar Apple Health en houdt alles op je iPhone. iOS laat je zelf kiezen wat je deelt."))
                     .font(Theme.Typography.secondary)
                     .foregroundStyle(.secondary)
                 Button {
@@ -96,13 +101,23 @@ struct EnergySettingsView: View {
 
     var body: some View {
         Form {
+            if let reading = energy.reading, energy.isEnabled, energy.access == .requested {
+                EnergyDashboardSection(reading: reading)
+            }
+
             Section {
                 Toggle(L("Energie op Vandaag"), isOn: Binding(
                     get: { energy.isEnabled },
                     set: { value in Task { await energy.setEnabled(value) } }
                 ))
             } footer: {
-                Text(L("Outstudy leest je slaap en stappen uit Apple Health en toont één woord: uitgerust, normaal of kort geslapen. Energie telt nooit mee voor XP, de ranglijst of vrienden."))
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                    Text(L("Zo gaat Outstudy met je gegevens om"))
+                        .fontWeight(.semibold)
+                    Label(L("Leest alleen je slaap en stappen, en schrijft niets naar Apple Health."), systemImage: "eye")
+                    Label(L("Blijft op je iPhone: niet naar de server, vrienden of iCloud."), systemImage: "iphone")
+                    Label(L("Telt niet mee voor XP, munten of de ranglijst."), systemImage: "xmark.circle")
+                }
             }
 
             Section {
@@ -163,7 +178,63 @@ struct EnergySettingsView: View {
     }
 }
 
+/// Bovenaan Meer > Energie: wat Outstudy van vandaag ziet, in gewone woorden, met een optionele tip.
+struct EnergyDashboardSection: View {
+    let reading: EnergyReading
+
+    var body: some View {
+        Section {
+            if let level = reading.level {
+                Label {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                        Text(level.word).font(.headline)
+                        Text(level.hint).font(Theme.Typography.secondary).foregroundStyle(.secondary)
+                    }
+                } icon: {
+                    Image(systemName: level.systemImage)
+                }
+                .accessibilityElement(children: .combine)
+            } else {
+                Text(L("Nog geen slaap van afgelopen nacht in Apple Health."))
+                    .font(Theme.Typography.secondary)
+                    .foregroundStyle(.secondary)
+            }
+            if let minutes = reading.sleepMinutes {
+                LabeledContent(L("Slaap afgelopen nacht"), value: EnergyFormat.duration(minutes: minutes))
+            }
+            if let steps = reading.steps, let band = reading.stepsBand {
+                LabeledContent {
+                    Text(verbatim: "\(steps.formatted(.number.locale(AppLanguage.locale))) · \(band.word)") // l10n-ok: getal en vertaald woord
+                } label: {
+                    Text(L("Stappen vandaag"))
+                }
+            }
+            if let minutes = reading.suggestedBlockMinutes {
+                Label(EnergyFormat.suggestion(minutes: minutes), systemImage: "lightbulb")
+                    .font(Theme.Typography.secondary)
+            }
+        } header: {
+            Text(L("Vandaag", comment: "Kop boven je energie van vandaag"))
+        }
+    }
+}
+
 enum EnergyFormat {
+    /// "7 u 40 min · 5.240 stappen" voor onder het energiewoord, of nil zonder gegevens.
+    static func facts(_ reading: EnergyReading) -> String? {
+        var parts: [String] = []
+        if let minutes = reading.sleepMinutes { parts.append(duration(minutes: minutes)) }
+        if let steps = reading.steps, steps > 0 {
+            parts.append(L("\(steps.formatted(.number.locale(AppLanguage.locale))) stappen", comment: "Stappen vandaag, bijv. 5.240 stappen"))
+        }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
+    /// Optionele tip bij de bloklengte. Een voorstel, geen regel.
+    static func suggestion(minutes: Int) -> String {
+        L("Probeer vandaag een blok van \(minutes) minuten.", comment: "Tip voor de bloklengte, op basis van slaap")
+    }
+
     /// "7 u 40 min" in de gekozen taal.
     static func duration(minutes: Int) -> String {
         let formatter = DateComponentsFormatter()
