@@ -32,6 +32,7 @@ struct StartSessionView: View {
     /// Zonder vaste duur van buitenaf gebruikt een nieuw blok de duur uit de onboarding.
     private let usesPreferredLength: Bool
     @State private var appliedPreferredLength = false
+    @State private var startError: String?
 
     /// Vaste duurkeuzes voor een vrij blok. Andere duur: met de stepper eronder.
     static let durationChips = [25, 45, 60, 90]
@@ -206,6 +207,15 @@ struct StartSessionView: View {
                     Text("Vak en strikte modus. Je hoeft hier niets in te vullen om te starten.")
                 }
 
+                // Het blok kon niet starten: zeg waarom, in plaats van het scherm stil te sluiten.
+                if let error = startError {
+                    Section {
+                        Label(error, systemImage: "exclamationmark.triangle")
+                            .font(.footnote)
+                            .foregroundStyle(Theme.Colors.critical)
+                    }
+                }
+
                 if !screenTime.isAuthorized {
                     Section {
                         Label("Schermtijd-toestemming nodig", systemImage: "lock.shield")
@@ -230,7 +240,9 @@ struct StartSessionView: View {
             .onAppear {
                 guard usesPreferredLength, !appliedPreferredLength else { return }
                 appliedPreferredLength = true
-                minutes = min(max(store.prefs.defaultBlockMinutes, 15), 180)
+                // Je allereerste blok is zo kort als je onboarding voorstelde (15 minuten als beginnen lastig is).
+                let preferred = store.sessions.isEmpty ? store.prefs.firstBlockMinutes : store.prefs.defaultBlockMinutes
+                minutes = min(max(preferred, 15), 180)
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -255,10 +267,17 @@ struct StartSessionView: View {
 
     private func startSession() {
         guard let list = selectedList else { return }
-        AppStore.requestNotificationPermission()
-        Haptics.success()
+        store.lastError = nil
         store.start(task: task, subject: subject, plan: plan, list: list, strict: strict,
                     secondsToStart: Int(Date().timeIntervalSince(openedAt)))
+        // Alleen sluiten als het blok echt loopt; anders blijf je hier en staat uitgelegd wat er mist.
+        guard store.active != nil else {
+            startError = store.lastError
+            Haptics.warning()
+            return
+        }
+        AppStore.requestNotificationPermission()
+        Haptics.success()
         dismiss()
     }
 
