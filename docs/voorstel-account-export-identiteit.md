@@ -1,7 +1,6 @@
-# Voorstel: gekoppelde Apple-/Google-identiteit in de account-export
+# Account-export met gekoppelde Apple-/Google-identiteit
 
-**Status: voorstel, niet toegepast.** Dit is een Supabase-wijziging (nieuwe migratie). Die maak of pas ik niet op eigen
-initiatief toe; wacht op akkoord van Alessio. Staat bewust niet in `supabase/migrations/`.
+**Status: akkoord van Alessio (13 dec); migratie `20261213140000_export_linked_identity.sql` staat in PR 54, nog niet op Supabase toegepast.**
 
 ## Probleem
 `private.export_my_data()` (huidige versie: `20261207180000_samen_study_groups.sql`) neemt `private.social_identities`

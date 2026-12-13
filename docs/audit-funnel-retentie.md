@@ -72,7 +72,7 @@ Bevindingen (niet aangepast, voor Alessio):
 
 | # | Prio | Bevinding | Voorstel |
 | --- | --- | --- | --- |
-| S1 | P1 | (Uitgewerkt in `docs/voorstel-account-export-identiteit.md`, wacht op akkoord.) `private.export_my_data()` neemt de gekoppelde Apple/Google-identiteit (`private.social_identities`: aanbieder en subject) niet mee. Dat is persoonsgegeven dat bij een inzageverzoek hoort. Het Apple-refresh-token hoort er bewust niet in. | Migratie die `socialIdentity` (alleen `provider`) aan de export toevoegt, met test in `supabase/tests`. |
+| S1 | P1 | (Migratie `20261213140000_export_linked_identity.sql` in deze PR, na akkoord; nog niet op Supabase toegepast, test niet uitgevoerd.) `private.export_my_data()` neemt de gekoppelde Apple/Google-identiteit (`private.social_identities`: aanbieder en subject) niet mee. Dat is persoonsgegeven dat bij een inzageverzoek hoort. Het Apple-refresh-token hoort er bewust niet in. | Migratie die `socialIdentity` (alleen `provider`) aan de export toevoegt, met test in `supabase/tests`. |
 | S2 | P2 | Er is geen geautomatiseerde test die bewijst dat een tweede gebruiker nooit rijen van de eerste kan lezen of wijzigen via de REST-API (`e2e_api.py`/`security_e2e.py` bestaan; niet gedraaid in deze audit). | Draai ze tegen een staging-project vóór elke release; noteer de uitslag in `docs/security-test-rapport.md`. |
 | S3 | Info | Ik kon niet zien welke Edge Function-secrets, e-mailinstellingen of dashboardinstellingen live staan. | Handmatige check in het Supabase-dashboard (zie `docs/security-lanceerchecklist.md`). |
 
