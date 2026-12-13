@@ -1,0 +1,72 @@
+{
+  "Weekoverzicht-herinnering": {
+    "nl": "Weekoverzicht-herinnering", "en": "Weekly review reminder", "de": "Erinnerung an die Wochenübersicht",
+    "fr": "Rappel du bilan hebdomadaire", "es": "Recordatorio del resumen semanal", "it": "Promemoria del riepilogo settimanale",
+    "pt-BR": "Lembrete do resumo semanal", "tr": "Haftalık özet hatırlatması"
+  },
+  "Herinneringen": {
+    "nl": "Herinneringen", "en": "Reminders", "de": "Erinnerungen", "fr": "Rappels", "es": "Recordatorios",
+    "it": "Promemoria", "pt-BR": "Lembretes", "tr": "Hatırlatmalar"
+  },
+  "Staat standaard uit. Eén melding per week, op zondag, zonder taak of cijfers erin. Je kunt hem hier altijd weer uitzetten.": {
+    "nl": "Staat standaard uit. Eén melding per week, op zondag, zonder taak of cijfers erin. Je kunt hem hier altijd weer uitzetten.",
+    "en": "Off by default. One notification per week, on Sunday, with no task or numbers in it. You can always turn it off again here.",
+    "de": "Standardmäßig aus. Eine Mitteilung pro Woche, sonntags, ohne Aufgabe oder Zahlen. Du kannst sie hier jederzeit wieder ausschalten.",
+    "fr": "Désactivé par défaut. Une notification par semaine, le dimanche, sans tâche ni chiffres. Tu peux toujours la désactiver ici.",
+    "es": "Desactivado por defecto. Una notificación por semana, el domingo, sin tarea ni cifras. Siempre puedes desactivarla aquí.",
+    "it": "Disattivato di default. Una notifica a settimana, la domenica, senza attività né numeri. Puoi sempre disattivarla qui.",
+    "pt-BR": "Desativado por padrão. Uma notificação por semana, no domingo, sem tarefa nem números. Você pode desativá-la aqui quando quiser.",
+    "tr": "Varsayılan olarak kapalı. Haftada bir bildirim, pazar günü, içinde görev veya sayı olmadan. Buradan istediğin zaman kapatabilirsin."
+  },
+  "Meldingen staan uit voor Outstudy. Zet ze aan in de iOS-instellingen om deze herinnering te krijgen.": {
+    "nl": "Meldingen staan uit voor Outstudy. Zet ze aan in de iOS-instellingen om deze herinnering te krijgen.",
+    "en": "Notifications are off for Outstudy. Turn them on in iOS Settings to get this reminder.",
+    "de": "Mitteilungen sind für Outstudy ausgeschaltet. Schalte sie in den iOS-Einstellungen ein, um diese Erinnerung zu erhalten.",
+    "fr": "Les notifications sont désactivées pour Outstudy. Active-les dans les réglages iOS pour recevoir ce rappel.",
+    "es": "Las notificaciones están desactivadas para Outstudy. Actívalas en los ajustes de iOS para recibir este recordatorio.",
+    "it": "Le notifiche sono disattivate per Outstudy. Attivale nelle impostazioni di iOS per ricevere questo promemoria.",
+    "pt-BR": "As notificações estão desativadas para o Outstudy. Ative-as nos Ajustes do iOS para receber este lembrete.",
+    "tr": "Outstudy için bildirimler kapalı. Bu hatırlatmayı almak için iOS Ayarları'ndan aç."
+  },
+  "Open iOS-instellingen": {
+    "nl": "Open iOS-instellingen", "en": "Open iOS Settings", "de": "iOS-Einstellungen öffnen", "fr": "Ouvrir les réglages iOS",
+    "es": "Abrir los ajustes de iOS", "it": "Apri le impostazioni di iOS", "pt-BR": "Abrir os Ajustes do iOS", "tr": "iOS Ayarları'nı aç"
+  },
+  "Je week in Outstudy": {
+    "nl": "Je week in Outstudy", "en": "Your week in Outstudy", "de": "Deine Woche in Outstudy", "fr": "Ta semaine dans Outstudy",
+    "es": "Tu semana en Outstudy", "it": "La tua settimana in Outstudy", "pt-BR": "Sua semana no Outstudy", "tr": "Outstudy'de haftan"
+  },
+  "Bekijk wat je deze week deed en plan een rustig volgend blok.": {
+    "nl": "Bekijk wat je deze week deed en plan een rustig volgend blok.",
+    "en": "Look back at what you did this week and plan a calm next block.",
+    "de": "Sieh dir an, was du diese Woche geschafft hast, und plane in Ruhe den nächsten Block.",
+    "fr": "Regarde ce que tu as fait cette semaine et planifie tranquillement ton prochain bloc.",
+    "es": "Mira lo que hiciste esta semana y planifica con calma tu próximo bloque.",
+    "it": "Guarda cosa hai fatto questa settimana e pianifica con calma il prossimo blocco.",
+    "pt-BR": "Veja o que você fez esta semana e planeje com calma o próximo bloco.",
+    "tr": "Bu hafta neler yaptığına bak ve bir sonraki bloğu sakince planla."
+  },
+  "De wekelijkse herinnering kon niet worden ingepland: %@": {
+    "nl": "De wekelijkse herinnering kon niet worden ingepland: %@",
+    "en": "The weekly reminder could not be scheduled: %@",
+    "de": "Die wöchentliche Erinnerung konnte nicht geplant werden: %@",
+    "fr": "Le rappel hebdomadaire n'a pas pu être programmé : %@",
+    "es": "No se pudo programar el recordatorio semanal: %@",
+    "it": "Non è stato possibile programmare il promemoria settimanale: %@",
+    "pt-BR": "Não foi possível agendar o lembrete semanal: %@",
+    "tr": "Haftalık hatırlatma planlanamadı: %@"
+  },
+  "Plus-pagina voor het eerst bekeken": {
+    "nl": "Plus-pagina voor het eerst bekeken", "en": "Plus page viewed for the first time", "de": "Plus-Seite zum ersten Mal angesehen",
+    "fr": "Page Plus consultée pour la première fois", "es": "Página de Plus vista por primera vez", "it": "Pagina Plus vista per la prima volta",
+    "pt-BR": "Página do Plus vista pela primeira vez", "tr": "Plus sayfası ilk kez görüntülendi"
+  },
+  "Plus gekozen": {
+    "nl": "Plus gekozen", "en": "Plus chosen", "de": "Plus gewählt", "fr": "Plus choisi", "es": "Plus elegido",
+    "it": "Plus scelto", "pt-BR": "Plus escolhido", "tr": "Plus seçildi"
+  },
+  "Blokken eerder gestopt": {
+    "nl": "Blokken eerder gestopt", "en": "Blocks stopped early", "de": "Früher beendete Blöcke", "fr": "Blocs arrêtés plus tôt",
+    "es": "Bloques detenidos antes", "it": "Blocchi interrotti prima", "pt-BR": "Blocos encerrados antes", "tr": "Erken durdurulan bloklar"
+  }
+}
