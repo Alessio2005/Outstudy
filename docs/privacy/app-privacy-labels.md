@@ -107,5 +107,6 @@ Alleen de **app-target** verzamelt gegevens; de drie extensies hebben geen netwe
    *Generate Privacy Report*. Het rapport moet precies de vier typen uit tabel 1 tonen.
 4. Houd manifest en App Store Connect-labels gelijk (tabel 1). Komt e-mail terug: in beide Email Address toevoegen.
 
-Dit is bewust nog niet in `project.yml` gedaan: zolang de Release-build geen server-URL heeft, verzamelt de app niets
-en moet het manifest leeg blijven.
+**Status:** stappen 1 en 2 zijn doorgevoerd (`Sources/FocusApp/PrivacyInfo.xcprivacy`, `project.yml`), omdat de
+Release-build een Supabase-URL heeft. `scripts/check_privacy_manifests.py` controleert dit in CI. Stap 3 (privacyrapport
+uit een echt Xcode-archief) moet nog handmatig, zie de PR-beschrijving.

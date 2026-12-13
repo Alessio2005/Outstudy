@@ -26,6 +26,7 @@ jobs:
       - name: Check entitlements, username filter
         run: |
           python3 scripts/check_project_entitlements.py
+          python3 scripts/check_privacy_manifests.py
           python3 scripts/username_filter.py check
           python3 scripts/username_filter.py test
 
@@ -49,25 +50,7 @@ jobs:
             build
 
       - name: Check privacy manifests
-        run: |
-          set -e
-          APP=build/Build/Products/Debug-iphonesimulator/Focus.app
-          status=0
-          for bundle in "$APP" "$APP"/PlugIns/*.appex; do
-            manifest="$bundle/PrivacyInfo.xcprivacy"
-            if [ ! -f "$manifest" ]; then
-              echo "::error::Geen PrivacyInfo.xcprivacy in $(basename "$bundle")"
-              status=1
-              continue
-            fi
-            plutil -lint "$manifest"
-            if ! plutil -p "$manifest" | grep -q '1C8F.1'; then
-              echo "::error::Reden 1C8F.1 (UserDefaults, App Group) ontbreekt in $(basename "$bundle")"
-              status=1
-            fi
-            echo "OK: $(basename "$bundle")"
-          done
-          exit $status
+        run: python3 scripts/check_privacy_manifests.py build/Build/Products/Debug-iphonesimulator/Focus.app
 
       - name: Run unit tests
         run: |

@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  Privacy manifest van Outstudy. Dit bestand staat in Sources/Shared en komt daardoor in de
-  bundel van de app én van alle drie de extensies (ActivityMonitor, ShieldConfiguration, ShieldAction).
+  Leeg privacy manifest voor de extensies en de widget (ActivityMonitor, ShieldConfiguration, ShieldAction,
+  OutstudyWidget). Zij hebben geen netwerkcode en verzamelen niets. De app-target sluit dit bestand uit
+  (project.yml) en bundelt haar eigen manifest: Sources/FocusApp/PrivacyInfo.xcprivacy.
+  scripts/check_privacy_manifests.py bewaakt dit in CI.
 
   - Geen tracking, geen tracking-domeinen en geen verzamelde gegevens: alles blijft op het toestel.
   - Required Reason API UserDefaults (FocusShared.swift):
