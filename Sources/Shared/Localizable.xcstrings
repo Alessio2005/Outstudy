@@ -9103,6 +9103,58 @@
         }
       }
     },
+    "Een eigen uren-doel kiezen hoort bij Plus.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein eigenes Stundenziel zu wählen gehört zu Plus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choosing your own hours goal is part of Plus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir tu propio objetivo de horas es parte de Plus."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir ton propre objectif d'heures fait partie de Plus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegliere un obiettivo di ore personalizzato fa parte di Plus."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een eigen uren-doel kiezen hoort bij Plus."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher sua própria meta de horas faz parte do Plus."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kendi saat hedefini seçmek Plus'a dahil."
+          }
+        }
+      }
+    },
     "Een extra blok is bonus. Rust mag ook: rustdagen tellen mee.": {
       "localizations": {
         "de": {
@@ -20116,6 +20168,58 @@
         }
       }
     },
+    "Na het starten vragen we of we je een herinnering mogen sturen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach dem Start fragen wir, ob wir dir eine Erinnerung schicken dürfen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After you start, we'll ask whether we may send you a reminder."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Después de empezar, te preguntaremos si podemos enviarte un recordatorio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après le démarrage, on te demandera si on peut t'envoyer un rappel."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopo l'avvio ti chiederemo se possiamo mandarti un promemoria."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na het starten vragen we of we je een herinnering mogen sturen."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depois de começar, vamos perguntar se podemos enviar um lembrete."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başladıktan sonra sana bir hatırlatma gönderip gönderemeyeceğimizi soracağız."
+          }
+        }
+      }
+    },
     "Naam": {
       "localizations": {
         "de": {
@@ -28950,6 +29054,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tellers"
+          }
+        }
+      }
+    },
+    "Tentamens toevoegen is gratis. Met Plus kies je zelf je uren-doel, stel je doelen per vak in en zie je je plan op Vandaag. Wat je al hebt, blijft bewaard.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfungen hinzuzufügen ist kostenlos. Mit Plus wählst du dein Stundenziel selbst, setzt Ziele pro Fach und siehst deinen Plan unter Heute. Was du schon hast, bleibt gespeichert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adding exams is free. With Plus you choose your own hours goal, set goals per subject and see your plan on Today. What you already have stays saved."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir exámenes es gratis. Con Plus eliges tu propio objetivo de horas, fijas objetivos por asignatura y ves tu plan en Hoy. Lo que ya tienes se conserva."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter des examens est gratuit. Avec Plus, tu choisis toi-même ton objectif d'heures, fixes des objectifs par matière et vois ton plan dans Aujourd'hui. Ce que tu as déjà reste conservé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungere esami è gratis. Con Plus scegli tu l'obiettivo di ore, imposti obiettivi per materia e vedi il tuo piano in Oggi. Quello che hai già resta salvato."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentamens toevoegen is gratis. Met Plus kies je zelf je uren-doel, stel je doelen per vak in en zie je je plan op Vandaag. Wat je al hebt, blijft bewaard."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar provas é grátis. Com o Plus você escolhe sua própria meta de horas, define metas por matéria e vê seu plano em Hoje. O que você já tem continua salvo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınav eklemek ücretsiz. Plus ile saat hedefini kendin seçer, ders başına hedefler belirler ve planını Bugün'de görürsün. Şimdiye kadar eklediklerin saklanır."
           }
         }
       }

@@ -9,6 +9,8 @@ import Foundation
 final class StudyPlanStore: ObservableObject {
     static let fileName = "exams.json" // l10n-ok
 
+    enum SaveOutcome: Equatable { case saved, requiresPlus, invalid }
+
     @Published private(set) var data: StudyPlanData
     @Published var lastError: String?
     private let url: URL
@@ -45,13 +47,21 @@ final class StudyPlanStore: ObservableObject {
 
     // MARK: Tentamens
 
-    func save(_ exam: Exam) {
+    /// Bewaart een tentamen. Zonder Plus kan wel vak en datum, maar niet het uren-doel: een nieuw
+    /// tentamen krijgt dan het standaarddoel en een bestaand tentamen houdt zijn doel.
+    @discardableResult
+    func save(_ exam: Exam, hasPlus: Bool) -> SaveOutcome {
         var exam = exam
         exam.subject = InputLimits.clean(exam.subject, to: InputLimits.subject)
-        exam.goalMinutes = min(max(exam.goalMinutes, 60), 200 * 60)
-        guard !exam.subject.isEmpty else { return }
+        guard !exam.subject.isEmpty else { return .invalid }
+        if PlusAccess.allows(.examGoalHours, hasPlus: hasPlus) {
+            exam.goalMinutes = min(max(exam.goalMinutes, 60), 200 * 60)
+        } else {
+            exam.goalMinutes = data.exams.first { $0.id == exam.id }?.goalMinutes ?? Exam.defaultGoalMinutes
+        }
         if let i = data.exams.firstIndex(where: { $0.id == exam.id }) { data.exams[i] = exam } else { data.exams.append(exam) }
         save()
+        return .saved
     }
 
     func delete(_ exam: Exam) {
@@ -61,15 +71,19 @@ final class StudyPlanStore: ObservableObject {
 
     // MARK: Doelen per vak
 
-    func save(_ goal: SubjectGoal) {
+    /// Bewaart een doel per vak. Toevoegen en wijzigen vraagt Plus; zonder Plus verandert er niets.
+    @discardableResult
+    func save(_ goal: SubjectGoal, hasPlus: Bool) -> SaveOutcome {
+        guard PlusAccess.allows(.subjectGoals, hasPlus: hasPlus) else { return .requiresPlus }
         var goal = goal
         goal.subject = InputLimits.clean(goal.subject, to: InputLimits.subject)
         goal.weeklyMinutes = min(max(goal.weeklyMinutes, 15), 40 * 60)
-        guard !goal.subject.isEmpty else { return }
+        guard !goal.subject.isEmpty else { return .invalid }
         // Eén doel per vak: een nieuw doel voor een bestaand vak vervangt het oude.
         data.goals.removeAll { $0.id != goal.id && SubjectKey.matches($0.subject, goal.subject) }
         if let i = data.goals.firstIndex(where: { $0.id == goal.id }) { data.goals[i] = goal } else { data.goals.append(goal) }
         save()
+        return .saved
     }
 
     func delete(_ goal: SubjectGoal) {

@@ -22,7 +22,7 @@ struct PaywallView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var selected: PlusPlan = PlusConfig.preselectedPlan
-    @State private var notificationsDenied = false
+    @State private var notificationStatus: UNAuthorizationStatus = .notDetermined
     @State private var redeemCode = false
 
     var body: some View {
@@ -73,7 +73,7 @@ struct PaywallView: View {
             plus.markShown(moment)
             await plus.loadProducts()
             let settings = await UNUserNotificationCenter.current().notificationSettings()
-            notificationsDenied = settings.authorizationStatus == .denied
+            notificationStatus = settings.authorizationStatus
         }
         .alert(plus.message ?? "", isPresented: Binding(
             get: { plus.message != nil },
@@ -180,7 +180,7 @@ struct PaywallView: View {
         return PaywallText.finePrint(
             pricePerPeriod: offer.pricePerPeriod,
             firstCharge: firstCharge,
-            remindDaysBefore: notificationsDenied ? nil : PlusConfig.trialReminderDaysBefore)
+            reminder: TrialReminder.promise(for: notificationStatus))
     }
 
     // MARK: Knop
