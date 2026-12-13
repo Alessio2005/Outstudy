@@ -5,7 +5,7 @@ import Foundation
 /// LET OP: deze pagina's bestaan pas als docs/ via GitHub Pages is gepubliceerd (alleen met akkoord van Alessio).
 /// Gebruik in App Store Connect exact dezelfde URL's. Zie docs/app-store-compliance.md, eis M-2 en M-3.
 enum AppLinks {
-    static let privacyPolicy = URL(string: "https://alessio2005.github.io/focus-ios/privacy")!
-    static let support = URL(string: "https://alessio2005.github.io/focus-ios/support")!
-    static let terms = URL(string: "https://alessio2005.github.io/focus-ios/voorwaarden")!
+    static let privacyPolicy = URL(string: "https://alessio2005.github.io/Outstudy/privacy")!
+    static let support = URL(string: "https://alessio2005.github.io/Outstudy/support")!
+    static let terms = URL(string: "https://alessio2005.github.io/Outstudy/voorwaarden")!
 }
