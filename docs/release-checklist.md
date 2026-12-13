@@ -35,9 +35,9 @@ reponaam, dus het oude `focus-ios`-pad werkt mogelijk niet meer. Dit is **niet g
   reviewscreenshot. Laatst bekend aangemaakt als concept en nog niet ingediend (audit van 12 december): bevestig. De producten moeten **in
   dezelfde indiening** als de appversie ([plus.md](plus.md)). Product-ID's zijn definitief.
 - [ ] 👤 Business: Paid Apps Agreement, bank en belasting actief; Billing Grace Period aan (laatst bekend: 16 dagen).
-- [ ] 🔧 Productbesluit en fix: tentamens via *Plannen* zijn gratis toe te voegen terwijl `plus.md` Plus zegt
-  ([plus.md](plus.md#bekende-afwijkingen-op-main-12-december-2026), punt 1).
-- [ ] 🔧 Herinnering vóór de eerste betaling wordt beloofd bij `.notDetermined` (punt 2). Fix of de belofte weglaten.
+- [ ] 👤 Controleer de productkeuze: een tentamen met aftelling is gratis, eigen uren-doel en doelen per vak zijn Plus
+  ([plus.md](plus.md), `PlusAccess.swift`). Pas ASC-teksten en screenshots daarop aan.
+- [ ] 👤 Test de herinnering vóór de eerste betaling per meldingsstatus ([plus.md](plus.md), *Handmatig testen*, punt 5).
 - [ ] 👤 Handmatig testen: kopen, annuleren, restore, verlopen proef, refund/revoke, producten niet beschikbaar, grace period. Eerst in Xcode met
   `StoreKit/Outstudy.storekit`, daarna TestFlight met een Sandbox-account. CI kan dit niet (`SKTestSession` werkt niet op de GitHub-simulators).
 - [ ] 👤 Voorwaarden: er staat geen abonnementsartikel in `docs/voorwaarden.md`. Schrijf er een (laten nalezen) of gebruik Apple's standaard-EULA.
@@ -80,7 +80,7 @@ export en *Alle gegevens wissen* (geen blokkades, meldingen of widgetstatus acht
 
 ## Open productbesluiten voor Alessio
 1. Naam/ondertitel: vriendenwedstrijd of blokkade voorop? (metadata §0)
-2. Tentamens: Plus-only, of een beperkte gratis voorvertoning? (plus.md, afwijking 1)
+2. Tentamens: besloten in code: toevoegen gratis, uren-doel en doelen per vak Plus (plus.md). Bevestig of wijzig.
 3. Zit Plus bij versie 1.0 of volgt het met een update?
 4. Welk adres wordt het blijvende contact- en privacyadres?
 5. Nieuwe `privacyVersion` na de privacy-aanvullingen?

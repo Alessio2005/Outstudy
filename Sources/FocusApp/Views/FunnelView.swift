@@ -40,6 +40,7 @@ struct FunnelView: View {
                 }
                 LabeledContent(L("Teruggekomen op dag 1"), value: log.activeDays.contains(1) ? L("ja") : L("nee"))
                 LabeledContent(L("Teruggekomen op dag 7"), value: log.activeDays.contains(7) ? L("ja") : L("nee"))
+                LabeledContent(L("Blokken eerder gestopt"), value: "\(log.blocksEndedEarly)")
             }
 
             Section {
@@ -67,6 +68,8 @@ struct FunnelView: View {
         case .firstBlockCompleted: return L("Eerste blok afgerond")
         case .nextBlockPlanned: return L("Volgend blok gepland")
         case .thirdBlockCompleted: return L("Drie blokken afgerond")
+        case .firstPaywallViewed: return L("Plus-pagina voor het eerst bekeken")
+        case .firstPurchase: return L("Plus gekozen")
         }
     }
 }

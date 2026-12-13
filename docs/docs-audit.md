@@ -45,6 +45,6 @@ De URL-keuze en de privacyversie zijn beslissingen van Alessio.
 
 ## Raakvlakken met andere werkzaamheden
 Andere threads werken aan Plus/paywall, onboarding/UX en funnel-meting. Dit document beschrijft `main` op 12 december. Zodra een fix voor de
-afwijkingen in `plus.md` (tentamens, herinnering, paywallmeting) of het manifest wordt gemerged, moeten `plus.md`, `app-store-privacy.md`,
+afwijkingen die hier eerder in `plus.md` stonden (tentamens, herinnering, paywallmeting) zijn met PR 52 en 54 opgelost; wordt het manifest gemerged, moeten `plus.md`, `app-store-privacy.md`,
 `privacy/app-privacy-labels.md` en de release-checklist worden bijgewerkt. Gelijktijdig openstaande documentatie-PR's kunnen op dezelfde regels
 conflicteren (met name de URL-regels en het privacylabel); los dat op door de code als bron van waarheid te nemen.

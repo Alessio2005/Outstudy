@@ -1,5 +1,6 @@
 import FamilyControls
 import SwiftUI
+import UIKit
 
 /// Onboarding in twaalf stappen die eindigt in een eerste blok. Elk antwoord verandert iets in de app
 /// (zie `OnboardingFlow.swift`): de blokkeerlijst en tip, de standaardduur van een blok, het
@@ -11,27 +12,39 @@ import SwiftUI
 /// 12. Eerste blok. Meldingen vraagt iOS pas bij het starten.
 ///
 /// Geen account, geen leeftijd, geen betaalmuur en geen Apple Health vóór het eerste blok.
-/// Terug kan altijd en bovenaan staat "x van 12".
+/// Terug kan altijd en bovenaan staat "x van 12". Sluit je de app tussendoor, dan ga je bij het
+/// volgende openen verder bij de stap waar je was (`StudyPrefs.onboardingStep`).
 struct OnboardingView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .largeTitle) private var iconSize: CGFloat = 56
 
-    @State private var slide: OnboardingSlide = OnboardingView.initialSlide
+    @State private var slide: OnboardingSlide
     /// Antwoorden tot nu toe. Wordt bij elke stap naar `store.prefs` geschreven.
-    @State private var draft = StudyPrefs()
-    @State private var list = BlockList(name: "")
+    @State private var draft: StudyPrefs
+    @State private var list: BlockList
     @State private var showPicker = false
     @State private var task = ""
+    /// Waarom het eerste blok niet startte (blijft zichtbaar, de onboarding sluit dan niet).
+    @State private var startError: String?
 
-    private static var initialSlide: OnboardingSlide {
+    /// `resumeAt`, `prefs` en `list` komen uit de opslag, zodat een hervatte onboarding meteen de
+    /// juiste stap met je eerdere antwoorden toont (en niet eerst een lege).
+    init(resumeAt: OnboardingSlide = .welcome, prefs: StudyPrefs = StudyPrefs(), list: BlockList = BlockList(name: "")) {
+        _slide = State(initialValue: Self.screenshotSlide ?? resumeAt)
+        _draft = State(initialValue: prefs)
+        _list = State(initialValue: list)
+    }
+
+    private static var screenshotSlide: OnboardingSlide? {
         switch ScreenshotMode.screen {
         case "onboarding-questions": return .distraction
         case "onboarding-plan": return .plan
         case "onboarding-apps": return .apps
         case "onboarding-first": return .firstBlock
-        default: return .welcome
+        default: return nil
         }
     }
 
@@ -100,6 +113,7 @@ struct OnboardingView: View {
             }
             #endif
             store.noteAppOpened()
+            store.updateFunnel { $0.noteOnboardingReached(slide.number) }
         }
     }
 
@@ -116,6 +130,7 @@ struct OnboardingView: View {
             .accessibilityLabel(Text("Terug"))
             .opacity(slide.previous == nil ? 0 : 1)
             .disabled(slide.previous == nil)
+            .accessibilityHidden(slide.previous == nil)
 
             ProgressView(value: Double(slide.number), total: Double(OnboardingSlide.total))
                 .progressViewStyle(.linear)
@@ -153,7 +168,13 @@ struct OnboardingView: View {
                 Button(action: advance) { PrimaryButtonLabel(L("Ga door")) }
                     .primaryButtonStyle()
             case .apps:
-                if !screenTime.isAuthorized {
+                if screenTime.authorizationStatus == .denied && !screenTime.isAuthorized {
+                    // iOS toont de vraag niet opnieuw; de enige weg terug is Instellingen.
+                    Button(action: openSystemSettings) {
+                        PrimaryButtonLabel(L("Open Instellingen"), systemImage: "gearshape")
+                    }
+                    .primaryButtonStyle()
+                } else if !screenTime.isAuthorized {
                     Button {
                         Task { await screenTime.requestAuthorization() }
                     } label: {
@@ -221,7 +242,7 @@ struct OnboardingView: View {
 
     private var levelQuestion: some View {
         questionSlide(title: L("Wat voor opleiding doe je?"),
-                      text: L("Daar stemmen we je weekdoel op af.")) {
+                      text: L("Hiermee stellen we straks een haalbaar weekdoel voor.")) {
             cards(StudyLevel.allCases, selection: $draft.level) { $0.title }
         }
     }
@@ -235,7 +256,7 @@ struct OnboardingView: View {
 
     private var challengeQuestion: some View {
         questionSlide(title: L("Wat is het lastigst aan studeren?"),
-                      text: L("Kies wat het meest op jou lijkt.")) {
+                      text: L("Hiermee kiezen we je eerste blok en je persoonlijke tip.")) {
             cards(StudyChallenge.allCases, selection: $draft.challenge, title: { $0.title }, image: { $0.systemImage })
         }
     }
@@ -292,9 +313,11 @@ struct OnboardingView: View {
                 VStack(alignment: .leading, spacing: Theme.Spacing.m) {
                     planRow("clock", L("Standaard blokduur"), L("\(draft.defaultBlockMinutes) minuten"))
                     Divider()
-                    planRow("play", L("Eerste blok"), L("\(draft.firstBlockMinutes) minuten"))
+                    planRow("play", L("Eerste blok"), L("\(draft.firstBlockMinutes) minuten"),
+                            detail: draft.firstBlockPlanDetail)
                     Divider()
-                    planRow("target", L("Weekdoel"), L("\(draft.suggestedGoal) uur per week"))
+                    planRow("target", L("Weekdoel"), L("\(draft.suggestedGoal) uur per week"),
+                            detail: draft.goalPlanDetail)
                     Divider()
                     planRow("calendar", L("Voorgesteld volgend blok"),
                             draft.suggestedNextBlock(after: Date()).appFormatted(date: .abbreviated, time: .shortened))
@@ -302,7 +325,21 @@ struct OnboardingView: View {
                         Divider()
                         planRow("lock", L("Blokkeerlijst"), distraction.listName)
                     }
+                    if let exam = draft.examPlanValue {
+                        Divider()
+                        planRow("graduationcap", L("Tentamen"), exam)
+                    }
+                    if let rank = draft.rankPlanValue {
+                        Divider()
+                        planRow("trophy", L("Ranglijst"), rank)
+                    }
                 }
+            }
+            if !draft.hasOnboardingAnswers {
+                Text("Je hebt de vragen overgeslagen. Dit zijn de standaardinstellingen; je past alles later aan in je profiel.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             if let challenge = draft.challenge {
                 Label(challenge.tip, systemImage: "lightbulb")
@@ -313,14 +350,28 @@ struct OnboardingView: View {
         }
     }
 
-    private func planRow(_ symbol: String, _ title: String, _ value: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.m) {
-            Label(title, systemImage: symbol)
-                .font(.subheadline)
-            Spacer(minLength: Theme.Spacing.s)
-            Text(value)
-                .font(.subheadline.weight(.semibold))
-                .multilineTextAlignment(.trailing)
+    private func planRow(_ symbol: String, _ title: String, _ value: String, detail: String? = nil) -> some View {
+        // Bij de grootste tekstgroottes staan titel en waarde onder elkaar, zodat niets afbreekt.
+        let large = dynamicTypeSize.isAccessibilitySize
+        let layout = large
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Theme.Spacing.m))
+        return VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+            layout {
+                Label(title, systemImage: symbol)
+                    .font(.subheadline)
+                if !large { Spacer(minLength: Theme.Spacing.s) }
+                Text(value)
+                    .font(.subheadline.weight(.semibold))
+                    .multilineTextAlignment(large ? .leading : .trailing)
+            }
+            if let detail {
+                Text(detail)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: large ? .leading : .trailing)
+                    .multilineTextAlignment(large ? .leading : .trailing)
+            }
         }
         .accessibilityElement(children: .combine)
     }
@@ -334,6 +385,30 @@ struct OnboardingView: View {
                 .accessibilityHidden(true)
             header(title: L("Kies wat op slot gaat"),
                    text: L("Outstudy gebruikt Schermtijd van iOS om apps te blokkeren. Je kiest zelf welke. Outstudy ziet niet welke apps je kiest, en alles blijft op je iPhone."))
+
+            if !screenTime.isAuthorized {
+                // Eerlijk vooraf: wat wel en niet op slot gaat, voordat iOS zijn toestemmingsvraag toont.
+                VStack(alignment: .leading, spacing: Theme.Spacing.l) {
+                    FeatureRow(systemImage: "checkmark.shield", title: L("Alleen wat jij kiest"),
+                               text: L("Alleen de apps en websites die jij kiest gaan op slot, en alleen tijdens een studieblok."))
+                    FeatureRow(systemImage: "phone", title: L("Bereikbaar blijven"),
+                               text: L("Bellen en Berichten van iOS blijven altijd werken."))
+                    FeatureRow(systemImage: "hand.raised", title: L("Jij houdt de regie"),
+                               text: L("Je kunt een blok altijd stoppen. Alleen in de optionele strikte modus wacht je eerst 30 seconden."))
+                }
+            }
+
+            if screenTime.authorizationStatus == .denied {
+                Card {
+                    Label(L("Schermtijd staat uit voor Outstudy"), systemImage: "exclamationmark.triangle")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.Colors.warning)
+                    Text("iOS heeft de toestemming niet gegeven of ingetrokken. Zet Schermtijd voor Outstudy aan in Instellingen, of ga nu verder zonder: dan start er nog geen studieblok.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
 
             if screenTime.isAuthorized {
                 Card {
@@ -358,9 +433,21 @@ struct OnboardingView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
-            if let error = screenTime.lastError {
-                Text(error).font(.footnote).foregroundStyle(Theme.Colors.critical)
+            if let error = screenTime.lastError, !screenTime.isAuthorized, screenTime.authorizationStatus != .denied {
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                    Text("Dat lukte niet. Probeer het opnieuw, of kies Later. Zonder toestemming start er nog geen studieblok.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.Colors.critical)
+                    Text(verbatim: error)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                .fixedSize(horizontal: false, vertical: true)
             }
+
+            Text("Kies je Later? Dan maak je dit straks af op Vandaag.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
         }
     }
 
@@ -377,7 +464,7 @@ struct OnboardingView: View {
                     .font(.title.bold())
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
-                Text("Eén blok, één taak. Je gekozen apps gaan op slot tot het blok klaar is.")
+                Text("Eén blok, één taak. Je gekozen apps gaan op slot tot het blok klaar is. Bellen en Berichten blijven werken, en stoppen kan altijd.")
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -397,10 +484,25 @@ struct OnboardingView: View {
                     .font(.footnote).foregroundStyle(.secondary)
             }
 
-            if !canStartFirstBlock {
-                Label("Kies eerst apps om te blokkeren. Zonder apps kan het blok niet starten.", systemImage: "exclamationmark.triangle")
+            if canStartFirstBlock {
+                Text("iOS vraagt zo of Outstudy je een melding mag sturen als je blok klaar is.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            } else {
+                VStack(alignment: .leading, spacing: Theme.Spacing.s) {
+                    Label("Kies eerst apps om te blokkeren. Zonder apps kan het blok niet starten.", systemImage: "exclamationmark.triangle")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.Colors.warning)
+                    Button("Kies apps") { go(to: .apps) }
+                        .font(.subheadline)
+                        .frame(minHeight: Theme.Size.minTapTarget)
+                }
+            }
+
+            if let error = startError {
+                Label(error, systemImage: "exclamationmark.triangle")
                     .font(.footnote)
-                    .foregroundStyle(Theme.Colors.warning)
+                    .foregroundStyle(Theme.Colors.critical)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }
@@ -462,7 +564,31 @@ struct OnboardingView: View {
 
     private func go(to next: OnboardingSlide) {
         saveAnswers()
+        // Onthoud de stap, zodat een gesloten app bij het volgende openen hier verdergaat.
+        store.updatePrefs { $0.onboardingStep = next.rawValue }
+        startError = nil
+        recordProgress(from: slide, to: next)
         withAnimation(Theme.Motion.animation(reduceMotion: reduceMotion)) { slide = next }
+        // VoiceOver: meld dat het scherm veranderd is, zodat de focus naar de nieuwe titel gaat.
+        UIAccessibility.post(notification: .screenChanged, argument: nil)
+    }
+
+    private func openSystemSettings() {
+        if let url = URL(string: UIApplication.openSettingsURLString) {
+            UIApplication.shared.open(url)
+        }
+    }
+
+    /// Lokale meting per stap: bereikt, en bij een vraag of je antwoordde of oversloeg.
+    /// Alleen het stapnummer en of er een antwoord was; nooit wát je antwoordde.
+    private func recordProgress(from: OnboardingSlide, to next: OnboardingSlide) {
+        let answered = isAnswered(from)
+        store.updateFunnel {
+            $0.noteOnboardingReached(next.number)
+            if from.isQuestion, next.rawValue > from.rawValue {
+                $0.noteOnboardingLeft(from.number, answered: answered)
+            }
+        }
     }
 
     private func advance() {
@@ -509,14 +635,23 @@ struct OnboardingView: View {
 
     private func finish(startBlock: Bool) {
         saveAnswers()
-        store.updateFunnel { $0.mark(.onboardingFinished) }
         if startBlock && canStartFirstBlock {
-            AppStore.requestNotificationPermission()
-            Haptics.success()
             let trimmed = task.trimmingCharacters(in: .whitespacesAndNewlines)
             let firstTask = trimmed.isEmpty ? L("Eerste studieblok", comment: "Taak als je bij het eerste blok niets invult") : trimmed
+            store.lastError = nil
             store.start(task: firstTask, subject: "", plan: .single(draft.firstBlockMinutes), list: list, strict: false)
+            // Geen vals succes: lukte het starten niet, dan blijf je hier met een uitleg en kun je het
+            // opnieuw proberen of "Later" kiezen. De onboarding is dan nog niet afgerond.
+            guard store.active != nil else {
+                startError = store.lastError
+                Haptics.warning()
+                return
+            }
+            AppStore.requestNotificationPermission()
+            Haptics.success()
         }
+        store.updateFunnel { $0.mark(.onboardingFinished) }
+        store.updatePrefs { $0.onboardingStep = nil }
         store.updateProfile { $0.onboardingDone = true }
     }
 }

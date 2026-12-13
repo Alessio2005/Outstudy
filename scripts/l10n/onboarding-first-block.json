@@ -1,0 +1,232 @@
+{
+ "Hiermee stellen we straks een haalbaar weekdoel voor.": {
+  "nl": "Hiermee stellen we straks een haalbaar weekdoel voor.",
+  "en": "This helps us suggest a realistic weekly goal later.",
+  "de": "Damit schlagen wir dir gleich ein machbares Wochenziel vor.",
+  "fr": "Cela nous aide à te proposer ensuite un objectif hebdomadaire réaliste.",
+  "es": "Con esto te propondremos enseguida un objetivo semanal realista.",
+  "it": "Così ti proporremo a breve un obiettivo settimanale realistico.",
+  "pt-BR": "Com isso, vamos sugerir em seguida uma meta semanal realista.",
+  "tr": "Bununla birazdan sana ulaşılabilir bir haftalık hedef öneririz."
+ },
+ "Hiermee kiezen we je eerste blok en je persoonlijke tip.": {
+  "nl": "Hiermee kiezen we je eerste blok en je persoonlijke tip.",
+  "en": "This helps us pick your first block and your personal tip.",
+  "de": "Damit wählen wir deinen ersten Block und deinen persönlichen Tipp.",
+  "fr": "Cela nous aide à choisir ton premier bloc et ton conseil personnel.",
+  "es": "Con esto elegimos tu primer bloque y tu consejo personal.",
+  "it": "Così scegliamo il tuo primo blocco e il tuo consiglio personale.",
+  "pt-BR": "Com isso, escolhemos seu primeiro bloco e sua dica pessoal.",
+  "tr": "Bununla ilk bloğunu ve kişisel ipucunu seçeriz."
+ },
+ "Alleen wat jij kiest": {
+  "nl": "Alleen wat jij kiest",
+  "en": "Only what you choose",
+  "de": "Nur, was du auswählst",
+  "fr": "Seulement ce que tu choisis",
+  "es": "Solo lo que tú elijas",
+  "it": "Solo ciò che scegli tu",
+  "pt-BR": "Só o que você escolher",
+  "tr": "Yalnızca seçtiklerin"
+ },
+ "Alleen de apps en websites die jij kiest gaan op slot, en alleen tijdens een studieblok.": {
+  "nl": "Alleen de apps en websites die jij kiest gaan op slot, en alleen tijdens een studieblok.",
+  "en": "Only the apps and websites you choose get locked, and only during a study block.",
+  "de": "Nur die Apps und Websites, die du auswählst, werden gesperrt, und nur während eines Lernblocks.",
+  "fr": "Seules les apps et les sites que tu choisis sont bloqués, et seulement pendant un bloc d'étude.",
+  "es": "Solo se bloquean las apps y los sitios web que elijas, y solo durante un bloque de estudio.",
+  "it": "Solo le app e i siti web che scegli vengono bloccati, e solo durante un blocco di studio.",
+  "pt-BR": "Só os apps e sites que você escolher ficam bloqueados, e apenas durante um bloco de estudo.",
+  "tr": "Yalnızca seçtiğin uygulamalar ve web siteleri kilitlenir, o da sadece bir çalışma bloğu sırasında."
+ },
+ "Bereikbaar blijven": {
+  "nl": "Bereikbaar blijven",
+  "en": "Stay reachable",
+  "de": "Erreichbar bleiben",
+  "fr": "Rester joignable",
+  "es": "Seguir localizable",
+  "it": "Restare raggiungibile",
+  "pt-BR": "Continuar acessível",
+  "tr": "Ulaşılabilir kal"
+ },
+ "Bellen en Berichten van iOS blijven altijd werken.": {
+  "nl": "Bellen en Berichten van iOS blijven altijd werken.",
+  "en": "Calls and Messages on iOS always keep working.",
+  "de": "Anrufe und Nachrichten von iOS funktionieren immer weiter.",
+  "fr": "Les appels et les Messages d'iOS fonctionnent toujours.",
+  "es": "Las llamadas y Mensajes de iOS siempre siguen funcionando.",
+  "it": "Chiamate e Messaggi di iOS funzionano sempre.",
+  "pt-BR": "Ligações e Mensagens do iOS sempre continuam funcionando.",
+  "tr": "iOS'un Arama ve Mesajlar uygulamaları her zaman çalışır."
+ },
+ "Jij houdt de regie": {
+  "nl": "Jij houdt de regie",
+  "en": "You stay in control",
+  "de": "Du behältst die Kontrolle",
+  "fr": "Tu gardes la main",
+  "es": "Tú tienes el control",
+  "it": "Hai tu il controllo",
+  "pt-BR": "Você no controle",
+  "tr": "Kontrol sende"
+ },
+ "Je kunt een blok altijd stoppen. Alleen in de optionele strikte modus wacht je eerst 30 seconden.": {
+  "nl": "Je kunt een blok altijd stoppen. Alleen in de optionele strikte modus wacht je eerst 30 seconden.",
+  "en": "You can always stop a block. Only in the optional strict mode do you wait 30 seconds first.",
+  "de": "Du kannst einen Block jederzeit beenden. Nur im optionalen strengen Modus wartest du zuerst 30 Sekunden.",
+  "fr": "Tu peux toujours arrêter un bloc. Seul le mode strict, facultatif, te fait attendre 30 secondes avant.",
+  "es": "Siempre puedes detener un bloque. Solo en el modo estricto, que es opcional, esperas antes 30 segundos.",
+  "it": "Puoi sempre interrompere un blocco. Solo nella modalità rigorosa, facoltativa, devi prima attendere 30 secondi.",
+  "pt-BR": "Você pode sempre parar um bloco. Só no modo rigoroso, que é opcional, você espera 30 segundos antes.",
+  "tr": "Bir bloğu her zaman durdurabilirsin. Yalnızca isteğe bağlı katı modda önce 30 saniye beklersin."
+ },
+ "Schermtijd staat uit voor Outstudy": {
+  "nl": "Schermtijd staat uit voor Outstudy",
+  "en": "Screen Time is off for Outstudy",
+  "de": "Bildschirmzeit ist für Outstudy aus",
+  "fr": "Temps d'écran est désactivé pour Outstudy",
+  "es": "Tiempo de uso está desactivado para Outstudy",
+  "it": "Tempo di utilizzo è disattivato per Outstudy",
+  "pt-BR": "O Tempo de Uso está desativado para o Outstudy",
+  "tr": "Outstudy için Ekran Süresi kapalı"
+ },
+ "iOS heeft de toestemming niet gegeven of ingetrokken. Zet Schermtijd voor Outstudy aan in Instellingen, of ga nu verder zonder: dan start er nog geen studieblok.": {
+  "nl": "iOS heeft de toestemming niet gegeven of ingetrokken. Zet Schermtijd voor Outstudy aan in Instellingen, of ga nu verder zonder: dan start er nog geen studieblok.",
+  "en": "iOS didn't grant the permission, or it was withdrawn. Turn on Screen Time for Outstudy in Settings, or continue without it for now: then no study block can start yet.",
+  "de": "iOS hat die Erlaubnis nicht erteilt oder sie wurde widerrufen. Aktiviere Bildschirmzeit für Outstudy in den Einstellungen oder mach vorerst ohne weiter: Dann kann noch kein Lernblock starten.",
+  "fr": "iOS n'a pas accordé l'autorisation, ou elle a été retirée. Active Temps d'écran pour Outstudy dans Réglages, ou continue sans pour l'instant : aucun bloc d'étude ne pourra alors démarrer.",
+  "es": "iOS no concedió el permiso o se retiró. Activa Tiempo de uso para Outstudy en Ajustes, o sigue sin él por ahora: entonces aún no podrá empezar ningún bloque de estudio.",
+  "it": "iOS non ha concesso l'autorizzazione, oppure è stata revocata. Attiva Tempo di utilizzo per Outstudy in Impostazioni, oppure continua per ora senza: in tal caso nessun blocco di studio potrà ancora iniziare.",
+  "pt-BR": "O iOS não concedeu a permissão, ou ela foi retirada. Ative o Tempo de Uso para o Outstudy nos Ajustes, ou continue sem ele por enquanto: assim nenhum bloco de estudo poderá começar ainda.",
+  "tr": "iOS izni vermedi ya da izin geri alındı. Ayarlar'da Outstudy için Ekran Süresi'ni aç ya da şimdilik onsuz devam et: o zaman henüz hiçbir çalışma bloğu başlayamaz."
+ },
+ "Open Instellingen": {
+  "nl": "Open Instellingen",
+  "en": "Open Settings",
+  "de": "Einstellungen öffnen",
+  "fr": "Ouvrir Réglages",
+  "es": "Abrir Ajustes",
+  "it": "Apri Impostazioni",
+  "pt-BR": "Abrir Ajustes",
+  "tr": "Ayarlar'ı aç"
+ },
+ "Dat lukte niet. Probeer het opnieuw, of kies Later. Zonder toestemming start er nog geen studieblok.": {
+  "nl": "Dat lukte niet. Probeer het opnieuw, of kies Later. Zonder toestemming start er nog geen studieblok.",
+  "en": "That didn't work. Try again, or choose Later. Without permission no study block can start yet.",
+  "de": "Das hat nicht geklappt. Versuche es erneut oder wähle Später. Ohne Erlaubnis kann noch kein Lernblock starten.",
+  "fr": "Ça n'a pas marché. Réessaie, ou choisis Plus tard. Sans autorisation, aucun bloc d'étude ne peut démarrer.",
+  "es": "No ha funcionado. Inténtalo de nuevo o elige Más tarde. Sin permiso aún no puede empezar ningún bloque de estudio.",
+  "it": "Non ha funzionato. Riprova, oppure scegli Più tardi. Senza autorizzazione nessun blocco di studio può ancora iniziare.",
+  "pt-BR": "Não deu certo. Tente de novo ou escolha Depois. Sem permissão, nenhum bloco de estudo pode começar ainda.",
+  "tr": "Olmadı. Tekrar dene ya da Sonra'yı seç. İzin olmadan henüz hiçbir çalışma bloğu başlayamaz."
+ },
+ "Kies je Later? Dan maak je dit straks af op Vandaag.": {
+  "nl": "Kies je Later? Dan maak je dit straks af op Vandaag.",
+  "en": "Choose Later? Then you can finish this on Today.",
+  "de": "Wählst du Später, schließt du das gleich unter Heute ab.",
+  "fr": "Si tu choisis Plus tard, tu pourras terminer cela dans Aujourd'hui.",
+  "es": "Si eliges Más tarde, lo terminarás en Hoy.",
+  "it": "Se scegli Più tardi, potrai completare tutto in Oggi.",
+  "pt-BR": "Se escolher Depois, você termina isso em Hoje.",
+  "tr": "Sonra'yı seçersen bunu Bugün sekmesinde tamamlarsın."
+ },
+ "Eén blok, één taak. Je gekozen apps gaan op slot tot het blok klaar is. Bellen en Berichten blijven werken, en stoppen kan altijd.": {
+  "nl": "Eén blok, één taak. Je gekozen apps gaan op slot tot het blok klaar is. Bellen en Berichten blijven werken, en stoppen kan altijd.",
+  "en": "One block, one task. Your chosen apps stay locked until the block is done. Calls and Messages keep working, and you can always stop.",
+  "de": "Ein Block, eine Aufgabe. Deine gewählten Apps bleiben gesperrt, bis der Block geschafft ist. Anrufe und Nachrichten funktionieren weiter, und du kannst jederzeit beenden.",
+  "fr": "Un bloc, une tâche. Les apps choisies restent verrouillées jusqu'à la fin du bloc. Les appels et les Messages fonctionnent, et tu peux toujours arrêter.",
+  "es": "Un bloque, una tarea. Las apps que elegiste quedan bloqueadas hasta que acabe. Las llamadas y los Mensajes siguen funcionando, y siempre puedes parar.",
+  "it": "Un blocco, un compito. Le app scelte restano bloccate fino alla fine del blocco. Chiamate e Messaggi continuano a funzionare e puoi sempre interrompere.",
+  "pt-BR": "Um bloco, uma tarefa. Os apps escolhidos ficam bloqueados até o bloco terminar. Ligações e Mensagens continuam funcionando, e você pode parar quando quiser.",
+  "tr": "Bir blok, bir görev. Seçtiğin uygulamalar blok bitene kadar kilitli kalır. Arama ve Mesajlar çalışmaya devam eder, istediğin zaman durdurabilirsin."
+ },
+ "iOS vraagt zo of Outstudy je een melding mag sturen als je blok klaar is.": {
+  "nl": "iOS vraagt zo of Outstudy je een melding mag sturen als je blok klaar is.",
+  "en": "iOS will ask next whether Outstudy may send you a notification when your block is done.",
+  "de": "iOS fragt gleich, ob Outstudy dir eine Mitteilung senden darf, wenn dein Block fertig ist.",
+  "fr": "iOS va te demander si Outstudy peut t'envoyer une notification à la fin de ton bloc.",
+  "es": "iOS te preguntará ahora si Outstudy puede enviarte una notificación cuando acabe tu bloque.",
+  "it": "iOS ti chiederà ora se Outstudy può inviarti una notifica quando il blocco è finito.",
+  "pt-BR": "O iOS vai perguntar agora se o Outstudy pode enviar uma notificação quando seu bloco terminar.",
+  "tr": "iOS şimdi, bloğun bittiğinde Outstudy'nin sana bildirim gönderip gönderemeyeceğini soracak."
+ },
+ "Kies één taak en start. %lld minuten is genoeg: je apps gaan op slot tot het blok klaar is.": {
+  "nl": "Kies één taak en start. %lld minuten is genoeg: je apps gaan op slot tot het blok klaar is.",
+  "en": "Choose one task and start. %lld minutes is enough: your apps stay locked until the block is done.",
+  "de": "Wähle eine Aufgabe und starte. %lld Minuten reichen: Deine Apps bleiben gesperrt, bis der Block fertig ist.",
+  "fr": "Choisis une tâche et lance-toi. %lld minutes suffisent : tes applis restent bloquées jusqu'à la fin du bloc.",
+  "es": "Elige una tarea y empieza. %lld minutos bastan: tus apps quedan bloqueadas hasta que acabe el bloque.",
+  "it": "Scegli un'attività e inizia. Bastano %lld minuti: le tue app restano bloccate fino alla fine del blocco.",
+  "pt-BR": "Escolha uma tarefa e comece. %lld minutos bastam: seus apps ficam travados até o fim do bloco.",
+  "tr": "Bir görev seç ve başla. %lld dakika yeterli: blok bitene kadar uygulamaların kilitli kalır."
+ },
+ "Je hebt de vragen overgeslagen. Dit zijn de standaardinstellingen; je past alles later aan in je profiel.": {
+  "nl": "Je hebt de vragen overgeslagen. Dit zijn de standaardinstellingen; je past alles later aan in je profiel.",
+  "en": "You skipped the questions. These are the default settings; you can change everything later in your profile.",
+  "de": "Du hast die Fragen übersprungen. Das sind die Standardeinstellungen; alles lässt sich später in deinem Profil ändern.",
+  "fr": "Tu as passé les questions. Ce sont les réglages par défaut ; tu pourras tout modifier plus tard dans ton profil.",
+  "es": "Te saltaste las preguntas. Estos son los ajustes por defecto; puedes cambiarlo todo más tarde en tu perfil.",
+  "it": "Hai saltato le domande. Queste sono le impostazioni predefinite; potrai cambiare tutto più tardi nel tuo profilo.",
+  "pt-BR": "Você pulou as perguntas. Estas são as configurações padrão; você pode mudar tudo depois no seu perfil.",
+  "tr": "Soruları atladın. Bunlar varsayılan ayarlar; her şeyi sonra profilinden değiştirebilirsin."
+ },
+ "Op Vandaag": {
+  "nl": "Op Vandaag",
+  "en": "On Today",
+  "de": "Unter Heute",
+  "fr": "Dans Aujourd'hui",
+  "es": "En Hoy",
+  "it": "In Oggi",
+  "pt-BR": "Em Hoje",
+  "tr": "Bugün'de"
+ },
+ "Niet op Vandaag": {
+  "nl": "Niet op Vandaag",
+  "en": "Not on Today",
+  "de": "Nicht unter Heute",
+  "fr": "Pas dans Aujourd'hui",
+  "es": "No en Hoy",
+  "it": "Non in Oggi",
+  "pt-BR": "Fora de Hoje",
+  "tr": "Bugün'de değil"
+ },
+ "Stel het in via Plannen": {
+  "nl": "Stel het in via Plannen",
+  "en": "Set it up in Plan",
+  "de": "Unter Planen anlegen",
+  "fr": "À configurer dans Planifier",
+  "es": "Configúralo en Planificar",
+  "it": "Impostalo in Pianifica",
+  "pt-BR": "Configure em Planejar",
+  "tr": "Planla'dan ayarla"
+ },
+ "Nog niet nodig": {
+  "nl": "Nog niet nodig",
+  "en": "Not needed yet",
+  "de": "Noch nicht nötig",
+  "fr": "Pas encore nécessaire",
+  "es": "Aún no hace falta",
+  "it": "Non ancora necessario",
+  "pt-BR": "Ainda não precisa",
+  "tr": "Henüz gerek yok"
+ },
+ "Voorgesteld voor %@": {
+  "nl": "Voorgesteld voor %@",
+  "en": "Suggested for %@",
+  "de": "Vorgeschlagen für %@",
+  "fr": "Suggéré pour %@",
+  "es": "Sugerido para %@",
+  "it": "Suggerito per %@",
+  "pt-BR": "Sugerido para %@",
+  "tr": "%@ için önerildi"
+ },
+ "Kort, omdat beginnen het lastigst is": {
+  "nl": "Kort, omdat beginnen het lastigst is",
+  "en": "Short, because starting is the hardest part",
+  "de": "Kurz, weil das Anfangen am schwersten ist",
+  "fr": "Court, car commencer est le plus difficile",
+  "es": "Corto, porque empezar es lo más difícil",
+  "it": "Breve, perché iniziare è la parte più difficile",
+  "pt-BR": "Curto, porque começar é o mais difícil",
+  "tr": "Kısa, çünkü başlamak en zor kısım"
+ }
+}

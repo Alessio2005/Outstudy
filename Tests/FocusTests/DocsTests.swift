@@ -63,11 +63,12 @@ final class DocsTests: XCTestCase {
         }
     }
 
-    func testPlusDocSeparatesLocalFunnelFromMissingPaywallMetering() throws {
+    func testPlusDocDescribesLocalPaywallMetering() throws {
         let doc = try read("docs/plus.md")
         XCTAssertFalse(doc.contains("Let op: er is nog geen meting in de app"))
-        XCTAssertTrue(doc.contains("Funnel.swift"))
-        XCTAssertTrue(doc.contains("geen meting van de betaalmuur"))
+        XCTAssertFalse(doc.contains("geen meting van de betaalmuur"), "Sinds de funnel telt de app de betaalmuur lokaal")
+        XCTAssertTrue(doc.contains("funnel.json"))
+        XCTAssertTrue(doc.contains("meetplan.md"))
     }
 
     func testPrivacyPolicyCoversGroupsAndSocialSignIn() throws {

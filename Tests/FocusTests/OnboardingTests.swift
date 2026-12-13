@@ -231,6 +231,64 @@ final class OnboardingFlowTests: XCTestCase {
         XCTAssertTrue(StudyCompany.allCases.allSatisfy { !$0.title.isEmpty })
     }
 
+    // MARK: Hervatten
+
+    func testNothingSavedStartsAtTheWelcome() {
+        XCTAssertEqual(OnboardingSlide.resume(from: nil, canStartFirstBlock: false), .welcome)
+        XCTAssertEqual(OnboardingSlide.resume(from: 99, canStartFirstBlock: true), .welcome, "Een ongeldige stap valt terug op het begin")
+        XCTAssertEqual(OnboardingSlide.resume(from: -1, canStartFirstBlock: true), .welcome)
+    }
+
+    func testResumeReturnsTheSavedSlide() {
+        for slide in OnboardingSlide.allCases where slide != .firstBlock {
+            XCTAssertEqual(OnboardingSlide.resume(from: slide.rawValue, canStartFirstBlock: false), slide)
+        }
+    }
+
+    func testResumeNeverLandsOnAStartButtonWithoutBlocking() {
+        XCTAssertEqual(OnboardingSlide.resume(from: OnboardingSlide.firstBlock.rawValue, canStartFirstBlock: false), .apps,
+                       "Zonder toestemming of apps hervat je bij Schermtijd")
+        XCTAssertEqual(OnboardingSlide.resume(from: OnboardingSlide.firstBlock.rawValue, canStartFirstBlock: true), .firstBlock)
+    }
+
+    func testOnboardingStepSurvivesARoundTripAndOldFilesHaveNone() throws {
+        var prefs = StudyPrefs(level: .hbo)
+        prefs.onboardingStep = OnboardingSlide.goal.rawValue
+        let decoded = try JSONDecoder().decode(StudyPrefs.self, from: JSONEncoder().encode(prefs))
+        XCTAssertEqual(decoded.onboardingStep, OnboardingSlide.goal.rawValue)
+        XCTAssertEqual(decoded.level, .hbo, "Antwoorden blijven bewaard naast de stap")
+        let old = try JSONDecoder().decode(StudyPrefs.self, from: Data(#"{"level":"mbo"}"#.utf8))
+        XCTAssertNil(old.onboardingStep)
+        XCTAssertEqual(OnboardingSlide.resume(from: old.onboardingStep, canStartFirstBlock: false), .welcome)
+    }
+
+    // MARK: Zichtbare personalisatie in "Jouw studieplan"
+
+    func testPlanShowsWhatTheAnswersChanged() {
+        let prefs = StudyPrefs(level: .university, challenge: .starting, blockMinutes: 60, examHorizon: .soon, company: .solo)
+        XCTAssertNotNil(prefs.goalPlanDetail, "Je weekdoel komt uit je niveau en dat staat erbij")
+        XCTAssertNotNil(prefs.firstBlockPlanDetail, "Een kort eerste blok krijgt een reden")
+        XCTAssertNotNil(prefs.examPlanValue)
+        XCTAssertNotNil(prefs.rankPlanValue)
+        XCTAssertNotEqual(StudyPrefs(company: .solo).rankPlanValue, StudyPrefs(company: .together).rankPlanValue)
+    }
+
+    func testPlanSaysNothingAboutQuestionsYouSkipped() {
+        let prefs = StudyPrefs()
+        XCTAssertNil(prefs.goalPlanDetail)
+        XCTAssertNil(prefs.firstBlockPlanDetail)
+        XCTAssertNil(prefs.examPlanValue)
+        XCTAssertNil(prefs.rankPlanValue)
+    }
+
+    func testOwnGoalOrBlockLengthNeedsNoExplanation() {
+        XCTAssertNil(StudyPrefs(weeklyGoalHours: 10, level: .hbo).goalPlanDetail, "Je koos zelf een doel")
+        XCTAssertNil(StudyPrefs(challenge: .starting, blockMinutes: 15).firstBlockPlanDetail, "Het eerste blok is niet korter dan je standaard")
+        XCTAssertNil(StudyPrefs(challenge: .focus, blockMinutes: 60).firstBlockPlanDetail)
+        XCTAssertNil(StudyPrefs(examHorizon: .noExams).examPlanValue)
+        XCTAssertNotNil(StudyPrefs(examHorizon: .later).examPlanValue)
+    }
+
     func testBlockLengthOptionsMatchTheStartScreen() {
         XCTAssertEqual(BlockLength.options, StartSessionView.durationChips)
         XCTAssertTrue(BlockLength.options.contains(BlockLength.defaultMinutes))

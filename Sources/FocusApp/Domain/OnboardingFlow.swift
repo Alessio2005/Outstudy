@@ -19,6 +19,15 @@ enum OnboardingSlide: Int, CaseIterable, Identifiable {
 
     var next: OnboardingSlide? { Self(rawValue: rawValue + 1) }
     var previous: OnboardingSlide? { Self(rawValue: rawValue - 1) }
+
+    /// Waar de onboarding hervat: de laatst bereikte stap, of het begin als er niets bewaard is.
+    /// Het eerste blok vraagt toestemming en apps; zijn die er niet (meer), dan hervat je bij de
+    /// Schermtijd-stap, zodat je nooit op een startknop zonder werkende blokkade belandt.
+    static func resume(from step: Int?, canStartFirstBlock: Bool) -> OnboardingSlide {
+        guard let step, let slide = Self(rawValue: step) else { return .welcome }
+        if slide == .firstBlock && !canStartFirstBlock { return .apps }
+        return slide
+    }
 }
 
 /// Eigen weekdoel-suggesties bij het niveau; een suggestie, geen onderzoeksresultaat.
@@ -140,6 +149,35 @@ extension StudyPrefs {
 
     /// Weekdoel uit je antwoord, anders de suggestie bij je niveau, anders de standaard.
     var suggestedGoal: Int { weeklyGoalHours ?? level?.suggestedGoalHours ?? WeeklyGoal.defaultHours }
+
+    // MARK: Zichtbaar in "Jouw studieplan"
+
+    /// Waarom het weekdoel zo is: een suggestie bij je niveau, als je zelf niets koos.
+    var goalPlanDetail: String? {
+        guard weeklyGoalHours == nil, let level else { return nil }
+        return L("Voorgesteld voor \(level.title)", comment: "Onboarding: waarom dit weekdoel, bijv. Voorgesteld voor HBO")
+    }
+
+    /// Waarom het eerste blok korter is dan je standaardblok.
+    var firstBlockPlanDetail: String? {
+        guard challenge == .starting, defaultBlockMinutes > firstBlockMinutes else { return nil }
+        return L("Kort, omdat beginnen het lastigst is", comment: "Onboarding: waarom het eerste blok kort is")
+    }
+
+    /// Of de ranglijst op Vandaag staat; alleen als je die vraag beantwoordde.
+    var rankPlanValue: String? {
+        guard let company else { return nil }
+        return company == .solo ? L("Niet op Vandaag", comment: "Onboarding: ranglijst verborgen") : L("Op Vandaag", comment: "Onboarding: ranglijst zichtbaar")
+    }
+
+    /// Wat Vandaag met je tentamenantwoord doet; niets als je geen tentamens hebt of overgeslagen hebt.
+    var examPlanValue: String? {
+        switch examHorizon {
+        case .soon, .mid: return L("Stel het in via Plannen", comment: "Onboarding: tentamen op komst")
+        case .later: return L("Nog niet nodig", comment: "Onboarding: tentamen later")
+        case .noExams, .none: return nil
+        }
+    }
 
     /// Is er minstens één onboardingvraag beantwoord?
     var hasOnboardingAnswers: Bool {

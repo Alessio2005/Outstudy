@@ -232,6 +232,7 @@ struct PlanExamRow: View {
 /// Formulier voor een tentamen: vak en datum.
 struct PlanExamEditor: View {
     @EnvironmentObject private var studyPlan: StudyPlanStore
+    @EnvironmentObject private var plus: PlusStore
     @Environment(\.dismiss) private var dismiss
     @State private var exam: Exam
     @State private var confirmDelete = false
@@ -271,7 +272,7 @@ struct PlanExamEditor: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Annuleer") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Bewaar") {
-                        studyPlan.save(exam)
+                        studyPlan.save(exam, hasPlus: plus.isPlus)
                         Haptics.selection()
                         dismiss()
                     }

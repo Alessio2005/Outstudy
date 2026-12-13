@@ -1,7 +1,6 @@
 # Outstudy Plus
 
-*Nagelopen tegen de code op `main` op 12 december 2026. Dit document beschrijft de **bedoelde** regels en wat de **code** nu doet; waar die
-verschillen staat dat expliciet onder [Bekende afwijkingen](#bekende-afwijkingen-op-main-12-december-2026). Het bewijst niet wat er in App Store
+*Nagelopen tegen de code op `main` op 12 december 2026. Dit document beschrijft de **bedoelde** regels en wat de **code** nu doet. Het bewijst niet wat er in App Store
 Connect (ASC) staat.*
 
 Abonnement dat draait om inzicht en planning (strategie § 10, 11 en fase 3). **Blokkeren blijft altijd gratis**
@@ -12,20 +11,36 @@ limieten, weekoverzicht van 7 dagen, vrienden en ranglijst. Niets daarvan vraagt
 
 | Functie | Gratis | Plus | Waar in de app |
 | --- | --- | --- | --- |
-| Tentamenmodus: aftelling, uren-doel, plan per vak ("vandaag nog 40 min") | – | ✓ | Profiel > Tentamens en doelen; kaart op Vandaag |
-| Doelen per vak per week | – | ✓ | Profiel > Tentamens en doelen; Inzicht |
+| Tentamen toevoegen en wijzigen (vak en datum, aftelling, weekraster) | ✓ | ✓ | Plannen; Profiel > Tentamens en doelen |
+| Eigen uren-doel per tentamen (standaard 20 uur) | – | ✓ | Profiel > Tentamens en doelen |
+| Kaart "Tentamens" op Vandaag met wat vandaag nog moet | – | ✓ | Vandaag |
+| Doelen per vak per week (toevoegen en wijzigen) | – | ✓ | Profiel > Tentamens en doelen; Inzicht |
 | Persoonlijke inzichten: beste dagdeel, sterkste dag | vervaagd (eigen data) | ✓ | Inzicht |
 | Trends: minuten per week (12 weken), verschil met de 4 weken ervoor | vervaagd (eigen data) | ✓ | Inzicht |
 | Geschiedenis | laatste 28 dagen | alles, per maand | Inzicht > Alle blokken |
 | Slaap × focus | – | ✓ (alleen als Apple Health is gekoppeld; op het toestel berekend, niet bewaard) | – |
 
 Oudere blokken, tentamens en doelen blijven altijd bewaard en zitten altijd in de export, ook zonder Plus. Verloopt
-Plus, dan blijft alles staan; alleen bewerken en de kaart op Vandaag vragen weer Plus (bedoelde regel; zie de afwijking voor tentamens).
+Plus, dan blijft alles staan en zichtbaar; verwijderen kan altijd. Alleen een eigen uren-doel kiezen, doelen per vak
+toevoegen of wijzigen en de kaart op Vandaag vragen weer Plus.
 
-**Eén bron van waarheid.** `PlusStore.isPlus` (afgeleid van StoreKit-entitlements, met een lokale cache zodat de app offline goed
-start) is de enige schakelaar. De regel "wat is Plus" staat nu *verspreid* in de schermen (`ExamViews`, `InsightsView`,
-`InsightsPlusSections`, `PlusMoreSection`); `StudyPlanStore.save(_:)` voor tentamens en doelen controleert zelf niets. Een centrale tabel in
-code is een open verbetering; tot dan is deze tabel de afspraak.
+### Eén bron voor gratis versus Plus
+
+`Sources/FocusApp/Plus/PlusAccess.swift` (`PlusFeature`, `PlusAccess.allows`) is de enige tabel. Schermen en opslag
+vragen er allebei naar: `StudyPlanStore.save(_:hasPlus:)` dwingt de regel ook af als een scherm hem vergeet. Zonder Plus
+krijgt een nieuw tentamen het standaarddoel (20 uur), houdt een bestaand tentamen zijn doel, en doet een doel per vak
+niets (`.requiresPlus`). De tabel staat in `PlusAccessTests`, het gedrag van de opslag in `StudyPlanGatingTests`.
+
+Productkeuze (verifieer dit in App Store Connect-teksten en screenshots): een tentamen met aftelling is gratis, omdat
+Plannen dat al zo toonde en de code het standaarddoel "tentamenmodus (Plus)" noemt. Wil je ook het toevoegen achter Plus,
+zet dan `.examCountdown` op `requiresPlus` in `PlusAccess.swift` en laat `PlanView` de betaalmuur openen.
+
+### Eén bron voor "heeft deze gebruiker Plus?"
+
+`PlusStore.isPlus`, gevoed door `Transaction.currentEntitlements` (alleen door Apple geverifieerd, alleen onze
+product-id's, niet ingetrokken). Een verlopen transactie telt alleen mee in de respijtperiode
+(`PlusEntitlement.grants`). Bij het starten worden eerst de rechten gelezen en daarna pas de prijzen, zodat Plus niet op
+het netwerk wacht. `Transaction.updates` (verlenging, opzegging, terugbetaling) ververst de stand direct.
 
 ## Wanneer de betaalmuur verschijnt
 
@@ -33,7 +48,7 @@ Nooit in de onboarding. Alleen op deze momenten (strategie § 11):
 
 1. **Eerste weekoverzicht**: na 7 dagen sinds het eerste blok en 3 afgeronde blokken staat bovenaan Inzicht één rustige
    kaart "Je eerste week zit erop" met een knop naar Plus. Wegklikken = verdwijnt voorgoed (één keer per moment).
-2. **Tentamen of doel toevoegen** zonder Plus.
+2. **Eigen uren-doel of doel per vak** kiezen zonder Plus (een tentamen toevoegen is gratis).
 3. **Tikken op een vervaagd inzicht**, vervaagde trends of "oudere blokken".
 4. Zelf via **Profiel > Outstudy Plus**.
 
@@ -52,8 +67,12 @@ Vertrouwensregels in de code, deels in tests (`PaywallTextTests` in `PlusTests.s
 - Prijsanker is een echte vergelijking: "€ 2,08 per maand" en "48% voordeliger" (t.o.v. 12 x € 3,99 = € 47,88).
   Geen doorgestreepte "van"-prijs, geen nep-aftelling, geen "nog maar 2 plekken".
 - Sluitknop (xmark, VoiceOver "Sluit") altijd linksboven; vegen naar beneden sluit ook.
-- Herinnering 2 dagen voor het einde van de proef (lokale melding). De betaalmuur laat de belofte alleen weg als de
-  meldingen **geweigerd** zijn (`.denied`); zie de afwijking hieronder voor de andere standen.
+- Herinnering 2 dagen voor het einde van de proef (lokale melding, 10:00 die dag). De betaalmuur belooft alleen een
+  herinnering als meldingen echt aan staan (`TrialReminder.promise`): toegestaan, voorlopig of tijdelijk = belofte;
+  nog niet gekozen = "na het starten vragen we of we je een herinnering mogen sturen" (geen belofte, en alleen na een
+  aankoop met proef vragen we toestemming); geweigerd = niets. De melding wordt alleen ingepland als iOS hem mag tonen,
+  opnieuw gepland bij het starten en als de app weer actief wordt (bijvoorbeeld nadat je meldingen aanzet) en geschrapt
+  als je opzegt, het abonnement eindigt of terugbetaald wordt.
 - "Opzeggen kan altijd in je Apple-account, ook tijdens de proefperiode." en "Blokkeren blijft altijd gratis."
 - Herstel aankopen, Code inwisselen, Voorwaarden en Privacy op het scherm; Apple's eigen bevestigscherm.
 - Kopen uitgeschakeld (bijv. Schermtijd-beperking)? Dan een uitleg in plaats van een knop.
@@ -71,48 +90,17 @@ Alles staat in `Sources/FocusApp/Plus/PlusConfig.swift`:
   `freeHistoryDays`) staan er ook, voor test 5 ("na 10 blokken" tegen "eerste weekoverzicht").
 - Proefduur (test 4: 7 of 14 dagen) stel je in App Store Connect in bij het product; de app leest die zelf uit.
 
-## Meting: wat er wel en niet is
+Meting: de app telt lokaal (`funnel.json`, alleen op de iPhone) hoe vaak een betaalmuur openging per moment,
+welk plan werd gekozen en wat de aankoop- en herstelpoging opleverde (zie `docs/meetplan.md`). Dat zijn tellers;
+er gaat niets automatisch naar een server. Wat lokaal niet te meten is (terugkerende betalingen, opzeggen,
+refunds) lees je in App Store Connect. Een prijsvariant vergelijken kan pas als je weet hoeveel gebruikers de
+betaalmuur zagen en wat ze daarna deden; met weinig gebruikers is een voor/na-vergelijking per onderwijsperiode
+betrouwbaarder dan een A/B-test.
 
-**Wel (lokaal, privacyvriendelijk):** `Funnel.swift` bewaart op het toestel (`funnel.json`) wanneer de eerste stappen gebeurden
-(eerste opening, vragen beantwoord, Schermtijd-toestemming, apps gekozen, onboarding klaar, eerste blok gestart en afgerond, volgend
-blok gepland, derde blok afgerond), tellers voor gestarte en afgeronde blokken, actieve dagen (voor terugkeer op dag 1, 7 en 30) en
-de laatste 20 starttijden. Zichtbaar onder *Profiel > Privacy > Eerste stappen*; alleen een door de gebruiker zelf gedeelde samenvatting
-(relatieve minuten, geen datums) verlaat het toestel. Dit meet **activatie en gewoontevorming**, niet Plus.
-
-**Niet (op `main`):** er is **geen meting van de betaalmuur of aankopen**. De funnel kent geen stap voor "betaalmuur gezien", "plan
-gekozen", "aankoop gelukt, geannuleerd of mislukt", "proef gestart" of "herstel gelukt". De prijsvariant wordt wel willekeurig
-per installatie gekozen en lokaal bewaard (`plus.bucket`), maar nergens vastgelegd of gekoppeld aan een uitkomst. Daardoor kun je
-een prijsvariant niet beoordelen. Met weinig gebruikers is een voor/na-vergelijking per onderwijsperiode (of, voor het zakelijk
-resultaat, de verkoopcijfers in ASC) betrouwbaarder dan een A/B-test. Variant B (€ 34,99, gewicht 0) hoort daarom uit te blijven.
-
-**Wat ASC zelf kan tonen** (buiten de app, zonder eigen meting): aantal proefstarts, conversies en verlengingen per product in *App
-Analytics* en *Subscriptions*. Dat zijn geaggregeerde cijfers van Apple; er is geen koppeling met een gebruiker nodig.
-
-**Als er paywallmeting bijkomt:** houd het offline en dataminimaal (alleen tellers en relatieve tijden, nooit taak, vak, apps of
-Apple-account), idempotent (niet dubbel tellen na herstart) en bestaande gebruikers correct. Een route naar buiten mag alleen opt-in
-en vraagt een aanpassing van [privacy.md](privacy.md) en het label ([app-store-privacy.md](app-store-privacy.md)).
-
-## Bekende afwijkingen op `main` (12 december 2026)
-
-Geen van deze is hier opgelost; dit document beschrijft alleen wat de code doet. Verwijder een alinea zodra de bijbehorende code is
-aangepast.
-
-1. **Tentamens zijn via een tweede route gratis toe te voegen.** `ExamViews` (Profiel > Tentamens en doelen) vraagt Plus bij toevoegen en
-   bewerken. `PlanView` (tab Plannen) heeft een eigen knop *Tentamen toevoegen* en opent `PlanExamEditor` zonder Plus-controle, en
-   `StudyPlanStore.save(_:)` controleert niets. Of een gratis preview van tentamens bewust gewenst is, staat niet in de code of
-   documentatie. Conservatieve keuze: houd tentamens een Plus-functie zoals de tabel boven, behoud bestaande tentamens bij verlopen Plus
-   en kies pas daarna of er een beperkte gratis voorvertoning komt. 👤 productbesluit.
-2. **Herinnering voor het einde van de proef.** `PaywallView` laat de herinneringsbelofte alleen weg bij `.denied`. Bij `.notDetermined`
-   belooft de tekst dus een herinnering terwijl de app pas na een geslaagde aankoop met proef om meldingstoestemming vraagt
-   (`PlusStore.purchase`); weigert de gebruiker dan, dan komt de beloofde herinnering niet. `.authorized`, `.provisional` en
-   `.ephemeral` kunnen plannen. Zonder aankoop wordt er niets gepland; na annuleren of verlopen verwijdert `scheduleTrialReminder` de
-   melding. Aanbeveling: beloof de herinnering alleen bij een status waarin hij werkelijk kan komen.
-3. **Respijtperiode (Billing Grace Period).** Eerder stond hier dat de app een abonnement in respijt als actief telt. De code leest alleen
-   `Transaction.currentEntitlements` en heeft geen aparte status-controle; of iemand in respijt daardoor Plus houdt is niet getest.
-   Dit kan alleen in Sandbox/TestFlight worden vastgesteld.
-4. **Intrekken en terugbetalen.** `refreshEntitlements` slaat transacties met een `revocationDate` over, dus een terugbetaling haalt
-   Plus weg bij de volgende refresh. Handmatig testen (Xcode > Manage Transactions).
-5. **Geen meting van de betaalmuur** (zie boven).
+Wat ASC zelf kan tonen (buiten de app): proefstarts, conversies en verlengingen per product in *App Analytics* en
+*Subscriptions*. Dat zijn geaggregeerde cijfers van Apple. Komt er meting naar buiten, dan alleen opt-in, en pas na een
+aanpassing van [privacy.md](privacy.md) en het label ([app-store-privacy.md](app-store-privacy.md)). Variant B
+(€ 34,99, gewicht 0) blijft uit tot er genoeg gebruikers zijn om te vergelijken.
 
 ## Lokaal testen
 
@@ -120,9 +108,25 @@ aangepast.
   Nederlandse storefront. Het Xcode-schema gebruikt dit bestand bij Run; je kunt dan kopen zonder App Store Connect.
 - In Xcode: Debug > StoreKit > Manage Transactions om aankopen te wissen, proef te laten aflopen of te verlengen.
 - `-plusDemo YES` (Debug) doet alsof Plus aan staat; `-plusVariant b` forceert variant B.
-- Tests: `PlusTests.swift` (teksten, planner, inzichten, opslag). Kopen zelf is niet in CI te testen:
+- Tests: `PlusTests.swift` (teksten, planner, inzichten, opslag, Plus-regels, herinnering en rechten). Kopen zelf is niet in CI te testen:
   `SKTestSession` werkt niet op de simulators van GitHub Actions (SKInternalErrorDomain Code=3). Test kopen,
   herstellen, opzeggen en het aflopen van de proef dus handmatig in Xcode en daarna in TestFlight (Sandbox).
+
+## Handmatig testen (kan niet in CI)
+
+Met `StoreKit/Outstudy.storekit` in Xcode (Debug > StoreKit > Manage Transactions) en daarna TestFlight met een Sandbox-account:
+
+1. Kopen met proef, kopen zonder proef (maand), annuleren in het Apple-scherm, "Vraag om te kopen" (in behandeling).
+2. Herstellen op een tweede toestel of na verwijderen van de app; herstellen zonder abonnement (melding "Geen Plus-abonnement").
+3. Proef laten aflopen, opzeggen tijdens de proef (herinnering verdwijnt), terugbetalen/intrekken (Plus gaat uit).
+4. Respijtperiode: betaling laten mislukken met Billing Grace Period aan; Plus moet blijven, de datum in Profiel > Outstudy Plus
+   toont dan geen "verlengt op" in het verleden.
+5. Meldingen per status: toegestaan (belofte staat op de betaalmuur, melding staat in de lijst), nog niet gekozen (tekst
+   "na het starten vragen we"), geweigerd (geen herinneringsregel, geen melding). Zet na een proefaankoop meldingen aan in
+   iOS-instellingen en open de app: de herinnering wordt dan alsnog gepland.
+6. Plus laten aflopen met bestaande tentamens en doelen: alles blijft zichtbaar en zit in de export; een eigen uren-doel
+   en doelen per vak wijzigen vragen weer Plus; verwijderen kan altijd; tentamen toevoegen op Plannen blijft gratis.
+7. Actieve abonnee: nergens een verkoop-betaalmuur; "Abonnement beheren" werkt.
 
 ## Voor Alessio: aanmaken of controleren in App Store Connect
 
@@ -158,7 +162,7 @@ opnieuw worden gebruikt.
    - tr: "Outstudy Plus – Yıllık/Aylık"; "İçgörüler, sınav modu ve tüm geçmişin."
 5. **Family Sharing**: uit laten (kan later niet meer uit als het eenmaal aan staat).
 6. **Billing Grace Period** (App > Subscriptions > Billing Grace Period): aanzetten, 16 dagen. Of de app iemand in respijt als
-   Plus-gebruiker behandelt is niet geverifieerd (zie afwijking 3); test het in Sandbox.
+   Plus-gebruiker behandelt is niet geverifieerd (zie *Handmatig testen*, punt 4); test het in Sandbox.
 7. **Review-informatie** per product: screenshot van de betaalmuur (CI maakt `paywall` in de screenshots-job) en de
    notitie: "Plus unlocks exam mode, subject goals, personal insights, trends and full history. Blocking apps
    (Screen Time) is always free and never requires a purchase."
