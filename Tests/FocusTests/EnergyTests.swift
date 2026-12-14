@@ -356,3 +356,26 @@ final class EnergyTests: XCTestCase {
         XCTAssertTrue(text.contains("iPhone"))
     }
 }
+
+/// De wandelring: een richtpunt zonder beloning.
+final class WalkRingTests: XCTestCase {
+    func testProgressIsClampedBetweenZeroAndOne() {
+        XCTAssertEqual(EnergyCalculator.walkProgress(steps: nil), 0)
+        XCTAssertEqual(EnergyCalculator.walkProgress(steps: -5), 0)
+        XCTAssertEqual(EnergyCalculator.walkProgress(steps: 3_000), 0.5, accuracy: 0.001)
+        XCTAssertEqual(EnergyCalculator.walkProgress(steps: 20_000), 1)
+    }
+
+    func testGoalAndRemainingSteps() {
+        XCTAssertFalse(EnergyCalculator.walkGoalReached(steps: nil))
+        XCTAssertFalse(EnergyCalculator.walkGoalReached(steps: EnergyCalculator.walkGoal - 1))
+        XCTAssertTrue(EnergyCalculator.walkGoalReached(steps: EnergyCalculator.walkGoal))
+        XCTAssertEqual(EnergyCalculator.stepsToWalkGoal(steps: 5_240), 760)
+        XCTAssertEqual(EnergyCalculator.stepsToWalkGoal(steps: 9_000), 0)
+        XCTAssertEqual(EnergyCalculator.stepsToWalkGoal(steps: nil), EnergyCalculator.walkGoal)
+    }
+
+    func testWalkingNeverAffectsTheEnergyScoreBeyondTheExistingCap() {
+        XCTAssertEqual(EnergyCalculator.dailyScore(sleepMinutes: nil, steps: 50_000), 0.5)
+    }
+}

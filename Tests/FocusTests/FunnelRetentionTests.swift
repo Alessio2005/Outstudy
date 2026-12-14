@@ -129,10 +129,10 @@ final class FunnelReliabilityTests: XCTestCase {
         XCTAssertTrue(log.onboardingSkipped.isEmpty)
     }
 
-    func testOnboardingNumbersOutsideTheTwelveStepsAreIgnored() {
+    func testOnboardingNumbersOutsideTheThirteenStepsAreIgnored() {
         var log = begun()
         log.noteOnboardingReached(0)
-        log.noteOnboardingReached(13)
+        log.noteOnboardingReached(14)
         log.noteOnboardingLeft(-1, answered: true)
         XCTAssertTrue(log.onboardingReached.isEmpty)
         XCTAssertTrue(log.onboardingAnswered.isEmpty)

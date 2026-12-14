@@ -366,6 +366,8 @@ struct ResultView: View {
                 // Na een afgerond blok, in context: Apple Health koppelen (strategie sectie 11, onboarding stap 5).
                 if offerHealth == true {
                     HealthConnectCard()
+                } else if result.completed {
+                    WalkBreakCard()
                 }
 
                 if !parkedNotes.isEmpty {

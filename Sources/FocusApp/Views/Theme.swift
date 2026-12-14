@@ -7,7 +7,7 @@ import UIKit
 /// - Standaardcomponenten (NavigationStack, TabView, List, Form, toolbars) zodat iOS zelf
 ///   Liquid Glass, Dynamic Type, dark mode en toegankelijkheid regelt. Geen eigen achtergrond
 ///   achter tab- of navigatiebalken.
-/// - Merkpalet: navy, indigo (acties, selectie) en mint (gelukt, voortgang, energie) op warm
+/// - Merkpalet: bosgroen, smaragd (acties, selectie) en limoen (gelukt, voortgang, energie) op warm
 ///   off-white, met een eigen donkere variant. Kleur heeft altijd een functie en nooit alleen:
 ///   er staat een symbool of tekst bij. Systeemrood voor fouten en destructieve acties.
 /// - Liquid Glass alleen op de zwevende laag (tab- en navigatiebalk doen dat zelf, plus
@@ -21,59 +21,59 @@ enum Theme {
 
     // MARK: Kleuren
 
-    /// Merkpalet: navy, indigo en mint op warm off-white. Kleur heeft altijd een functie:
-    /// indigo = acties en selectie, mint = gelukt, voortgang en energie, rood = fouten.
+    /// Merkpalet: bosgroen, smaragdgroen en limoen op warm off-white. Kleur heeft altijd een functie:
+    /// smaragd = acties en selectie, limoen = gelukt, voortgang en energie, rood = fouten.
     /// Betekenis hangt nooit alleen aan kleur; er staat altijd een symbool of tekst bij.
     ///
     /// Contrast (WCAG 2.2 AA, tekst 4,5:1, grote tekst en symbolen 3:1):
-    /// - navy #19233A op off-white #F7F6F2 en op wit: 14,5:1 en 15,2:1
-    /// - wit op indigo #4F46E5: 6,3:1 (hoofdknop licht)
-    /// - donker: navy #0F1626 op #8B8AF5 (hoofdknop donker) 7,4:1; #F4F3EE op #19233A 13,5:1
-    /// - mint-tekst licht #1F7A63 op wit 5,2:1 en op off-white 4,8:1; mint donker #5FD0B2 op #19233A 7,5:1
-    /// - secundaire tekst licht #5B6478 op off-white 5,4:1; donker #A7AEC0 op #19233A 7,0:1
+    /// - donkergroen #12281C op off-white #F5F7F1 en op wit: 14,5:1 en 15,6:1
+    /// - wit op smaragd #15803D: 5,0:1 (hoofdknop licht); smaragd op off-white 4,7:1
+    /// - donker: #0B1A12 op #5BD68B (hoofdknop donker) 9,8:1; #F2F7F0 op #15271C 14,4:1
+    /// - limoen-tekst licht #4D7C0F op wit 5,0:1 en op off-white 4,6:1; limoen donker #A3E635 op #15271C 10,4:1
+    /// - secundaire tekst licht #55665B op off-white 5,7:1; donker #A5B8AC op #15271C 7,5:1
     enum Colors {
         /// Rauwe merkkleuren, voor logo, illustratie en achtergronden. Gebruik voor UI de rollen hieronder.
-        static let brandNavy = Color(hex: 0x19233A)
-        static let brandIndigo = Color(hex: 0x4F46E5)
-        static let brandMint = Color(hex: 0x50BFA2)
-        static let brandOffWhite = Color(hex: 0xF7F6F2)
+        static let brandNavy = Color(hex: 0x12281C)
+        static let brandGreen = Color(hex: 0x15803D)
+        static let brandMint = Color(hex: 0xA3E635)
+        static let brandOffWhite = Color(hex: 0xF5F7F1)
 
-        /// Indigo: hoofdacties, geselecteerde tab, voortgang. Volgt `AccentColor` (licht #4F46E5, donker #8B8AF5).
+        /// Smaragd: hoofdacties, geselecteerde tab, voortgang. Volgt `AccentColor` (licht #15803D, donker #5BD68B).
         static let accent = Color.accentColor
-        /// Tekst en symbolen bovenop een vlak in de accentkleur (wit op indigo, navy op lichtindigo).
-        static let onAccent = Color.dynamic(light: 0xFFFFFF, dark: 0x0F1626)
+        /// Tekst en symbolen bovenop een vlak in de accentkleur (wit op smaragd, donkergroen op lichtgroen).
+        static let onAccent = Color.dynamic(light: 0xFFFFFF, dark: 0x0B1A12)
         /// Zachte tint van de accentkleur voor een geselecteerde kaart of chip (nooit de enige aanwijzing).
-        static let accentSoft = Color.dynamic(light: 0xEBEAFC, dark: 0x262B55)
+        static let accentSoft = Color.dynamic(light: 0xE3F3E8, dark: 0x1B3A27)
 
-        /// Achtergrond van een scherm: warm off-white in licht, diep navy in donker.
-        static let background = Color.dynamic(light: 0xF7F6F2, dark: 0x0F1626)
-        /// Vlak van een kaart of rij: wit in licht, navy in donker.
-        static let surface = Color.dynamic(light: 0xFFFFFF, dark: 0x19233A)
+        /// Achtergrond van een scherm: warm off-white in licht, diep bosgroen in donker.
+        static let background = Color.dynamic(light: 0xF5F7F1, dark: 0x0B1A12)
+        /// Vlak van een kaart of rij: wit in licht, donkergroen in donker.
+        static let surface = Color.dynamic(light: 0xFFFFFF, dark: 0x15271C)
         /// Vlak binnen een kaart (spoor van een ring, tegel, tag).
-        static let fill = Color.dynamic(light: 0xEDEBE4, dark: 0x263250)
+        static let fill = Color.dynamic(light: 0xE6EBE0, dark: 0x223629)
         static let separator = Color(uiColor: .separator)
         /// Rand van een niet-gekozen keuzekaart. 3:1 tegen de achtergrond, zodat de vorm zichtbaar blijft.
-        static let outline = Color.dynamic(light: 0x8C93A3, dark: 0x6B7590)
+        static let outline = Color.dynamic(light: 0x7F8C84, dark: 0x6B8074)
 
-        static let primaryText = Color.dynamic(light: 0x19233A, dark: 0xF4F3EE)
-        static let secondaryText = Color.dynamic(light: 0x5B6478, dark: 0xA7AEC0)
+        static let primaryText = Color.dynamic(light: 0x12281C, dark: 0xF2F7F0)
+        static let secondaryText = Color.dynamic(light: 0x55665B, dark: 0xA5B8AC)
         static let tertiaryText = Color(uiColor: .tertiaryLabel)
 
-        /// Mint als vlak, ring of symbool (niet voor kleine tekst op wit).
-        static let mint = Color.dynamic(light: 0x50BFA2, dark: 0x5FD0B2)
-        /// Mint voor tekst: donkerder in licht, zodat er 4,5:1 contrast is.
-        static let mintText = Color.dynamic(light: 0x1F7A63, dark: 0x5FD0B2)
-        /// Zachte mint-tint voor een kaart met goed nieuws (met symbool en tekst erbij).
-        static let mintSoft = Color.dynamic(light: 0xE3F5EF, dark: 0x1B3A3A)
+        /// Limoen als vlak, ring of symbool (niet voor kleine tekst op wit).
+        static let mint = Color.dynamic(light: 0x65A30D, dark: 0xA3E635)
+        /// Limoen voor tekst: donkerder in licht, zodat er 4,5:1 contrast is.
+        static let mintText = Color.dynamic(light: 0x4D7C0F, dark: 0xA3E635)
+        /// Zachte limoentint voor een kaart met goed nieuws (met symbool en tekst erbij).
+        static let mintSoft = Color.dynamic(light: 0xECF5D9, dark: 0x24361A)
 
         /// Aan-stand van een schakelaar.
-        static let toggleOn = Color.dynamic(light: 0x4F46E5, dark: 0x6D6AF0)
+        static let toggleOn = Color.dynamic(light: 0x15803D, dark: 0x2FA866)
 
         /// Vlak van de glazen hoofdknop in een toolbar (iOS 26, `.confirmationAction`). iOS zet daar
-        /// witte tekst op; wit op #4F46E5 is 6,3:1, in licht en in donker.
-        static let toolbarProminent = Color(hex: 0x4F46E5)
+        /// witte tekst op; wit op #15803D is 5,0:1, in licht en in donker.
+        static let toolbarProminent = Color(hex: 0x15803D)
 
-        /// Gelukt: mint met een symbool (`checkmark.circle.fill`), zodat betekenis nooit alleen van kleur afhangt.
+        /// Gelukt: limoen met een symbool (`checkmark.circle.fill`), zodat betekenis nooit alleen van kleur afhangt.
         static let positive = mintText
         /// Waarschuwing: amber, altijd met een symbool (`exclamationmark.triangle`). Licht 5,0:1, donker 9:1.
         static let warning = Color.dynamic(light: 0xB45309, dark: 0xF5B65B)
@@ -236,7 +236,7 @@ struct MonochromeToggleStyle: ToggleStyle {
     }
 }
 
-/// Hoofdknop: een massief indigo vlak met witte tekst (in donker lichtindigo met navy tekst). Volgens de HIG kleur je bij een hoofdactie het vlak, niet het label.
+/// Hoofdknop: een massief groen vlak met witte tekst (in donker lichtgroen met donkergroene tekst). Volgens de HIG kleur je bij een hoofdactie het vlak, niet het label.
 struct InkButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
 
@@ -256,7 +256,7 @@ struct InkButtonStyle: ButtonStyle {
 // MARK: - Kleurhulpen
 
 extension Color {
-    /// Kleur uit een hexwaarde (sRGB), bijv. `Color(hex: 0x4F46E5)`.
+    /// Kleur uit een hexwaarde (sRGB), bijv. `Color(hex: 0x15803D)`.
     init(hex: UInt32, opacity: Double = 1) {
         self.init(.sRGB,
                   red: Double((hex >> 16) & 0xFF) / 255,

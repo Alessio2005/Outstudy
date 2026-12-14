@@ -63,8 +63,9 @@ alleen lezen). Je kunt ze allemaal intrekken in de iOS-instellingen.
 
 Als jij dat toestaat, leest Outstudy uit Apple Health (de Gezondheid-app van je iPhone) **alleen je slaap
 (slaapanalyse) en je stappen**. Daarmee toont de app op *Vandaag* één woord voor je energie (uitgerust, normaal of kort
-geslapen), met een tip zoals kortere blokken na een korte nacht. Outstudy vraagt dit pas nadat je je eerste studieblok
-hebt afgerond.
+geslapen), met een tip zoals kortere blokken na een korte nacht, en een wandelring met je stappen van vandaag
+(richtpunt 6.000, na een blok als wandelpauze-tip). Outstudy vraagt dit in een optionele stap in de onboarding
+(met "Nu niet") of anders na je eerste afgeronde studieblok.
 
 - We **lezen alleen**; we schrijven niets naar Apple Health. Andere gezondheidsgegevens (hartslag, gewicht, cyclus,
   voeding, workouts) vragen we niet.
@@ -214,9 +215,9 @@ Your task name is hidden in notifications and on the shield screen by default.
 
 ### 3a. Apple Health (sleep and steps)
 
-If you allow it (Outstudy only asks after you finish your first study block), Outstudy reads **only your sleep (sleep
+If you allow it (Outstudy asks in an optional onboarding step, or after you finish your first study block), Outstudy reads **only your sleep (sleep
 analysis) and your steps** from Apple Health, to show one word for your energy on *Today* (well rested, normal or short
-night). We **only read**, never write. Everything happens **on your iPhone** when you open the screen: Outstudy does
+night) and a walking ring with today's steps (guide: 6,000). We **only read**, never write. Everything happens **on your iPhone** when you open the screen: Outstudy does
 **not store** your sleep or steps, not in a file, a backup or iCloud. Health data is **never sent to our server**, to
 friends, groups or anyone else, never counts towards XP, rewards or the leaderboard, is never used for ads, marketing
 or analytics, and is never sold. It is optional: turn Energy off in *Profile > Energy*, or withdraw access in *Settings >

@@ -1,16 +1,16 @@
 import SwiftUI
 
 /// Het Outstudy-merk: een focusring (de O van Outstudy) die rechtsboven openstaat, met daarin een
-/// opengeslagen boek en een mint focuspunt in de opening. Ring = focus, boek = studeren, opening
+/// opengeslagen boek en een limoenkleurig focuspunt in de opening. Ring = focus, boek = studeren, opening
 /// = ruimte om te beginnen. Dezelfde geometrie als `scripts/make_brand.py` (app-icoon en logo's).
 ///
 /// Alle maten zijn fracties van een vierkant van 1024, zodat het merk op elke grootte scherp is.
 struct BrandMark: View {
     enum Style {
-        /// Ring en boek in de tekstkleur van het scherm, punt in mint. Voor lichte en donkere achtergronden.
+        /// Ring en boek in de tekstkleur van het scherm, punt in limoen. Voor lichte en donkere achtergronden.
         case adaptive
-        /// Alles wit, punt mint: op een indigo vlak (zoals het app-icoon).
-        case onIndigo
+        /// Alles wit, punt limoen: op een groen vlak (zoals het app-icoon).
+        case onGreen
         /// Eén kleur, voor tinted en monochrome gebruik.
         case mono(Color)
     }
@@ -20,7 +20,7 @@ struct BrandMark: View {
     private var ringColor: Color {
         switch style {
         case .adaptive: return Theme.Colors.accent
-        case .onIndigo: return .white
+        case .onGreen: return .white
         case .mono(let color): return color
         }
     }
@@ -28,7 +28,7 @@ struct BrandMark: View {
     private var bookColor: Color {
         switch style {
         case .adaptive: return Theme.Colors.primaryText
-        case .onIndigo: return .white
+        case .onGreen: return .white
         case .mono(let color): return color
         }
     }

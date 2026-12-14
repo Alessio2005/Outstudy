@@ -1,20 +1,20 @@
 import Foundation
 
-/// De onboarding in twaalf stappen en wat elk antwoord in de app verandert.
+/// De onboarding in dertien stappen en wat elk antwoord in de app verandert.
 ///
 /// Alles hier is pure logica (geen SwiftUI), zodat de volgorde, het overslaan en de gevolgen van
 /// antwoorden getest kunnen worden. De vragen zijn optioneel; alleen Schermtijd (om te kunnen
 /// blokkeren) is nodig voor een eerste blok, en ook dat kan met "Later".
 enum OnboardingSlide: Int, CaseIterable, Identifiable {
-    case welcome, level, distraction, challenge, moment, blockLength, goal, exams, company, plan, apps, firstBlock
+    case welcome, level, distraction, challenge, moment, blockLength, goal, exams, company, movement, plan, apps, firstBlock
     var id: Int { rawValue }
 
     static let total = allCases.count
 
-    /// Nummer voor "x van 12" (begint bij 1).
+    /// Nummer voor "x van 13" (begint bij 1).
     var number: Int { rawValue + 1 }
 
-    /// Vragen kun je overslaan; welkom, plan, apps en eerste blok zijn geen vragen.
+    /// Vragen kun je overslaan; welkom, beweging (Apple Health), plan, apps en eerste blok zijn geen vragen.
     var isQuestion: Bool { (Self.level.rawValue...Self.company.rawValue).contains(rawValue) }
 
     var next: OnboardingSlide? { Self(rawValue: rawValue + 1) }

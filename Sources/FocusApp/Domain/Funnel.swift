@@ -43,7 +43,7 @@ struct FunnelLog: Codable, Equatable {
     var startsFailed = 0
     /// Seconden van "Start studieblok" tot het blok liep, laatste 20 keer.
     var startDurations: [Int] = []
-    /// Onboardingstappen (1...12) die zijn bereikt, beantwoord of overgeslagen. Sets, dus
+    /// Onboardingstappen (1...13) die zijn bereikt, beantwoord of overgeslagen. Sets, dus
     /// terug en weer vooruit of een herstart telt een stap nooit dubbel.
     var onboardingReached: Set<Int> = []
     var onboardingAnswered: Set<Int> = []
@@ -60,7 +60,7 @@ struct FunnelLog: Codable, Equatable {
     static let maxTrackedDay = 60
     static let maxTrackedWeek = 12
     static let maxCounter = 9_999
-    static let onboardingSlides = 1...12
+    static let onboardingSlides = 1...13
 
     init() {}
 
@@ -145,7 +145,7 @@ struct FunnelLog: Codable, Equatable {
 
     // MARK: Onboarding per stap
 
-    /// De gebruiker kwam op stap `number` (1...12) aan.
+    /// De gebruiker kwam op stap `number` (1...13) aan.
     mutating func noteOnboardingReached(_ number: Int) {
         guard Self.onboardingSlides.contains(number) else { return }
         onboardingReached.insert(number)
@@ -242,7 +242,7 @@ struct FunnelLog: Codable, Equatable {
         var startsFailed: Int
         var returnedWithin7Days: Bool
         var thirdBlockWithin7Days: Bool
-        /// Onboardingstappen (1...12), gesorteerd.
+        /// Onboardingstappen (1...13), gesorteerd.
         var onboardingReached: [Int]
         var onboardingAnswered: [Int]
         var onboardingSkipped: [Int]

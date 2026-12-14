@@ -1,0 +1,192 @@
+{
+ "Koppel Apple Health": {
+  "nl": "Koppel Apple Health",
+  "en": "Connect Apple Health",
+  "de": "Apple Health verbinden",
+  "fr": "Connecter Apple Santé",
+  "es": "Conectar Apple Health",
+  "it": "Collega Apple Salute",
+  "pt-BR": "Conectar o Apple Saúde",
+  "tr": "Apple Sağlık'ı bağla"
+ },
+ "Nu niet": {
+  "nl": "Nu niet",
+  "en": "Not now",
+  "de": "Jetzt nicht",
+  "fr": "Pas maintenant",
+  "es": "Ahora no",
+  "it": "Non ora",
+  "pt-BR": "Agora não",
+  "tr": "Şimdi değil"
+ },
+ "Studeren met beweging": {
+  "nl": "Studeren met beweging",
+  "en": "Studying with movement",
+  "de": "Lernen mit Bewegung",
+  "fr": "Étudier en bougeant",
+  "es": "Estudiar en movimiento",
+  "it": "Studiare con movimento",
+  "pt-BR": "Estudar com movimento",
+  "tr": "Hareketle çalışmak"
+ },
+ "Een korte wandeling tussen twee blokken geeft je hoofd rust. Koppel Apple Health en zie hoeveel stappen je vandaag zet.": {
+  "nl": "Een korte wandeling tussen twee blokken geeft je hoofd rust. Koppel Apple Health en zie hoeveel stappen je vandaag zet.",
+  "en": "A short walk between two blocks rests your mind. Connect Apple Health and see how many steps you take today.",
+  "de": "Ein kurzer Spaziergang zwischen zwei Blöcken gibt deinem Kopf Ruhe. Verbinde Apple Health und sieh, wie viele Schritte du heute gehst.",
+  "fr": "Une courte promenade entre deux blocs repose ton esprit. Connecte Apple Santé et vois combien de pas tu fais aujourd'hui.",
+  "es": "Un paseo corto entre dos bloques le da un respiro a tu mente. Conecta Apple Health y mira cuántos pasos das hoy.",
+  "it": "Una breve passeggiata tra due blocchi riposa la mente. Collega Apple Salute e scopri quanti passi fai oggi.",
+  "pt-BR": "Uma caminhada curta entre dois blocos descansa a mente. Conecte o Apple Saúde e veja quantos passos você dá hoje.",
+  "tr": "İki blok arasında kısa bir yürüyüş zihnini dinlendirir. Apple Sağlık'ı bağla ve bugün kaç adım attığını gör."
+ },
+ "Leest alleen je stappen en slaap, en schrijft niets.": {
+  "nl": "Leest alleen je stappen en slaap, en schrijft niets.",
+  "en": "Reads only your steps and sleep, and writes nothing.",
+  "de": "Liest nur deine Schritte und deinen Schlaf und schreibt nichts.",
+  "fr": "Lit uniquement tes pas et ton sommeil, et n'écrit rien.",
+  "es": "Solo lee tus pasos y tu sueño, y no escribe nada.",
+  "it": "Legge solo i tuoi passi e il tuo sonno e non scrive nulla.",
+  "pt-BR": "Lê apenas seus passos e seu sono, e não grava nada.",
+  "tr": "Yalnızca adımlarını ve uykunu okur, hiçbir şey yazmaz."
+ },
+ "Blijft op je iPhone.": {
+  "nl": "Blijft op je iPhone.",
+  "en": "Stays on your iPhone.",
+  "de": "Bleibt auf deinem iPhone.",
+  "fr": "Reste sur ton iPhone.",
+  "es": "Se queda en tu iPhone.",
+  "it": "Resta sul tuo iPhone.",
+  "pt-BR": "Fica no seu iPhone.",
+  "tr": "iPhone'unda kalır."
+ },
+ "Geen punten of ranglijst: alleen een wandelring als richtpunt.": {
+  "nl": "Geen punten of ranglijst: alleen een wandelring als richtpunt.",
+  "en": "No points or leaderboard: just a walking ring as a guide.",
+  "de": "Keine Punkte oder Rangliste: nur ein Gehring als Richtwert.",
+  "fr": "Ni points ni classement : juste un anneau de marche comme repère.",
+  "es": "Sin puntos ni clasificación: solo un anillo de caminata como guía.",
+  "it": "Niente punti o classifica: solo un anello di camminata come riferimento.",
+  "pt-BR": "Sem pontos nem ranking: apenas um anel de caminhada como guia.",
+  "tr": "Puan ya da sıralama yok: yalnızca yol gösterici bir yürüyüş halkası."
+ },
+ "Apple Health is niet beschikbaar op dit apparaat. Je kunt gewoon doorgaan.": {
+  "nl": "Apple Health is niet beschikbaar op dit apparaat. Je kunt gewoon doorgaan.",
+  "en": "Apple Health isn't available on this device. You can simply continue.",
+  "de": "Apple Health ist auf diesem Gerät nicht verfügbar. Du kannst einfach weitermachen.",
+  "fr": "Apple Santé n'est pas disponible sur cet appareil. Tu peux simplement continuer.",
+  "es": "Apple Health no está disponible en este dispositivo. Puedes continuar sin problema.",
+  "it": "Apple Salute non è disponibile su questo dispositivo. Puoi continuare senza problemi.",
+  "pt-BR": "O Apple Saúde não está disponível neste aparelho. Você pode continuar normalmente.",
+  "tr": "Apple Sağlık bu cihazda kullanılamıyor. Sorunsuz devam edebilirsin."
+ },
+ "stappen vandaag": {
+  "nl": "stappen vandaag",
+  "en": "steps today",
+  "de": "Schritte heute",
+  "fr": "pas aujourd'hui",
+  "es": "pasos hoy",
+  "it": "passi oggi",
+  "pt-BR": "passos hoje",
+  "tr": "bugün adım"
+ },
+ "Nog geen stappen gezien. Misschien deel je ze niet, of heb je er vandaag nog geen gezet. Dat is prima: je kunt het later wijzigen in Meer.": {
+  "nl": "Nog geen stappen gezien. Misschien deel je ze niet, of heb je er vandaag nog geen gezet. Dat is prima: je kunt het later wijzigen in Meer.",
+  "en": "No steps seen yet. Maybe you don't share them, or you haven't taken any today. That's fine: you can change it later in More.",
+  "de": "Noch keine Schritte gesehen. Vielleicht teilst du sie nicht oder hast heute noch keine gemacht. Das ist in Ordnung: Du kannst es später unter Mehr ändern.",
+  "fr": "Aucun pas pour l'instant. Peut-être que tu ne les partages pas, ou que tu n'en as pas encore fait aujourd'hui. Pas de souci : tu pourras le modifier plus tard dans Plus.",
+  "es": "Aún no se ven pasos. Quizá no los compartes o todavía no has dado ninguno hoy. No pasa nada: puedes cambiarlo más tarde en Más.",
+  "it": "Nessun passo rilevato. Forse non li condividi o oggi non ne hai ancora fatti. Va bene così: puoi cambiarlo più tardi in Altro.",
+  "pt-BR": "Nenhum passo visto ainda. Talvez você não os compartilhe ou ainda não tenha dado nenhum hoje. Tudo bem: você pode mudar isso depois em Mais.",
+  "tr": "Henüz adım görünmüyor. Belki paylaşmıyorsun ya da bugün henüz adım atmadın. Sorun değil: bunu sonra Daha Fazla bölümünden değiştirebilirsin."
+ },
+ "Jouw stappen vandaag": {
+  "nl": "Jouw stappen vandaag",
+  "en": "Your steps today",
+  "de": "Deine Schritte heute",
+  "fr": "Tes pas aujourd'hui",
+  "es": "Tus pasos de hoy",
+  "it": "I tuoi passi di oggi",
+  "pt-BR": "Seus passos de hoje",
+  "tr": "Bugünkü adımların"
+ },
+ "Koppel Apple Health om ze hier te zien. Daarna toont Outstudy na elk blok een wandelpauze.": {
+  "nl": "Koppel Apple Health om ze hier te zien. Daarna toont Outstudy na elk blok een wandelpauze.",
+  "en": "Connect Apple Health to see them here. After each block, Outstudy then suggests a walking break.",
+  "de": "Verbinde Apple Health, um sie hier zu sehen. Danach schlägt Outstudy nach jedem Block eine Gehpause vor.",
+  "fr": "Connecte Apple Santé pour les voir ici. Ensuite, Outstudy te propose une pause marche après chaque bloc.",
+  "es": "Conecta Apple Health para verlos aquí. Después, Outstudy te sugerirá una pausa para caminar tras cada bloque.",
+  "it": "Collega Apple Salute per vederli qui. Poi Outstudy ti propone una pausa a piedi dopo ogni blocco.",
+  "pt-BR": "Conecte o Apple Saúde para vê-los aqui. Depois, o Outstudy sugere uma pausa para caminhar após cada bloco.",
+  "tr": "Burada görmek için Apple Sağlık'ı bağla. Ardından Outstudy her bloktan sonra bir yürüyüş molası önerir."
+ },
+ "%@ van %@ stappen": {
+  "nl": "%@ van %@ stappen",
+  "en": "%@ of %@ steps",
+  "de": "%@ von %@ Schritten",
+  "fr": "%@ sur %@ pas",
+  "es": "%@ de %@ pasos",
+  "it": "%@ di %@ passi",
+  "pt-BR": "%@ de %@ passos",
+  "tr": "%@ / %@ adım"
+ },
+ "Wandelpauze": {
+  "nl": "Wandelpauze",
+  "en": "Walking break",
+  "de": "Gehpause",
+  "fr": "Pause marche",
+  "es": "Pausa para caminar",
+  "it": "Pausa a piedi",
+  "pt-BR": "Pausa para caminhar",
+  "tr": "Yürüyüş molası"
+ },
+ "Wandeldoel gehaald": {
+  "nl": "Wandeldoel gehaald",
+  "en": "Walking goal reached",
+  "de": "Gehziel erreicht",
+  "fr": "Objectif de marche atteint",
+  "es": "Objetivo de caminata cumplido",
+  "it": "Obiettivo di camminata raggiunto",
+  "pt-BR": "Meta de caminhada atingida",
+  "tr": "Yürüyüş hedefine ulaşıldı"
+ },
+ "Even de benen strekken?": {
+  "nl": "Even de benen strekken?",
+  "en": "Stretch your legs?",
+  "de": "Kurz die Beine vertreten?",
+  "fr": "Si on se dégourdissait les jambes ?",
+  "es": "¿Estiramos un poco las piernas?",
+  "it": "Ti va di sgranchirti le gambe?",
+  "pt-BR": "Que tal esticar as pernas?",
+  "tr": "Biraz bacaklarını açalım mı?"
+ },
+ "Je zit vandaag al op %@ stappen. Mooi bewogen!": {
+  "nl": "Je zit vandaag al op %@ stappen. Mooi bewogen!",
+  "en": "You're already at %@ steps today. Nicely moved!",
+  "de": "Du bist heute schon bei %@ Schritten. Schön bewegt!",
+  "fr": "Tu en es déjà à %@ pas aujourd'hui. Joli mouvement !",
+  "es": "Hoy ya llevas %@ pasos. ¡Bien movido!",
+  "it": "Oggi sei già a %@ passi. Ben mosso!",
+  "pt-BR": "Você já está em %@ passos hoje. Bem movimentado!",
+  "tr": "Bugün şimdiden %@ adımdasın. Güzel hareket!"
+ },
+ "Nog %@ stappen tot je wandeldoel. Tien minuten wandelen is zo'n 1.000 stappen.": {
+  "nl": "Nog %@ stappen tot je wandeldoel. Tien minuten wandelen is zo'n 1.000 stappen.",
+  "en": "%@ steps to go for your walking goal. Ten minutes of walking is about 1,000 steps.",
+  "de": "Noch %@ Schritte bis zu deinem Gehziel. Zehn Minuten Gehen sind etwa 1.000 Schritte.",
+  "fr": "Encore %@ pas pour ton objectif de marche. Dix minutes de marche font environ 1 000 pas.",
+  "es": "Faltan %@ pasos para tu objetivo de caminata. Diez minutos caminando son unos 1.000 pasos.",
+  "it": "Mancano %@ passi al tuo obiettivo di camminata. Dieci minuti a piedi sono circa 1.000 passi.",
+  "pt-BR": "Faltam %@ passos para sua meta de caminhada. Dez minutos caminhando são cerca de 1.000 passos.",
+  "tr": "Yürüyüş hedefine %@ adım kaldı. On dakikalık yürüyüş yaklaşık 1.000 adımdır."
+ },
+ "Koppel je Apple Health, dan leest Outstudy alleen je slaap en stappen om je energie en je wandelring voor vandaag te tonen. Outstudy bewaart deze gegevens niet, schrijft niets naar Apple Health en stuurt ze nooit naar de vriendenserver, naar vrienden of naar iCloud. Ze tellen nooit mee voor XP of de ranglijst.": {
+  "nl": "Koppel je Apple Health, dan leest Outstudy alleen je slaap en stappen om je energie en je wandelring voor vandaag te tonen. Outstudy bewaart deze gegevens niet, schrijft niets naar Apple Health en stuurt ze nooit naar de vriendenserver, naar vrienden of naar iCloud. Ze tellen nooit mee voor XP of de ranglijst.",
+  "en": "If you connect Apple Health, Outstudy reads only your sleep and steps to show your energy and your walking ring for today. Outstudy doesn't store this data, doesn't write anything to Apple Health, and never sends it to the friends server, to friends or to iCloud. It never counts towards XP or the leaderboard.",
+  "de": "Wenn du Apple Health verbindest, liest Outstudy nur deinen Schlaf und deine Schritte, um deine Energie und deinen Gehring für heute zu zeigen. Outstudy speichert diese Daten nicht, schreibt nichts in Apple Health und sendet sie nie an den Freundesserver, an Freunde oder an iCloud. Sie zählen nie für XP oder die Rangliste.",
+  "fr": "Si tu connectes Apple Santé, Outstudy lit uniquement ton sommeil et tes pas pour afficher ton énergie et ton anneau de marche du jour. Outstudy ne conserve pas ces données, n'écrit rien dans Apple Santé et ne les envoie jamais au serveur d'amis, à des amis ni à iCloud. Elles ne comptent jamais pour l'XP ni le classement.",
+  "es": "Si conectas Apple Health, Outstudy lee solo tu sueño y tus pasos para mostrar tu energía y tu anillo de caminata de hoy. Outstudy no guarda estos datos, no escribe nada en Apple Health y nunca los envía al servidor de amigos, a amigos ni a iCloud. Nunca cuentan para XP ni para la clasificación.",
+  "it": "Se colleghi Apple Salute, Outstudy legge solo il tuo sonno e i tuoi passi per mostrare la tua energia e il tuo anello di camminata di oggi. Outstudy non conserva questi dati, non scrive nulla in Apple Salute e non li invia mai al server degli amici, agli amici o a iCloud. Non contano mai per XP o classifica.",
+  "pt-BR": "Se você conectar o Apple Saúde, o Outstudy lê apenas seu sono e seus passos para mostrar sua energia e seu anel de caminhada de hoje. O Outstudy não guarda esses dados, não grava nada no Apple Saúde e nunca os envia ao servidor de amigos, a amigos ou ao iCloud. Eles nunca contam para XP nem para o ranking.",
+  "tr": "Apple Sağlık'ı bağlarsan Outstudy, bugünkü enerjini ve yürüyüş halkanı göstermek için yalnızca uykunu ve adımlarını okur. Outstudy bu verileri saklamaz, Apple Sağlık'a hiçbir şey yazmaz ve bunları arkadaş sunucusuna, arkadaşlara veya iCloud'a asla göndermez. XP'ye veya sıralamaya asla sayılmazlar."
+ }
+}

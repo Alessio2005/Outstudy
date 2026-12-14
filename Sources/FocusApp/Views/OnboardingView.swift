@@ -2,21 +2,24 @@ import FamilyControls
 import SwiftUI
 import UIKit
 
-/// Onboarding in twaalf stappen die eindigt in een eerste blok. Elk antwoord verandert iets in de app
+/// Onboarding in dertien stappen die eindigt in een eerste blok. Elk antwoord verandert iets in de app
 /// (zie `OnboardingFlow.swift`): de blokkeerlijst en tip, de standaardduur van een blok, het
 /// voorgestelde tijdstip, het weekdoel, of Vandaag de ranglijst en een tentamenhulp toont.
 ///
-/// 1. Welkom  2-9. Acht korte vragen (allemaal optioneel, met "Sla over")  10. Jouw plan
-/// 11. Schermtijd: uitleg, de vraag van iOS en direct apps kiezen (zonder apps kan geen blok
+/// 1. Welkom  2-9. Acht korte vragen (allemaal optioneel, met "Sla over")  10. Beweging (Apple Health,
+/// optioneel, met "Nu niet")  11. Jouw plan
+/// 12. Schermtijd: uitleg, de vraag van iOS en direct apps kiezen (zonder apps kan geen blok
 /// starten, HIG Onboarding: "integrating the permission request into your onboarding flow")
-/// 12. Eerste blok. Meldingen vraagt iOS pas bij het starten.
+/// 13. Eerste blok. Meldingen vraagt iOS pas bij het starten.
 ///
-/// Geen account, geen leeftijd, geen betaalmuur en geen Apple Health vóór het eerste blok.
-/// Terug kan altijd en bovenaan staat "x van 12". Sluit je de app tussendoor, dan ga je bij het
+/// Geen account, geen leeftijd en geen betaalmuur vóór het eerste blok. Apple Health is een eigen,
+/// overslaanbare stap met uitleg vooraf.
+/// Terug kan altijd en bovenaan staat "x van 13". Sluit je de app tussendoor, dan ga je bij het
 /// volgende openen verder bij de stap waar je was (`StudyPrefs.onboardingStep`).
 struct OnboardingView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var screenTime: ScreenTimeManager
+    @EnvironmentObject private var energy: EnergyStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .largeTitle) private var iconSize: CGFloat = 56
@@ -41,6 +44,7 @@ struct OnboardingView: View {
     private static var screenshotSlide: OnboardingSlide? {
         switch ScreenshotMode.screen {
         case "onboarding-questions": return .distraction
+        case "onboarding-movement": return .movement
         case "onboarding-plan": return .plan
         case "onboarding-apps": return .apps
         case "onboarding-first": return .firstBlock
@@ -67,6 +71,7 @@ struct OnboardingView: View {
                     case .goal: goalQuestion
                     case .exams: examsQuestion
                     case .company: companyQuestion
+                    case .movement: movement
                     case .plan: plan
                     case .apps: apps
                     case .firstBlock: firstBlock
@@ -145,7 +150,7 @@ struct OnboardingView: View {
     }
 
     private var progressText: String {
-        L("\(slide.number) van \(OnboardingSlide.total)", comment: "Onboarding: voortgang, bijv. 3 van 12")
+        L("\(slide.number) van \(OnboardingSlide.total)", comment: "Onboarding: voortgang, bijv. 3 van 13")
     }
 
     // MARK: Onderbalk
@@ -164,6 +169,21 @@ struct OnboardingView: View {
                 Button("Sla over", action: advance)
                     .font(.subheadline)
                     .frame(minHeight: Theme.Size.minTapTarget)
+            case .movement:
+                if energy.provider.isAvailable && energy.access == .notConnected {
+                    Button {
+                        Task { await energy.connect() }
+                    } label: {
+                        PrimaryButtonLabel(L("Koppel Apple Health"), systemImage: "figure.walk")
+                    }
+                    .primaryButtonStyle()
+                    Button("Nu niet", action: advance)
+                        .font(.subheadline)
+                        .frame(minHeight: Theme.Size.minTapTarget)
+                } else {
+                    Button(action: advance) { PrimaryButtonLabel(L("Ga door")) }
+                        .primaryButtonStyle()
+                }
             case .plan:
                 Button(action: advance) { PrimaryButtonLabel(L("Ga door")) }
                     .primaryButtonStyle()
@@ -301,6 +321,64 @@ struct OnboardingView: View {
         questionSlide(title: L("Studeer je liever alleen of samen?"),
                       text: L("Kies je alleen, dan houden we de ranglijst van Vandaag weg. Vrienden toevoegen kan altijd.")) {
             cards(StudyCompany.allCases, selection: $draft.company, title: { $0.title }, image: { $0.systemImage })
+        }
+    }
+
+    /// Beweging: optioneel Apple Health koppelen en meteen zien hoeveel stappen je vandaag zet. Zonder
+    /// toestemming (of zonder Apple Health) werkt de app gewoon; iOS vertelt niet of je geweigerd hebt,
+    /// dus een lege uitkomst is altijd neutraal.
+    private var movement: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+            header(title: L("Studeren met beweging"),
+                   text: L("Een korte wandeling tussen twee blokken geeft je hoofd rust. Koppel Apple Health en zie hoeveel stappen je vandaag zet."))
+            Card { movementStatus }
+            VStack(alignment: .leading, spacing: Theme.Spacing.s) {
+                Label(L("Leest alleen je stappen en slaap, en schrijft niets."), systemImage: "eye")
+                Label(L("Blijft op je iPhone."), systemImage: "iphone")
+                Label(L("Geen punten of ranglijst: alleen een wandelring als richtpunt."), systemImage: "figure.walk")
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .task { await energy.refresh() }
+    }
+
+    @ViewBuilder
+    private var movementStatus: some View {
+        if !energy.provider.isAvailable {
+            Label(L("Apple Health is niet beschikbaar op dit apparaat. Je kunt gewoon doorgaan."), systemImage: "heart.slash")
+                .font(Theme.Typography.secondary)
+        } else if energy.access == .requested, let steps = energy.reading?.steps, steps > 0 {
+            HStack(spacing: Theme.Spacing.l) {
+                WalkRing(steps: steps)
+                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                    Text(verbatim: steps.formatted(.number.locale(AppLanguage.locale)))
+                        .font(Theme.Typography.metricLarge)
+                    Text(L("stappen vandaag"))
+                        .font(Theme.Typography.secondary)
+                        .foregroundStyle(.secondary)
+                    if let band = energy.reading?.stepsBand {
+                        Text(band.word).font(.subheadline.weight(.semibold))
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+        } else if energy.access == .requested {
+            Label(L("Nog geen stappen gezien. Misschien deel je ze niet, of heb je er vandaag nog geen gezet. Dat is prima: je kunt het later wijzigen in Meer."),
+                  systemImage: "figure.walk")
+                .font(Theme.Typography.secondary)
+        } else {
+            HStack(spacing: Theme.Spacing.l) {
+                WalkRing(steps: nil)
+                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                    Text(L("Jouw stappen vandaag")).font(.headline)
+                    Text(L("Koppel Apple Health om ze hier te zien. Daarna toont Outstudy na elk blok een wandelpauze."))
+                        .font(Theme.Typography.secondary)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+            }
         }
     }
 

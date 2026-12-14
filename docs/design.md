@@ -10,16 +10,16 @@ Dit document beschrijft de regels. De code staat in `Sources/FocusApp/Views/Them
 1. **Standaardcomponenten eerst.** `NavigationStack`, `TabView`, `List`/`Form`, toolbars,
    sheets en `confirmationDialog`. Daarmee krijgt de app op iOS 26 vanzelf Liquid Glass in de
    tab- en navigatiebalk. Zet nooit een eigen achtergrond of kleur achter die balken.
-2. **Merkpalet met een functie voor elke kleur.** Navy (tekst, donkere vlakken), indigo (acties en
-   selectie), mint (gelukt, voortgang, energie) op warm off-white; eigen donkere variant (diep navy).
+2. **Merkpalet met een functie voor elke kleur.** Donkergroen (tekst, donkere vlakken), smaragd (acties en
+   selectie), limoen (gelukt, voortgang, energie) op warm off-white; eigen donkere variant (diep bosgroen).
    Alle rollen staan in `Theme.Colors` (`accent`, `onAccent`, `accentSoft`, `background`, `surface`,
    `fill`, `outline`, `primaryText`, `secondaryText`, `mint`, `mintText`, `mintSoft`, `warning`,
-   `critical`); de ruwe merkkleuren (`brandNavy`, `brandIndigo`, `brandMint`, `brandOffWhite`) alleen
+   `critical`); de ruwe merkkleuren (`brandNavy`, `brandGreen`, `brandMint`, `brandOffWhite`) alleen
    voor logo en illustratie. Betekenis hangt nooit alleen aan kleur: altijd symbool of tekst erbij.
-   Hoofdknoppen zijn een massief indigo vlak met witte tekst (`InkButtonStyle`; in donker lichtindigo
-   `#8B8AF5` met navy tekst). Contrastwaarden (WCAG AA) staan bij `Theme.Colors`. Alleen systeemrood
+   Hoofdknoppen zijn een massief smaragdgroen vlak met witte tekst (`InkButtonStyle`; in donker lichtgroen
+   `#5BD68B` met donkergroene tekst). Contrastwaarden (WCAG AA) staan bij `Theme.Colors`. Alleen systeemrood
    voor fouten en destructieve acties. Kleur spaarzaam: de meeste schermen zijn neutraal (off-white,
-   wit, navy) en indigo is de enige kleur die om aandacht vraagt; mint alleen voor goed nieuws.
+   wit, donkergroen) en smaragd is de enige kleur die om aandacht vraagt; limoen alleen voor goed nieuws.
 3. **Liquid Glass alleen op de zwevende laag.** Tab- en navigatiebalken (automatisch op iOS 26),
    tweede knoppen (`.secondaryButtonStyle()` = `.glass`) en de zwevende stopknop van een lopend
    blok (`.glassSurface`). Nooit op kaarten, lijstrijen of andere inhoud.
@@ -53,7 +53,7 @@ Dit document beschrijft de regels. De code staat in `Sources/FocusApp/Views/Them
 | `EmptyStateView` | Lege lijst |
 | `AvatarView` | Initialen op neutraal vlak (vrienden) |
 | `RankRow` | Regel in een ranglijst, in een `List` |
-| `SelectableCard` | Grote keuzekaart (onboarding, instellingen): gekozen = indigo rand, zachte vulling en vinkje |
+| `SelectableCard` | Grote keuzekaart (onboarding, instellingen): gekozen = groene rand, zachte vulling en vinkje |
 | `StatusPill` | Kleine status met symbool en tekst (`accent`, `positive`, `neutral`) |
 | `InfoButton` | (i)-knop met korte extra uitleg; essentiële uitleg staat in de tekst zelf |
 | `BrandMark`, `BrandLogo` | Het merk, alleen waar het iets betekent |
@@ -110,8 +110,8 @@ Het is op elke grootte herkenbaar als silhouet (ring met stip) en geen standaard
 
 | Bestand | Gebruik |
 | --- | --- |
-| `AppIcon-1024.png` | Wit merk op indigo verloop |
-| `AppIcon-1024-dark.png` | Lichtindigo ring en off-white boek op navy |
+| `AppIcon-1024.png` | Wit merk op groen verloop |
+| `AppIcon-1024-dark.png` | Lichtgroene ring en off-white boek op diep bosgroen |
 | `AppIcon-1024-tinted.png` | Grijstinten op zwart, iOS kleurt het |
 | `docs/brand/logo-*.png` | Merk met woordmerk (licht, donker) en compact |
 | `docs/brand/mark-*.png/svg` | Alleen het merk (licht, donker, mono zwart en wit) |

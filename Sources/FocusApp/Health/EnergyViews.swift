@@ -2,8 +2,8 @@ import SwiftUI
 
 // Schermen en kaarten voor Energie uit Apple Health.
 //
-// HIG Privacy › Requesting permission: vraag pas als iemand de functie wil gebruiken. Daarom staat
-// de vraag op het resultaatscherm na een afgerond blok, en nooit bij het starten of in de onboarding.
+// HIG Privacy › Requesting permission: leg eerst uit waarom. Daarom staat de vraag in een eigen
+// onboardingstap (met uitleg en "Nu niet") en anders op het resultaatscherm na een afgerond blok.
 // De kaart heeft één knop die het systeemscherm van Apple Health opent, met een titel die niet op
 // "Sta toe" lijkt (HIG Privacy › Pre-alert screens). Niet koppelen kan gewoon met "Klaar".
 
@@ -54,6 +54,78 @@ struct EnergyCard: View {
             }
             .buttonStyle(.plain)
         }
+    }
+}
+
+/// Ring met de stappen van vandaag richting het wandeldoel. Een richtpunt, geen score: er hangt
+/// geen XP of ranglijst aan. Symbool en tekst staan erbij, de kleur is niet de enige aanwijzing.
+struct WalkRing: View {
+    let steps: Int?
+    var diameter: CGFloat = 88
+    var lineWidth: CGFloat = 11
+
+    var body: some View {
+        let reached = EnergyCalculator.walkGoalReached(steps: steps)
+        ZStack {
+            Circle().stroke(Theme.Colors.fill, lineWidth: lineWidth)
+            Circle()
+                .trim(from: 0, to: EnergyCalculator.walkProgress(steps: steps))
+                .stroke(Theme.Colors.mint, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+            Image(systemName: reached ? "checkmark" : "figure.walk")
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(reached ? Theme.Colors.positive : Theme.Colors.secondaryText)
+        }
+        .frame(width: diameter, height: diameter)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: label))
+    }
+
+    private var label: String {
+        let current = (steps ?? 0).formatted(.number.locale(AppLanguage.locale))
+        let goal = EnergyCalculator.walkGoal.formatted(.number.locale(AppLanguage.locale))
+        return L("\(current) van \(goal) stappen", comment: "Wandelring, bijv. 5.240 van 6.000 stappen")
+    }
+}
+
+/// Na een afgerond blok: een wandelpauze voorstellen, met de stappen van vandaag. Alleen als Apple
+/// Health gekoppeld is en er stappen zijn; anders verschijnt er niets. Geen XP, geen ranglijst.
+struct WalkBreakCard: View {
+    @EnvironmentObject private var energy: EnergyStore
+
+    var body: some View {
+        Group {
+            if energy.isEnabled, energy.access == .requested, let steps = energy.reading?.steps, steps > 0 {
+                Card(title: L("Wandelpauze")) {
+                    HStack(spacing: Theme.Spacing.l) {
+                        WalkRing(steps: steps, diameter: 72, lineWidth: 9)
+                        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                            Text(verbatim: headline(steps)).font(.headline)
+                            Text(verbatim: detail(steps))
+                                .font(Theme.Typography.secondary)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                }
+            }
+        }
+        .task { await energy.refresh() }
+    }
+
+    private func headline(_ steps: Int) -> String {
+        EnergyCalculator.walkGoalReached(steps: steps)
+            ? L("Wandeldoel gehaald")
+            : L("Even de benen strekken?")
+    }
+
+    private func detail(_ steps: Int) -> String {
+        let formatted = steps.formatted(.number.locale(AppLanguage.locale))
+        if EnergyCalculator.walkGoalReached(steps: steps) {
+            return L("Je zit vandaag al op \(formatted) stappen. Mooi bewogen!", comment: "Wandelpauze: doel gehaald")
+        }
+        let left = EnergyCalculator.stepsToWalkGoal(steps: steps).formatted(.number.locale(AppLanguage.locale))
+        return L("Nog \(left) stappen tot je wandeldoel. Tien minuten wandelen is zo'n 1.000 stappen.", comment: "Wandelpauze: tip na een blok")
     }
 }
 
