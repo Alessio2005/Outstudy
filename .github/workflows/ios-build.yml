@@ -223,12 +223,11 @@ jobs:
           mkdir -p shots/ipad-13
           xcrun simctl ui "$SIM_ID" appearance light
           n=1
-          for screen in home start active plan progress leaderboard more; do
+          for screen in home start active plan progress insights more; do
             xcrun simctl terminate "$SIM_ID" nl.focusapp.focus 2>/dev/null || true
             xcrun simctl launch "$SIM_ID" nl.focusapp.focus -demoScreen "$screen" \
               -AppleLanguages "(nl)" -AppleLocale nl_NL -appLanguage nl
-            # De ranglijst logt eerst in bij de demoserver en heeft daarom meer tijd nodig.
-            if [ "$screen" = leaderboard ]; then sleep 14; else sleep 6; fi
+            sleep 6
             xcrun simctl io "$SIM_ID" screenshot "shots/ipad-13/$(printf %02d $n)_${screen}.png"
             n=$((n + 1))
           done

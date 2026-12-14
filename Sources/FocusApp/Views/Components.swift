@@ -23,13 +23,27 @@ struct ScrollScreen<Content: View>: View {
     }
 }
 
+private struct ReadableColumn: ViewModifier {
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    func body(content: Content) -> some View {
+        if sizeClass == .regular {
+            content
+                .scrollContentBackground(.hidden)
+                .frame(maxWidth: 720)
+                .frame(maxWidth: .infinity)
+                .background(Theme.Colors.background.ignoresSafeArea())
+        } else {
+            content
+        }
+    }
+}
+
 extension View {
-    /// iPad: houdt een lijst of formulier in een leesbare kolom (max. 720 pt) in het midden, met de
-    /// gegroepeerde achtergrond eromheen. Op iPhone verandert er niets.
+    /// iPad (brede schermen): houdt een lijst of formulier in een leesbare kolom (max. 720 pt) in het
+    /// midden, op dezelfde achtergrond als de kaartschermen. Op iPhone verandert er niets.
     func readableColumn() -> some View {
-        frame(maxWidth: 720)
-            .frame(maxWidth: .infinity)
-            .background(Theme.Colors.background.ignoresSafeArea())
+        modifier(ReadableColumn())
     }
 }
 
