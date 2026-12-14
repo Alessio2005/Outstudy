@@ -40092,54 +40092,54 @@
         }
       }
     },
-    "Tentamens blijven alleen op je iPhone.": {
+    "Tentamens blijven alleen op dit toestel.": {
       "localizations": {
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tentamens blijven alleen op je iPhone."
+            "value": "Tentamens blijven alleen op dit toestel."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exams stay on your iPhone only."
+            "value": "Exams stay on this device only."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prüfungen bleiben nur auf deinem iPhone."
+            "value": "Prüfungen bleiben nur auf diesem Gerät."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les examens restent uniquement sur ton iPhone."
+            "value": "Les examens restent uniquement sur cet appareil."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los exámenes solo se guardan en tu iPhone."
+            "value": "Los exámenes solo se guardan en este dispositivo."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gli esami restano solo sul tuo iPhone."
+            "value": "Gli esami restano solo su questo dispositivo."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "As provas ficam apenas no seu iPhone."
+            "value": "As provas ficam apenas neste dispositivo."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sınavlar yalnızca iPhone'unda kalır."
+            "value": "Sınavlar yalnızca bu cihazda kalır."
           }
         }
       }
