@@ -19,7 +19,7 @@ De 72 uur beginnen op het moment dat we **weten** (redelijke zekerheid) dat er e
 |---|---|---|
 | **Direct** | Lek stoppen. Sleutel gelekt: in Supabase *Project Settings > API Keys* de secret key **intrekken en vervangen**, Edge Function-secrets bijwerken. RLS-fout: functie/policy terugdraaien of de API tijdelijk uitzetten. Account gekaapt: `select private.ban_user('<id>');` en sessies wissen. Wachtwoord beheerder: wijzigen en 2FA controleren | [naam] |
 | **Binnen 24 uur** | Feiten vastleggen in het datalekregister hieronder: wat, sinds wanneer, hoeveel gebruikers, welke gegevens, wie kon erbij. Bewijs bewaren (logs uit het Supabase-dashboard: Free bewaart maar **1 dag**, dus meteen downloaden) | [naam] |
-| **Binnen 24 uur** | Risico inschatten (tabel hieronder) | [naam] + Isabelle/Ties |
+| **Binnen 24 uur** | Risico inschatten (tabel hieronder) | [naam] |
 | **Binnen 72 uur** | Melden bij de **Autoriteit Persoonsgegevens** via het [meldloket datalekken](https://www.autoriteitpersoonsgegevens.nl/), tenzij het lek **waarschijnlijk geen risico** geeft. Niet alles bekend? Toch binnen 72 uur melden en later aanvullen. Te laat? Meld met de reden van de vertraging | [naam] |
 | **Zonder onnodige vertraging** | Bij **hoog risico**: gebruikers informeren (in de app, eventueel via de supportpagina), in duidelijke taal: wat er gebeurde, welke gegevens, wat we doen, wat zij kunnen doen (bijv. wachtwoord wijzigen als ze het ook elders gebruiken) | [naam] |
 | **Binnen 2 weken** | Oorzaak oplossen, test toevoegen (pgTAP/e2e), register bijwerken | [naam] |
@@ -57,7 +57,7 @@ gedeeld document of een privé-map. Gebruik deze kolommen:
 | Wie | Hoe |
 |---|---|
 | Verantwoordelijke | **[naam, telefoon]** |
-| Back-up contactpersoon | **[naam, bijv. Isabelle of Ties]** |
+| Back-up contactpersoon | **[naam]** |
 | Supabase support | dashboard → *Support*; security: **[controleer adres op supabase.com/.well-known/security.txt]** |
 | Autoriteit Persoonsgegevens | [meldloket datalekken](https://www.autoriteitpersoonsgegevens.nl/) |
 | Apple (als App Store-gegevens of de developer-account betrokken zijn) | developer.apple.com/contact |

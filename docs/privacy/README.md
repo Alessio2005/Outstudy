@@ -22,11 +22,10 @@ dezelfde paragraafnummers.
 
 ## Invullijst
 
-Dit moet Alessio (eventueel met Isabelle en Ties) beslissen of invullen. Ik heb niets gegokt.
+Dit moet Alessio beslissen of invullen. Ik heb niets gegokt.
 
-1. **Wie is verantwoordelijk?** Aanbeveling: **Alessio alleen**, omdat de app onder zijn Apple-developeraccount in de
-   App Store staat. Isabelle en Ties blijven als makers genoemd. Kies je voor alle drie samen, dan is een korte
-   onderlinge regeling nodig (art. 26 AVG) en moeten alle drie in de teksten.
+1. **Wie is verantwoordelijk?** Aanbeveling en besluit: **Alessio alleen**, omdat hij de app heeft gemaakt en de app onder zijn Apple-developeraccount in de
+   App Store staat.
 2. **Woonplaats** (privacyverklaring §2, voorwaarden). Een volledig adres hoeft niet in de privacyverklaring; e-mail is
    genoeg als contactgegeven. Het volledige adres alleen in het verwerkingsregister (privé).
 3. **KvK-nummer**: alleen als er een inschrijving is. Zonder inschrijving: weglaten.

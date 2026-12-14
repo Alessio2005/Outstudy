@@ -330,8 +330,6 @@ struct CreditsView: View {
 
             Section {
                 Text("Alessio")
-                Text("Isabelle")
-                Text("Ties")
             } header: {
                 Text("Gemaakt door")
             } footer: {

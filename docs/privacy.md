@@ -5,8 +5,7 @@
 
 ---
 
-Outstudy is een iOS-app die afleidende apps blokkeert tijdens studieblokken. De app is gemaakt door Alessio, Isabelle
-en Ties als studieproject (Saxion Deventer, Design Challenge). In deze verklaring lees je welke gegevens Outstudy
+Outstudy is een iOS-app die afleidende apps blokkeert tijdens studieblokken. De app is gemaakt door Alessio als studieproject (Saxion Deventer, Design Challenge). In deze verklaring lees je welke gegevens Outstudy
 gebruikt, waar die staan, hoe lang we ze bewaren en wat je rechten zijn.
 
 ## 1. In het kort
@@ -81,24 +80,26 @@ hebt afgerond.
 
 ## 4. Gegevens op de server (alleen met account)
 
-| Gegeven | Waarvoor | Grondslag (AVG art. 6) | Hoe lang |
-|---|---|---|---|
-| Account-ID (willekeurige code) en **gebruikersnaam** | Inloggen; herkenbaar zijn voor je vrienden | Overeenkomst (1b) | Tot je je account verwijdert, of na 24 maanden zonder gebruik |
-| **Wachtwoord** | Inloggen. We bewaren alleen een onomkeerbare hash (bcrypt), nooit het wachtwoord zelf | Overeenkomst (1b) | Idem |
-| Intern inlogadres (`<account-ID>@users.focusblok.invalid`) | Technisch nodig voor de inlogdienst. Het is geen e-mailadres: er kan geen mail heen | Overeenkomst (1b) | Idem |
-| Bevestiging 16+ (tijdstip) en akkoord met de privacyverklaring (versie) | Aantonen dat je 16+ hebt bevestigd en welke versie je zag | Wettelijke plicht (1c) en gerechtvaardigd belang (1f) | Idem |
-| Tijdzone (bijv. `Europe/Amsterdam`) | Week en maand van het leaderboard op de juiste dag laten beginnen | Overeenkomst (1b) | Idem |
-| Instellingen voor delen, datum van laatste naamswijziging | Je keuzes onthouden; naam max. 1× per 30 dagen wijzigen | Overeenkomst (1b) | Idem |
-| **Gefocuste minuten per dag** (alleen als je die deelt) | Leaderboard per week en maand | Overeenkomst (1b) | **62 dagen**, daarna automatisch gewist. Delen uit = direct gewist |
-| Totaal gefocuste minuten, **focus-XP** (1 punt per gefocuste minuut), **streak** (alleen als je die deelt) | Leaderboard | Overeenkomst (1b) | Tot je delen uitzet (dan direct gewist) of je account verwijdert |
-| **Vrienden**, vriendverzoeken, geblokkeerde gebruikers | Leaderboard tonen aan wie jij kiest; contact voorkomen met wie jij blokkeert | Overeenkomst (1b) | Tot jij of de ander het weghaalt of een account verwijderd wordt. Open verzoeken: **30 dagen** |
-| Uitnodigingscode (we bewaren alleen een hash) | Vrienden toevoegen met een code | Overeenkomst (1b) | **7 dagen** |
-| **Meldingen** die jij doet of die over jou gaan (reden, eventuele toelichting, gebruikersnaam op dat moment) | Misbruik tegengaan, een veilige dienst | Gerechtvaardigd belang (1f) | Tot **180 dagen** na afhandeling |
-| Verbanning (tijdstip) | Voorkomen dat een verbannen account weer meedoet | Gerechtvaardigd belang (1f) | Zolang het account bestaat |
-| Inlogsessies: tijdstip, IP-adres en apparaattype (user agent); tijdstip laatste inlog | Ingelogd blijven; misbruik en inbraak herkennen; uitloggen op alle apparaten | Overeenkomst (1b) en gerechtvaardigd belang (1f) | Tot je uitlogt, je account verwijdert of **180 dagen** na laatste gebruik |
-| Tellers tegen misbruik (per account, of per IP-adres als onomkeerbare hash bij registreren) | Te veel verzoeken in korte tijd blokkeren | Gerechtvaardigd belang (1f) | **2 dagen** |
-| Beveiligingslogboek van de inlogdienst (inloggen, uitloggen, wachtwoord wijzigen; met IP-adres) | Beveiliging, inbraak onderzoeken | Gerechtvaardigd belang (1f) | **30 dagen** |
-| Logboek van verzoeken aan de server (tijdstip, IP-adres, wat er werd opgevraagd) | Beveiliging en storingen | Gerechtvaardigd belang (1f) | **1 dag**, door onze hostingpartij |
+| Gegeven | Waarvoor | Grondslag (AVG art. 6) |
+|---|---|---|
+| Account-ID (willekeurige code) en **gebruikersnaam** | Inloggen; herkenbaar zijn voor je vrienden | Overeenkomst (1b) |
+| **Wachtwoord** | Inloggen. We bewaren alleen een onomkeerbare hash (bcrypt), nooit het wachtwoord zelf | Overeenkomst (1b) |
+| Intern inlogadres (`<account-ID>@users.focusblok.invalid`) | Technisch nodig voor de inlogdienst. Het is geen e-mailadres: er kan geen mail heen | Overeenkomst (1b) |
+| Bevestiging 16+ (tijdstip) en akkoord met de privacyverklaring (versie) | Aantonen dat je 16+ hebt bevestigd en welke versie je zag | Wettelijke plicht (1c) en gerechtvaardigd belang (1f) |
+| Tijdzone (bijv. `Europe/Amsterdam`) | Week en maand van het leaderboard op de juiste dag laten beginnen | Overeenkomst (1b) |
+| Instellingen voor delen, datum van laatste naamswijziging | Je keuzes onthouden; naam max. 1× per 30 dagen wijzigen | Overeenkomst (1b) |
+| **Gefocuste minuten per dag** (alleen als je die deelt) | Leaderboard per week en maand | Overeenkomst (1b) |
+| Totaal gefocuste minuten, **focus-XP** (1 punt per gefocuste minuut), **streak** (alleen als je die deelt) | Leaderboard | Overeenkomst (1b) |
+| **Vrienden**, vriendverzoeken, geblokkeerde gebruikers | Leaderboard tonen aan wie jij kiest; contact voorkomen met wie jij blokkeert | Overeenkomst (1b) |
+| Uitnodigingscode (we bewaren alleen een hash) | Vrienden toevoegen met een code | Overeenkomst (1b) |
+| **Meldingen** die jij doet of die over jou gaan (reden, eventuele toelichting, gebruikersnaam op dat moment) | Misbruik tegengaan, een veilige dienst | Gerechtvaardigd belang (1f) |
+| Verbanning (tijdstip) | Voorkomen dat een verbannen account weer meedoet | Gerechtvaardigd belang (1f) |
+| Inlogsessies: tijdstip, IP-adres en apparaattype (user agent); tijdstip laatste inlog | Ingelogd blijven; misbruik en inbraak herkennen; uitloggen op alle apparaten | Overeenkomst (1b) en gerechtvaardigd belang (1f) |
+| Tellers tegen misbruik (per account, of per IP-adres als onomkeerbare hash bij registreren) | Te veel verzoeken in korte tijd blokkeren | Gerechtvaardigd belang (1f) |
+| Beveiligingslogboek van de inlogdienst (inloggen, uitloggen, wachtwoord wijzigen; met IP-adres) | Beveiliging, inbraak onderzoeken | Gerechtvaardigd belang (1f) |
+| Logboek van verzoeken aan de server (tijdstip, IP-adres, wat er werd opgevraagd) | Beveiliging en storingen | Gerechtvaardigd belang (1f) |
+
+**Bewaartermijn.** We bewaren deze gegevens zolang je account bestaat; een account zonder gebruik verdwijnt na 24 maanden. Tijdelijke gegevens, zoals open vriendverzoeken, uitnodigingscodes, meldingen en logboeken, wissen we na een korte, vaste periode automatisch. Verwijder je je account of zet je delen uit, dan verdwijnen de bijbehorende gegevens direct. Back-ups: zie 6.
 
 **Wat zien anderen?** Andere gebruikers zien alleen je **gebruikersnaam**: je vrienden, wie een vriendverzoek met jou
 heeft openstaan, en wie je gebruikersnaam precies intypt. Je **vrienden** zien daarnaast alleen de cijfers die jij
@@ -122,8 +123,7 @@ besluiten over je op basis van alleen automatische verwerking; meldingen beoorde
   waarborgen bij ons opvragen.
 - **Apple** levert de App Store en TestFlight en is daarvoor zelf verantwoordelijk (zie Apple's privacybeleid). Wij
   krijgen van Apple alleen geanonimiseerde statistieken en, als je dat hebt toegestaan, crashrapporten.
-- Alle verbindingen zijn versleuteld (HTTPS). Toegang tot het beheer van de server heeft alleen
-  **Alessio**.
+- Alle verbindingen zijn versleuteld (HTTPS).
 
 ## 6. Back-ups
 
@@ -170,7 +170,7 @@ versienummer bovenaan deze pagina.
 
 ## 11. Contact
 
-**Alessio Gulizia** · Outstudy (studieproject van Alessio, Isabelle en Ties, Saxion Deventer)
+**Alessio Gulizia** · Outstudy (studieproject van Alessio, Saxion Deventer)
 Handelskade 75, Deventer · E-mail: **582906@student.saxion.nl**
 
 ---
@@ -179,7 +179,7 @@ Handelskade 75, Deventer · E-mail: **582906@student.saxion.nl**
 
 *Version 2026-12 · last updated: 10 December 2026*
 
-Outstudy is an iOS app that blocks distracting apps during study sessions, made by Alessio, Isabelle and Ties as a
+Outstudy is an iOS app that blocks distracting apps during study sessions, made by Alessio as a
 student project (Saxion University of Applied Sciences, Deventer, the Netherlands).
 
 ## 1. Summary
@@ -225,23 +225,25 @@ about your sleep or health, talk to your doctor.
 
 ## 4. Data on the server (account only)
 
-| Data | Purpose | Legal basis (GDPR art. 6) | Retention |
-|---|---|---|---|
-| Account ID and **username** | Sign in; be recognisable to friends | Contract (1b) | Until you delete your account, or after 24 months without use |
-| **Password** (only a one-way bcrypt hash) | Sign in | Contract (1b) | Same |
-| Internal sign-in address (`<account ID>@users.focusblok.invalid`, not a real mailbox) | Technical requirement of the sign-in service | Contract (1b) | Same |
-| 16+ confirmation (time) and accepted policy version | Show that you confirmed 16+ and which version you saw | Legal obligation (1c), legitimate interest (1f) | Same |
-| Time zone, sharing settings, date of last username change | Correct week/month boundaries; remember your choices | Contract (1b) | Same |
-| **Focus minutes per day** (only if shared) | Weekly and monthly leaderboard | Contract (1b) | **62 days**; deleted immediately when you stop sharing |
-| Total focus minutes, **focus XP**, **streak** (only if shared) | Leaderboard | Contract (1b) | Until you stop sharing or delete your account |
-| **Friends**, friend requests, blocked users | Show the leaderboard to the people you choose | Contract (1b) | Until removed; open requests **30 days** |
-| Invite code (hash only) | Add friends with a code | Contract (1b) | **7 days** |
-| **Reports** you make or that concern you | Prevent abuse | Legitimate interest (1f) | Up to **180 days** after handling |
-| Ban (time) | Keep banned accounts out | Legitimate interest (1f) | As long as the account exists |
-| Sign-in sessions: time, IP address, device type (user agent); last sign-in | Stay signed in; detect abuse; sign out everywhere | Contract (1b), legitimate interest (1f) | Until sign-out, account deletion, or **180 days** after last use |
-| Abuse counters (per account, or a one-way hash of the IP address at registration) | Rate limiting | Legitimate interest (1f) | **2 days** |
-| Security log of the sign-in service (with IP address) | Security | Legitimate interest (1f) | **30 days** |
-| Server request logs (time, IP address, request) | Security and troubleshooting | Legitimate interest (1f) | **1 day**, kept by our hosting provider |
+| Data | Purpose | Legal basis (GDPR art. 6) |
+|---|---|---|
+| Account ID and **username** | Sign in; be recognisable to friends | Contract (1b) |
+| **Password** (only a one-way bcrypt hash) | Sign in | Contract (1b) |
+| Internal sign-in address (`<account ID>@users.focusblok.invalid`, not a real mailbox) | Technical requirement of the sign-in service | Contract (1b) |
+| 16+ confirmation (time) and accepted policy version | Show that you confirmed 16+ and which version you saw | Legal obligation (1c), legitimate interest (1f) |
+| Time zone, sharing settings, date of last username change | Correct week/month boundaries; remember your choices | Contract (1b) |
+| **Focus minutes per day** (only if shared) | Weekly and monthly leaderboard | Contract (1b) |
+| Total focus minutes, **focus XP**, **streak** (only if shared) | Leaderboard | Contract (1b) |
+| **Friends**, friend requests, blocked users | Show the leaderboard to the people you choose | Contract (1b) |
+| Invite code (hash only) | Add friends with a code | Contract (1b) |
+| **Reports** you make or that concern you | Prevent abuse | Legitimate interest (1f) |
+| Ban (time) | Keep banned accounts out | Legitimate interest (1f) |
+| Sign-in sessions: time, IP address, device type (user agent); last sign-in | Stay signed in; detect abuse; sign out everywhere | Contract (1b), legitimate interest (1f) |
+| Abuse counters (per account, or a one-way hash of the IP address at registration) | Rate limiting | Legitimate interest (1f) |
+| Security log of the sign-in service (with IP address) | Security | Legitimate interest (1f) |
+| Server request logs (time, IP address, request) | Security and troubleshooting | Legitimate interest (1f) |
+
+**Retention.** We keep this data for as long as your account exists; an unused account is removed after 24 months. Temporary data, such as open friend requests, invitation codes, reports and logs, is erased automatically after a short, fixed period. If you delete your account or turn sharing off, the related data is removed immediately. Backups: see 6.
 
 Other users only see your **username**; your **friends** also see the numbers you share. A filter rejects offensive
 usernames; reports are reviewed by a person. No other automated decision-making takes place.
@@ -254,7 +256,7 @@ usernames; reports are reviewed by a person. No other automated decision-making 
   transfers are covered by the European Commission's **Standard Contractual Clauses** (GDPR art. 46), included in
   Supabase's DPA. You can ask us for a copy.
 - **Apple** runs the App Store and TestFlight as an independent controller.
-- All connections use HTTPS. Only **Alessio** can access server administration.
+- All connections use HTTPS.
 
 ## 6. Backups
 
@@ -294,5 +296,5 @@ You will see important changes in the app before they take effect. Each version 
 
 ## 11. Contact
 
-**Alessio Gulizia** · Outstudy (student project by Alessio, Isabelle and Ties, Saxion Deventer)
+**Alessio Gulizia** · Outstudy (student project by Alessio, Saxion Deventer)
 Handelskade 75, Deventer · Email: **582906@student.saxion.nl**
