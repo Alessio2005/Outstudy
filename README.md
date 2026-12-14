@@ -19,7 +19,7 @@ je eerste blok of het vorige blok herhalen); onderaan zweeft de knop *Start stud
 Alles wat geen bestemming is zit achter de profielknop rechtsboven: *Blokkeren* (welke apps op slot gaan),
 *Parkeerlijst*, *Energie*, *Account*, *Instellingen*, *Privacy en je gegevens* en *Over Outstudy*.
 
-Gemaakt door Alessio, Isabelle en Ties (Saxion Deventer, Design Challenge). Gebouwd met Swift en SwiftUI op Windows en
+Gemaakt door Alessio (Saxion Deventer, Design Challenge). Gebouwd met Swift en SwiftUI op Windows en
 gecompileerd door GitHub Actions op macOS: er is geen Mac nodig.
 
 ## Functies
@@ -131,6 +131,6 @@ de versie zonder account (*Data Not Collected*) en moet vóór de release opnieu
 
 ## Licentie
 
-Copyright © 2026 Alessio, Isabelle en Ties. Alle rechten voorbehouden; zie [LICENSE](LICENSE). Je mag de code bekijken,
+Copyright © 2026 Alessio. Alle rechten voorbehouden; zie [LICENSE](LICENSE). Je mag de code bekijken,
 maar niet hergebruiken of verspreiden zonder toestemming. Ideeën zijn opgedaan bij de open-source apps Rewire en Reef;
 er is geen code uit die apps overgenomen.

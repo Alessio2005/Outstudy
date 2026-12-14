@@ -8,7 +8,7 @@
 E-mail: **582906@student.saxion.nl**
 We reageren binnen 2 werkdagen. Meldingen over aanstootgevende gebruikersnamen of intimidatie behandelen we binnen 24 uur.
 
-Outstudy is gemaakt door Alessio, Isabelle en Ties (studieproject, Saxion Deventer).
+Outstudy is gemaakt door Alessio (studieproject, Saxion Deventer).
 
 ## Veelgestelde vragen
 

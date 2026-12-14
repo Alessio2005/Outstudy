@@ -30,7 +30,7 @@ struct PrivacyView: View {
             }
 
             Card(title: L("Vragen")) {
-                Text("Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je mailen; het adres staat bij Je rechten en contact.")
+                Text("Outstudy is gemaakt door Alessio als studieproject van Saxion Deventer. Vragen over privacy kun je mailen; het adres staat bij Je rechten en contact.")
                     .font(.footnote)
             }
         }
@@ -132,13 +132,8 @@ struct PrivacyTopicView: View {
 
         case .server:
             Text("Voor je vriendenaccount bewaart de server je gebruikersnaam, een onomkeerbare vorm van je wachtwoord, het tijdstip waarop je bevestigde 16 jaar of ouder te zijn met de versie van deze privacytekst die je accepteerde, je tijdzone en je deelinstellingen. Andere gebruikers zien alleen je gebruikersnaam; je vrienden zien ook de totalen die jij deelt. Je account verdwijnt automatisch na 24 maanden zonder gebruik.")
-            bullet("Gefocuste minuten per dag: 62 dagen, direct gewist als je delen uitzet")
-            bullet("Totalen, focus-XP en streak: tot je delen uitzet of je account verwijdert")
-            bullet("Vrienden en geblokkeerde gebruikers: tot je ze weghaalt. Open vriendverzoeken 30 dagen, uitnodigingscodes 7 dagen")
-            bullet("Meldingen over misbruik: tot 180 dagen na afhandeling")
-            bullet("Inlogsessies met IP-adres en apparaattype: tot je uitlogt, of 180 dagen na het laatste gebruik")
-            bullet("Beveiligingslogboek van de inlogdienst: 30 dagen. Serverlogboek: 1 dag")
-            Text("De server staat bij Supabase in Frankfurt (EU), onze verwerker. Supabase-bedrijven in Singapore en de Verenigde Staten kunnen voor beheer en ondersteuning bij de gegevens, onder de standaardcontractbepalingen van de Europese Commissie. Alleen Alessio beheert de server en alle verbindingen zijn versleuteld.")
+            Text("Gegevens bewaart de server zolang je account bestaat. Tijdelijke gegevens, zoals open vriendverzoeken, uitnodigingscodes, meldingen en logboeken, wist de server na een korte, vaste periode automatisch. Verwijder je je account of zet je delen uit, dan verdwijnen de bijbehorende gegevens direct.")
+            Text("De server staat bij Supabase in Frankfurt (EU), onze verwerker. Supabase-bedrijven in Singapore en de Verenigde Staten kunnen voor beheer en ondersteuning bij de gegevens, onder de standaardcontractbepalingen van de Europese Commissie. Alle verbindingen zijn versleuteld.")
             Text("Grondslag: de overeenkomst om je account te laten werken. Voor beveiliging en het tegengaan van misbruik is dat ons gerechtvaardigd belang. Een filter weigert aanstootgevende gebruikersnamen; meldingen beoordeelt een mens.")
                 .font(.footnote).foregroundStyle(.secondary)
             Text("Na het verwijderen van je account kunnen je gegevens nog maximaal 14 dagen in een back-up staan. Een account kan vanaf 16 jaar; ben je jonger, gebruik Outstudy dan zonder account.")

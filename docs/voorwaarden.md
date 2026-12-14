@@ -3,7 +3,7 @@
 *Versie 2026-12 · geldt vanaf 6 december 2026 · [English below](#terms-of-use-outstudy)*
 
 
-Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject (Saxion Deventer). De dienst wordt aangeboden door
+Outstudy is gemaakt door Alessio als studieproject (Saxion Deventer). De dienst wordt aangeboden door
 **Alessio Gulizia**, Handelskade 75, Deventer, e-mail
 **582906@student.saxion.nl** ("wij").
 
@@ -91,7 +91,7 @@ wet van dat land je als consument geeft.
 
 *Version 2026-12 · effective 6 December 2026*
 
-Outstudy is a student project by Alessio, Isabelle and Ties (Saxion, Deventer), offered by **Alessio Gulizia**,
+Outstudy is a student project by Alessio (Saxion, Deventer), offered by **Alessio Gulizia**,
 Handelskade 75, Deventer, email **582906@student.saxion.nl** ("we"). Apple's standard EULA applies to the app itself. These terms cover the
 **account**, **friends** and the **leaderboard**; by creating an account you accept them.
 

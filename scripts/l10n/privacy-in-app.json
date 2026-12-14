@@ -49,75 +49,25 @@
 "pt-BR": "Para a sua conta de amigos, o servidor guarda seu nome de usuário, uma forma irreversível da sua senha, o momento em que você confirmou ter 16 anos ou mais com a versão deste texto de privacidade que você aceitou, seu fuso horário e suas configurações de compartilhamento. Outros usuários veem apenas seu nome de usuário; seus amigos veem também os totais que você compartilha. Sua conta é removida automaticamente após 24 meses sem uso.",
 "tr": "Arkadaş hesabın için sunucu; kullanıcı adını, parolanın geri döndürülemez bir biçimini, 16 yaş veya üzeri olduğunu onayladığın anı ve kabul ettiğin gizlilik metni sürümünü, saat dilimini ve paylaşım ayarlarını saklar. Diğer kullanıcılar yalnızca kullanıcı adını görür; arkadaşların ayrıca paylaştığın toplamları da görür. Hesabın 24 ay kullanılmazsa otomatik olarak silinir."
 },
-"Gefocuste minuten per dag: 62 dagen, direct gewist als je delen uitzet": {
-"nl": "Gefocuste minuten per dag: 62 dagen, direct gewist als je delen uitzet",
-"en": "Focus minutes per day: 62 days, erased immediately when you stop sharing",
-"de": "Fokusminuten pro Tag: 62 Tage, sofort gelöscht, wenn du das Teilen ausschaltest",
-"fr": "Minutes de concentration par jour : 62 jours, effacées immédiatement si tu arrêtes de partager",
-"es": "Minutos de enfoque por día: 62 días, borrados al instante si dejas de compartir",
-"it": "Minuti di concentrazione al giorno: 62 giorni, cancellati subito se smetti di condividere",
-"pt-BR": "Minutos de foco por dia: 62 dias, apagados na hora se você parar de compartilhar",
-"tr": "Günlük odak dakikaları: 62 gün; paylaşımı kapatırsan hemen silinir"
+"Gegevens bewaart de server zolang je account bestaat. Tijdelijke gegevens, zoals open vriendverzoeken, uitnodigingscodes, meldingen en logboeken, wist de server na een korte, vaste periode automatisch. Verwijder je je account of zet je delen uit, dan verdwijnen de bijbehorende gegevens direct.": {
+"nl": "Gegevens bewaart de server zolang je account bestaat. Tijdelijke gegevens, zoals open vriendverzoeken, uitnodigingscodes, meldingen en logboeken, wist de server na een korte, vaste periode automatisch. Verwijder je je account of zet je delen uit, dan verdwijnen de bijbehorende gegevens direct.",
+"en": "The server keeps your data for as long as your account exists. Temporary data, such as open friend requests, invitation codes, reports and logs, is erased automatically after a short, fixed period. If you delete your account or turn sharing off, the related data is removed immediately.",
+"de": "Der Server speichert deine Daten, solange dein Konto besteht. Vorübergehende Daten wie offene Freundschaftsanfragen, Einladungscodes, Meldungen und Protokolle löscht der Server nach einer kurzen, festen Frist automatisch. Löschst du dein Konto oder schaltest du das Teilen aus, werden die zugehörigen Daten sofort entfernt.",
+"fr": "Le serveur conserve tes données tant que ton compte existe. Les données temporaires, comme les demandes d'amis en attente, les codes d'invitation, les signalements et les journaux, sont effacées automatiquement après une courte période fixe. Si tu supprimes ton compte ou désactives le partage, les données concernées sont supprimées immédiatement.",
+"es": "El servidor guarda tus datos mientras exista tu cuenta. Los datos temporales, como las solicitudes de amistad abiertas, los códigos de invitación, los avisos y los registros, se borran automáticamente tras un breve plazo fijo. Si eliminas tu cuenta o desactivas compartir, los datos correspondientes se eliminan al instante.",
+"it": "Il server conserva i tuoi dati finché esiste il tuo account. I dati temporanei, come le richieste di amicizia aperte, i codici d'invito, le segnalazioni e i registri, vengono cancellati automaticamente dopo un breve periodo fisso. Se elimini l'account o disattivi la condivisione, i dati corrispondenti vengono rimossi subito.",
+"pt-BR": "O servidor guarda seus dados enquanto sua conta existir. Dados temporários, como pedidos de amizade em aberto, códigos de convite, denúncias e registros, são apagados automaticamente após um prazo curto e fixo. Se você excluir a conta ou desativar o compartilhamento, os dados correspondentes são removidos imediatamente.",
+"tr": "Sunucu, hesabın var olduğu sürece verilerini saklar. Açık arkadaşlık istekleri, davet kodları, bildirimler ve günlükler gibi geçici veriler kısa, sabit bir sürenin ardından otomatik olarak silinir. Hesabını silersen ya da paylaşımı kapatırsan ilgili veriler hemen kaldırılır."
 },
-"Totalen, focus-XP en streak: tot je delen uitzet of je account verwijdert": {
-"nl": "Totalen, focus-XP en streak: tot je delen uitzet of je account verwijdert",
-"en": "Totals, focus XP and streak: until you stop sharing or delete your account",
-"de": "Summen, Fokus-XP und Serie: bis du das Teilen ausschaltest oder dein Konto löschst",
-"fr": "Totaux, XP de concentration et série : jusqu'à ce que tu arrêtes de partager ou supprimes ton compte",
-"es": "Totales, XP de enfoque y racha: hasta que dejes de compartir o elimines tu cuenta",
-"it": "Totali, XP di concentrazione e serie: finché non smetti di condividere o elimini l'account",
-"pt-BR": "Totais, XP de foco e sequência: até você parar de compartilhar ou excluir a conta",
-"tr": "Toplamlar, odak XP'si ve seri: paylaşımı kapatana veya hesabını silene kadar"
-},
-"Vrienden en geblokkeerde gebruikers: tot je ze weghaalt. Open vriendverzoeken 30 dagen, uitnodigingscodes 7 dagen": {
-"nl": "Vrienden en geblokkeerde gebruikers: tot je ze weghaalt. Open vriendverzoeken 30 dagen, uitnodigingscodes 7 dagen",
-"en": "Friends and blocked users: until you remove them. Open friend requests 30 days, invite codes 7 days",
-"de": "Freunde und blockierte Nutzer: bis du sie entfernst. Offene Freundschaftsanfragen 30 Tage, Einladungscodes 7 Tage",
-"fr": "Amis et utilisateurs bloqués : jusqu'à ce que tu les retires. Demandes d'ami en attente 30 jours, codes d'invitation 7 jours",
-"es": "Amigos y usuarios bloqueados: hasta que los quites. Solicitudes de amistad abiertas 30 días, códigos de invitación 7 días",
-"it": "Amici e utenti bloccati: finché non li rimuovi. Richieste di amicizia aperte 30 giorni, codici di invito 7 giorni",
-"pt-BR": "Amigos e usuários bloqueados: até você removê-los. Pedidos de amizade abertos 30 dias, códigos de convite 7 dias",
-"tr": "Arkadaşlar ve engellenen kullanıcılar: sen kaldırana kadar. Açık arkadaşlık istekleri 30 gün, davet kodları 7 gün"
-},
-"Meldingen over misbruik: tot 180 dagen na afhandeling": {
-"nl": "Meldingen over misbruik: tot 180 dagen na afhandeling",
-"en": "Abuse reports: up to 180 days after handling",
-"de": "Meldungen über Missbrauch: bis 180 Tage nach Bearbeitung",
-"fr": "Signalements d'abus : jusqu'à 180 jours après traitement",
-"es": "Denuncias de abuso: hasta 180 días después de tramitarlas",
-"it": "Segnalazioni di abusi: fino a 180 giorni dopo la gestione",
-"pt-BR": "Denúncias de abuso: até 180 dias após o tratamento",
-"tr": "Kötüye kullanım bildirimleri: işlendikten sonra 180 güne kadar"
-},
-"Inlogsessies met IP-adres en apparaattype: tot je uitlogt, of 180 dagen na het laatste gebruik": {
-"nl": "Inlogsessies met IP-adres en apparaattype: tot je uitlogt, of 180 dagen na het laatste gebruik",
-"en": "Sign-in sessions with IP address and device type: until you sign out, or 180 days after last use",
-"de": "Anmeldesitzungen mit IP-Adresse und Gerätetyp: bis du dich abmeldest, oder 180 Tage nach der letzten Nutzung",
-"fr": "Sessions de connexion avec adresse IP et type d'appareil : jusqu'à ta déconnexion, ou 180 jours après la dernière utilisation",
-"es": "Sesiones de inicio con dirección IP y tipo de dispositivo: hasta que cierres sesión, o 180 días tras el último uso",
-"it": "Sessioni di accesso con indirizzo IP e tipo di dispositivo: finché non esci, o 180 giorni dopo l'ultimo utilizzo",
-"pt-BR": "Sessões de login com endereço IP e tipo de dispositivo: até você sair, ou 180 dias após o último uso",
-"tr": "IP adresi ve cihaz türüyle oturumlar: çıkış yapana kadar veya son kullanımdan 180 gün sonrasına kadar"
-},
-"Beveiligingslogboek van de inlogdienst: 30 dagen. Serverlogboek: 1 dag": {
-"nl": "Beveiligingslogboek van de inlogdienst: 30 dagen. Serverlogboek: 1 dag",
-"en": "Security log of the sign-in service: 30 days. Server log: 1 day",
-"de": "Sicherheitsprotokoll des Anmeldedienstes: 30 Tage. Serverprotokoll: 1 Tag",
-"fr": "Journal de sécurité du service de connexion : 30 jours. Journal du serveur : 1 jour",
-"es": "Registro de seguridad del servicio de inicio de sesión: 30 días. Registro del servidor: 1 día",
-"it": "Registro di sicurezza del servizio di accesso: 30 giorni. Registro del server: 1 giorno",
-"pt-BR": "Registro de segurança do serviço de login: 30 dias. Registro do servidor: 1 dia",
-"tr": "Giriş hizmetinin güvenlik günlüğü: 30 gün. Sunucu günlüğü: 1 gün"
-},
-"De server staat bij Supabase in Frankfurt (EU), onze verwerker. Supabase-bedrijven in Singapore en de Verenigde Staten kunnen voor beheer en ondersteuning bij de gegevens, onder de standaardcontractbepalingen van de Europese Commissie. Alleen Alessio beheert de server en alle verbindingen zijn versleuteld.": {
-"nl": "De server staat bij Supabase in Frankfurt (EU), onze verwerker. Supabase-bedrijven in Singapore en de Verenigde Staten kunnen voor beheer en ondersteuning bij de gegevens, onder de standaardcontractbepalingen van de Europese Commissie. Alleen Alessio beheert de server en alle verbindingen zijn versleuteld.",
-"en": "The server is hosted by Supabase in Frankfurt (EU), our processor. Supabase companies in Singapore and the United States may access the data for operations and support, under the European Commission's standard contractual clauses. Only Alessio manages the server and all connections are encrypted.",
-"de": "Der Server liegt bei Supabase in Frankfurt (EU), unserem Auftragsverarbeiter. Supabase-Unternehmen in Singapur und den USA können für Betrieb und Support auf die Daten zugreifen, auf Grundlage der Standardvertragsklauseln der Europäischen Kommission. Nur Alessio verwaltet den Server und alle Verbindungen sind verschlüsselt.",
-"fr": "Le serveur est hébergé chez Supabase à Francfort (UE), notre sous-traitant. Des sociétés Supabase à Singapour et aux États-Unis peuvent accéder aux données pour l'exploitation et l'assistance, dans le cadre des clauses contractuelles types de la Commission européenne. Seul Alessio administre le serveur et toutes les connexions sont chiffrées.",
-"es": "El servidor está alojado en Supabase en Fráncfort (UE), nuestro encargado del tratamiento. Empresas de Supabase en Singapur y Estados Unidos pueden acceder a los datos para operación y soporte, bajo las cláusulas contractuales tipo de la Comisión Europea. Solo Alessio administra el servidor y todas las conexiones están cifradas.",
-"it": "Il server è ospitato da Supabase a Francoforte (UE), il nostro responsabile del trattamento. Società Supabase a Singapore e negli Stati Uniti possono accedere ai dati per gestione e assistenza, in base alle clausole contrattuali standard della Commissione europea. Solo Alessio gestisce il server e tutte le connessioni sono cifrate.",
-"pt-BR": "O servidor fica na Supabase em Frankfurt (UE), nossa operadora. Empresas da Supabase em Singapura e nos Estados Unidos podem acessar os dados para operação e suporte, sob as cláusulas contratuais padrão da Comissão Europeia. Só o Alessio administra o servidor e todas as conexões são criptografadas.",
-"tr": "Sunucu, veri işleyenimiz Supabase'de Frankfurt'ta (AB) barındırılır. Singapur ve ABD'deki Supabase şirketleri işletme ve destek için verilere erişebilir; bu, Avrupa Komisyonu'nun standart sözleşme maddelerine tabidir. Sunucuyu yalnızca Alessio yönetir ve tüm bağlantılar şifrelidir."
+"De server staat bij Supabase in Frankfurt (EU), onze verwerker. Supabase-bedrijven in Singapore en de Verenigde Staten kunnen voor beheer en ondersteuning bij de gegevens, onder de standaardcontractbepalingen van de Europese Commissie. Alle verbindingen zijn versleuteld.": {
+"nl": "De server staat bij Supabase in Frankfurt (EU), onze verwerker. Supabase-bedrijven in Singapore en de Verenigde Staten kunnen voor beheer en ondersteuning bij de gegevens, onder de standaardcontractbepalingen van de Europese Commissie. Alle verbindingen zijn versleuteld.",
+"en": "The server is hosted by Supabase in Frankfurt (EU), our processor. Supabase companies in Singapore and the United States may access the data for operations and support, under the European Commission's standard contractual clauses. All connections are encrypted.",
+"de": "Der Server liegt bei Supabase in Frankfurt (EU), unserem Auftragsverarbeiter. Supabase-Unternehmen in Singapur und den USA können für Betrieb und Support auf die Daten zugreifen, auf Grundlage der Standardvertragsklauseln der Europäischen Kommission. Alle Verbindungen sind verschlüsselt.",
+"fr": "Le serveur est hébergé chez Supabase à Francfort (UE), notre sous-traitant. Des sociétés Supabase à Singapour et aux États-Unis peuvent accéder aux données pour l'exploitation et l'assistance, dans le cadre des clauses contractuelles types de la Commission européenne. Toutes les connexions sont chiffrées.",
+"es": "El servidor está alojado en Supabase en Fráncfort (UE), nuestro encargado del tratamiento. Empresas de Supabase en Singapur y Estados Unidos pueden acceder a los datos para operación y soporte, bajo las cláusulas contractuales tipo de la Comisión Europea. Todas las conexiones están cifradas.",
+"it": "Il server è ospitato da Supabase a Francoforte (UE), il nostro responsabile del trattamento. Società Supabase a Singapore e negli Stati Uniti possono accedere ai dati per gestione e assistenza, in base alle clausole contrattuali standard della Commissione europea. Tutte le connessioni sono cifrate.",
+"pt-BR": "O servidor fica na Supabase em Frankfurt (UE), nossa operadora. Empresas da Supabase em Singapura e nos Estados Unidos podem acessar os dados para operação e suporte, sob as cláusulas contratuais padrão da Comissão Europeia. Todas as conexões são criptografadas.",
+"tr": "Sunucu, veri işleyenimiz Supabase'de Frankfurt'ta (AB) barındırılır. Singapur ve ABD'deki Supabase şirketleri işletme ve destek için verilere erişebilir; bu, Avrupa Komisyonu'nun standart sözleşme maddelerine tabidir. Tüm bağlantılar şifrelidir."
 },
 "Grondslag: de overeenkomst om je account te laten werken. Voor beveiliging en het tegengaan van misbruik is dat ons gerechtvaardigd belang. Een filter weigert aanstootgevende gebruikersnamen; meldingen beoordeelt een mens.": {
 "nl": "Grondslag: de overeenkomst om je account te laten werken. Voor beveiliging en het tegengaan van misbruik is dat ons gerechtvaardigd belang. Een filter weigert aanstootgevende gebruikersnamen; meldingen beoordeelt een mens.",
@@ -189,14 +139,14 @@
 "pt-BR": "Não concorda conosco? Você pode apresentar uma reclamação à autoridade holandesa de proteção de dados (Autoriteit Persoonsgegevens). Se algo der errado com seus dados com alto risco, comunicamos à Autoriteit Persoonsgegevens em até 72 horas e avisamos você no app. Se algo importante mudar neste texto, você verá no app antes de entrar em vigor.",
 "tr": "Bizimle aynı fikirde değil misin? Hollanda veri koruma kurumuna (Autoriteit Persoonsgegevens) şikâyette bulunabilirsin. Verilerinle ilgili yüksek riskli bir sorun olursa 72 saat içinde Autoriteit Persoonsgegevens'e bildirir ve seni uygulamada bilgilendiririz. Bu metinde önemli bir şey değişirse yürürlüğe girmeden önce uygulamada görürsün."
 },
-"Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je mailen; het adres staat bij Je rechten en contact.": {
-"nl": "Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je mailen; het adres staat bij Je rechten en contact.",
-"en": "Outstudy was made by Alessio, Isabelle and Ties as a student project at Saxion Deventer. You can email questions about privacy; the address is under Your rights and contact.",
-"de": "Outstudy wurde von Alessio, Isabelle und Ties als Studienprojekt der Saxion Deventer gemacht. Fragen zum Datenschutz kannst du per E-Mail stellen; die Adresse steht unter Deine Rechte und Kontakt.",
-"fr": "Outstudy a été créé par Alessio, Isabelle et Ties dans le cadre d'un projet d'études à Saxion Deventer. Tu peux poser tes questions sur la confidentialité par e-mail ; l'adresse se trouve sous Tes droits et contact.",
-"es": "Outstudy lo hicieron Alessio, Isabelle y Ties como proyecto de estudios de Saxion Deventer. Puedes enviar tus preguntas sobre privacidad por correo; la dirección está en Tus derechos y contacto.",
-"it": "Outstudy è stato creato da Alessio, Isabelle e Ties come progetto di studio della Saxion Deventer. Puoi fare domande sulla privacy via e-mail; l'indirizzo è in I tuoi diritti e contatti.",
-"pt-BR": "O Outstudy foi feito por Alessio, Isabelle e Ties como projeto de estudos da Saxion Deventer. Você pode enviar dúvidas sobre privacidade por e-mail; o endereço está em Seus direitos e contato.",
-"tr": "Outstudy, Saxion Deventer'de bir öğrenci projesi olarak Alessio, Isabelle ve Ties tarafından yapıldı. Gizlilikle ilgili sorularını e-postayla sorabilirsin; adres Haklarının ve iletişim bölümünde."
+"Outstudy is gemaakt door Alessio als studieproject van Saxion Deventer. Vragen over privacy kun je mailen; het adres staat bij Je rechten en contact.": {
+"nl": "Outstudy is gemaakt door Alessio als studieproject van Saxion Deventer. Vragen over privacy kun je mailen; het adres staat bij Je rechten en contact.",
+"en": "Outstudy was made by Alessio as a student project at Saxion Deventer. You can email questions about privacy; the address is under Your rights and contact.",
+"de": "Outstudy wurde von Alessio als Studienprojekt der Saxion Deventer gemacht. Fragen zum Datenschutz kannst du per E-Mail stellen; die Adresse steht unter Deine Rechte und Kontakt.",
+"fr": "Outstudy a été créé par Alessio dans le cadre d'un projet d'études à Saxion Deventer. Tu peux poser tes questions sur la confidentialité par e-mail ; l'adresse se trouve sous Tes droits et contact.",
+"es": "Outstudy lo hicieron Alessio como proyecto de estudios de Saxion Deventer. Puedes enviar tus preguntas sobre privacidad por correo; la dirección está en Tus derechos y contacto.",
+"it": "Outstudy è stato creato da Alessio come progetto di studio della Saxion Deventer. Puoi fare domande sulla privacy via e-mail; l'indirizzo è in I tuoi diritti e contatti.",
+"pt-BR": "O Outstudy foi feito por Alessio como projeto de estudos da Saxion Deventer. Você pode enviar dúvidas sobre privacidade por e-mail; o endereço está em Seus direitos e contato.",
+"tr": "Outstudy, Saxion Deventer'de bir öğrenci projesi olarak Alessio tarafından yapıldı. Gizlilikle ilgili sorularını e-postayla sorabilirsin; adres Haklarının ve iletişim bölümünde."
 }
 }

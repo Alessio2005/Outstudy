@@ -15,7 +15,7 @@ Persoonsgegevens.
 | Adres | **[adres: niet publiceren, alleen hier en op verzoek van de AP]** |
 | Contact privacy | **[privacy-e-mailadres]** |
 | Functionaris gegevensbescherming | Niet verplicht (geen overheid, geen grootschalige monitoring of bijzondere gegevens) |
-| Gezamenlijk verantwoordelijk | [Alleen als Isabelle en Ties mede-verantwoordelijk worden: regeling art. 26 toevoegen] |
+| Gezamenlijk verantwoordelijk | Niet van toepassing: Alessio is als enige verantwoordelijk |
 
 ## Verwerkingen
 

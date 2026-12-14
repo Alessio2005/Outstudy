@@ -285,7 +285,7 @@ Alleen als de app zelf eigen encryptie gaat doen (bijv. end-to-end met een eigen
 - Geen prijzen, "gratis" of "#1" in afbeeldingen (2.3.14, sinds oktober 2026). Geen Apple-logo's of iPhone-frames met
   Apple-merk zonder hun richtlijnen.
 - **Categorie**: Productiviteit (primair), Onderwijs (secundair).
-- **Copyright**: `2026 Alessio, Isabelle en Ties`.
+- **Copyright**: `2026 Alessio`.
 
 ### M-2 Ondersteunings-URL · 🟡
 [support.md](support.md) staat klaar (FAQ, contact, account verwijderen, melden). Wordt na publicatie

@@ -16,7 +16,7 @@ meldingen. Dit document legt vast wie dat doet en hoe.
 | Moderator 2 (vervanger) | Neemt over bij ziekte/vakantie van moderator 1, behandelt bezwaren tegen besluiten van moderator 1 | `[naam]` | `[e-mail / telefoon]` |
 | Contactadres in de app en op de supportpagina | Ontvangt meldingen van buiten de app en bezwaren | — | `[support-adres, bijv. support@…]` |
 
-Voorstel: Alessio is moderator 1, Isabelle of Ties moderator 2. Moderatoren krijgen toegang tot het
+Voorstel: Alessio is moderator 1; een tweede moderator is optioneel. Moderatoren krijgen toegang tot het
 Supabase-project met de rol **Developer** of **Read-only + SQL**, nooit de secret key. Neem moderatoren op in het
 verwerkingsregister (fase 3) als mensen die persoonsgegevens inzien.
 

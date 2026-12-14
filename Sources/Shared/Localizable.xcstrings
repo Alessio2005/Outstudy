@@ -5407,58 +5407,6 @@
         }
       }
     },
-    "Beveiligingslogboek van de inlogdienst: 30 dagen. Serverlogboek: 1 dag": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sicherheitsprotokoll des Anmeldedienstes: 30 Tage. Serverprotokoll: 1 Tag"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Security log of the sign-in service: 30 days. Server log: 1 day"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Registro de seguridad del servicio de inicio de sesión: 30 días. Registro del servidor: 1 día"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Journal de sécurité du service de connexion : 30 jours. Journal du serveur : 1 jour"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Registro di sicurezza del servizio di accesso: 30 giorni. Registro del server: 1 giorno"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beveiligingslogboek van de inlogdienst: 30 dagen. Serverlogboek: 1 dag"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Registro de segurança do serviço de login: 30 dias. Registro do servidor: 1 dia"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Giriş hizmetinin güvenlik günlüğü: 30 gün. Sunucu günlüğü: 1 gün"
-          }
-        }
-      }
-    },
     "Bevestig %@ via de link in je e-mail.": {
       "localizations": {
         "de": {
@@ -7541,54 +7489,54 @@
         }
       }
     },
-    "De server staat bij Supabase in Frankfurt (EU), onze verwerker. Supabase-bedrijven in Singapore en de Verenigde Staten kunnen voor beheer en ondersteuning bij de gegevens, onder de standaardcontractbepalingen van de Europese Commissie. Alleen Alessio beheert de server en alle verbindingen zijn versleuteld.": {
+    "De server staat bij Supabase in Frankfurt (EU), onze verwerker. Supabase-bedrijven in Singapore en de Verenigde Staten kunnen voor beheer en ondersteuning bij de gegevens, onder de standaardcontractbepalingen van de Europese Commissie. Alle verbindingen zijn versleuteld.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der Server liegt bei Supabase in Frankfurt (EU), unserem Auftragsverarbeiter. Supabase-Unternehmen in Singapur und den USA können für Betrieb und Support auf die Daten zugreifen, auf Grundlage der Standardvertragsklauseln der Europäischen Kommission. Nur Alessio verwaltet den Server und alle Verbindungen sind verschlüsselt."
+            "value": "Der Server liegt bei Supabase in Frankfurt (EU), unserem Auftragsverarbeiter. Supabase-Unternehmen in Singapur und den USA können für Betrieb und Support auf die Daten zugreifen, auf Grundlage der Standardvertragsklauseln der Europäischen Kommission. Alle Verbindungen sind verschlüsselt."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The server is hosted by Supabase in Frankfurt (EU), our processor. Supabase companies in Singapore and the United States may access the data for operations and support, under the European Commission's standard contractual clauses. Only Alessio manages the server and all connections are encrypted."
+            "value": "The server is hosted by Supabase in Frankfurt (EU), our processor. Supabase companies in Singapore and the United States may access the data for operations and support, under the European Commission's standard contractual clauses. All connections are encrypted."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El servidor está alojado en Supabase en Fráncfort (UE), nuestro encargado del tratamiento. Empresas de Supabase en Singapur y Estados Unidos pueden acceder a los datos para operación y soporte, bajo las cláusulas contractuales tipo de la Comisión Europea. Solo Alessio administra el servidor y todas las conexiones están cifradas."
+            "value": "El servidor está alojado en Supabase en Fráncfort (UE), nuestro encargado del tratamiento. Empresas de Supabase en Singapur y Estados Unidos pueden acceder a los datos para operación y soporte, bajo las cláusulas contractuales tipo de la Comisión Europea. Todas las conexiones están cifradas."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le serveur est hébergé chez Supabase à Francfort (UE), notre sous-traitant. Des sociétés Supabase à Singapour et aux États-Unis peuvent accéder aux données pour l'exploitation et l'assistance, dans le cadre des clauses contractuelles types de la Commission européenne. Seul Alessio administre le serveur et toutes les connexions sont chiffrées."
+            "value": "Le serveur est hébergé chez Supabase à Francfort (UE), notre sous-traitant. Des sociétés Supabase à Singapour et aux États-Unis peuvent accéder aux données pour l'exploitation et l'assistance, dans le cadre des clauses contractuelles types de la Commission européenne. Toutes les connexions sont chiffrées."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il server è ospitato da Supabase a Francoforte (UE), il nostro responsabile del trattamento. Società Supabase a Singapore e negli Stati Uniti possono accedere ai dati per gestione e assistenza, in base alle clausole contrattuali standard della Commissione europea. Solo Alessio gestisce il server e tutte le connessioni sono cifrate."
+            "value": "Il server è ospitato da Supabase a Francoforte (UE), il nostro responsabile del trattamento. Società Supabase a Singapore e negli Stati Uniti possono accedere ai dati per gestione e assistenza, in base alle clausole contrattuali standard della Commissione europea. Tutte le connessioni sono cifrate."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "De server staat bij Supabase in Frankfurt (EU), onze verwerker. Supabase-bedrijven in Singapore en de Verenigde Staten kunnen voor beheer en ondersteuning bij de gegevens, onder de standaardcontractbepalingen van de Europese Commissie. Alleen Alessio beheert de server en alle verbindingen zijn versleuteld."
+            "value": "De server staat bij Supabase in Frankfurt (EU), onze verwerker. Supabase-bedrijven in Singapore en de Verenigde Staten kunnen voor beheer en ondersteuning bij de gegevens, onder de standaardcontractbepalingen van de Europese Commissie. Alle verbindingen zijn versleuteld."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O servidor fica na Supabase em Frankfurt (UE), nossa operadora. Empresas da Supabase em Singapura e nos Estados Unidos podem acessar os dados para operação e suporte, sob as cláusulas contratuais padrão da Comissão Europeia. Só o Alessio administra o servidor e todas as conexões são criptografadas."
+            "value": "O servidor fica na Supabase em Frankfurt (UE), nossa operadora. Empresas da Supabase em Singapura e nos Estados Unidos podem acessar os dados para operação e suporte, sob as cláusulas contratuais padrão da Comissão Europeia. Todas as conexões são criptografadas."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sunucu, veri işleyenimiz Supabase'de Frankfurt'ta (AB) barındırılır. Singapur ve ABD'deki Supabase şirketleri işletme ve destek için verilere erişebilir; bu, Avrupa Komisyonu'nun standart sözleşme maddelerine tabidir. Sunucuyu yalnızca Alessio yönetir ve tüm bağlantılar şifrelidir."
+            "value": "Sunucu, veri işleyenimiz Supabase'de Frankfurt'ta (AB) barındırılır. Singapur ve ABD'deki Supabase şirketleri işletme ve destek için verilere erişebilir; bu, Avrupa Komisyonu'nun standart sözleşme maddelerine tabidir. Tüm bağlantılar şifrelidir."
           }
         }
       }
@@ -12632,58 +12580,6 @@
         }
       }
     },
-    "Gefocuste minuten per dag: 62 dagen, direct gewist als je delen uitzet": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fokusminuten pro Tag: 62 Tage, sofort gelöscht, wenn du das Teilen ausschaltest"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Focus minutes per day: 62 days, erased immediately when you stop sharing"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Minutos de enfoque por día: 62 días, borrados al instante si dejas de compartir"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Minutes de concentration par jour : 62 jours, effacées immédiatement si tu arrêtes de partager"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Minuti di concentrazione al giorno: 62 giorni, cancellati subito se smetti di condividere"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gefocuste minuten per dag: 62 dagen, direct gewist als je delen uitzet"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Minutos de foco por dia: 62 dias, apagados na hora se você parar de compartilhar"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Günlük odak dakikaları: 62 gün; paylaşımı kapatırsan hemen silinir"
-          }
-        }
-      }
-    },
     "Gegevens": {
       "localizations": {
         "de": {
@@ -12732,6 +12628,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gegevens"
+          }
+        }
+      }
+    },
+    "Gegevens bewaart de server zolang je account bestaat. Tijdelijke gegevens, zoals open vriendverzoeken, uitnodigingscodes, meldingen en logboeken, wist de server na een korte, vaste periode automatisch. Verwijder je je account of zet je delen uit, dan verdwijnen de bijbehorende gegevens direct.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Server speichert deine Daten, solange dein Konto besteht. Vorübergehende Daten wie offene Freundschaftsanfragen, Einladungscodes, Meldungen und Protokolle löscht der Server nach einer kurzen, festen Frist automatisch. Löschst du dein Konto oder schaltest du das Teilen aus, werden die zugehörigen Daten sofort entfernt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server keeps your data for as long as your account exists. Temporary data, such as open friend requests, invitation codes, reports and logs, is erased automatically after a short, fixed period. If you delete your account or turn sharing off, the related data is removed immediately."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor guarda tus datos mientras exista tu cuenta. Los datos temporales, como las solicitudes de amistad abiertas, los códigos de invitación, los avisos y los registros, se borran automáticamente tras un breve plazo fijo. Si eliminas tu cuenta o desactivas compartir, los datos correspondientes se eliminan al instante."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le serveur conserve tes données tant que ton compte existe. Les données temporaires, comme les demandes d'amis en attente, les codes d'invitation, les signalements et les journaux, sont effacées automatiquement après une courte période fixe. Si tu supprimes ton compte ou désactives le partage, les données concernées sont supprimées immédiatement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il server conserva i tuoi dati finché esiste il tuo account. I dati temporanei, come le richieste di amicizia aperte, i codici d'invito, le segnalazioni e i registri, vengono cancellati automaticamente dopo un breve periodo fisso. Se elimini l'account o disattivi la condivisione, i dati corrispondenti vengono rimossi subito."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegevens bewaart de server zolang je account bestaat. Tijdelijke gegevens, zoals open vriendverzoeken, uitnodigingscodes, meldingen en logboeken, wist de server na een korte, vaste periode automatisch. Verwijder je je account of zet je delen uit, dan verdwijnen de bijbehorende gegevens direct."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O servidor guarda seus dados enquanto sua conta existir. Dados temporários, como pedidos de amizade em aberto, códigos de convite, denúncias e registros, são apagados automaticamente após um prazo curto e fixo. Se você excluir a conta ou desativar o compartilhamento, os dados correspondentes são removidos imediatamente."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunucu, hesabın var olduğu sürece verilerini saklar. Açık arkadaşlık istekleri, davet kodları, bildirimler ve günlükler gibi geçici veriler kısa, sabit bir sürenin ardından otomatik olarak silinir. Hesabını silersen ya da paylaşımı kapatırsan ilgili veriler hemen kaldırılır."
           }
         }
       }
@@ -13985,54 +13933,54 @@
         }
       }
     },
-    "Hoe kunnen we studenten helpen om tijdens het zelfstandig studeren praktische strategieën toe te passen, zodat hun telefoon hen minder afleidt?": {
+    "Hoe kunnen studenten tijdens het zelfstandig studeren praktische strategieën toepassen, zodat hun telefoon hen minder afleidt?": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wie können wir Studierenden helfen, beim selbstständigen Lernen praktische Strategien anzuwenden, damit ihr Handy sie weniger ablenkt?"
+            "value": "Wie können Studierende beim selbstständigen Lernen praktische Strategien anwenden, damit ihr Handy sie weniger ablenkt?"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "How can we help students apply practical strategies while studying on their own, so their phone distracts them less?"
+            "value": "How can students apply practical strategies while studying on their own, so their phone distracts them less?"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Cómo podemos ayudar a los estudiantes a aplicar estrategias prácticas al estudiar por su cuenta, para que el móvil los distraiga menos?"
+            "value": "¿Cómo pueden los estudiantes aplicar estrategias prácticas al estudiar por su cuenta, para que el móvil los distraiga menos?"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Comment aider les étudiants à appliquer des stratégies concrètes quand ils étudient seuls, pour que leur téléphone les distraie moins ?"
+            "value": "Comment les étudiants peuvent-ils appliquer des stratégies concrètes quand ils étudient seuls, pour que leur téléphone les distraie moins ?"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Come possiamo aiutare gli studenti ad applicare strategie pratiche quando studiano da soli, così che il telefono li distragga meno?"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Como podemos ajudar estudantes a aplicar estratégias práticas ao estudar sozinhos, para que o celular os distraia menos?"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öğrencilerin kendi başlarına çalışırken pratik stratejiler uygulamasına nasıl yardım edebiliriz ki telefonları dikkatlerini daha az dağıtsın?"
+            "value": "Come possono gli studenti applicare strategie pratiche quando studiano da soli, così che il telefono li distragga meno?"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hoe kunnen we studenten helpen om tijdens het zelfstandig studeren praktische strategieën toe te passen, zodat hun telefoon hen minder afleidt?"
+            "value": "Hoe kunnen studenten tijdens het zelfstandig studeren praktische strategieën toepassen, zodat hun telefoon hen minder afleidt?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como estudantes podem aplicar estratégias práticas ao estudar sozinhos, para que o celular os distraia menos?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öğrenciler kendi başlarına çalışırken pratik stratejileri nasıl uygulayabilir ki telefonları dikkatlerini daha az dağıtsın?"
           }
         }
       }
@@ -15182,58 +15130,6 @@
         }
       }
     },
-    "Inlogsessies met IP-adres en apparaattype: tot je uitlogt, of 180 dagen na het laatste gebruik": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anmeldesitzungen mit IP-Adresse und Gerätetyp: bis du dich abmeldest, oder 180 Tage nach der letzten Nutzung"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sign-in sessions with IP address and device type: until you sign out, or 180 days after last use"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sesiones de inicio con dirección IP y tipo de dispositivo: hasta que cierres sesión, o 180 días tras el último uso"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sessions de connexion avec adresse IP et type d'appareil : jusqu'à ta déconnexion, ou 180 jours après la dernière utilisation"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sessioni di accesso con indirizzo IP e tipo di dispositivo: finché non esci, o 180 giorni dopo l'ultimo utilizzo"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inlogsessies met IP-adres en apparaattype: tot je uitlogt, of 180 dagen na het laatste gebruik"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sessões de login com endereço IP e tipo de dispositivo: até você sair, ou 180 dias após o último uso"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "IP adresi ve cihaz türüyle oturumlar: çıkış yapana kadar veya son kullanımdan 180 gün sonrasına kadar"
-          }
-        }
-      }
-    },
     "Instellingen": {
       "localizations": {
         "de": {
@@ -15698,58 +15594,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "iOS şimdi, bloğun bittiğinde Outstudy'nin sana bildirim gönderip gönderemeyeceğini soracak."
-          }
-        }
-      }
-    },
-    "Isabelle": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Isabelle"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Isabelle"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Isabelle"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Isabelle"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Isabelle"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Isabelle"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Isabelle"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Isabelle"
           }
         }
       }
@@ -20896,58 +20740,6 @@
         }
       }
     },
-    "Meldingen over misbruik: tot 180 dagen na afhandeling": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Meldungen über Missbrauch: bis 180 Tage nach Bearbeitung"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abuse reports: up to 180 days after handling"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Denuncias de abuso: hasta 180 días después de tramitarlas"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Signalements d'abus : jusqu'à 180 jours après traitement"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Segnalazioni di abusi: fino a 180 giorni dopo la gestione"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Meldingen over misbruik: tot 180 dagen na afhandeling"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Denúncias de abuso: até 180 dias após o tratamento"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kötüye kullanım bildirimleri: işlendikten sonra 180 güne kadar"
-          }
-        }
-      }
-    },
     "Meldingen toestaan": {
       "localizations": {
         "de": {
@@ -21052,30 +20844,30 @@
         }
       }
     },
-    "Met dank aan iedereen die meedeed aan onze interviews en brainstormsessie.": {
+    "Met dank aan iedereen die meedeed aan de interviews en brainstormsessie.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Danke an alle, die an unseren Interviews und unserer Brainstorming-Session teilgenommen haben."
+            "value": "Danke an alle, die an den Interviews und der Brainstorming-Session teilgenommen haben."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thanks to everyone who took part in our interviews and brainstorming session."
+            "value": "Thanks to everyone who took part in the interviews and brainstorming session."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gracias a todos los que participaron en nuestras entrevistas y sesión de lluvia de ideas."
+            "value": "Gracias a todos los que participaron en las entrevistas y la sesión de lluvia de ideas."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Merci à toutes les personnes qui ont participé à nos entretiens et à notre séance de brainstorming."
+            "value": "Merci à toutes les personnes qui ont participé aux entretiens et à la séance de brainstorming."
           }
         },
         "it": {
@@ -21084,22 +20876,22 @@
             "value": "Grazie a tutti quelli che hanno partecipato alle interviste e al brainstorming."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met dank aan iedereen die meedeed aan de interviews en brainstormsessie."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Obrigado a todos que participaram das nossas entrevistas e do brainstorming."
+            "value": "Obrigado a todos que participaram das entrevistas e do brainstorming."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Görüşmelerimize ve beyin fırtınası oturumumuza katılan herkese teşekkürler."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Met dank aan iedereen die meedeed aan onze interviews en brainstormsessie."
+            "value": "Görüşmelere ve beyin fırtınası oturumuna katılan herkese teşekkürler."
           }
         }
       }
@@ -24166,54 +23958,54 @@
         }
       }
     },
-    "Onze ontwerpvraag": {
+    "Ontwerpvraag": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unsere Designfrage"
+            "value": "Designfrage"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Our design question"
+            "value": "Design question"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nuestra pregunta de diseño"
+            "value": "Pregunta de diseño"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notre question de design"
+            "value": "Question de design"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La nostra domanda di design"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nossa pergunta de design"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tasarım sorumuz"
+            "value": "Domanda di design"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Onze ontwerpvraag"
+            "value": "Ontwerpvraag"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pergunta de design"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasarım sorusu"
           }
         }
       }
@@ -24999,158 +24791,106 @@
         }
       }
     },
-    "Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je mailen; het adres staat bij Je rechten en contact.": {
+    "Outstudy is gemaakt door Alessio als studieproject van Saxion Deventer. Vragen over privacy kun je mailen; het adres staat bij Je rechten en contact.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy wurde von Alessio, Isabelle und Ties als Studienprojekt der Saxion Deventer gemacht. Fragen zum Datenschutz kannst du per E-Mail stellen; die Adresse steht unter Deine Rechte und Kontakt."
+            "value": "Outstudy wurde von Alessio als Studienprojekt der Saxion Deventer gemacht. Fragen zum Datenschutz kannst du per E-Mail stellen; die Adresse steht unter Deine Rechte und Kontakt."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy was made by Alessio, Isabelle and Ties as a student project at Saxion Deventer. You can email questions about privacy; the address is under Your rights and contact."
+            "value": "Outstudy was made by Alessio as a student project at Saxion Deventer. You can email questions about privacy; the address is under Your rights and contact."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy lo hicieron Alessio, Isabelle y Ties como proyecto de estudios de Saxion Deventer. Puedes enviar tus preguntas sobre privacidad por correo; la dirección está en Tus derechos y contacto."
+            "value": "Outstudy lo hicieron Alessio como proyecto de estudios de Saxion Deventer. Puedes enviar tus preguntas sobre privacidad por correo; la dirección está en Tus derechos y contacto."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy a été créé par Alessio, Isabelle et Ties dans le cadre d'un projet d'études à Saxion Deventer. Tu peux poser tes questions sur la confidentialité par e-mail ; l'adresse se trouve sous Tes droits et contact."
+            "value": "Outstudy a été créé par Alessio dans le cadre d'un projet d'études à Saxion Deventer. Tu peux poser tes questions sur la confidentialité par e-mail ; l'adresse se trouve sous Tes droits et contact."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy è stato creato da Alessio, Isabelle e Ties come progetto di studio della Saxion Deventer. Puoi fare domande sulla privacy via e-mail; l'indirizzo è in I tuoi diritti e contatti."
+            "value": "Outstudy è stato creato da Alessio come progetto di studio della Saxion Deventer. Puoi fare domande sulla privacy via e-mail; l'indirizzo è in I tuoi diritti e contatti."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je mailen; het adres staat bij Je rechten en contact."
+            "value": "Outstudy is gemaakt door Alessio als studieproject van Saxion Deventer. Vragen over privacy kun je mailen; het adres staat bij Je rechten en contact."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Outstudy foi feito por Alessio, Isabelle e Ties como projeto de estudos da Saxion Deventer. Você pode enviar dúvidas sobre privacidade por e-mail; o endereço está em Seus direitos e contato."
+            "value": "O Outstudy foi feito por Alessio como projeto de estudos da Saxion Deventer. Você pode enviar dúvidas sobre privacidade por e-mail; o endereço está em Seus direitos e contato."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy, Saxion Deventer'de bir öğrenci projesi olarak Alessio, Isabelle ve Ties tarafından yapıldı. Gizlilikle ilgili sorularını e-postayla sorabilirsin; adres Haklarının ve iletişim bölümünde."
+            "value": "Outstudy, Saxion Deventer'de bir öğrenci projesi olarak Alessio tarafından yapıldı. Gizlilikle ilgili sorularını e-postayla sorabilirsin; adres Haklarının ve iletişim bölümünde."
           }
         }
       }
     },
-    "Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je stellen via de contactgegevens in de privacyverklaring.": {
+    "Outstudy is ontworpen voor studenten zoals de persona Sam: wie de strategieën wel kent, maar ze niet altijd toepast. Telefoonvrije blokken met één duidelijke taak, een parkeerlijst voor lastige vragen en een beloning na afloop.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy wurde von Alessio, Isabelle und Ties als Studienprojekt an der Saxion Deventer entwickelt. Fragen zum Datenschutz kannst du über die Kontaktdaten in der Datenschutzerklärung stellen."
+            "value": "Outstudy ist für Studierende wie die Persona Sam gemacht: Leute, die die Strategien kennen, sie aber nicht immer anwenden. Handyfreie Blöcke mit einer klaren Aufgabe, eine Parkliste für lästige Gedanken und eine Belohnung danach."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy was made by Alessio, Isabelle and Ties as a study project at Saxion Deventer. You can ask privacy questions via the contact details in the privacy policy."
+            "value": "Outstudy is designed for students like the persona Sam: people who know the strategies but don't always apply them. Phone-free blocks with one clear task, a parking list for nagging thoughts and a reward afterwards."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy lo crearon Alessio, Isabelle y Ties como proyecto de estudios en Saxion Deventer. Puedes enviar preguntas sobre privacidad a través de los datos de contacto de la política de privacidad."
+            "value": "Outstudy está pensado para estudiantes como la persona Sam: quien conoce las estrategias pero no siempre las aplica. Bloques sin móvil con una tarea clara, una lista para después para las ideas que molestan y una recompensa al terminar."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy a été créé par Alessio, Isabelle et Ties dans le cadre d'un projet d'études à Saxion Deventer. Pour toute question sur la confidentialité, utilise les coordonnées de la politique de confidentialité."
+            "value": "Outstudy est conçu pour des étudiants comme la persona Sam : ceux qui connaissent les stratégies sans toujours les appliquer. Des blocs sans téléphone avec une tâche claire, un pense-bête pour les pensées qui dérangent et une récompense à la fin."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy è stato creato da Alessio, Isabelle e Ties come progetto di studio alla Saxion Deventer. Per domande sulla privacy usa i contatti indicati nell'informativa."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O Outstudy foi criado por Alessio, Isabelle e Ties como projeto de estudo na Saxion Deventer. Perguntas sobre privacidade podem ser enviadas pelos contatos na política de privacidade."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outstudy, Saxion Deventer'de bir okul projesi olarak Alessio, Isabelle ve Ties tarafından yapıldı. Gizlilikle ilgili sorularını gizlilik politikasındaki iletişim bilgileri üzerinden sorabilirsin."
+            "value": "Outstudy è pensato per studenti come la persona Sam: chi conosce le strategie ma non sempre le applica. Blocchi senza telefono con un'attività chiara, un parcheggio per i pensieri e una ricompensa alla fine."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je stellen via de contactgegevens in de privacyverklaring."
-          }
-        }
-      }
-    },
-    "Outstudy is ontworpen voor studenten zoals onze persona Sam: wie de strategieën wel kent, maar ze niet altijd toepast. Telefoonvrije blokken met één duidelijke taak, een parkeerlijst voor lastige vragen en een beloning na afloop.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outstudy ist für Studierende wie unsere Persona Sam gemacht: Leute, die die Strategien kennen, sie aber nicht immer anwenden. Handyfreie Blöcke mit einer klaren Aufgabe, eine Parkliste für lästige Gedanken und eine Belohnung danach."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outstudy is designed for students like our persona Sam: people who know the strategies but don't always apply them. Phone-free blocks with one clear task, a parking list for nagging thoughts and a reward afterwards."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outstudy está pensado para estudiantes como nuestra persona Sam: quien conoce las estrategias pero no siempre las aplica. Bloques sin móvil con una tarea clara, una lista para después para las ideas que molestan y una recompensa al terminar."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outstudy est conçu pour des étudiants comme notre persona Sam : ceux qui connaissent les stratégies sans toujours les appliquer. Des blocs sans téléphone avec une tâche claire, un pense-bête pour les pensées qui dérangent et une récompense à la fin."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outstudy è pensato per studenti come la nostra persona Sam: chi conosce le strategie ma non sempre le applica. Blocchi senza telefono con un'attività chiara, un parcheggio per i pensieri e una ricompensa alla fine."
+            "value": "Outstudy is ontworpen voor studenten zoals de persona Sam: wie de strategieën wel kent, maar ze niet altijd toepast. Telefoonvrije blokken met één duidelijke taak, een parkeerlijst voor lastige vragen en een beloning na afloop."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Outstudy foi feito para estudantes como nossa persona Sam: quem conhece as estratégias, mas nem sempre as aplica. Blocos sem celular com uma tarefa clara, uma lista para depois para pensamentos insistentes e uma recompensa no fim."
+            "value": "O Outstudy foi feito para estudantes como a persona Sam: quem conhece as estratégias, mas nem sempre as aplica. Blocos sem celular com uma tarefa clara, uma lista para depois para pensamentos insistentes e uma recompensa no fim."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy, kişiliğimiz Sam gibi öğrenciler için tasarlandı: stratejileri bilen ama her zaman uygulamayanlar. Tek bir net görevle telefonsuz bloklar, aklını kurcalayanlar için sonra bakılacaklar listesi ve sonunda bir ödül."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outstudy is ontworpen voor studenten zoals onze persona Sam: wie de strategieën wel kent, maar ze niet altijd toepast. Telefoonvrije blokken met één duidelijke taak, een parkeerlijst voor lastige vragen en een beloning na afloop."
+            "value": "Outstudy, Sam kişiliği gibi öğrenciler için tasarlandı: stratejileri bilen ama her zaman uygulamayanlar. Tek bir net görevle telefonsuz bloklar, aklını kurcalayanlar için sonra bakılacaklar listesi ve sonunda bir ödül."
           }
         }
       }
@@ -31294,58 +31034,6 @@
         }
       }
     },
-    "Ties": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ties"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ties"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ties"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ties"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ties"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ties"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ties"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ties"
-          }
-        }
-      }
-    },
     "Tijd tot start (mediaan)": {
       "localizations": {
         "de": {
@@ -32278,58 +31966,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Totaal %@, waarvan %lld min focus."
-          }
-        }
-      }
-    },
-    "Totalen, focus-XP en streak: tot je delen uitzet of je account verwijdert": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Summen, Fokus-XP und Serie: bis du das Teilen ausschaltest oder dein Konto löschst"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Totals, focus XP and streak: until you stop sharing or delete your account"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Totales, XP de enfoque y racha: hasta que dejes de compartir o elimines tu cuenta"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Totaux, XP de concentration et série : jusqu'à ce que tu arrêtes de partager ou supprimes ton compte"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Totali, XP di concentrazione e serie: finché non smetti di condividere o elimini l'account"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Totalen, focus-XP en streak: tot je delen uitzet of je account verwijdert"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Totais, XP de foco e sequência: até você parar de compartilhar ou excluir a conta"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toplamlar, odak XP'si ve seri: paylaşımı kapatana veya hesabını silene kadar"
           }
         }
       }
@@ -35243,58 +34879,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vrienden (optioneel)"
-          }
-        }
-      }
-    },
-    "Vrienden en geblokkeerde gebruikers: tot je ze weghaalt. Open vriendverzoeken 30 dagen, uitnodigingscodes 7 dagen": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Freunde und blockierte Nutzer: bis du sie entfernst. Offene Freundschaftsanfragen 30 Tage, Einladungscodes 7 Tage"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Friends and blocked users: until you remove them. Open friend requests 30 days, invite codes 7 days"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amigos y usuarios bloqueados: hasta que los quites. Solicitudes de amistad abiertas 30 días, códigos de invitación 7 días"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amis et utilisateurs bloqués : jusqu'à ce que tu les retires. Demandes d'ami en attente 30 jours, codes d'invitation 7 jours"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amici e utenti bloccati: finché non li rimuovi. Richieste di amicizia aperte 30 giorni, codici di invito 7 giorni"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vrienden en geblokkeerde gebruikers: tot je ze weghaalt. Open vriendverzoeken 30 dagen, uitnodigingscodes 7 dagen"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amigos e usuários bloqueados: até você removê-los. Pedidos de amizade abertos 30 dias, códigos de convite 7 dias"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arkadaşlar ve engellenen kullanıcılar: sen kaldırana kadar. Açık arkadaşlık istekleri 30 gün, davet kodları 7 gün"
           }
         }
       }

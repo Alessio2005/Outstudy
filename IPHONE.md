@@ -6,7 +6,7 @@ Er zijn twee manieren:
 
 | | Ontwikkel-build | TestFlight |
 |---|---|---|
-| Voor wie | Jouw eigen iPhone (en tot 100 geregistreerde toestellen) | Isabelle, Ties en testpersonen |
+| Voor wie | Jouw eigen iPhone (en tot 100 geregistreerde toestellen) | testpersonen |
 | Extra toestemming van Apple nodig | Nee | Ja: Family Controls (Distribution) |
 | Installeren | Via iMazing of 3uTools op Windows | Via de TestFlight-app |
 | Geldig | 1 jaar | 90 dagen per build |
