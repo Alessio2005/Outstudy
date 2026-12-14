@@ -47,7 +47,7 @@ struct PlanView: View {
                 } header: {
                     Text("Tentamens")
                 } footer: {
-                    Text("Tentamens blijven alleen op je iPhone.")
+                    Text("Tentamens blijven alleen op dit toestel.")
                 }
 
                 if !screenTime.isAuthorized {
@@ -76,6 +76,7 @@ struct PlanView: View {
                     Section { Text(error).font(.footnote).foregroundStyle(Theme.Colors.critical) }
                 }
             }
+            .readableColumn()
             .navigationTitle(L("Plannen"))
             .profileToolbar()
             .sheet(item: $editingRule) { rule in

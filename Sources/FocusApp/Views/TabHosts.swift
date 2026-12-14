@@ -110,6 +110,7 @@ struct TogetherTab: View {
                         .navigationTitle(L("Samen"))
                 }
             }
+            .readableColumn()
             .profileToolbar()
         }
     }

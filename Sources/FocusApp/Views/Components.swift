@@ -15,8 +15,35 @@ struct ScrollScreen<Content: View>: View {
             VStack(alignment: .leading, spacing: Theme.Spacing.l) { content }
                 .padding(.horizontal, Theme.Spacing.screen)
                 .padding(.vertical, Theme.Spacing.s)
+                // iPad: een leesbare kolom in het midden in plaats van kaarten over de hele breedte.
+                .frame(maxWidth: 720)
+                .frame(maxWidth: .infinity)
         }
         .background(Theme.Colors.background)
+    }
+}
+
+private struct ReadableColumn: ViewModifier {
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    func body(content: Content) -> some View {
+        if sizeClass == .regular {
+            content
+                .scrollContentBackground(.hidden)
+                .frame(maxWidth: 720)
+                .frame(maxWidth: .infinity)
+                .background(Theme.Colors.background.ignoresSafeArea())
+        } else {
+            content
+        }
+    }
+}
+
+extension View {
+    /// iPad (brede schermen): houdt een lijst of formulier in een leesbare kolom (max. 720 pt) in het
+    /// midden, op dezelfde achtergrond als de kaartschermen. Op iPhone verandert er niets.
+    func readableColumn() -> some View {
+        modifier(ReadableColumn())
     }
 }
 
