@@ -13933,54 +13933,54 @@
         }
       }
     },
-    "Hoe kunnen we studenten helpen om tijdens het zelfstandig studeren praktische strategieën toe te passen, zodat hun telefoon hen minder afleidt?": {
+    "Hoe kunnen studenten tijdens het zelfstandig studeren praktische strategieën toepassen, zodat hun telefoon hen minder afleidt?": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wie können wir Studierenden helfen, beim selbstständigen Lernen praktische Strategien anzuwenden, damit ihr Handy sie weniger ablenkt?"
+            "value": "Wie können Studierende beim selbstständigen Lernen praktische Strategien anwenden, damit ihr Handy sie weniger ablenkt?"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "How can we help students apply practical strategies while studying on their own, so their phone distracts them less?"
+            "value": "How can students apply practical strategies while studying on their own, so their phone distracts them less?"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Cómo podemos ayudar a los estudiantes a aplicar estrategias prácticas al estudiar por su cuenta, para que el móvil los distraiga menos?"
+            "value": "¿Cómo pueden los estudiantes aplicar estrategias prácticas al estudiar por su cuenta, para que el móvil los distraiga menos?"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Comment aider les étudiants à appliquer des stratégies concrètes quand ils étudient seuls, pour que leur téléphone les distraie moins ?"
+            "value": "Comment les étudiants peuvent-ils appliquer des stratégies concrètes quand ils étudient seuls, pour que leur téléphone les distraie moins ?"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Come possiamo aiutare gli studenti ad applicare strategie pratiche quando studiano da soli, così che il telefono li distragga meno?"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Como podemos ajudar estudantes a aplicar estratégias práticas ao estudar sozinhos, para que o celular os distraia menos?"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öğrencilerin kendi başlarına çalışırken pratik stratejiler uygulamasına nasıl yardım edebiliriz ki telefonları dikkatlerini daha az dağıtsın?"
+            "value": "Come possono gli studenti applicare strategie pratiche quando studiano da soli, così che il telefono li distragga meno?"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hoe kunnen we studenten helpen om tijdens het zelfstandig studeren praktische strategieën toe te passen, zodat hun telefoon hen minder afleidt?"
+            "value": "Hoe kunnen studenten tijdens het zelfstandig studeren praktische strategieën toepassen, zodat hun telefoon hen minder afleidt?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como estudantes podem aplicar estratégias práticas ao estudar sozinhos, para que o celular os distraia menos?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öğrenciler kendi başlarına çalışırken pratik stratejileri nasıl uygulayabilir ki telefonları dikkatlerini daha az dağıtsın?"
           }
         }
       }
@@ -20844,30 +20844,30 @@
         }
       }
     },
-    "Met dank aan iedereen die meedeed aan onze interviews en brainstormsessie.": {
+    "Met dank aan iedereen die meedeed aan de interviews en brainstormsessie.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Danke an alle, die an unseren Interviews und unserer Brainstorming-Session teilgenommen haben."
+            "value": "Danke an alle, die an den Interviews und der Brainstorming-Session teilgenommen haben."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thanks to everyone who took part in our interviews and brainstorming session."
+            "value": "Thanks to everyone who took part in the interviews and brainstorming session."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gracias a todos los que participaron en nuestras entrevistas y sesión de lluvia de ideas."
+            "value": "Gracias a todos los que participaron en las entrevistas y la sesión de lluvia de ideas."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Merci à toutes les personnes qui ont participé à nos entretiens et à notre séance de brainstorming."
+            "value": "Merci à toutes les personnes qui ont participé aux entretiens et à la séance de brainstorming."
           }
         },
         "it": {
@@ -20876,22 +20876,22 @@
             "value": "Grazie a tutti quelli che hanno partecipato alle interviste e al brainstorming."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met dank aan iedereen die meedeed aan de interviews en brainstormsessie."
+          }
+        },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Obrigado a todos que participaram das nossas entrevistas e do brainstorming."
+            "value": "Obrigado a todos que participaram das entrevistas e do brainstorming."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Görüşmelerimize ve beyin fırtınası oturumumuza katılan herkese teşekkürler."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Met dank aan iedereen die meedeed aan onze interviews en brainstormsessie."
+            "value": "Görüşmelere ve beyin fırtınası oturumuna katılan herkese teşekkürler."
           }
         }
       }
@@ -23958,54 +23958,54 @@
         }
       }
     },
-    "Onze ontwerpvraag": {
+    "Ontwerpvraag": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unsere Designfrage"
+            "value": "Designfrage"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Our design question"
+            "value": "Design question"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nuestra pregunta de diseño"
+            "value": "Pregunta de diseño"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notre question de design"
+            "value": "Question de design"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La nostra domanda di design"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nossa pergunta de design"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tasarım sorumuz"
+            "value": "Domanda di design"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Onze ontwerpvraag"
+            "value": "Ontwerpvraag"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pergunta de design"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasarım sorusu"
           }
         }
       }
@@ -24843,54 +24843,54 @@
         }
       }
     },
-    "Outstudy is ontworpen voor studenten zoals onze persona Sam: wie de strategieën wel kent, maar ze niet altijd toepast. Telefoonvrije blokken met één duidelijke taak, een parkeerlijst voor lastige vragen en een beloning na afloop.": {
+    "Outstudy is ontworpen voor studenten zoals de persona Sam: wie de strategieën wel kent, maar ze niet altijd toepast. Telefoonvrije blokken met één duidelijke taak, een parkeerlijst voor lastige vragen en een beloning na afloop.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy ist für Studierende wie unsere Persona Sam gemacht: Leute, die die Strategien kennen, sie aber nicht immer anwenden. Handyfreie Blöcke mit einer klaren Aufgabe, eine Parkliste für lästige Gedanken und eine Belohnung danach."
+            "value": "Outstudy ist für Studierende wie die Persona Sam gemacht: Leute, die die Strategien kennen, sie aber nicht immer anwenden. Handyfreie Blöcke mit einer klaren Aufgabe, eine Parkliste für lästige Gedanken und eine Belohnung danach."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy is designed for students like our persona Sam: people who know the strategies but don't always apply them. Phone-free blocks with one clear task, a parking list for nagging thoughts and a reward afterwards."
+            "value": "Outstudy is designed for students like the persona Sam: people who know the strategies but don't always apply them. Phone-free blocks with one clear task, a parking list for nagging thoughts and a reward afterwards."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy está pensado para estudiantes como nuestra persona Sam: quien conoce las estrategias pero no siempre las aplica. Bloques sin móvil con una tarea clara, una lista para después para las ideas que molestan y una recompensa al terminar."
+            "value": "Outstudy está pensado para estudiantes como la persona Sam: quien conoce las estrategias pero no siempre las aplica. Bloques sin móvil con una tarea clara, una lista para después para las ideas que molestan y una recompensa al terminar."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy est conçu pour des étudiants comme notre persona Sam : ceux qui connaissent les stratégies sans toujours les appliquer. Des blocs sans téléphone avec une tâche claire, un pense-bête pour les pensées qui dérangent et une récompense à la fin."
+            "value": "Outstudy est conçu pour des étudiants comme la persona Sam : ceux qui connaissent les stratégies sans toujours les appliquer. Des blocs sans téléphone avec une tâche claire, un pense-bête pour les pensées qui dérangent et une récompense à la fin."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy è pensato per studenti come la nostra persona Sam: chi conosce le strategie ma non sempre le applica. Blocchi senza telefono con un'attività chiara, un parcheggio per i pensieri e una ricompensa alla fine."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O Outstudy foi feito para estudantes como nossa persona Sam: quem conhece as estratégias, mas nem sempre as aplica. Blocos sem celular com uma tarefa clara, uma lista para depois para pensamentos insistentes e uma recompensa no fim."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outstudy, kişiliğimiz Sam gibi öğrenciler için tasarlandı: stratejileri bilen ama her zaman uygulamayanlar. Tek bir net görevle telefonsuz bloklar, aklını kurcalayanlar için sonra bakılacaklar listesi ve sonunda bir ödül."
+            "value": "Outstudy è pensato per studenti come la persona Sam: chi conosce le strategie ma non sempre le applica. Blocchi senza telefono con un'attività chiara, un parcheggio per i pensieri e una ricompensa alla fine."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outstudy is ontworpen voor studenten zoals onze persona Sam: wie de strategieën wel kent, maar ze niet altijd toepast. Telefoonvrije blokken met één duidelijke taak, een parkeerlijst voor lastige vragen en een beloning na afloop."
+            "value": "Outstudy is ontworpen voor studenten zoals de persona Sam: wie de strategieën wel kent, maar ze niet altijd toepast. Telefoonvrije blokken met één duidelijke taak, een parkeerlijst voor lastige vragen en een beloning na afloop."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Outstudy foi feito para estudantes como a persona Sam: quem conhece as estratégias, mas nem sempre as aplica. Blocos sem celular com uma tarefa clara, uma lista para depois para pensamentos insistentes e uma recompensa no fim."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy, Sam kişiliği gibi öğrenciler için tasarlandı: stratejileri bilen ama her zaman uygulamayanlar. Tek bir net görevle telefonsuz bloklar, aklını kurcalayanlar için sonra bakılacaklar listesi ve sonunda bir ödül."
           }
         }
       }

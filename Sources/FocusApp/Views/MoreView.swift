@@ -336,12 +336,12 @@ struct CreditsView: View {
                 Text("Saxion Deventer, Design Challenge")
             }
 
-            Section("Onze ontwerpvraag") {
+            Section("Ontwerpvraag") {
                 VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-                    Text("Hoe kunnen we studenten helpen om tijdens het zelfstandig studeren praktische strategieën toe te passen, zodat hun telefoon hen minder afleidt?")
-                    Text("Outstudy is ontworpen voor studenten zoals onze persona Sam: wie de strategieën wel kent, maar ze niet altijd toepast. Telefoonvrije blokken met één duidelijke taak, een parkeerlijst voor lastige vragen en een beloning na afloop.")
+                    Text("Hoe kunnen studenten tijdens het zelfstandig studeren praktische strategieën toepassen, zodat hun telefoon hen minder afleidt?")
+                    Text("Outstudy is ontworpen voor studenten zoals de persona Sam: wie de strategieën wel kent, maar ze niet altijd toepast. Telefoonvrije blokken met één duidelijke taak, een parkeerlijst voor lastige vragen en een beloning na afloop.")
                         .font(.subheadline).foregroundStyle(.secondary)
-                    Text("Met dank aan iedereen die meedeed aan onze interviews en brainstormsessie.")
+                    Text("Met dank aan iedereen die meedeed aan de interviews en brainstormsessie.")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
                 .padding(.vertical, Theme.Spacing.xs)
