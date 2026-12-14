@@ -1,0 +1,456 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Views/PrivacyView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Privacy",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 43
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kort gezegd",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 9
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kies een onderwerp",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 17
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vragen",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 32
+        }
+      },
+      {
+        "comment": "",
+        "key": "Alles blijft op deze telefoon, zonder advertenties en zonder analytics.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 10
+        }
+      },
+      {
+        "comment": "",
+        "key": "Alleen als je zelf een vriendenaccount maakt, deelt Outstudy je gebruikersnaam en je focustotalen met de vriendenserver.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 12
+        }
+      },
+      {
+        "comment": "",
+        "key": "Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je stellen via de contactgegevens in de privacyverklaring.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 33
+        }
+      },
+      {
+        "comment": "",
+        "key": "Volledige privacyverklaring",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 36
+        }
+      },
+      {
+        "comment": "",
+        "key": "Hulp en contact",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 39
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vrienden (optioneel)",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 60
+        }
+      },
+      {
+        "comment": "",
+        "key": "Apple Health (optioneel)",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 61
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wat Outstudy bewaart",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 62
+        }
+      },
+      {
+        "comment": "",
+        "key": "Eerste stappen",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 63
+        }
+      },
+      {
+        "comment": "",
+        "key": "Waar het staat",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 64
+        }
+      },
+      {
+        "comment": "",
+        "key": "Back-ups",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 65
+        }
+      },
+      {
+        "comment": "",
+        "key": "Meldingen en blokkeerscherm",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 66
+        }
+      },
+      {
+        "comment": "",
+        "key": "Exporteren",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 67
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wissen",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 68
+        }
+      },
+      {
+        "comment": "",
+        "key": "Toestemmingen",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 69
+        }
+      },
+      {
+        "comment": "",
+        "key": "Alleen je totalen, nooit je apps of taken",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 75
+        }
+      },
+      {
+        "comment": "",
+        "key": "Alleen lezen, niets bewaard",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 76
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je blokken, taken en instellingen",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 77
+        }
+      },
+      {
+        "comment": "",
+        "key": "Blijft op deze iPhone",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 78
+        }
+      },
+      {
+        "comment": "",
+        "key": "Beveiligd op deze iPhone",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 79
+        }
+      },
+      {
+        "comment": "",
+        "key": "Via je eigen Apple-account",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 80
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je taak staat er standaard niet in",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 81
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je gegevens als bestand delen",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 82
+        }
+      },
+      {
+        "comment": "",
+        "key": "Alles van deze telefoon verwijderen",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 83
+        }
+      },
+      {
+        "comment": "",
+        "key": "Schermtijd, meldingen en Health",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 84
+        }
+      },
+      {
+        "comment": "",
+        "key": "Maak je een vriendenaccount, dan bewaart de vriendenserver (Supabase, in de EU) je gebruikersnaam, een versleutelde vorm van je wachtwoord (nooit het wachtwoord zelf) en alleen de totalen die jij deelt: focusminuten per dag van afgeronde blokken, focus-XP (1 per gefocuste minuut) en je streak. Je gewone XP, level en pogingen deelt Outstudy nooit.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 134
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nooit naar de server: welke apps je blokkeert, je schermtijd, taken, vakken, je parkeerlijst en wanneer je precies studeert. Je inloggegevens staan op deze telefoon in de beveiligde Keychain.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 135
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je account en alles op de server verwijder je zelf bij Vrienden > Account > Account verwijderen.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 137
+        }
+      },
+      {
+        "comment": "",
+        "key": "Koppel je Apple Health, dan leest Outstudy alleen je slaap en stappen om je energie voor vandaag te tonen. Outstudy bewaart deze gegevens niet, schrijft niets naar Apple Health en stuurt ze nooit naar de vriendenserver, naar vrienden of naar iCloud. Ze tellen nooit mee voor XP of de ranglijst.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 141
+        }
+      },
+      {
+        "comment": "",
+        "key": "Uitzetten kan in Meer > Energie. Welke gegevens je deelt, wijzig je in Instellingen > Privacy en beveiliging > Gezondheid > Outstudy.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 142
+        }
+      },
+      {
+        "comment": "",
+        "key": "Welke apps je kiest, ziet Outstudy zelf niet: iOS geeft alleen versleutelde verwijzingen (tokens) door. Je schermtijd per app leest Outstudy niet uit.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 154
+        }
+      },
+      {
+        "comment": "",
+        "key": "Om de app te verbeteren houdt Outstudy alleen op deze iPhone bij of je de eerste stappen zet: vragen beantwoord, apps gekozen, eerste blok gestart en afgerond, volgend blok gepland, en of je op dag 1 en 7 terugkwam. Zonder inhoud. Er gaat niets automatisch naar de makers.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 158
+        }
+      },
+      {
+        "comment": "",
+        "key": "In de beveiligde opslag van Outstudy op deze iPhone, gedeeld met de onderdelen van Outstudy die apps blokkeren (de Schermtijd-extensies). Andere apps kunnen er niet bij. De bestanden zijn versleuteld zolang je iPhone na een herstart nog niet ontgrendeld is.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 168
+        }
+      },
+      {
+        "comment": "",
+        "key": "Maak je een iPhone-back-up in iCloud of op je computer, dan neemt iOS de gegevens van Outstudy daarin mee, net als bij andere apps. Die back-up valt onder jouw eigen Apple-account; Outstudy en de makers kunnen er niet bij. Je appkeuzes werken na het terugzetten op een nieuwe telefoon niet meer: die kies je daar opnieuw.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 171
+        }
+      },
+      {
+        "comment": "",
+        "key": "Meldingen kunnen op je vergrendelscherm verschijnen. Daarom staat je taak standaard niet in meldingen en op het blokkeerscherm. Je kunt dat aanzetten in Instellingen > Privacy.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 174
+        }
+      },
+      {
+        "comment": "",
+        "key": "Via Instellingen > Gegevens maak je een JSON-bestand met je profiel, blokken, taken en parkeerlijst. Jij kiest met wie of waar je het deelt. Het tijdelijke bestand wordt verwijderd zodra je het scherm verlaat, en ook bij het wissen van al je gegevens.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 177
+        }
+      },
+      {
+        "comment": "",
+        "key": "Instellingen > Alle gegevens wissen verwijdert alles: bestanden, vaste studietijden, limieten, lopende blokkades, geplande en getoonde meldingen en exports. Lukt iets niet, dan zie je precies wat er is blijven staan. Verwijder je de app, dan wist iOS alle gegevens van Outstudy ook.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 180
+        }
+      },
+      {
+        "comment": "",
+        "key": "Back-ups die je al eerder hebt gemaakt, beheer je zelf in je iCloud- of computerinstellingen.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 181
+        }
+      },
+      {
+        "comment": "",
+        "key": "Schermtijd: nodig om apps te blokkeren. Je kunt dit altijd uitzetten in de iOS-instellingen; een lopend blok telt dan niet meer voor beloningen.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 185
+        }
+      },
+      {
+        "comment": "",
+        "key": "Meldingen: voor pauzes en het einde van je blok. Optioneel.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 186
+        }
+      },
+      {
+        "comment": "",
+        "key": "Apple Health: alleen lezen (slaap en stappen), voor je energie op Vandaag. Optioneel.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 187
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je naam voor de begroeting (als je die invult)",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 146
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je studieblokken: taak, vak, datum, tijd, duur en of je het blok afrondde",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 147
+        }
+      },
+      {
+        "comment": "",
+        "key": "Hoe vaak je tijdens een blok een geblokkeerde app probeerde te openen",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 148
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je parkeerlijst",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 149
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je antwoorden uit de introductie (wat je afleidt, wanneer je studeert, je weekdoel) en je laatste en volgende geplande blok",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 150
+        }
+      },
+      {
+        "comment": "",
+        "key": "Of en wanneer je de eerste stappen zette, zoals je eerste afgeronde blok",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 151
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je blokkeerlijsten, vaste studietijden en limieten",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 152
+        }
+      },
+      {
+        "comment": "",
+        "key": "XP, doelen, seizoenen, prestaties en weergave-instellingen",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 153
+        }
+      },
+      {
+        "comment": "",
+        "key": "Volledige privacyverklaring",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 123
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bekijk en deel zelf",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 162
+        }
+      },
+      {
+        "comment": "",
+        "key": "•",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 201
+        }
+      }
+    ]
+  },
+  "version": 1
+}

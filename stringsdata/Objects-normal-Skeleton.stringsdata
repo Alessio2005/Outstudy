@@ -1,0 +1,16 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Views/Skeleton.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Laden",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 42
+        }
+      }
+    ]
+  },
+  "version": 1
+}

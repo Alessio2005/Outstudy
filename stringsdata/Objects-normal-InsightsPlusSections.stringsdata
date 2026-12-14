@@ -1,0 +1,296 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Plus/InsightsPlusSections.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Opent Outstudy Plus",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 48
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bekijk met Plus",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 32
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld blokken afgerond, samen %@. Met Plus zie je wanneer jij het best studeert.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 82
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bekijk Plus",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 85
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je eerste week zit erop",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 67
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verberg",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 80
+        }
+      },
+      {
+        "comment": "",
+        "key": "Persoonlijke inzichten",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 102
+        }
+      },
+      {
+        "comment": "",
+        "key": "Persoonlijke inzichten",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 112
+        }
+      },
+      {
+        "comment": "",
+        "key": "Persoonlijke inzichten",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 114
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je gegevens laten al zien wanneer je het best studeert.",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 115
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog %lld blokken, dan ziet Outstudy wanneer jij het best studeert.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 103
+        }
+      },
+      {
+        "comment": "",
+        "key": "Voortgang naar je eerste inzicht",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 109
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je studeert nog vooral op één moment van de dag. Probeer ook eens een ander dagdeel, dan kan Outstudy vergelijken.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 135
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je beste dagdeel: %@ (%@ uur). Gemiddeld %lld min per blok, %@ langer dan je gemiddelde.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 131
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dagdeel",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 140
+        }
+      },
+      {
+        "comment": "",
+        "key": "Minuten",
+        "location": {
+          "startingColumn": 73,
+          "startingLine": 140
+        }
+      },
+      {
+        "comment": "",
+        "key": "gemiddeld %lld min per blok",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 147
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sterkste dag: %@, gemiddeld %lld min per blok.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 153
+        }
+      },
+      {
+        "comment": "",
+        "key": "Na 7 uur slaap of meer focus je gemiddeld %lld min per blok, na een kortere nacht %lld min.",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 174
+        }
+      },
+      {
+        "comment": "",
+        "key": "Een patroon in jouw eigen gegevens van de laatste weken, geen oorzaak of advies. Dit blijft op je iPhone.",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 178
+        }
+      },
+      {
+        "comment": "",
+        "key": "Trends",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 200
+        }
+      },
+      {
+        "comment": "",
+        "key": "Trends",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 202
+        }
+      },
+      {
+        "comment": "",
+        "key": "Zie hoe je studietijd per week verandert.",
+        "location": {
+          "startingColumn": 65,
+          "startingLine": 202
+        }
+      },
+      {
+        "comment": "",
+        "key": "Minuten per week, de laatste 12 weken.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 222
+        }
+      },
+      {
+        "comment": "",
+        "key": "De laatste 4 weken studeerde je %@ meer dan de 4 weken daarvoor.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 217
+        }
+      },
+      {
+        "comment": "",
+        "key": "De laatste 4 weken studeerde je %@ minder dan de 4 weken daarvoor.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 218
+        }
+      },
+      {
+        "comment": "",
+        "key": "Week",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 225
+        }
+      },
+      {
+        "comment": "",
+        "key": "Minuten",
+        "location": {
+          "startingColumn": 89,
+          "startingLine": 225
+        }
+      },
+      {
+        "comment": "",
+        "key": "Doelen deze week",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 256
+        }
+      },
+      {
+        "comment": "",
+        "key": "Alle blokken",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 299
+        }
+      },
+      {
+        "comment": "",
+        "key": "Blokken: %lld · %@",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 295
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld min",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 310
+        }
+      },
+      {
+        "comment": "",
+        "key": "vaste tijd",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 312
+        }
+      },
+      {
+        "comment": "",
+        "key": "+%lld XP",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 327
+        }
+      },
+      {
+        "comment": "",
+        "key": "Afgerond",
+        "location": {
+          "startingColumn": 59,
+          "startingLine": 320
+        }
+      },
+      {
+        "comment": "",
+        "key": "Gestopt",
+        "location": {
+          "startingColumn": 75,
+          "startingLine": 320
+        }
+      }
+    ]
+  },
+  "version": 1
+}

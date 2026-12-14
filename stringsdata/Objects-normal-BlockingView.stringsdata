@@ -1,0 +1,184 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Views/BlockingView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Blokkeren",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 51
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dagelijkse limieten",
+        "location": {
+          "startingColumn": 53,
+          "startingLine": 43
+        }
+      },
+      {
+        "comment": "",
+        "key": "Na de limiet blokkeert iOS de gekozen apps tot middernacht.",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 44
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nieuwe limiet",
+        "location": {
+          "startingColumn": 52,
+          "startingLine": 45
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nieuwe lijst",
+        "location": {
+          "startingColumn": 53,
+          "startingLine": 35
+        }
+      },
+      {
+        "comment": "",
+        "key": "Lijst toevoegen",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 36
+        }
+      },
+      {
+        "comment": "",
+        "key": "Blokkeerlijsten",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 38
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deze apps gaan op slot tijdens een studieblok.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 40
+        }
+      },
+      {
+        "comment": "",
+        "key": "Toevoegen",
+        "location": {
+          "startingColumn": 61,
+          "startingLine": 71
+        }
+      },
+      {
+        "comment": "",
+        "key": "Blokkeerlijst",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 119
+        }
+      },
+      {
+        "comment": "",
+        "key": "Naam",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 94
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bijv. Social media",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 95
+        }
+      },
+      {
+        "comment": "",
+        "key": "Apps en websites kiezen",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 100
+        }
+      },
+      {
+        "comment": "",
+        "key": "Apps",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 110
+        }
+      },
+      {
+        "comment": "",
+        "key": "Geef eerst Schermtijd-toestemming, anders blijft de appkiezer leeg.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 113
+        }
+      },
+      {
+        "comment": "",
+        "key": "Let op: iOS deelt apps in op App Store-categorie. Instagram, YouTube en TikTok vallen onder Foto en video of Entertainment, niet onder Sociale netwerken. Vink ze daarom los aan of kies ook die categorieën.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 115
+        }
+      },
+      {
+        "comment": "",
+        "key": "Annuleer",
+        "location": {
+          "startingColumn": 70,
+          "startingLine": 123
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bewaar",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 125
+        }
+      },
+      {
+        "comment": "",
+        "key": "Outstudy heeft toestemming nodig om apps te kiezen en te blokkeren.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 144
+        }
+      },
+      {
+        "comment": "",
+        "key": "Schermtijd-toegang nodig",
+        "location": {
+          "startingColumn": 19,
+          "startingLine": 143
+        }
+      },
+      {
+        "comment": "",
+        "key": "Toestemming geven",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 146
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nu geblokkeerd",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 171
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,40 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Store/ScreenTimeManager.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Toestemming mislukt: %@",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 59
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bewaking starten mislukt: %@",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 118
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ochtendblok",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 179
+        }
+      },
+      {
+        "comment": "",
+        "key": "Middagblok",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 181
+        }
+      }
+    ]
+  },
+  "version": 1
+}

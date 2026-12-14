@@ -1,0 +1,40 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Plus/StudyPlanStore.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Opslaan is mislukt (%@): %@",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 36
+        }
+      },
+      {
+        "comment": "",
+        "key": "Statistiek",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 105
+        }
+      },
+      {
+        "comment": "",
+        "key": "Onderzoek",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 107
+        }
+      },
+      {
+        "comment": "",
+        "key": "Design Challenge",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 110
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,264 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Plus/PaywallView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Je beste studie-uur en je sterkste dag",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 120
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tentamenmodus met een plan en doel per vak",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 121
+        }
+      },
+      {
+        "comment": "",
+        "key": "Al je geschiedenis en trends",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 122
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kopen staat uit op deze iPhone",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 141
+        }
+      },
+      {
+        "comment": "",
+        "key": "Aankopen in apps zijn uitgeschakeld, bijvoorbeeld via Schermtijd-beperkingen. Outstudy blijft gewoon gratis werken.",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 142
+        }
+      },
+      {
+        "comment": "",
+        "key": "Prijzen niet geladen",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 159
+        }
+      },
+      {
+        "comment": "",
+        "key": "Controleer je internetverbinding en probeer het opnieuw.",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 160
+        }
+      },
+      {
+        "comment": "",
+        "key": "Probeer opnieuw",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 161
+        }
+      },
+      {
+        "comment": "",
+        "key": "Prijzen laden",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 167
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sluit",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 66
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 82
+        }
+      },
+      {
+        "comment": "",
+        "key": "Klaar voor je tentamens",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 94
+        }
+      },
+      {
+        "comment": "",
+        "key": "Haal meer uit je studie-uren",
+        "location": {
+          "startingColumn": 63,
+          "startingLine": 94
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tel af naar je tentamen en zie elke dag wat je per vak nog moet doen.",
+        "location": {
+          "startingColumn": 17,
+          "startingLine": 99
+        }
+      },
+      {
+        "comment": "",
+        "key": "Jouw gegevens laten al iets zien. Plus laat je zien wat.",
+        "location": {
+          "startingColumn": 17,
+          "startingLine": 100
+        }
+      },
+      {
+        "comment": "",
+        "key": "Probeer Plus",
+        "location": {
+          "startingColumn": 57,
+          "startingLine": 218
+        }
+      },
+      {
+        "comment": "",
+        "key": "Herstel aankopen",
+        "location": {
+          "startingColumn": 16,
+          "startingLine": 246
+        }
+      },
+      {
+        "comment": "",
+        "key": "Code inwisselen",
+        "location": {
+          "startingColumn": 16,
+          "startingLine": 248
+        }
+      },
+      {
+        "comment": "",
+        "key": "Voorwaarden",
+        "location": {
+          "startingColumn": 14,
+          "startingLine": 250
+        }
+      },
+      {
+        "comment": "",
+        "key": "Privacy",
+        "location": {
+          "startingColumn": 14,
+          "startingLine": 252
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je hebt Plus",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 261
+        }
+      },
+      {
+        "comment": "",
+        "key": "Alles staat voor je aan. Je abonnement beheer je in Meer > Outstudy Plus.",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 262
+        }
+      },
+      {
+        "comment": "",
+        "key": "Klaar",
+        "location": {
+          "startingColumn": 64,
+          "startingLine": 263
+        }
+      },
+      {
+        "comment": "",
+        "key": "Jaar",
+        "location": {
+          "startingColumn": 52,
+          "startingLine": 280
+        }
+      },
+      {
+        "comment": "",
+        "key": "Maand",
+        "location": {
+          "startingColumn": 93,
+          "startingLine": 280
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ per maand",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 287
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld dagen gratis",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 290
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ voordeliger",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 299
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vervaagde grafiek uit je eigen blokken",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 382
+        }
+      },
+      {
+        "comment": "",
+        "key": "Uit jouw eigen blokken",
+        "location": {
+          "startingColumn": 19,
+          "startingLine": 372
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dagdeel",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 362
+        }
+      },
+      {
+        "comment": "",
+        "key": "Minuten",
+        "location": {
+          "startingColumn": 77,
+          "startingLine": 362
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,632 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Views/OnboardingView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Wat voor opleiding doe je?",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 244
+        }
+      },
+      {
+        "comment": "",
+        "key": "Hiermee stellen we straks een haalbaar weekdoel voor.",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 245
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wat leidt je het meest af?",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 251
+        }
+      },
+      {
+        "comment": "",
+        "key": "Daar stemmen we je blokkeerlijst en tips op af.",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 252
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wat is het lastigst aan studeren?",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 258
+        }
+      },
+      {
+        "comment": "",
+        "key": "Hiermee kiezen we je eerste blok en je persoonlijke tip.",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 259
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wanneer studeer je meestal?",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 265
+        }
+      },
+      {
+        "comment": "",
+        "key": "Daar plannen we je volgende blok op.",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 266
+        }
+      },
+      {
+        "comment": "",
+        "key": "Hoe lang kun je meestal gefocust blijven?",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 272
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dit wordt de standaardduur van een blok. Je past hem bij elk blok aan als je wilt.",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 273
+        }
+      },
+      {
+        "comment": "",
+        "key": "Hoeveel uur per week wil je halen?",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 280
+        }
+      },
+      {
+        "comment": "",
+        "key": "Een haalbaar doel werkt beter dan een groot doel.",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 281
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wanneer is je volgende tentamen?",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 294
+        }
+      },
+      {
+        "comment": "",
+        "key": "Komt er een aan, dan helpt Vandaag je het in te stellen.",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 295
+        }
+      },
+      {
+        "comment": "",
+        "key": "Studeer je liever alleen of samen?",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 301
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kies je alleen, dan houden we de ranglijst van Vandaag weg. Vrienden toevoegen kan altijd.",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 302
+        }
+      },
+      {
+        "comment": "",
+        "key": "Terug",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 130
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld van %lld",
+        "location": {
+          "startingColumn": 11,
+          "startingLine": 148
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sla over",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 164
+        }
+      },
+      {
+        "comment": "",
+        "key": "Later",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 193
+        }
+      },
+      {
+        "comment": "",
+        "key": "Later",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 202
+        }
+      },
+      {
+        "comment": "",
+        "key": "Maak mijn plan",
+        "location": {
+          "startingColumn": 73,
+          "startingLine": 158
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ga door",
+        "location": {
+          "startingColumn": 64,
+          "startingLine": 168
+        }
+      },
+      {
+        "comment": "",
+        "key": "Open Instellingen",
+        "location": {
+          "startingColumn": 46,
+          "startingLine": 174
+        }
+      },
+      {
+        "comment": "",
+        "key": "Geef toegang tot Schermtijd",
+        "location": {
+          "startingColumn": 46,
+          "startingLine": 181
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kies apps",
+        "location": {
+          "startingColumn": 46,
+          "startingLine": 186
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ga door",
+        "location": {
+          "startingColumn": 82,
+          "startingLine": 190
+        }
+      },
+      {
+        "comment": "",
+        "key": "Eerste studieblok",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 640
+        }
+      },
+      {
+        "comment": "",
+        "key": "Start %lld minuten",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 198
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ga door",
+        "location": {
+          "startingColumn": 64,
+          "startingLine": 161
+        }
+      },
+      {
+        "comment": "",
+        "key": "Acht korte vragen maken Outstudy persoonlijk. Je kunt elke vraag overslaan, en alles blijft op je iPhone.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 235
+        }
+      },
+      {
+        "comment": "",
+        "key": "Studeer telefoonvrij.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 216
+        }
+      },
+      {
+        "comment": "",
+        "key": "Zie wat werkt. Blokkeren is altijd gratis.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 219
+        }
+      },
+      {
+        "comment": "",
+        "key": "Afleiding op slot",
+        "location": {
+          "startingColumn": 58,
+          "startingLine": 227
+        }
+      },
+      {
+        "comment": "",
+        "key": "De apps die jou afleiden gaan op slot. Bellen en berichten blijven werken.",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 228
+        }
+      },
+      {
+        "comment": "",
+        "key": "Parkeer je gedachten",
+        "location": {
+          "startingColumn": 58,
+          "startingLine": 229
+        }
+      },
+      {
+        "comment": "",
+        "key": "Schiet je iets te binnen? Zet het op je parkeerlijst en ga door.",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 230
+        }
+      },
+      {
+        "comment": "",
+        "key": "Strijd om de top",
+        "location": {
+          "startingColumn": 60,
+          "startingLine": 231
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verdien XP, studeer in je eigen weekritme en vul je seizoen. Een gemiste dag kost niets.",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 232
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld min",
+        "location": {
+          "startingColumn": 104,
+          "startingLine": 274
+        }
+      },
+      {
+        "comment": "",
+        "key": "Suggestie bij %@: %lld uur",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 285
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld uur",
+        "location": {
+          "startingColumn": 103,
+          "startingLine": 282
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je hebt de vragen overgeslagen. Dit zijn de standaardinstellingen; je past alles later aan in je profiel.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 339
+        }
+      },
+      {
+        "comment": "",
+        "key": "Jouw studieplan",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 310
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dit stelt Outstudy voor je in. Je kunt het bij elk blok aanpassen.",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 311
+        }
+      },
+      {
+        "comment": "",
+        "key": "Standaard blokduur",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 314
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld minuten",
+        "location": {
+          "startingColumn": 65,
+          "startingLine": 314
+        }
+      },
+      {
+        "comment": "",
+        "key": "Eerste blok",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 316
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld minuten",
+        "location": {
+          "startingColumn": 57,
+          "startingLine": 316
+        }
+      },
+      {
+        "comment": "",
+        "key": "Weekdoel",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 319
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld uur per week",
+        "location": {
+          "startingColumn": 56,
+          "startingLine": 319
+        }
+      },
+      {
+        "comment": "",
+        "key": "Voorgesteld volgend blok",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 322
+        }
+      },
+      {
+        "comment": "",
+        "key": "Blokkeerlijst",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 326
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tentamen",
+        "location": {
+          "startingColumn": 52,
+          "startingLine": 330
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ranglijst",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 334
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kies je Later? Dan maak je dit straks af op Vandaag.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 448
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kies wat op slot gaat",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 386
+        }
+      },
+      {
+        "comment": "",
+        "key": "Outstudy gebruikt Schermtijd van iOS om apps te blokkeren. Je kiest zelf welke. Outstudy ziet niet welke apps je kiest, en alles blijft op je iPhone.",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 387
+        }
+      },
+      {
+        "comment": "",
+        "key": "Alleen wat jij kiest",
+        "location": {
+          "startingColumn": 74,
+          "startingLine": 392
+        }
+      },
+      {
+        "comment": "",
+        "key": "Alleen de apps en websites die jij kiest gaan op slot, en alleen tijdens een studieblok.",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 393
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bereikbaar blijven",
+        "location": {
+          "startingColumn": 63,
+          "startingLine": 394
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bellen en Berichten van iOS blijven altijd werken.",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 395
+        }
+      },
+      {
+        "comment": "",
+        "key": "Jij houdt de regie",
+        "location": {
+          "startingColumn": 69,
+          "startingLine": 396
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je kunt een blok altijd stoppen. Alleen in de optionele strikte modus wacht je eerst 30 seconden.",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 397
+        }
+      },
+      {
+        "comment": "",
+        "key": "iOS heeft de toestemming niet gegeven of ingetrokken. Zet Schermtijd voor Outstudy aan in Instellingen, of ga nu verder zonder: dan start er nog geen studieblok.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 406
+        }
+      },
+      {
+        "comment": "",
+        "key": "Schermtijd staat uit voor Outstudy",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 403
+        }
+      },
+      {
+        "comment": "",
+        "key": "Toestemming gegeven",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 415
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wijzig",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 423
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dat lukte niet. Probeer het opnieuw, of kies Later. Zonder toestemming start er nog geen studieblok.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 438
+        }
+      },
+      {
+        "comment": "",
+        "key": "iOS vraagt zo of Outstudy je een melding mag sturen als je blok klaar is.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 488
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 459
+        }
+      },
+      {
+        "comment": "",
+        "key": "Eén blok, één taak. Je gekozen apps gaan op slot tot het blok klaar is. Bellen en Berichten blijven werken, en stoppen kan altijd.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 467
+        }
+      },
+      {
+        "comment": "",
+        "key": "Probeer nu %lld minuten",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 463
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wat ga je doen?",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 475
+        }
+      },
+      {
+        "comment": "",
+        "key": "Eén concrete taak werkt beter dan \"studeren\".",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 483
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bijv. hoofdstuk 3 samenvatten",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 476
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kies eerst apps om te blokkeren. Zonder apps kan het blok niet starten.",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 492
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kies apps",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 495
+        }
+      }
+    ]
+  },
+  "version": 1
+}

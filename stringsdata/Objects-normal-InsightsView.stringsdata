@@ -1,0 +1,144 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Views/InsightsView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Overig",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 33
+        }
+      },
+      {
+        "comment": "",
+        "key": "Inzicht",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 136
+        }
+      },
+      {
+        "comment": "",
+        "key": "Schermtijd per app zie je in iOS-instellingen > Schermtijd. Apple geeft die cijfers niet direct aan apps.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 132
+        }
+      },
+      {
+        "comment": "",
+        "key": "deze week",
+        "location": {
+          "startingColumn": 68,
+          "startingLine": 46
+        }
+      },
+      {
+        "comment": "",
+        "key": "blokken af",
+        "location": {
+          "startingColumn": 67,
+          "startingLine": 47
+        }
+      },
+      {
+        "comment": "",
+        "key": "pogingen",
+        "location": {
+          "startingColumn": 60,
+          "startingLine": 48
+        }
+      },
+      {
+        "comment": "",
+        "key": "Minuten per dag",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 51
+        }
+      },
+      {
+        "comment": "",
+        "key": "Per vak",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 93
+        }
+      },
+      {
+        "comment": "",
+        "key": "Geschiedenis",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 104
+        }
+      },
+      {
+        "comment": "",
+        "key": "Elke dag met minstens %lld minuten telt voor je weekritme.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 84
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dag",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 54
+        }
+      },
+      {
+        "comment": "",
+        "key": "Minuten",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 55
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld min",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 69
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog geen blokken",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 107
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je afgeronde studieblokken verschijnen hier.",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 108
+        }
+      },
+      {
+        "comment": "",
+        "key": "Alle %lld blokken",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 117
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld oudere blokken bekijk je met Plus",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 124
+        }
+      }
+    ]
+  },
+  "version": 1
+}

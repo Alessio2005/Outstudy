@@ -1,0 +1,152 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Social/SocialModels.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "%lld min",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 118
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld u",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 119
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld u %lld min",
+        "location": {
+          "startingColumn": 78,
+          "startingLine": 119
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld focus-XP",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 120
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld dagen",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 121
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ongepaste gebruikersnaam",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 155
+        }
+      },
+      {
+        "comment": "",
+        "key": "Valsspelen met de cijfers",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 156
+        }
+      },
+      {
+        "comment": "",
+        "key": "Pesten of lastigvallen",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 157
+        }
+      },
+      {
+        "comment": "",
+        "key": "Iets anders",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 158
+        }
+      },
+      {
+        "comment": "",
+        "key": "Begin met een letter of cijfer, eindig niet op een punt en gebruik geen twee punten achter elkaar.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 234
+        }
+      },
+      {
+        "comment": "",
+        "key": "Gebruik alleen letters (a–z), cijfers, punt en liggend streepje.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 231
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kies een gebruikersnaam van 3 tot 20 tekens.",
+        "location": {
+          "startingColumn": 66,
+          "startingLine": 228
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deze gebruikersnaam is niet toegestaan. Kies een andere.",
+        "location": {
+          "startingColumn": 59,
+          "startingLine": 243
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je wachtwoord moet minstens %lld tekens hebben.",
+        "location": {
+          "startingColumn": 61,
+          "startingLine": 251
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je wachtwoord mag hooguit %lld tekens hebben.",
+        "location": {
+          "startingColumn": 61,
+          "startingLine": 252
+        }
+      },
+      {
+        "comment": "",
+        "key": "Gebruik minstens 4 verschillende tekens.",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 254
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je wachtwoord mag je gebruikersnaam niet bevatten.",
+        "location": {
+          "startingColumn": 61,
+          "startingLine": 256
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kies iets dat minder makkelijk te raden is dan een reeks.",
+        "location": {
+          "startingColumn": 82,
+          "startingLine": 262
+        }
+      }
+    ]
+  },
+  "version": 1
+}
