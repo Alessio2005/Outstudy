@@ -482,6 +482,13 @@ final class SocialStoreTests: XCTestCase {
         XCTAssertNotNil(social.notice)
         XCTAssertFalse(social.handle(url: URL(string: "https://example.com/iets")!))
     }
+
+    func testInviteLinkWhenSignedInAsksForConfirmation() async throws {
+        try await registerSam()
+        XCTAssertTrue(social.handle(url: URL(string: "focusblok://invite/K7Q2M9XD")!))
+        XCTAssertEqual(social.inviteToConfirm, "K7Q2M9XD")
+        XCTAssertTrue(social.friends.isEmpty, "een link mag niet zonder bevestiging vrienden maken")
+    }
 }
 
 // MARK: - Supabase-HTTP-laag
@@ -693,6 +700,23 @@ final class SupabaseSocialAPITests: XCTestCase {
             XCTAssertEqual(error as? SocialError, .unauthorized)
         }
         XCTAssertNil(tokens.load(), "tokens moeten weg na een ingetrokken sessie")
+    }
+
+    func testRateLimitedRefreshKeepsSession() async throws {
+        try tokens.save(StoredSession(accessToken: "OUD", refreshToken: "R1", me: me))
+        StubURLProtocol.handler = { request in
+            if request.url!.path == "/auth/v1/token" {
+                return (429, ["Retry-After": "60"], self.json(#"{"code":429,"error_code":"over_request_rate_limit","msg":"Too many requests"}"#))
+            }
+            return (401, [:], self.json(#"{"code":"PGRST303","message":"JWT expired"}"#))
+        }
+        do {
+            _ = try await api.friends()
+            XCTFail("verwacht rateLimited")
+        } catch {
+            XCTAssertEqual(error as? SocialError, .rateLimited(retryAfter: 60))
+        }
+        XCTAssertEqual(tokens.load()?.refreshToken, "R1", "een tijdelijke fout mag niemand uitloggen")
     }
 
     func testOfflineKeepsSession() async throws {

@@ -280,13 +280,23 @@ final class SupabaseSocialAPI: SocialAPI {
                 data = try await perform("POST", "auth/v1/token", query: [URLQueryItem(name: "grant_type", value: "refresh_token")],
                                          body: Self.encoder.encode(["refresh_token": current.refreshToken]),
                                          auth: false, retry: false)
-            } catch let error as SocialError where error != .offline && error != .server {
+            } catch let error as SocialError where Self.refreshRejected(by: error) {
                 // Refresh token ingetrokken, verlopen of al gebruikt: opnieuw inloggen.
                 tokens.clear()
                 throw SocialError.unauthorized
             }
             let token = try Self.decode(TokenResponse.self, from: data)
             try tokens.save(StoredSession(accessToken: token.access_token, refreshToken: token.refresh_token, me: current.me))
+        }
+    }
+
+    /// Alleen een echte afwijzing van het refresh token (ongeldig, ingetrokken, al gebruikt, account geblokkeerd)
+    /// logt de gebruiker uit. Een tijdelijke fout (te veel verzoeken, onverwacht antwoord, geen verbinding,
+    /// serverstoring) laat de sessie staan, zodat het token bij de volgende poging nog bruikbaar is.
+    static func refreshRejected(by error: SocialError) -> Bool {
+        switch error {
+        case .unauthorized, .invalidCredentials, .accountUnavailable, .validation, .forbidden: return true
+        default: return false
         }
     }
 
