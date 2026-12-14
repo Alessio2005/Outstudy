@@ -170,6 +170,97 @@ jobs:
           git commit -qm "Screenshots van $SOURCE_REF ($SOURCE_SHA)"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
 
+  # Alleen bij een handmatige start: 13-inch iPad-screenshots (2064x2752 px, staand) voor App Store Connect.
+  # Zelfde voorbeeldgegevens als de iPhone-job; ze komen op de branch `screenshots-ipad-<bronbranch>`.
+  screenshots-ipad:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download source code
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Boot 13-inch iPad simulator
+        run: |
+          SIM_ID=$(xcrun simctl list devices available -j | ruby -rjson -e '
+            devices = JSON.parse(STDIN.read)["devices"].select { |runtime, _| runtime.include?("iOS") }.values.flatten
+            pads = devices.select { |d| d["name"] =~ /iPad Pro 13-inch/ }
+            abort("Geen iPad Pro 13-inch simulator gevonden") if pads.empty?
+            puts pads.last["udid"]')
+          echo "SIM_ID=$SIM_ID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$SIM_ID"
+          xcrun simctl bootstatus "$SIM_ID" -b
+          xcrun simctl status_bar "$SIM_ID" override --time "9:41" --batteryState charged --batteryLevel 100 \
+            --wifiBars 3 --dataNetwork wifi
+
+      - name: Build app for simulator
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Focus.xcodeproj \
+            -scheme Focus \
+            -destination "id=$SIM_ID" \
+            -configuration Debug \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Take iPad screenshots
+        run: |
+          set -e
+          APP=build/Build/Products/Debug-iphonesimulator/Focus.app
+          xcrun simctl install "$SIM_ID" "$APP"
+          mkdir -p shots/ipad-13
+          xcrun simctl ui "$SIM_ID" appearance light
+          n=1
+          for screen in home start active plan progress leaderboard more; do
+            xcrun simctl terminate "$SIM_ID" nl.focusapp.focus 2>/dev/null || true
+            xcrun simctl launch "$SIM_ID" nl.focusapp.focus -demoScreen "$screen" \
+              -AppleLanguages "(nl)" -AppleLocale nl_NL -appLanguage nl
+            sleep 6
+            xcrun simctl io "$SIM_ID" screenshot "shots/ipad-13/$(printf %02d $n)_${screen}.png"
+            n=$((n + 1))
+          done
+          # App Store Connect eist voor 13-inch iPad precies 2064x2752 (staand).
+          for f in shots/ipad-13/*.png; do
+            size=$(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/ {printf "%s ", $2}')
+            echo "$f: $size"
+            [ "$size" = "2064 2752 " ] || { echo "Verkeerde afmeting: $size"; exit 1; }
+          done
+
+      - name: Upload screenshots as artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ipad-13-screenshots
+          path: shots/ipad-13/*.png
+
+      - name: Publish screenshots to branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_REF: ${{ github.ref_name }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -e
+          cd shots
+          git init -q
+          BRANCH="screenshots-ipad-$(echo "$SOURCE_REF" | tr '/' '-')"
+          git checkout -q -b "$BRANCH"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -qm "iPad-screenshots van $SOURCE_REF ($SOURCE_SHA)"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
+
   # Alleen bij een handmatige start: haalt alle teksten uit de code (zoals Xcode dat doet bij het
   # bouwen) en voegt nieuwe sleutels toe aan Localizable.xcstrings. Het resultaat komt op de aparte
   # branch `l10n-sync`, zodat je het kunt vergelijken en de vertalingen kunt aanvullen.
