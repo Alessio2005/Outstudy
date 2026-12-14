@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Uitleg in de app over welke gegevens Outstudy bewaart, waar, en hoe je ze exporteert of wist.
 /// Het scherm is bewust kort: een samenvatting en een lijst met onderwerpen. Elk onderwerp opent
-/// het uitgebreide antwoord. De volledige privacyverklaring staat in docs/privacy.md in de repository.
+/// het uitgebreide antwoord. De volledige privacytekst staat in de app zelf; er is geen weblink nodig.
 struct PrivacyView: View {
     var body: some View {
         ScrollScreen {
@@ -30,14 +30,8 @@ struct PrivacyView: View {
             }
 
             Card(title: L("Vragen")) {
-                Text("Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je stellen via de contactgegevens in de privacyverklaring.")
+                Text("Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je mailen; het adres staat bij Je rechten en contact.")
                     .font(.footnote)
-                Link(destination: AppLinks.privacyPolicy) {
-                    Label("Volledige privacyverklaring", systemImage: "arrow.up.right.square")
-                }
-                Link(destination: AppLinks.support) {
-                    Label("Hulp en contact", systemImage: "arrow.up.right.square")
-                }
             }
         }
         .navigationTitle(L("Privacy"))
@@ -47,17 +41,18 @@ struct PrivacyView: View {
 
 /// De onderwerpen van het privacyscherm. De titels zijn dezelfde teksten als de oude kaarten.
 enum PrivacyTopic: String, CaseIterable, Identifiable {
-    case friends, health, stored, steps, location, backups, notifications, export, erase, permissions
+    case friends, server, health, stored, steps, location, backups, notifications, export, erase, permissions, rights
     var id: String { rawValue }
 
     /// "Vrienden" staat er alleen als de vriendenserver in deze build aanstaat.
     static var visible: [PrivacyTopic] {
-        allCases.filter { $0 != .friends || SocialConfig.isEnabled }
+        allCases.filter { ($0 != .friends && $0 != .server) || SocialConfig.isEnabled }
     }
 
     var title: String {
         switch self {
         case .friends: L("Vrienden (optioneel)")
+        case .server: L("Bewaartermijnen op de server")
         case .health: L("Apple Health (optioneel)")
         case .stored: L("Wat Outstudy bewaart")
         case .steps: L("Eerste stappen")
@@ -67,12 +62,14 @@ enum PrivacyTopic: String, CaseIterable, Identifiable {
         case .export: L("Exporteren")
         case .erase: L("Wissen")
         case .permissions: L("Toestemmingen")
+        case .rights: L("Je rechten en contact")
         }
     }
 
     var summary: String {
         switch self {
         case .friends: L("Alleen je totalen, nooit je apps of taken")
+        case .server: L("Wat de server bewaart, waar en hoe lang")
         case .health: L("Alleen lezen, niets bewaard")
         case .stored: L("Je blokken, taken en instellingen")
         case .steps: L("Blijft op deze iPhone")
@@ -82,6 +79,7 @@ enum PrivacyTopic: String, CaseIterable, Identifiable {
         case .export: L("Je gegevens als bestand delen")
         case .erase: L("Alles van deze telefoon verwijderen")
         case .permissions: L("Schermtijd, meldingen en Health")
+        case .rights: L("Inzien, wijzigen, wissen en vragen")
         }
     }
 }
@@ -118,11 +116,6 @@ struct PrivacyTopicView: View {
     var body: some View {
         ScrollScreen {
             Card(title: topic.title) { content }
-            Card(title: nil) {
-                Link(destination: AppLinks.privacyPolicy) {
-                    Label("Volledige privacyverklaring", systemImage: "arrow.up.right.square")
-                }
-            }
         }
         .navigationTitle(topic.title)
         .navigationBarTitleDisplayMode(.inline)
@@ -135,6 +128,20 @@ struct PrivacyTopicView: View {
             Text("Nooit naar de server: welke apps je blokkeert, je schermtijd, taken, vakken, je parkeerlijst en wanneer je precies studeert. Je inloggegevens staan op deze telefoon in de beveiligde Keychain.")
                 .font(.footnote).foregroundStyle(.secondary)
             Text("Je account en alles op de server verwijder je zelf bij Vrienden > Account > Account verwijderen.")
+                .font(.footnote).foregroundStyle(.secondary)
+
+        case .server:
+            Text("Voor je vriendenaccount bewaart de server je gebruikersnaam, een onomkeerbare vorm van je wachtwoord, het tijdstip waarop je bevestigde 16 jaar of ouder te zijn met de versie van deze privacytekst die je accepteerde, je tijdzone en je deelinstellingen. Andere gebruikers zien alleen je gebruikersnaam; je vrienden zien ook de totalen die jij deelt. Je account verdwijnt automatisch na 24 maanden zonder gebruik.")
+            bullet("Gefocuste minuten per dag: 62 dagen, direct gewist als je delen uitzet")
+            bullet("Totalen, focus-XP en streak: tot je delen uitzet of je account verwijdert")
+            bullet("Vrienden en geblokkeerde gebruikers: tot je ze weghaalt. Open vriendverzoeken 30 dagen, uitnodigingscodes 7 dagen")
+            bullet("Meldingen over misbruik: tot 180 dagen na afhandeling")
+            bullet("Inlogsessies met IP-adres en apparaattype: tot je uitlogt, of 180 dagen na het laatste gebruik")
+            bullet("Beveiligingslogboek van de inlogdienst: 30 dagen. Serverlogboek: 1 dag")
+            Text("De server staat bij Supabase in Frankfurt (EU), onze verwerker. Supabase-bedrijven in Singapore en de Verenigde Staten kunnen voor beheer en ondersteuning bij de gegevens, onder de standaardcontractbepalingen van de Europese Commissie. Alleen Alessio beheert de server en alle verbindingen zijn versleuteld.")
+            Text("Grondslag: de overeenkomst om je account te laten werken. Voor beveiliging en het tegengaan van misbruik is dat ons gerechtvaardigd belang. Een filter weigert aanstootgevende gebruikersnamen; meldingen beoordeelt een mens.")
+                .font(.footnote).foregroundStyle(.secondary)
+            Text("Na het verwijderen van je account kunnen je gegevens nog maximaal 14 dagen in een back-up staan. Een account kan vanaf 16 jaar; ben je jonger, gebruik Outstudy dan zonder account.")
                 .font(.footnote).foregroundStyle(.secondary)
 
         case .health:
@@ -186,6 +193,20 @@ struct PrivacyTopicView: View {
             Text("Meldingen: voor pauzes en het einde van je blok. Optioneel.")
             Text("Apple Health: alleen lezen (slaap en stappen), voor je energie op Vandaag. Optioneel.")
 
+        case .rights:
+            Text("Verantwoordelijk voor de gegevens van vriendenaccounts is Alessio Gulizia, Handelskade 75, Deventer. Gegevens die alleen op je telefoon staan, verwerkt Outstudy niet: daar heb je zelf de controle over.")
+            Text("Inzien en meenemen: Instellingen > Gegevens geeft de gegevens op je telefoon. Wissen: Instellingen > Alle gegevens wissen.")
+            if SocialConfig.isEnabled {
+                Text("Met een vriendenaccount: Vrienden > Account > Download mijn gegevens geeft alles wat de server over je heeft. Je wijzigt je gebruikersnaam in Account (hooguit één keer per 30 dagen) en zet delen per cijfer aan of uit. Account verwijderen wist je account en gegevens direct.")
+            }
+            Text("Bezwaar maken of verwerking beperken kan door te mailen. We reageren binnen een maand. Zonder e-mailadres in je account kunnen we een vergeten wachtwoord niet herstellen.")
+            Link(destination: URL(string: "mailto:582906@student.saxion.nl")!) {
+                Label { Text(verbatim: "582906@student.saxion.nl") } icon: { Image(systemName: "envelope") }
+                    .frame(minHeight: Theme.Size.minTapTarget)
+            }
+            Text("Ben je het niet met ons eens? Dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens. Gaat er iets mis met je gegevens met een hoog risico, dan melden we dat binnen 72 uur bij de Autoriteit Persoonsgegevens en laten we het je in de app weten. Verandert er iets belangrijks in deze privacytekst, dan zie je dat in de app voordat het ingaat.")
+                .font(.footnote).foregroundStyle(.secondary)
+
         }
     }
 
@@ -201,5 +222,28 @@ private struct BulletLabelStyle: LabelStyle {
             Text("•").foregroundStyle(.secondary)
             configuration.title
         }
+    }
+}
+
+/// Opent het privacyscherm in een sheet, voor plekken buiten een navigatiestapel (aanmelden, betaalmuur).
+/// Vervangt de oude weblink: alle uitleg staat in de app zelf.
+struct PrivacySheetButton<Content: View>: View {
+    @State private var shown = false
+    private let label: Content
+
+    init(@ViewBuilder label: () -> Content) { self.label = label() }
+
+    var body: some View {
+        Button { shown = true } label: { label }
+            .sheet(isPresented: $shown) {
+                NavigationStack {
+                    PrivacyView()
+                        .toolbar {
+                            ToolbarItem(placement: .confirmationAction) {
+                                Button("Klaar") { shown = false }
+                            }
+                        }
+                }
+            }
     }
 }

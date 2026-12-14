@@ -1,0 +1,202 @@
+{
+"Bewaartermijnen op de server": {
+"nl": "Bewaartermijnen op de server",
+"en": "Retention on the server",
+"de": "Speicherfristen auf dem Server",
+"fr": "Durées de conservation sur le serveur",
+"es": "Plazos de conservación en el servidor",
+"it": "Tempi di conservazione sul server",
+"pt-BR": "Prazos de retenção no servidor",
+"tr": "Sunucuda saklama süreleri"
+},
+"Wat de server bewaart, waar en hoe lang": {
+"nl": "Wat de server bewaart, waar en hoe lang",
+"en": "What the server keeps, where and for how long",
+"de": "Was der Server speichert, wo und wie lange",
+"fr": "Ce que le serveur garde, où et combien de temps",
+"es": "Qué guarda el servidor, dónde y por cuánto tiempo",
+"it": "Cosa conserva il server, dove e per quanto",
+"pt-BR": "O que o servidor guarda, onde e por quanto tempo",
+"tr": "Sunucunun neyi, nerede ve ne kadar süre sakladığı"
+},
+"Je rechten en contact": {
+"nl": "Je rechten en contact",
+"en": "Your rights and contact",
+"de": "Deine Rechte und Kontakt",
+"fr": "Tes droits et contact",
+"es": "Tus derechos y contacto",
+"it": "I tuoi diritti e contatti",
+"pt-BR": "Seus direitos e contato",
+"tr": "Haklarının ve iletişim"
+},
+"Inzien, wijzigen, wissen en vragen": {
+"nl": "Inzien, wijzigen, wissen en vragen",
+"en": "View, change, erase and ask",
+"de": "Einsehen, ändern, löschen und fragen",
+"fr": "Consulter, modifier, effacer et demander",
+"es": "Consultar, cambiar, borrar y preguntar",
+"it": "Vedere, modificare, cancellare e chiedere",
+"pt-BR": "Ver, alterar, apagar e perguntar",
+"tr": "Görüntüle, değiştir, sil ve sor"
+},
+"Voor je vriendenaccount bewaart de server je gebruikersnaam, een onomkeerbare vorm van je wachtwoord, het tijdstip waarop je bevestigde 16 jaar of ouder te zijn met de versie van deze privacytekst die je accepteerde, je tijdzone en je deelinstellingen. Andere gebruikers zien alleen je gebruikersnaam; je vrienden zien ook de totalen die jij deelt. Je account verdwijnt automatisch na 24 maanden zonder gebruik.": {
+"nl": "Voor je vriendenaccount bewaart de server je gebruikersnaam, een onomkeerbare vorm van je wachtwoord, het tijdstip waarop je bevestigde 16 jaar of ouder te zijn met de versie van deze privacytekst die je accepteerde, je tijdzone en je deelinstellingen. Andere gebruikers zien alleen je gebruikersnaam; je vrienden zien ook de totalen die jij deelt. Je account verdwijnt automatisch na 24 maanden zonder gebruik.",
+"en": "For your friends account the server keeps your username, a one-way form of your password, the time you confirmed you are 16 or older together with the version of this privacy text you accepted, your time zone and your sharing settings. Other users only see your username; your friends also see the totals you share. Your account is removed automatically after 24 months without use.",
+"de": "Für dein Freundeskonto speichert der Server deinen Benutzernamen, eine nicht umkehrbare Form deines Passworts, den Zeitpunkt, zu dem du bestätigt hast, 16 oder älter zu sein, samt der Version dieses Datenschutztextes, die du akzeptiert hast, deine Zeitzone und deine Freigabe-Einstellungen. Andere Nutzer sehen nur deinen Benutzernamen; deine Freunde sehen zusätzlich die Summen, die du teilst. Dein Konto wird nach 24 Monaten ohne Nutzung automatisch entfernt.",
+"fr": "Pour ton compte d'amis, le serveur conserve ton nom d'utilisateur, une forme irréversible de ton mot de passe, le moment où tu as confirmé avoir 16 ans ou plus avec la version de ce texte de confidentialité que tu as acceptée, ton fuseau horaire et tes réglages de partage. Les autres utilisateurs ne voient que ton nom d'utilisateur ; tes amis voient aussi les totaux que tu partages. Ton compte est supprimé automatiquement après 24 mois sans utilisation.",
+"es": "Para tu cuenta de amigos, el servidor guarda tu nombre de usuario, una forma irreversible de tu contraseña, el momento en que confirmaste tener 16 años o más junto con la versión de este texto de privacidad que aceptaste, tu zona horaria y tus ajustes para compartir. Los demás usuarios solo ven tu nombre de usuario; tus amigos ven además los totales que compartes. Tu cuenta se elimina automáticamente tras 24 meses sin uso.",
+"it": "Per il tuo account amici il server conserva il tuo nome utente, una forma irreversibile della tua password, il momento in cui hai confermato di avere 16 anni o più con la versione di questo testo sulla privacy che hai accettato, il tuo fuso orario e le impostazioni di condivisione. Gli altri utenti vedono solo il tuo nome utente; i tuoi amici vedono anche i totali che condividi. Il tuo account viene rimosso automaticamente dopo 24 mesi senza utilizzo.",
+"pt-BR": "Para a sua conta de amigos, o servidor guarda seu nome de usuário, uma forma irreversível da sua senha, o momento em que você confirmou ter 16 anos ou mais com a versão deste texto de privacidade que você aceitou, seu fuso horário e suas configurações de compartilhamento. Outros usuários veem apenas seu nome de usuário; seus amigos veem também os totais que você compartilha. Sua conta é removida automaticamente após 24 meses sem uso.",
+"tr": "Arkadaş hesabın için sunucu; kullanıcı adını, parolanın geri döndürülemez bir biçimini, 16 yaş veya üzeri olduğunu onayladığın anı ve kabul ettiğin gizlilik metni sürümünü, saat dilimini ve paylaşım ayarlarını saklar. Diğer kullanıcılar yalnızca kullanıcı adını görür; arkadaşların ayrıca paylaştığın toplamları da görür. Hesabın 24 ay kullanılmazsa otomatik olarak silinir."
+},
+"Gefocuste minuten per dag: 62 dagen, direct gewist als je delen uitzet": {
+"nl": "Gefocuste minuten per dag: 62 dagen, direct gewist als je delen uitzet",
+"en": "Focus minutes per day: 62 days, erased immediately when you stop sharing",
+"de": "Fokusminuten pro Tag: 62 Tage, sofort gelöscht, wenn du das Teilen ausschaltest",
+"fr": "Minutes de concentration par jour : 62 jours, effacées immédiatement si tu arrêtes de partager",
+"es": "Minutos de enfoque por día: 62 días, borrados al instante si dejas de compartir",
+"it": "Minuti di concentrazione al giorno: 62 giorni, cancellati subito se smetti di condividere",
+"pt-BR": "Minutos de foco por dia: 62 dias, apagados na hora se você parar de compartilhar",
+"tr": "Günlük odak dakikaları: 62 gün; paylaşımı kapatırsan hemen silinir"
+},
+"Totalen, focus-XP en streak: tot je delen uitzet of je account verwijdert": {
+"nl": "Totalen, focus-XP en streak: tot je delen uitzet of je account verwijdert",
+"en": "Totals, focus XP and streak: until you stop sharing or delete your account",
+"de": "Summen, Fokus-XP und Serie: bis du das Teilen ausschaltest oder dein Konto löschst",
+"fr": "Totaux, XP de concentration et série : jusqu'à ce que tu arrêtes de partager ou supprimes ton compte",
+"es": "Totales, XP de enfoque y racha: hasta que dejes de compartir o elimines tu cuenta",
+"it": "Totali, XP di concentrazione e serie: finché non smetti di condividere o elimini l'account",
+"pt-BR": "Totais, XP de foco e sequência: até você parar de compartilhar ou excluir a conta",
+"tr": "Toplamlar, odak XP'si ve seri: paylaşımı kapatana veya hesabını silene kadar"
+},
+"Vrienden en geblokkeerde gebruikers: tot je ze weghaalt. Open vriendverzoeken 30 dagen, uitnodigingscodes 7 dagen": {
+"nl": "Vrienden en geblokkeerde gebruikers: tot je ze weghaalt. Open vriendverzoeken 30 dagen, uitnodigingscodes 7 dagen",
+"en": "Friends and blocked users: until you remove them. Open friend requests 30 days, invite codes 7 days",
+"de": "Freunde und blockierte Nutzer: bis du sie entfernst. Offene Freundschaftsanfragen 30 Tage, Einladungscodes 7 Tage",
+"fr": "Amis et utilisateurs bloqués : jusqu'à ce que tu les retires. Demandes d'ami en attente 30 jours, codes d'invitation 7 jours",
+"es": "Amigos y usuarios bloqueados: hasta que los quites. Solicitudes de amistad abiertas 30 días, códigos de invitación 7 días",
+"it": "Amici e utenti bloccati: finché non li rimuovi. Richieste di amicizia aperte 30 giorni, codici di invito 7 giorni",
+"pt-BR": "Amigos e usuários bloqueados: até você removê-los. Pedidos de amizade abertos 30 dias, códigos de convite 7 dias",
+"tr": "Arkadaşlar ve engellenen kullanıcılar: sen kaldırana kadar. Açık arkadaşlık istekleri 30 gün, davet kodları 7 gün"
+},
+"Meldingen over misbruik: tot 180 dagen na afhandeling": {
+"nl": "Meldingen over misbruik: tot 180 dagen na afhandeling",
+"en": "Abuse reports: up to 180 days after handling",
+"de": "Meldungen über Missbrauch: bis 180 Tage nach Bearbeitung",
+"fr": "Signalements d'abus : jusqu'à 180 jours après traitement",
+"es": "Denuncias de abuso: hasta 180 días después de tramitarlas",
+"it": "Segnalazioni di abusi: fino a 180 giorni dopo la gestione",
+"pt-BR": "Denúncias de abuso: até 180 dias após o tratamento",
+"tr": "Kötüye kullanım bildirimleri: işlendikten sonra 180 güne kadar"
+},
+"Inlogsessies met IP-adres en apparaattype: tot je uitlogt, of 180 dagen na het laatste gebruik": {
+"nl": "Inlogsessies met IP-adres en apparaattype: tot je uitlogt, of 180 dagen na het laatste gebruik",
+"en": "Sign-in sessions with IP address and device type: until you sign out, or 180 days after last use",
+"de": "Anmeldesitzungen mit IP-Adresse und Gerätetyp: bis du dich abmeldest, oder 180 Tage nach der letzten Nutzung",
+"fr": "Sessions de connexion avec adresse IP et type d'appareil : jusqu'à ta déconnexion, ou 180 jours après la dernière utilisation",
+"es": "Sesiones de inicio con dirección IP y tipo de dispositivo: hasta que cierres sesión, o 180 días tras el último uso",
+"it": "Sessioni di accesso con indirizzo IP e tipo di dispositivo: finché non esci, o 180 giorni dopo l'ultimo utilizzo",
+"pt-BR": "Sessões de login com endereço IP e tipo de dispositivo: até você sair, ou 180 dias após o último uso",
+"tr": "IP adresi ve cihaz türüyle oturumlar: çıkış yapana kadar veya son kullanımdan 180 gün sonrasına kadar"
+},
+"Beveiligingslogboek van de inlogdienst: 30 dagen. Serverlogboek: 1 dag": {
+"nl": "Beveiligingslogboek van de inlogdienst: 30 dagen. Serverlogboek: 1 dag",
+"en": "Security log of the sign-in service: 30 days. Server log: 1 day",
+"de": "Sicherheitsprotokoll des Anmeldedienstes: 30 Tage. Serverprotokoll: 1 Tag",
+"fr": "Journal de sécurité du service de connexion : 30 jours. Journal du serveur : 1 jour",
+"es": "Registro de seguridad del servicio de inicio de sesión: 30 días. Registro del servidor: 1 día",
+"it": "Registro di sicurezza del servizio di accesso: 30 giorni. Registro del server: 1 giorno",
+"pt-BR": "Registro de segurança do serviço de login: 30 dias. Registro do servidor: 1 dia",
+"tr": "Giriş hizmetinin güvenlik günlüğü: 30 gün. Sunucu günlüğü: 1 gün"
+},
+"De server staat bij Supabase in Frankfurt (EU), onze verwerker. Supabase-bedrijven in Singapore en de Verenigde Staten kunnen voor beheer en ondersteuning bij de gegevens, onder de standaardcontractbepalingen van de Europese Commissie. Alleen Alessio beheert de server en alle verbindingen zijn versleuteld.": {
+"nl": "De server staat bij Supabase in Frankfurt (EU), onze verwerker. Supabase-bedrijven in Singapore en de Verenigde Staten kunnen voor beheer en ondersteuning bij de gegevens, onder de standaardcontractbepalingen van de Europese Commissie. Alleen Alessio beheert de server en alle verbindingen zijn versleuteld.",
+"en": "The server is hosted by Supabase in Frankfurt (EU), our processor. Supabase companies in Singapore and the United States may access the data for operations and support, under the European Commission's standard contractual clauses. Only Alessio manages the server and all connections are encrypted.",
+"de": "Der Server liegt bei Supabase in Frankfurt (EU), unserem Auftragsverarbeiter. Supabase-Unternehmen in Singapur und den USA können für Betrieb und Support auf die Daten zugreifen, auf Grundlage der Standardvertragsklauseln der Europäischen Kommission. Nur Alessio verwaltet den Server und alle Verbindungen sind verschlüsselt.",
+"fr": "Le serveur est hébergé chez Supabase à Francfort (UE), notre sous-traitant. Des sociétés Supabase à Singapour et aux États-Unis peuvent accéder aux données pour l'exploitation et l'assistance, dans le cadre des clauses contractuelles types de la Commission européenne. Seul Alessio administre le serveur et toutes les connexions sont chiffrées.",
+"es": "El servidor está alojado en Supabase en Fráncfort (UE), nuestro encargado del tratamiento. Empresas de Supabase en Singapur y Estados Unidos pueden acceder a los datos para operación y soporte, bajo las cláusulas contractuales tipo de la Comisión Europea. Solo Alessio administra el servidor y todas las conexiones están cifradas.",
+"it": "Il server è ospitato da Supabase a Francoforte (UE), il nostro responsabile del trattamento. Società Supabase a Singapore e negli Stati Uniti possono accedere ai dati per gestione e assistenza, in base alle clausole contrattuali standard della Commissione europea. Solo Alessio gestisce il server e tutte le connessioni sono cifrate.",
+"pt-BR": "O servidor fica na Supabase em Frankfurt (UE), nossa operadora. Empresas da Supabase em Singapura e nos Estados Unidos podem acessar os dados para operação e suporte, sob as cláusulas contratuais padrão da Comissão Europeia. Só o Alessio administra o servidor e todas as conexões são criptografadas.",
+"tr": "Sunucu, veri işleyenimiz Supabase'de Frankfurt'ta (AB) barındırılır. Singapur ve ABD'deki Supabase şirketleri işletme ve destek için verilere erişebilir; bu, Avrupa Komisyonu'nun standart sözleşme maddelerine tabidir. Sunucuyu yalnızca Alessio yönetir ve tüm bağlantılar şifrelidir."
+},
+"Grondslag: de overeenkomst om je account te laten werken. Voor beveiliging en het tegengaan van misbruik is dat ons gerechtvaardigd belang. Een filter weigert aanstootgevende gebruikersnamen; meldingen beoordeelt een mens.": {
+"nl": "Grondslag: de overeenkomst om je account te laten werken. Voor beveiliging en het tegengaan van misbruik is dat ons gerechtvaardigd belang. Een filter weigert aanstootgevende gebruikersnamen; meldingen beoordeelt een mens.",
+"en": "Legal basis: the agreement to make your account work. For security and preventing abuse it is our legitimate interest. A filter rejects offensive usernames; a person reviews reports.",
+"de": "Rechtsgrundlage: der Vertrag, damit dein Konto funktioniert. Für Sicherheit und Missbrauchsschutz ist es unser berechtigtes Interesse. Ein Filter lehnt anstößige Benutzernamen ab; Meldungen prüft ein Mensch.",
+"fr": "Base légale : le contrat qui fait fonctionner ton compte. Pour la sécurité et la lutte contre les abus, c'est notre intérêt légitime. Un filtre refuse les noms d'utilisateur offensants ; les signalements sont examinés par une personne.",
+"es": "Base jurídica: el contrato para que tu cuenta funcione. Para la seguridad y prevenir abusos, nuestro interés legítimo. Un filtro rechaza nombres de usuario ofensivos; una persona revisa las denuncias.",
+"it": "Base giuridica: il contratto per far funzionare il tuo account. Per sicurezza e prevenzione degli abusi, il nostro legittimo interesse. Un filtro rifiuta i nomi utente offensivi; le segnalazioni le esamina una persona.",
+"pt-BR": "Base legal: o contrato para sua conta funcionar. Para segurança e prevenção de abusos, nosso interesse legítimo. Um filtro recusa nomes de usuário ofensivos; as denúncias são analisadas por uma pessoa.",
+"tr": "Hukuki dayanak: hesabının çalışması için yapılan sözleşme. Güvenlik ve kötüye kullanımı önleme için meşru menfaatimiz. Bir filtre saldırgan kullanıcı adlarını reddeder; bildirimleri bir kişi inceler."
+},
+"Na het verwijderen van je account kunnen je gegevens nog maximaal 14 dagen in een back-up staan. Een account kan vanaf 16 jaar; ben je jonger, gebruik Outstudy dan zonder account.": {
+"nl": "Na het verwijderen van je account kunnen je gegevens nog maximaal 14 dagen in een back-up staan. Een account kan vanaf 16 jaar; ben je jonger, gebruik Outstudy dan zonder account.",
+"en": "After you delete your account, your data can remain in a backup for up to 14 days. An account requires you to be 16 or older; if you are younger, use Outstudy without an account.",
+"de": "Nach dem Löschen deines Kontos können deine Daten noch bis zu 14 Tage in einem Backup liegen. Ein Konto gibt es ab 16 Jahren; bist du jünger, nutze Outstudy ohne Konto.",
+"fr": "Après la suppression de ton compte, tes données peuvent rester jusqu'à 14 jours dans une sauvegarde. Un compte est possible à partir de 16 ans ; si tu es plus jeune, utilise Outstudy sans compte.",
+"es": "Tras eliminar tu cuenta, tus datos pueden permanecer hasta 14 días en una copia de seguridad. Para tener cuenta hay que tener 16 años o más; si eres más joven, usa Outstudy sin cuenta.",
+"it": "Dopo l'eliminazione dell'account, i tuoi dati possono restare fino a 14 giorni in un backup. L'account è possibile dai 16 anni; se sei più giovane, usa Outstudy senza account.",
+"pt-BR": "Depois de excluir sua conta, seus dados podem ficar até 14 dias em um backup. A conta exige 16 anos ou mais; se você for mais novo, use o Outstudy sem conta.",
+"tr": "Hesabını sildikten sonra verilerin en fazla 14 gün yedekte kalabilir. Hesap için 16 yaş veya üzeri olman gerekir; daha gençsen Outstudy'yi hesapsız kullan."
+},
+"Verantwoordelijk voor de gegevens van vriendenaccounts is Alessio Gulizia, Handelskade 75, Deventer. Gegevens die alleen op je telefoon staan, verwerkt Outstudy niet: daar heb je zelf de controle over.": {
+"nl": "Verantwoordelijk voor de gegevens van vriendenaccounts is Alessio Gulizia, Handelskade 75, Deventer. Gegevens die alleen op je telefoon staan, verwerkt Outstudy niet: daar heb je zelf de controle over.",
+"en": "The person responsible for friends-account data is Alessio Gulizia, Handelskade 75, Deventer. Outstudy does not process data that only lives on your phone: you control that yourself.",
+"de": "Verantwortlich für die Daten von Freundeskonten ist Alessio Gulizia, Handelskade 75, Deventer. Daten, die nur auf deinem Telefon liegen, verarbeitet Outstudy nicht: Die kontrollierst du selbst.",
+"fr": "Le responsable des données des comptes d'amis est Alessio Gulizia, Handelskade 75, Deventer. Outstudy ne traite pas les données qui restent uniquement sur ton téléphone : tu les contrôles toi-même.",
+"es": "El responsable de los datos de las cuentas de amigos es Alessio Gulizia, Handelskade 75, Deventer. Outstudy no trata los datos que solo están en tu teléfono: los controlas tú.",
+"it": "Il responsabile dei dati degli account amici è Alessio Gulizia, Handelskade 75, Deventer. Outstudy non tratta i dati che restano solo sul tuo telefono: li controlli tu.",
+"pt-BR": "O responsável pelos dados das contas de amigos é Alessio Gulizia, Handelskade 75, Deventer. O Outstudy não trata os dados que ficam só no seu celular: você os controla.",
+"tr": "Arkadaş hesaplarının verilerinden sorumlu kişi Alessio Gulizia, Handelskade 75, Deventer'dir. Yalnızca telefonunda kalan verileri Outstudy işlemez: onları sen kontrol edersin."
+},
+"Inzien en meenemen: Instellingen > Gegevens geeft de gegevens op je telefoon. Wissen: Instellingen > Alle gegevens wissen.": {
+"nl": "Inzien en meenemen: Instellingen > Gegevens geeft de gegevens op je telefoon. Wissen: Instellingen > Alle gegevens wissen.",
+"en": "View and take along: Settings > Data gives the data on your phone. Erase: Settings > Erase all data.",
+"de": "Einsehen und mitnehmen: Einstellungen > Daten gibt die Daten auf deinem Telefon aus. Löschen: Einstellungen > Alle Daten löschen.",
+"fr": "Consulter et emporter : Réglages > Données donne les données de ton téléphone. Effacer : Réglages > Effacer toutes les données.",
+"es": "Consultar y llevarte los datos: Ajustes > Datos da los datos de tu teléfono. Borrar: Ajustes > Borrar todos los datos.",
+"it": "Vedere e portare con te: Impostazioni > Dati fornisce i dati sul tuo telefono. Cancellare: Impostazioni > Cancella tutti i dati.",
+"pt-BR": "Ver e levar: Ajustes > Dados fornece os dados do seu celular. Apagar: Ajustes > Apagar todos os dados.",
+"tr": "Görüntüleme ve taşıma: Ayarlar > Veriler, telefonundaki verileri verir. Silme: Ayarlar > Tüm verileri sil."
+},
+"Met een vriendenaccount: Vrienden > Account > Download mijn gegevens geeft alles wat de server over je heeft. Je wijzigt je gebruikersnaam in Account (hooguit één keer per 30 dagen) en zet delen per cijfer aan of uit. Account verwijderen wist je account en gegevens direct.": {
+"nl": "Met een vriendenaccount: Vrienden > Account > Download mijn gegevens geeft alles wat de server over je heeft. Je wijzigt je gebruikersnaam in Account (hooguit één keer per 30 dagen) en zet delen per cijfer aan of uit. Account verwijderen wist je account en gegevens direct.",
+"en": "With a friends account: Friends > Account > Download my data gives everything the server has about you. You change your username in Account (at most once per 30 days) and turn sharing on or off per number. Delete account erases your account and data immediately.",
+"de": "Mit Freundeskonto: Freunde > Konto > Meine Daten herunterladen gibt alles aus, was der Server über dich hat. Deinen Benutzernamen änderst du im Konto (höchstens einmal in 30 Tagen) und schaltest das Teilen pro Zahl ein oder aus. Konto löschen entfernt Konto und Daten sofort.",
+"fr": "Avec un compte d'amis : Amis > Compte > Télécharger mes données donne tout ce que le serveur a sur toi. Tu modifies ton nom d'utilisateur dans Compte (au plus une fois par 30 jours) et tu actives ou désactives le partage par chiffre. Supprimer le compte efface immédiatement ton compte et tes données.",
+"es": "Con una cuenta de amigos: Amigos > Cuenta > Descargar mis datos da todo lo que el servidor tiene de ti. Cambias tu nombre de usuario en Cuenta (como mucho una vez cada 30 días) y activas o desactivas compartir cada cifra. Eliminar cuenta borra al instante tu cuenta y tus datos.",
+"it": "Con un account amici: Amici > Account > Scarica i miei dati fornisce tutto ciò che il server ha su di te. Cambi il nome utente in Account (al massimo una volta ogni 30 giorni) e attivi o disattivi la condivisione per ogni numero. Elimina account cancella subito account e dati.",
+"pt-BR": "Com uma conta de amigos: Amigos > Conta > Baixar meus dados fornece tudo o que o servidor tem sobre você. Você altera o nome de usuário em Conta (no máximo uma vez a cada 30 dias) e liga ou desliga o compartilhamento de cada número. Excluir conta apaga na hora sua conta e seus dados.",
+"tr": "Arkadaş hesabıyla: Arkadaşlar > Hesap > Verilerimi indir, sunucunun senin hakkında sahip olduğu her şeyi verir. Kullanıcı adını Hesap'ta değiştirirsin (30 günde en çok bir kez) ve paylaşımı sayı sayı açıp kapatırsın. Hesabı sil, hesabını ve verilerini hemen siler."
+},
+"Bezwaar maken of verwerking beperken kan door te mailen. We reageren binnen een maand. Zonder e-mailadres in je account kunnen we een vergeten wachtwoord niet herstellen.": {
+"nl": "Bezwaar maken of verwerking beperken kan door te mailen. We reageren binnen een maand. Zonder e-mailadres in je account kunnen we een vergeten wachtwoord niet herstellen.",
+"en": "You can object to or restrict processing by email. We reply within a month. Because accounts have no email address, we cannot recover a forgotten password.",
+"de": "Widerspruch oder Einschränkung der Verarbeitung ist per E-Mail möglich. Wir antworten innerhalb eines Monats. Da Konten keine E-Mail-Adresse haben, können wir ein vergessenes Passwort nicht wiederherstellen.",
+"fr": "Tu peux t'opposer au traitement ou le limiter par e-mail. Nous répondons dans un délai d'un mois. Comme les comptes n'ont pas d'adresse e-mail, nous ne pouvons pas récupérer un mot de passe oublié.",
+"es": "Puedes oponerte al tratamiento o limitarlo por correo. Respondemos en un mes. Como las cuentas no tienen correo electrónico, no podemos recuperar una contraseña olvidada.",
+"it": "Puoi opporti al trattamento o limitarlo via e-mail. Rispondiamo entro un mese. Poiché gli account non hanno un indirizzo e-mail, non possiamo recuperare una password dimenticata.",
+"pt-BR": "Você pode se opor ao tratamento ou restringi-lo por e-mail. Respondemos em até um mês. Como as contas não têm e-mail, não podemos recuperar uma senha esquecida.",
+"tr": "İşlemeye e-postayla itiraz edebilir veya kısıtlayabilirsin. Bir ay içinde yanıt veririz. Hesaplarda e-posta adresi olmadığından unutulan parolayı kurtaramayız."
+},
+"Ben je het niet met ons eens? Dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens. Gaat er iets mis met je gegevens met een hoog risico, dan melden we dat binnen 72 uur bij de Autoriteit Persoonsgegevens en laten we het je in de app weten. Verandert er iets belangrijks in deze privacytekst, dan zie je dat in de app voordat het ingaat.": {
+"nl": "Ben je het niet met ons eens? Dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens. Gaat er iets mis met je gegevens met een hoog risico, dan melden we dat binnen 72 uur bij de Autoriteit Persoonsgegevens en laten we het je in de app weten. Verandert er iets belangrijks in deze privacytekst, dan zie je dat in de app voordat het ingaat.",
+"en": "Disagree with us? You can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens). If something goes wrong with your data that poses a high risk, we report it to the Autoriteit Persoonsgegevens within 72 hours and tell you in the app. If something important changes in this privacy text, you will see it in the app before it takes effect.",
+"de": "Bist du anderer Meinung? Du kannst eine Beschwerde bei der niederländischen Datenschutzbehörde (Autoriteit Persoonsgegevens) einreichen. Geht bei deinen Daten etwas mit hohem Risiko schief, melden wir das binnen 72 Stunden der Autoriteit Persoonsgegevens und informieren dich in der App. Ändert sich etwas Wichtiges an diesem Datenschutztext, siehst du das in der App, bevor es gilt.",
+"fr": "Pas d'accord avec nous ? Tu peux déposer une plainte auprès de l'autorité néerlandaise de protection des données (Autoriteit Persoonsgegevens). En cas d'incident présentant un risque élevé pour tes données, nous le signalons à l'Autoriteit Persoonsgegevens sous 72 heures et t'en informons dans l'app. Si quelque chose d'important change dans ce texte, tu le verras dans l'app avant son entrée en vigueur.",
+"es": "¿No estás de acuerdo? Puedes presentar una queja ante la autoridad neerlandesa de protección de datos (Autoriteit Persoonsgegevens). Si algo sale mal con tus datos con un riesgo alto, lo notificamos a la Autoriteit Persoonsgegevens en 72 horas y te lo comunicamos en la app. Si cambia algo importante en este texto, lo verás en la app antes de que entre en vigor.",
+"it": "Non sei d'accordo? Puoi presentare un reclamo all'autorità olandese per la protezione dei dati (Autoriteit Persoonsgegevens). Se qualcosa va storto con i tuoi dati con un rischio elevato, lo segnaliamo all'Autoriteit Persoonsgegevens entro 72 ore e te lo comunichiamo nell'app. Se cambia qualcosa di importante in questo testo, lo vedrai nell'app prima che entri in vigore.",
+"pt-BR": "Não concorda conosco? Você pode apresentar uma reclamação à autoridade holandesa de proteção de dados (Autoriteit Persoonsgegevens). Se algo der errado com seus dados com alto risco, comunicamos à Autoriteit Persoonsgegevens em até 72 horas e avisamos você no app. Se algo importante mudar neste texto, você verá no app antes de entrar em vigor.",
+"tr": "Bizimle aynı fikirde değil misin? Hollanda veri koruma kurumuna (Autoriteit Persoonsgegevens) şikâyette bulunabilirsin. Verilerinle ilgili yüksek riskli bir sorun olursa 72 saat içinde Autoriteit Persoonsgegevens'e bildirir ve seni uygulamada bilgilendiririz. Bu metinde önemli bir şey değişirse yürürlüğe girmeden önce uygulamada görürsün."
+},
+"Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je mailen; het adres staat bij Je rechten en contact.": {
+"nl": "Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je mailen; het adres staat bij Je rechten en contact.",
+"en": "Outstudy was made by Alessio, Isabelle and Ties as a student project at Saxion Deventer. You can email questions about privacy; the address is under Your rights and contact.",
+"de": "Outstudy wurde von Alessio, Isabelle und Ties als Studienprojekt der Saxion Deventer gemacht. Fragen zum Datenschutz kannst du per E-Mail stellen; die Adresse steht unter Deine Rechte und Kontakt.",
+"fr": "Outstudy a été créé par Alessio, Isabelle et Ties dans le cadre d'un projet d'études à Saxion Deventer. Tu peux poser tes questions sur la confidentialité par e-mail ; l'adresse se trouve sous Tes droits et contact.",
+"es": "Outstudy lo hicieron Alessio, Isabelle y Ties como proyecto de estudios de Saxion Deventer. Puedes enviar tus preguntas sobre privacidad por correo; la dirección está en Tus derechos y contacto.",
+"it": "Outstudy è stato creato da Alessio, Isabelle e Ties come progetto di studio della Saxion Deventer. Puoi fare domande sulla privacy via e-mail; l'indirizzo è in I tuoi diritti e contatti.",
+"pt-BR": "O Outstudy foi feito por Alessio, Isabelle e Ties como projeto de estudos da Saxion Deventer. Você pode enviar dúvidas sobre privacidade por e-mail; o endereço está em Seus direitos e contato.",
+"tr": "Outstudy, Saxion Deventer'de bir öğrenci projesi olarak Alessio, Isabelle ve Ties tarafından yapıldı. Gizlilikle ilgili sorularını e-postayla sorabilirsin; adres Haklarının ve iletişim bölümünde."
+}
+}

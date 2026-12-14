@@ -249,7 +249,7 @@ struct PaywallView: View {
             .frame(minHeight: Theme.Size.minTapTarget)
         Link("Voorwaarden", destination: AppLinks.terms)
             .frame(minHeight: Theme.Size.minTapTarget)
-        Link("Privacy", destination: AppLinks.privacyPolicy)
+        PrivacySheetButton { Text("Privacy") }
             .frame(minHeight: Theme.Size.minTapTarget)
     }
 

@@ -188,7 +188,7 @@ met account wordt ingediend, en vul eerst de Privacy Policy URL in.
 `docs/privacy.md` klopt voor de huidige app. Voor de versie met account staat een concept klaar in
 [privacy/privacyverklaring-account.md](privacy/privacyverklaring-account.md): welke gegevens, doel, grondslag, bewaartermijn, verwerker,
 doorgifte, rechten, minimumleeftijd. Vervang `privacy.md` door die tekst in dezelfde release als het account.
-In de app staat een link naar de online verklaring (*Profiel > Privacy > Volledige privacyverklaring* en *Over*).
+De privacytekst staat volledig in de app (*Profiel > Over > Privacy en je gegevens*); de app linkt niet meer naar de website. De pagina op GitHub Pages blijft bestaan voor het verplichte veld Privacybeleid-URL in App Store Connect.
 **Alessio.** Invullijst in [privacy/README.md](privacy/README.md#invullijst) afwerken, publiceren (na akkoord), URL invullen in App Store Connect (*App Privacy >
 Privacy Policy URL*).
 

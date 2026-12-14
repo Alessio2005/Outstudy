@@ -36,7 +36,7 @@ struct SocialSignupView: View {
                 Toggle("Ik ben 16 jaar of ouder", isOn: $isAtLeast16)
                 Toggle("Ik ga akkoord met de voorwaarden en de privacyverklaring", isOn: $acceptedTerms)
                 Link(destination: AppLinks.terms) { Label("Voorwaarden", systemImage: "doc.text") }
-                Link(destination: AppLinks.privacyPolicy) { Label("Privacyverklaring", systemImage: "hand.raised") }
+                PrivacySheetButton { Label("Privacyverklaring", systemImage: "hand.raised") }
             } footer: {
                 Text("Jonger dan 16? Gebruik Outstudy dan gewoon zonder account; alles behalve Vrienden werkt hetzelfde. Welke apps je blokkeert, je schermtijd, taken en je parkeerlijst gaan nooit naar de server. Je account verwijder je altijd zelf in de app.")
             }
