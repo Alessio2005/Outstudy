@@ -76,6 +76,7 @@ struct PlanView: View {
                     Section { Text(error).font(.footnote).foregroundStyle(Theme.Colors.critical) }
                 }
             }
+            .readableColumn()
             .navigationTitle(L("Plannen"))
             .profileToolbar()
             .sheet(item: $editingRule) { rule in

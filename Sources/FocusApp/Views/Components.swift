@@ -23,6 +23,16 @@ struct ScrollScreen<Content: View>: View {
     }
 }
 
+extension View {
+    /// iPad: houdt een lijst of formulier in een leesbare kolom (max. 720 pt) in het midden, met de
+    /// gegroepeerde achtergrond eromheen. Op iPhone verandert er niets.
+    func readableColumn() -> some View {
+        frame(maxWidth: 720)
+            .frame(maxWidth: .infinity)
+            .background(Theme.Colors.background.ignoresSafeArea())
+    }
+}
+
 /// Een rustig vlak zonder rand of schaduw, met een optionele kop zoals een List-sectie.
 struct Card<Content: View>: View {
     var title: String?
