@@ -11,13 +11,15 @@ struct StudyPrefs: Codable, Equatable {
     var lastBlock: LastBlock?
     /// Tijdstip van het volgende blok dat de gebruiker op het resultaatscherm plande.
     var nextPlanned: Date?
-    // Uitgebreide onboarding (12 stappen). Allemaal optioneel: een overgeslagen vraag blijft nil.
+    // Uitgebreide onboarding (13 stappen). Allemaal optioneel: een overgeslagen vraag blijft nil.
     var level: StudyLevel?
     var challenge: StudyChallenge?
     /// Gewenste standaardduur van een blok, in minuten.
     var blockMinutes: Int?
     var examHorizon: ExamHorizon?
     var company: StudyCompany?
+    /// Geschatte stappen op een gewone dag (zelf opgegeven, niet gemeten). Bepaalt het wandeldoel.
+    var stepHabit: StepHabit?
     /// Stap van de onboarding (`OnboardingSlide.rawValue`) waar je was, zodat je na het sluiten van
     /// de app verdergaat waar je bleef. Leeg zodra de onboarding klaar is.
     var onboardingStep: Int?

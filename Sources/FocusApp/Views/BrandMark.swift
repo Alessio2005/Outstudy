@@ -9,8 +9,8 @@ struct BrandMark: View {
     enum Style {
         /// Ring en boek in de tekstkleur van het scherm, punt in mint. Voor lichte en donkere achtergronden.
         case adaptive
-        /// Alles wit, punt mint: op een indigo vlak (zoals het app-icoon).
-        case onIndigo
+        /// Alles wit, punt mint: op een groen vlak (zoals het app-icoon).
+        case onGreen
         /// Eén kleur, voor tinted en monochrome gebruik.
         case mono(Color)
     }
@@ -20,7 +20,7 @@ struct BrandMark: View {
     private var ringColor: Color {
         switch style {
         case .adaptive: return Theme.Colors.accent
-        case .onIndigo: return .white
+        case .onGreen: return .white
         case .mono(let color): return color
         }
     }
@@ -28,7 +28,7 @@ struct BrandMark: View {
     private var bookColor: Color {
         switch style {
         case .adaptive: return Theme.Colors.primaryText
-        case .onIndigo: return .white
+        case .onGreen: return .white
         case .mono(let color): return color
         }
     }

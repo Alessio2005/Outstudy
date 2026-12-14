@@ -1,21 +1,21 @@
 import Foundation
 
-/// De onboarding in twaalf stappen en wat elk antwoord in de app verandert.
+/// De onboarding in dertien stappen en wat elk antwoord in de app verandert.
 ///
 /// Alles hier is pure logica (geen SwiftUI), zodat de volgorde, het overslaan en de gevolgen van
 /// antwoorden getest kunnen worden. De vragen zijn optioneel; alleen Schermtijd (om te kunnen
 /// blokkeren) is nodig voor een eerste blok, en ook dat kan met "Later".
 enum OnboardingSlide: Int, CaseIterable, Identifiable {
-    case welcome, level, distraction, challenge, moment, blockLength, goal, exams, company, plan, apps, firstBlock
+    case welcome, level, distraction, challenge, moment, blockLength, goal, exams, company, steps, plan, apps, firstBlock
     var id: Int { rawValue }
 
     static let total = allCases.count
 
-    /// Nummer voor "x van 12" (begint bij 1).
+    /// Nummer voor "x van 13" (begint bij 1).
     var number: Int { rawValue + 1 }
 
     /// Vragen kun je overslaan; welkom, plan, apps en eerste blok zijn geen vragen.
-    var isQuestion: Bool { (Self.level.rawValue...Self.company.rawValue).contains(rawValue) }
+    var isQuestion: Bool { (Self.level.rawValue...Self.steps.rawValue).contains(rawValue) }
 
     var next: OnboardingSlide? { Self(rawValue: rawValue + 1) }
     var previous: OnboardingSlide? { Self(rawValue: rawValue - 1) }
@@ -122,6 +122,44 @@ enum StudyCompany: String, Codable, CaseIterable, Identifiable {
     var systemImage: String { self == .solo ? "person" : "person.2" }
 }
 
+/// Hoeveel stappen zet je op een gewone dag? Een schatting uit je hoofd: er wordt niets gekoppeld of
+/// gemeten. Bepaalt je wandeldoel voor pauzes tussen blokken; staat alleen op dit toestel.
+enum StepHabit: String, Codable, CaseIterable, Identifiable {
+    case few, some, many, lots
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .few: return L("Minder dan 4.000", comment: "Onboarding: stappen per dag")
+        case .some: return L("4.000 tot 8.000", comment: "Onboarding: stappen per dag")
+        case .many: return L("8.000 tot 12.000", comment: "Onboarding: stappen per dag")
+        case .lots: return L("Meer dan 12.000", comment: "Onboarding: stappen per dag")
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .few: return "figure.stand"
+        case .some: return "figure.walk"
+        case .many: return "figure.walk.motion"
+        case .lots: return "figure.run"
+        }
+    }
+
+    /// Wandeldoel per dag: een zachte stap boven wat je al doet, en nooit meer dan 10.000.
+    var dailyGoal: Int {
+        switch self {
+        case .few: return 4_000
+        case .some: return 6_000
+        case .many: return 8_000
+        case .lots: return 10_000
+        }
+    }
+
+    /// Ongeveer zoveel stappen zet je in 10 minuten wandelen.
+    static let stepsPerWalkBreak = 1_000
+}
+
 /// Voorkeuren voor de duur van een blok (zelfde keuzes als op het startscherm).
 enum BlockLength {
     static let options = [25, 45, 60, 90]
@@ -147,6 +185,9 @@ extension StudyPrefs {
         (examHorizon?.isNear ?? false) && !hasExams
     }
 
+    /// Wandeldoel per dag uit je antwoord; nil als je die vraag oversloeg.
+    var stepGoal: Int? { stepHabit?.dailyGoal }
+
     /// Weekdoel uit je antwoord, anders de suggestie bij je niveau, anders de standaard.
     var suggestedGoal: Int { weeklyGoalHours ?? level?.suggestedGoalHours ?? WeeklyGoal.defaultHours }
 
@@ -170,6 +211,12 @@ extension StudyPrefs {
         return company == .solo ? L("Niet op Vandaag", comment: "Onboarding: ranglijst verborgen") : L("Op Vandaag", comment: "Onboarding: ranglijst zichtbaar")
     }
 
+    /// Wandeldoel in je plan; alleen als je de stappenvraag beantwoordde.
+    var stepsPlanValue: String? {
+        guard let goal = stepGoal else { return nil }
+        return L("\(goal.formatted(.number.locale(AppLanguage.locale))) stappen", comment: "Stappen vandaag, bijv. 5.240 stappen")
+    }
+
     /// Wat Vandaag met je tentamenantwoord doet; niets als je geen tentamens hebt of overgeslagen hebt.
     var examPlanValue: String? {
         switch examHorizon {
@@ -183,5 +230,6 @@ extension StudyPrefs {
     var hasOnboardingAnswers: Bool {
         distraction != nil || studyMoment != nil || weeklyGoalHours != nil || level != nil
             || challenge != nil || blockMinutes != nil || examHorizon != nil || company != nil
+            || stepHabit != nil
     }
 }

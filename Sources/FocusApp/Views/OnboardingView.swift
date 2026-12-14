@@ -2,17 +2,18 @@ import FamilyControls
 import SwiftUI
 import UIKit
 
-/// Onboarding in twaalf stappen die eindigt in een eerste blok. Elk antwoord verandert iets in de app
+/// Onboarding in dertien stappen die eindigt in een eerste blok. Elk antwoord verandert iets in de app
 /// (zie `OnboardingFlow.swift`): de blokkeerlijst en tip, de standaardduur van een blok, het
 /// voorgestelde tijdstip, het weekdoel, of Vandaag de ranglijst en een tentamenhulp toont.
 ///
-/// 1. Welkom  2-9. Acht korte vragen (allemaal optioneel, met "Sla over")  10. Jouw plan
-/// 11. Schermtijd: uitleg, de vraag van iOS en direct apps kiezen (zonder apps kan geen blok
+/// 1. Welkom  2-10. Negen korte vragen (allemaal optioneel, met "Sla over"; de laatste is een
+/// schatting van je stappen per dag, zonder koppeling)  11. Jouw plan
+/// 12. Schermtijd: uitleg, de vraag van iOS en direct apps kiezen (zonder apps kan geen blok
 /// starten, HIG Onboarding: "integrating the permission request into your onboarding flow")
-/// 12. Eerste blok. Meldingen vraagt iOS pas bij het starten.
+/// 13. Eerste blok. Meldingen vraagt iOS pas bij het starten.
 ///
 /// Geen account, geen leeftijd, geen betaalmuur en geen Apple Health vóór het eerste blok.
-/// Terug kan altijd en bovenaan staat "x van 12". Sluit je de app tussendoor, dan ga je bij het
+/// Terug kan altijd en bovenaan staat "x van 13". Sluit je de app tussendoor, dan ga je bij het
 /// volgende openen verder bij de stap waar je was (`StudyPrefs.onboardingStep`).
 struct OnboardingView: View {
     @EnvironmentObject private var store: AppStore
@@ -67,6 +68,7 @@ struct OnboardingView: View {
                     case .goal: goalQuestion
                     case .exams: examsQuestion
                     case .company: companyQuestion
+                    case .steps: stepsQuestion
                     case .plan: plan
                     case .apps: apps
                     case .firstBlock: firstBlock
@@ -109,6 +111,7 @@ struct OnboardingView: View {
                 draft.weeklyGoalHours = draft.weeklyGoalHours ?? 10
                 draft.examHorizon = draft.examHorizon ?? .mid
                 draft.company = draft.company ?? .together
+                draft.stepHabit = draft.stepHabit ?? .some
                 return
             }
             #endif
@@ -157,7 +160,7 @@ struct OnboardingView: View {
             case .welcome:
                 Button { go(to: .level) } label: { PrimaryButtonLabel(L("Maak mijn plan")) }
                     .primaryButtonStyle()
-            case .level, .distraction, .challenge, .moment, .blockLength, .goal, .exams, .company:
+            case .level, .distraction, .challenge, .moment, .blockLength, .goal, .exams, .company, .steps:
                 Button(action: advance) { PrimaryButtonLabel(L("Ga door")) }
                     .primaryButtonStyle()
                     .disabled(!isAnswered(slide))
@@ -304,6 +307,13 @@ struct OnboardingView: View {
         }
     }
 
+    private var stepsQuestion: some View {
+        questionSlide(title: L("Hoeveel stappen zet je op een gewone dag?"),
+                      text: L("Een schatting is genoeg, je hoeft niets te koppelen. Daarmee stelt Outstudy een wandeldoel voor je pauzes in.")) {
+            cards(StepHabit.allCases, selection: $draft.stepHabit, title: { $0.title }, image: { $0.systemImage })
+        }
+    }
+
     /// Jouw plan: wat Outstudy met je antwoorden doet, voordat je Schermtijd instelt.
     private var plan: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
@@ -328,6 +338,11 @@ struct OnboardingView: View {
                     if let exam = draft.examPlanValue {
                         Divider()
                         planRow("graduationcap", L("Tentamen"), exam)
+                    }
+                    if let steps = draft.stepsPlanValue {
+                        Divider()
+                        planRow("figure.walk", L("Wandeldoel per dag"), steps,
+                                detail: L("Voor een wandelpauze tussen twee blokken", comment: "Onboarding: waarvoor het wandeldoel dient"))
                     }
                     if let rank = draft.rankPlanValue {
                         Divider()
@@ -553,6 +568,7 @@ struct OnboardingView: View {
         case .goal: return draft.weeklyGoalHours != nil
         case .exams: return draft.examHorizon != nil
         case .company: return draft.company != nil
+        case .steps: return draft.stepHabit != nil
         default: return true
         }
     }
@@ -611,6 +627,7 @@ struct OnboardingView: View {
             $0.weeklyGoalHours = draft.weeklyGoalHours
             $0.examHorizon = draft.examHorizon
             $0.company = draft.company
+            $0.stepHabit = draft.stepHabit
         }
         // Het weekdoel uit de onboarding is ook het weekdoel van weekritme en seizoen.
         if let goal = draft.weeklyGoalHours {

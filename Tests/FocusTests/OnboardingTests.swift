@@ -140,12 +140,12 @@ final class StudyPrefsTests: XCTestCase {
     }
 }
 
-/// De onboarding in twaalf stappen en wat de antwoorden in de app veranderen.
+/// De onboarding in dertien stappen en wat de antwoorden in de app veranderen.
 final class OnboardingFlowTests: XCTestCase {
-    func testThereAreTwelveSlidesInOrder() {
-        XCTAssertEqual(OnboardingSlide.total, 12)
+    func testThereAreThirteenSlidesInOrder() {
+        XCTAssertEqual(OnboardingSlide.total, 13)
         XCTAssertEqual(OnboardingSlide.welcome.number, 1)
-        XCTAssertEqual(OnboardingSlide.firstBlock.number, 12)
+        XCTAssertEqual(OnboardingSlide.firstBlock.number, 13)
         XCTAssertNil(OnboardingSlide.welcome.previous, "Op de eerste stap kun je niet terug")
         XCTAssertNil(OnboardingSlide.firstBlock.next)
         for slide in OnboardingSlide.allCases.dropFirst() {
@@ -153,9 +153,9 @@ final class OnboardingFlowTests: XCTestCase {
         }
     }
 
-    func testOnlyTheEightQuestionsCanBeSkipped() {
+    func testOnlyTheNineQuestionsCanBeSkipped() {
         let questions = OnboardingSlide.allCases.filter(\.isQuestion)
-        XCTAssertEqual(questions, [.level, .distraction, .challenge, .moment, .blockLength, .goal, .exams, .company])
+        XCTAssertEqual(questions, [.level, .distraction, .challenge, .moment, .blockLength, .goal, .exams, .company, .steps])
         XCTAssertFalse(OnboardingSlide.apps.isQuestion, "Schermtijd is geen vraag")
     }
 
@@ -292,5 +292,39 @@ final class OnboardingFlowTests: XCTestCase {
     func testBlockLengthOptionsMatchTheStartScreen() {
         XCTAssertEqual(BlockLength.options, StartSessionView.durationChips)
         XCTAssertTrue(BlockLength.options.contains(BlockLength.defaultMinutes))
+    }
+
+    func testStepHabitSetsAGentleWalkingGoal() {
+        XCTAssertEqual(StudyPrefs(stepHabit: .few).stepGoal, 4_000)
+        XCTAssertEqual(StudyPrefs(stepHabit: .lots).stepGoal, 10_000)
+        XCTAssertNil(StudyPrefs().stepGoal, "Overgeslagen: geen doel")
+        XCTAssertNil(StudyPrefs().stepsPlanValue)
+        XCTAssertNotNil(StudyPrefs(stepHabit: .some).stepsPlanValue)
+        let goals = StepHabit.allCases.map(\.dailyGoal)
+        XCTAssertEqual(goals, goals.sorted(), "Meer lopen geeft een hoger of gelijk doel")
+        XCTAssertTrue(goals.allSatisfy { $0 <= 10_000 })
+        XCTAssertTrue(StudyPrefs(stepHabit: .few).hasOnboardingAnswers)
+    }
+
+    func testStepHabitSurvivesSavingAndOldFilesStillLoad() throws {
+        let data = try JSONEncoder().encode(StudyPrefs(stepHabit: .many))
+        XCTAssertEqual(try JSONDecoder().decode(StudyPrefs.self, from: data).stepHabit, .many)
+        let old = try JSONDecoder().decode(StudyPrefs.self, from: Data("{}".utf8))
+        XCTAssertNil(old.stepHabit)
+    }
+
+    func testWalkGoalProgressAndMessages() {
+        XCTAssertEqual(WalkGoal.progress(steps: 3_000, goal: 6_000), 0.5)
+        XCTAssertEqual(WalkGoal.progress(steps: 9_000, goal: 6_000), 1, "Boven het doel blijft de balk vol")
+        XCTAssertNil(WalkGoal.progress(steps: 100, goal: 0))
+        XCTAssertTrue(WalkGoal.isReached(steps: 6_000, goal: 6_000))
+        XCTAssertFalse(WalkGoal.isReached(steps: 5_999, goal: 6_000))
+        XCTAssertEqual(WalkGoal.breaksLeft(steps: 5_400, goal: 6_000), 1)
+        XCTAssertEqual(WalkGoal.breaksLeft(steps: 2_000, goal: 6_000), 4)
+        XCTAssertEqual(WalkGoal.breaksLeft(steps: 7_000, goal: 6_000), 1, "Minimaal één pauze")
+    }
+
+    func testFunnelTracksAllThirteenSlides() {
+        XCTAssertEqual(FunnelLog.onboardingSlides, 1...13)
     }
 }

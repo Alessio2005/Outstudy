@@ -10,6 +10,7 @@ import SwiftUI
 /// Kaart op Vandaag: één woord en een vriendelijk advies. Tikken toont wat Outstudy leest.
 struct EnergyCard: View {
     @EnvironmentObject private var energy: EnergyStore
+    @EnvironmentObject private var store: AppStore
 
     var body: some View {
         if energy.showsCard, let reading = energy.reading {
@@ -35,6 +36,7 @@ struct EnergyCard: View {
                                         .font(Theme.Typography.caption)
                                         .foregroundStyle(.secondary)
                                 }
+                                WalkGoalView(steps: reading.steps, goal: store.prefs.stepGoal)
                             } else {
                                 // Geen slaap van vannacht: neutraal, geen fout of verwijt.
                                 Text(L("Nog geen slaap van afgelopen nacht in Apple Health."))
@@ -54,6 +56,59 @@ struct EnergyCard: View {
             }
             .buttonStyle(.plain)
         }
+    }
+}
+
+/// Wandeldoel op de energiekaart: je stappen van vandaag tegenover het doel uit de onboarding, met
+/// een vriendelijke wandelpauze-tip. Alleen met stappen uit Apple Health en een gekozen doel; nooit
+/// een oordeel (`WalkGoal` kijkt alleen naar vandaag) en de stappen blijven in het geheugen.
+struct WalkGoalView: View {
+    let steps: Int?
+    let goal: Int?
+
+    var body: some View {
+        if let steps, let goal, let progress = WalkGoal.progress(steps: steps, goal: goal) {
+            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                ProgressView(value: progress)
+                    .tint(WalkGoal.isReached(steps: steps, goal: goal) ? Theme.Colors.positive : Theme.Colors.accent)
+                    .accessibilityHidden(true)
+                Text(WalkGoal.message(steps: steps, goal: goal))
+                    .font(Theme.Typography.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .padding(.top, Theme.Spacing.xs)
+        }
+    }
+}
+
+/// Pure logica voor het wandeldoel, zodat het getest kan worden.
+enum WalkGoal {
+    /// Voortgang van 0 tot 1; nil zonder geldig doel.
+    static func progress(steps: Int, goal: Int) -> Double? {
+        guard goal > 0 else { return nil }
+        return min(1, max(0, Double(steps) / Double(goal)))
+    }
+
+    static func isReached(steps: Int, goal: Int) -> Bool { goal > 0 && steps >= goal }
+
+    /// Aantal wandelpauzes van 10 minuten dat nodig is voor de rest van het doel (minimaal 1).
+    static func breaksLeft(steps: Int, goal: Int) -> Int {
+        let left = max(0, goal - steps)
+        return max(1, Int((Double(left) / Double(StepHabit.stepsPerWalkBreak)).rounded(.up)))
+    }
+
+    static func message(steps: Int, goal: Int) -> String {
+        let number = { (n: Int) in n.formatted(.number.locale(AppLanguage.locale)) }
+        if isReached(steps: steps, goal: goal) {
+            return L("Wandeldoel gehaald: \(number(steps)) van \(number(goal)) stappen. Mooi gedaan.",
+                     comment: "Wandeldoel bereikt, bijv. 6.200 van 6.000 stappen")
+        }
+        if breaksLeft(steps: steps, goal: goal) <= 1 {
+            return L("\(number(steps)) van \(number(goal)) stappen. Eén wandelpauze van 10 minuten en je bent er.",
+                     comment: "Wandeldoel bijna bereikt")
+        }
+        return L("\(number(steps)) van \(number(goal)) stappen. Loop in je pauze 10 minuten, dat zijn zo'n 1.000 stappen.",
+                 comment: "Wandeldoel nog niet bereikt, tip voor een wandelpauze")
     }
 }
 

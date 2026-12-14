@@ -65,7 +65,7 @@ alleen lezen). Je kunt ze allemaal intrekken in de iOS-instellingen.
 Als jij dat toestaat, leest Outstudy uit Apple Health (de Gezondheid-app van je iPhone) **alleen je slaap
 (slaapanalyse) en je stappen**. Daarmee toont de app op *Vandaag* één woord voor je energie (uitgerust, normaal of kort
 geslapen), met een tip zoals kortere blokken na een korte nacht. Outstudy vraagt dit pas nadat je je eerste studieblok
-hebt afgerond.
+hebt afgerond. Met je stappen toont *Vandaag* ook een wandeldoel: je stappen van vandaag naast een doel dat uit je eigen schatting in de onboarding komt (die schatting kies je zelf en staat alleen op je iPhone; er wordt voor die vraag niets uit Apple Health gelezen).
 
 - We **lezen alleen**; we schrijven niets naar Apple Health. Andere gezondheidsgegevens (hartslag, gewicht, cyclus,
   voeding, workouts) vragen we niet.

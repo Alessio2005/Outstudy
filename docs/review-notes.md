@@ -60,7 +60,7 @@ blocked-app attempts and screen time are never uploaded or shared. The extension
 
 APPLE HEALTH (OPTIONAL, READ ONLY)
 Outstudy reads (never writes) two HealthKit types: Sleep Analysis and Step Count. It uses them only to show one
-word for today's energy on the Today tab ("Well rested", "Normal" or "Short night") with a friendly tip.
+word for today's energy on the Today tab ("Well rested", "Normal" or "Short night") with a friendly tip. With the steps it also shows a walking goal (today's steps next to a goal derived from a self-reported estimate in onboarding, step 10, which reads nothing from Health).
 - The app asks only after the first completed study block: on the result screen, tap "Connect Apple Health"
   ("Apple Health koppelen"); the system Health sheet follows. It is also under Profile > Energy ("Profiel > Energie").
 - Declining changes nothing in the core features. Without Health data the app shows nothing or a neutral line,

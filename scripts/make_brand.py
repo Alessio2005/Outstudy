@@ -21,8 +21,11 @@ BOOK = [  # (x, y) per pagina
     [(500, 478), (356, 416), (356, 566), (500, 630)],
     [(524, 478), (668, 416), (668, 566), (524, 630)],
 ]
-NAVY, INDIGO, MINT, OFFWHITE = "#19233A", "#4F46E5", "#50BFA2", "#F7F6F2"
-INDIGO_LIGHT = "#8B8AF5"
+# Groen merkpalet (sinds build 22): diep bosgroen, smaragd (acties) en mint. De namen INDIGO en
+# INDIGO_LIGHT zijn behouden voor de leesbaarheid van het script; ze zijn nu groen.
+NAVY, INDIGO, MINT, OFFWHITE = "#14291F", "#15803D", "#50BFA2", "#F7F6F2"
+INDIGO_LIGHT = "#4ADE80"
+ICON_DOT = "#D9F99D"  # lichte limoen: het focuspunt valt op op de groene icoonachtergrond
 
 def hexrgb(h):
     h = h.lstrip("#"); return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
@@ -60,10 +63,10 @@ def gradient(top, bot, n):
 def icon(variant):
     n = S * SS
     if variant == "light":
-        img = gradient(hexrgb("#6A63F2"), hexrgb("#3A32C2"), n)
-        draw_mark(img, (255, 255, 255, 255), (255, 255, 255, 255), hexrgb(MINT) + (255,), size=n)
+        img = gradient(hexrgb("#22A04F"), hexrgb("#0F5F2E"), n)
+        draw_mark(img, (255, 255, 255, 255), (255, 255, 255, 255), hexrgb(ICON_DOT) + (255,), size=n)
     elif variant == "dark":
-        img = gradient(hexrgb("#19233A"), hexrgb("#0C1220"), n)
+        img = gradient(hexrgb("#14291F"), hexrgb("#0A140F"), n)
         draw_mark(img, hexrgb(INDIGO_LIGHT) + (255,), hexrgb("#F4F3EE") + (255,), hexrgb("#5FD0B2") + (255,), size=n)
     else:  # tinted: grijstinten op zwart, iOS kleurt het
         img = Image.new("RGBA", (n, n), (0, 0, 0, 255))
@@ -119,5 +122,5 @@ if __name__ == "__main__":
     logo_png(f"{BRAND}/logo-compact-dark.png", indl, off, hexrgb("#5FD0B2") + (255,), off, compact=True)
     open(f"{BRAND}/mark-light.svg", "w").write(svg_mark(INDIGO, NAVY, MINT))
     open(f"{BRAND}/mark-dark.svg", "w").write(svg_mark(INDIGO_LIGHT, "#F4F3EE", "#5FD0B2"))
-    open(f"{BRAND}/app-icon.svg", "w").write(svg_mark("#FFFFFF", "#FFFFFF", MINT, bg=INDIGO))
+    open(f"{BRAND}/app-icon.svg", "w").write(svg_mark("#FFFFFF", "#FFFFFF", ICON_DOT, bg=INDIGO))
     print("ok")

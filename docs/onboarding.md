@@ -1,6 +1,6 @@
 # Onboarding en eerste studieblok
 
-De onboarding heeft **twaalf stappen** en dat blijft zo. Het is een bewuste productkeuze: de vragen
+De onboarding heeft **dertien stappen** (sinds build 22; stap 10 "Stappen per dag" is toegevoegd op verzoek van Alessio). Het is een bewuste productkeuze: de vragen
 maken de app persoonlijk. Dat de personalisatie de ervaren relevantie of conversie verhoogt, is een
 hypothese en geen bewezen resultaat. Daarom meten we eerst (zie `Funnel.swift`) en veranderen we de
 volgorde of het aantal stappen alleen met echte data en één primaire metric.
@@ -21,9 +21,10 @@ Code: `Domain/OnboardingFlow.swift` (stappen en gevolgen, pure logica met tests)
 | 7 | Weekdoel | Weekdoel van weekritme en seizoen. |
 | 8 | Tentamenhorizon | Vandaag wijst op "Tentamen instellen" als er een aankomt en er nog geen is. |
 | 9 | Alleen of samen | "Alleen" houdt de ranglijst van Vandaag weg. |
-| 10 | Jouw plan | Laat al deze gevolgen zien, inclusief waarom (zie hieronder). |
-| 11 | Schermtijd | Uitleg, toestemming van iOS en apps kiezen. |
-| 12 | Eerste blok | Eén taak, direct starten. |
+| 10 | Stappen per dag | Zelf opgegeven schatting (geen koppeling, geen Apple Health-vraag). Bepaalt het wandeldoel (4.000, 6.000, 8.000 of 10.000 stappen) dat op Vandaag naast je stappen uit Apple Health staat, mits je Health later zelf koppelt. |
+| 11 | Jouw plan | Laat al deze gevolgen zien, inclusief waarom (zie hieronder). |
+| 12 | Schermtijd | Uitleg, toestemming van iOS en apps kiezen. |
+| 13 | Eerste blok | Eén taak, direct starten. |
 
 Alle vragen zijn optioneel ("Sla over"). Geen account, geen betaalmuur en geen Apple Health vóór het
 eerste blok.
@@ -66,7 +67,7 @@ eerste blok.
 
 1. Nieuwe installatie: onboarding doorlopen, beantwoorden en overslaan, terug bij elke stap.
 2. App sluiten (force quit) op stap 6 en op stap 11: bij het openen sta je op dezelfde stap, antwoorden
-   zijn ingevuld, "x van 12" klopt.
+   zijn ingevuld, "x van 13" klopt.
 3. Schermtijd: toestaan, annuleren in de iOS-vraag, weigeren (dan: "Open Instellingen", terugkomen,
    toestemming staat aan en de appkiezer opent), later intrekken in Instellingen.
 4. Apps kiezen leeg laten, "Later" kiezen: Vandaag toont de volgende stap met je persoonlijke duur.
