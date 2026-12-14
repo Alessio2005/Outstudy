@@ -1,0 +1,62 @@
+{
+"Uitnodiging": {
+"nl": "Uitnodiging",
+"en": "Invitation",
+"de": "Einladung",
+"fr": "Invitation",
+"es": "Invitación",
+"it": "Invito",
+"pt-BR": "Convite",
+"tr": "Davet"
+},
+"Vrienden worden": {
+"nl": "Vrienden worden",
+"en": "Become friends",
+"de": "Freunde werden",
+"fr": "Devenir amis",
+"es": "Hacerse amigos",
+"it": "Diventa amico",
+"pt-BR": "Virar amigos",
+"tr": "Arkadaş ol"
+},
+"Wil je vrienden worden met de maker van deze uitnodiging? Die persoon ziet dan je gebruikersnaam en de cijfers die je deelt.": {
+"nl": "Wil je vrienden worden met de maker van deze uitnodiging? Die persoon ziet dan je gebruikersnaam en de cijfers die je deelt.",
+"en": "Do you want to become friends with whoever made this invitation? They will then see your username and the numbers you share.",
+"de": "Möchtest du mit der Person, die diese Einladung erstellt hat, befreundet sein? Sie sieht dann deinen Benutzernamen und die Zahlen, die du teilst.",
+"fr": "Veux-tu devenir ami avec la personne qui a créé cette invitation ? Elle verra alors ton nom d'utilisateur et les chiffres que tu partages.",
+"es": "¿Quieres hacerte amigo de quien creó esta invitación? Esa persona verá tu nombre de usuario y las cifras que compartes.",
+"it": "Vuoi diventare amico della persona che ha creato questo invito? Vedrà il tuo nome utente e i dati che condividi.",
+"pt-BR": "Quer virar amigo de quem criou este convite? Essa pessoa verá seu nome de usuário e os números que você compartilha.",
+"tr": "Bu daveti oluşturan kişiyle arkadaş olmak ister misin? Kullanıcı adını ve paylaştığın rakamları görebilecek."
+},
+"Vorig blok herhalen?": {
+"nl": "Vorig blok herhalen?",
+"en": "Repeat last block?",
+"de": "Letzten Block wiederholen?",
+"fr": "Répéter le dernier bloc ?",
+"es": "¿Repetir el último bloque?",
+"it": "Ripetere l'ultimo blocco?",
+"pt-BR": "Repetir o último bloco?",
+"tr": "Son blok tekrarlansın mı?"
+},
+"Start blok": {
+"nl": "Start blok",
+"en": "Start block",
+"de": "Block starten",
+"fr": "Lancer le bloc",
+"es": "Iniciar bloque",
+"it": "Avvia blocco",
+"pt-BR": "Iniciar bloco",
+"tr": "Bloğu başlat"
+},
+"Een link wil je vorige blok opnieuw starten. Je geblokkeerde apps blijven dicht tot het blok afloopt.": {
+"nl": "Een link wil je vorige blok opnieuw starten. Je geblokkeerde apps blijven dicht tot het blok afloopt.",
+"en": "A link wants to restart your previous block. Your blocked apps stay closed until the block ends.",
+"de": "Ein Link möchte deinen vorherigen Block erneut starten. Deine gesperrten Apps bleiben bis zum Ende des Blocks gesperrt.",
+"fr": "Un lien veut relancer ton dernier bloc. Tes apps bloquées restent fermées jusqu'à la fin du bloc.",
+"es": "Un enlace quiere reiniciar tu bloque anterior. Tus apps bloqueadas seguirán cerradas hasta que termine el bloque.",
+"it": "Un link vuole riavviare il tuo ultimo blocco. Le app bloccate restano chiuse fino alla fine del blocco.",
+"pt-BR": "Um link quer reiniciar seu bloco anterior. Seus apps bloqueados ficam fechados até o bloco terminar.",
+"tr": "Bir bağlantı önceki bloğunu yeniden başlatmak istiyor. Engellenen uygulamaların blok bitene kadar kapalı kalır."
+}
+}

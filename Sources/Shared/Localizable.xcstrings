@@ -5199,6 +5199,58 @@
         }
       }
     },
+    "Ben je het niet met ons eens? Dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens. Gaat er iets mis met je gegevens met een hoog risico, dan melden we dat binnen 72 uur bij de Autoriteit Persoonsgegevens en laten we het je in de app weten. Verandert er iets belangrijks in deze privacytekst, dan zie je dat in de app voordat het ingaat.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bist du anderer Meinung? Du kannst eine Beschwerde bei der niederländischen Datenschutzbehörde (Autoriteit Persoonsgegevens) einreichen. Geht bei deinen Daten etwas mit hohem Risiko schief, melden wir das binnen 72 Stunden der Autoriteit Persoonsgegevens und informieren dich in der App. Ändert sich etwas Wichtiges an diesem Datenschutztext, siehst du das in der App, bevor es gilt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disagree with us? You can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens). If something goes wrong with your data that poses a high risk, we report it to the Autoriteit Persoonsgegevens within 72 hours and tell you in the app. If something important changes in this privacy text, you will see it in the app before it takes effect."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿No estás de acuerdo? Puedes presentar una queja ante la autoridad neerlandesa de protección de datos (Autoriteit Persoonsgegevens). Si algo sale mal con tus datos con un riesgo alto, lo notificamos a la Autoriteit Persoonsgegevens en 72 horas y te lo comunicamos en la app. Si cambia algo importante en este texto, lo verás en la app antes de que entre en vigor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas d'accord avec nous ? Tu peux déposer une plainte auprès de l'autorité néerlandaise de protection des données (Autoriteit Persoonsgegevens). En cas d'incident présentant un risque élevé pour tes données, nous le signalons à l'Autoriteit Persoonsgegevens sous 72 heures et t'en informons dans l'app. Si quelque chose d'important change dans ce texte, tu le verras dans l'app avant son entrée en vigueur."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non sei d'accordo? Puoi presentare un reclamo all'autorità olandese per la protezione dei dati (Autoriteit Persoonsgegevens). Se qualcosa va storto con i tuoi dati con un rischio elevato, lo segnaliamo all'Autoriteit Persoonsgegevens entro 72 ore e te lo comunichiamo nell'app. Se cambia qualcosa di importante in questo testo, lo vedrai nell'app prima che entri in vigore."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ben je het niet met ons eens? Dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens. Gaat er iets mis met je gegevens met een hoog risico, dan melden we dat binnen 72 uur bij de Autoriteit Persoonsgegevens en laten we het je in de app weten. Verandert er iets belangrijks in deze privacytekst, dan zie je dat in de app voordat het ingaat."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não concorda conosco? Você pode apresentar uma reclamação à autoridade holandesa de proteção de dados (Autoriteit Persoonsgegevens). Se algo der errado com seus dados com alto risco, comunicamos à Autoriteit Persoonsgegevens em até 72 horas e avisamos você no app. Se algo importante mudar neste texto, você verá no app antes de entrar em vigor."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bizimle aynı fikirde değil misin? Hollanda veri koruma kurumuna (Autoriteit Persoonsgegevens) şikâyette bulunabilirsin. Verilerinle ilgili yüksek riskli bir sorun olursa 72 saat içinde Autoriteit Persoonsgegevens'e bildirir ve seni uygulamada bilgilendiririz. Bu metinde önemli bir şey değişirse yürürlüğe girmeden önce uygulamada görürsün."
+          }
+        }
+      }
+    },
     "Bereik level 5": {
       "localizations": {
         "de": {
@@ -5355,6 +5407,58 @@
         }
       }
     },
+    "Beveiligingslogboek van de inlogdienst: 30 dagen. Serverlogboek: 1 dag": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherheitsprotokoll des Anmeldedienstes: 30 Tage. Serverprotokoll: 1 Tag"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Security log of the sign-in service: 30 days. Server log: 1 day"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registro de seguridad del servicio de inicio de sesión: 30 días. Registro del servidor: 1 día"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal de sécurité du service de connexion : 30 jours. Journal du serveur : 1 jour"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registro di sicurezza del servizio di accesso: 30 giorni. Registro del server: 1 giorno"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beveiligingslogboek van de inlogdienst: 30 dagen. Serverlogboek: 1 dag"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registro de segurança do serviço de login: 30 dias. Registro do servidor: 1 dia"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giriş hizmetinin güvenlik günlüğü: 30 gün. Sunucu günlüğü: 1 gün"
+          }
+        }
+      }
+    },
     "Bevestig %@ via de link in je e-mail.": {
       "localizations": {
         "de": {
@@ -5459,6 +5563,58 @@
         }
       }
     },
+    "Bewaartermijnen op de server": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicherfristen auf dem Server"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retention on the server"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plazos de conservación en el servidor"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durées de conservation sur le serveur"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempi di conservazione sul server"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaartermijnen op de server"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prazos de retenção no servidor"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunucuda saklama süreleri"
+          }
+        }
+      }
+    },
     "Bewaking starten mislukt: %@": {
       "localizations": {
         "de": {
@@ -5507,6 +5663,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bewaking starten mislukt: %@"
+          }
+        }
+      }
+    },
+    "Bezwaar maken of verwerking beperken kan door te mailen. We reageren binnen een maand. Zonder e-mailadres in je account kunnen we een vergeten wachtwoord niet herstellen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widerspruch oder Einschränkung der Verarbeitung ist per E-Mail möglich. Wir antworten innerhalb eines Monats. Da Konten keine E-Mail-Adresse haben, können wir ein vergessenes Passwort nicht wiederherstellen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can object to or restrict processing by email. We reply within a month. Because accounts have no email address, we cannot recover a forgotten password."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes oponerte al tratamiento o limitarlo por correo. Respondemos en un mes. Como las cuentas no tienen correo electrónico, no podemos recuperar una contraseña olvidada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu peux t'opposer au traitement ou le limiter par e-mail. Nous répondons dans un délai d'un mois. Comme les comptes n'ont pas d'adresse e-mail, nous ne pouvons pas récupérer un mot de passe oublié."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puoi opporti al trattamento o limitarlo via e-mail. Rispondiamo entro un mese. Poiché gli account non hanno un indirizzo e-mail, non possiamo recuperare una password dimenticata."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezwaar maken of verwerking beperken kan door te mailen. We reageren binnen een maand. Zonder e-mailadres in je account kunnen we een vergeten wachtwoord niet herstellen."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você pode se opor ao tratamento ou restringi-lo por e-mail. Respondemos em até um mês. Como as contas não têm e-mail, não podemos recuperar uma senha esquecida."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşlemeye e-postayla itiraz edebilir veya kısıtlayabilirsin. Bir ay içinde yanıt veririz. Hesaplarda e-posta adresi olmadığından unutulan parolayı kurtaramayız."
           }
         }
       }
@@ -7329,6 +7537,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "De samenvatting bevat alleen deze stappen en tellers, in minuten na de eerste keer openen. Geen datums, geen inhoud en geen toestel-ID. Jij kiest met wie je het deelt."
+          }
+        }
+      }
+    },
+    "De server staat bij Supabase in Frankfurt (EU), onze verwerker. Supabase-bedrijven in Singapore en de Verenigde Staten kunnen voor beheer en ondersteuning bij de gegevens, onder de standaardcontractbepalingen van de Europese Commissie. Alleen Alessio beheert de server en alle verbindingen zijn versleuteld.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Server liegt bei Supabase in Frankfurt (EU), unserem Auftragsverarbeiter. Supabase-Unternehmen in Singapur und den USA können für Betrieb und Support auf die Daten zugreifen, auf Grundlage der Standardvertragsklauseln der Europäischen Kommission. Nur Alessio verwaltet den Server und alle Verbindungen sind verschlüsselt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server is hosted by Supabase in Frankfurt (EU), our processor. Supabase companies in Singapore and the United States may access the data for operations and support, under the European Commission's standard contractual clauses. Only Alessio manages the server and all connections are encrypted."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor está alojado en Supabase en Fráncfort (UE), nuestro encargado del tratamiento. Empresas de Supabase en Singapur y Estados Unidos pueden acceder a los datos para operación y soporte, bajo las cláusulas contractuales tipo de la Comisión Europea. Solo Alessio administra el servidor y todas las conexiones están cifradas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le serveur est hébergé chez Supabase à Francfort (UE), notre sous-traitant. Des sociétés Supabase à Singapour et aux États-Unis peuvent accéder aux données pour l'exploitation et l'assistance, dans le cadre des clauses contractuelles types de la Commission européenne. Seul Alessio administre le serveur et toutes les connexions sont chiffrées."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il server è ospitato da Supabase a Francoforte (UE), il nostro responsabile del trattamento. Società Supabase a Singapore e negli Stati Uniti possono accedere ai dati per gestione e assistenza, in base alle clausole contrattuali standard della Commissione europea. Solo Alessio gestisce il server e tutte le connessioni sono cifrate."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De server staat bij Supabase in Frankfurt (EU), onze verwerker. Supabase-bedrijven in Singapore en de Verenigde Staten kunnen voor beheer en ondersteuning bij de gegevens, onder de standaardcontractbepalingen van de Europese Commissie. Alleen Alessio beheert de server en alle verbindingen zijn versleuteld."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O servidor fica na Supabase em Frankfurt (UE), nossa operadora. Empresas da Supabase em Singapura e nos Estados Unidos podem acessar os dados para operação e suporte, sob as cláusulas contratuais padrão da Comissão Europeia. Só o Alessio administra o servidor e todas as conexões são criptografadas."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunucu, veri işleyenimiz Supabase'de Frankfurt'ta (AB) barındırılır. Singapur ve ABD'deki Supabase şirketleri işletme ve destek için verilere erişebilir; bu, Avrupa Komisyonu'nun standart sözleşme maddelerine tabidir. Sunucuyu yalnızca Alessio yönetir ve tüm bağlantılar şifrelidir."
           }
         }
       }
@@ -9463,6 +9723,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Een extra blok is bonus. Rust mag ook: rustdagen tellen mee."
+          }
+        }
+      }
+    },
+    "Een link wil je vorige blok opnieuw starten. Je geblokkeerde apps blijven dicht tot het blok afloopt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Link möchte deinen vorherigen Block erneut starten. Deine gesperrten Apps bleiben bis zum Ende des Blocks gesperrt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A link wants to restart your previous block. Your blocked apps stay closed until the block ends."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un enlace quiere reiniciar tu bloque anterior. Tus apps bloqueadas seguirán cerradas hasta que termine el bloque."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un lien veut relancer ton dernier bloc. Tes apps bloquées restent fermées jusqu'à la fin du bloc."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un link vuole riavviare il tuo ultimo blocco. Le app bloccate restano chiuse fino alla fine del blocco."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een link wil je vorige blok opnieuw starten. Je geblokkeerde apps blijven dicht tot het blok afloopt."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um link quer reiniciar seu bloco anterior. Seus apps bloqueados ficam fechados até o bloco terminar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir bağlantı önceki bloğunu yeniden başlatmak istiyor. Engellenen uygulamaların blok bitene kadar kapalı kalır."
           }
         }
       }
@@ -12320,6 +12632,58 @@
         }
       }
     },
+    "Gefocuste minuten per dag: 62 dagen, direct gewist als je delen uitzet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fokusminuten pro Tag: 62 Tage, sofort gelöscht, wenn du das Teilen ausschaltest"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus minutes per day: 62 days, erased immediately when you stop sharing"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutos de enfoque por día: 62 días, borrados al instante si dejas de compartir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutes de concentration par jour : 62 jours, effacées immédiatement si tu arrêtes de partager"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minuti di concentrazione al giorno: 62 giorni, cancellati subito se smetti di condividere"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefocuste minuten per dag: 62 dagen, direct gewist als je delen uitzet"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutos de foco por dia: 62 dias, apagados na hora se você parar de compartilhar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük odak dakikaları: 62 gün; paylaşımı kapatırsan hemen silinir"
+          }
+        }
+      }
+    },
     "Gegevens": {
       "localizations": {
         "de": {
@@ -13200,6 +13564,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Groen"
+          }
+        }
+      }
+    },
+    "Grondslag: de overeenkomst om je account te laten werken. Voor beveiliging en het tegengaan van misbruik is dat ons gerechtvaardigd belang. Een filter weigert aanstootgevende gebruikersnamen; meldingen beoordeelt een mens.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechtsgrundlage: der Vertrag, damit dein Konto funktioniert. Für Sicherheit und Missbrauchsschutz ist es unser berechtigtes Interesse. Ein Filter lehnt anstößige Benutzernamen ab; Meldungen prüft ein Mensch."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legal basis: the agreement to make your account work. For security and preventing abuse it is our legitimate interest. A filter rejects offensive usernames; a person reviews reports."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base jurídica: el contrato para que tu cuenta funcione. Para la seguridad y prevenir abusos, nuestro interés legítimo. Un filtro rechaza nombres de usuario ofensivos; una persona revisa las denuncias."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base légale : le contrat qui fait fonctionner ton compte. Pour la sécurité et la lutte contre les abus, c'est notre intérêt légitime. Un filtre refuse les noms d'utilisateur offensants ; les signalements sont examinés par une personne."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base giuridica: il contratto per far funzionare il tuo account. Per sicurezza e prevenzione degli abusi, il nostro legittimo interesse. Un filtro rifiuta i nomi utente offensivi; le segnalazioni le esamina una persona."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grondslag: de overeenkomst om je account te laten werken. Voor beveiliging en het tegengaan van misbruik is dat ons gerechtvaardigd belang. Een filter weigert aanstootgevende gebruikersnamen; meldingen beoordeelt een mens."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base legal: o contrato para sua conta funcionar. Para segurança e prevenção de abusos, nosso interesse legítimo. Um filtro recusa nomes de usuário ofensivos; as denúncias são analisadas por uma pessoa."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hukuki dayanak: hesabının çalışması için yapılan sözleşme. Güvenlik ve kötüye kullanımı önleme için meşru menfaatimiz. Bir filtre saldırgan kullanıcı adlarını reddeder; bildirimleri bir kişi inceler."
           }
         }
       }
@@ -14766,6 +15182,58 @@
         }
       }
     },
+    "Inlogsessies met IP-adres en apparaattype: tot je uitlogt, of 180 dagen na het laatste gebruik": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmeldesitzungen mit IP-Adresse und Gerätetyp: bis du dich abmeldest, oder 180 Tage nach der letzten Nutzung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-in sessions with IP address and device type: until you sign out, or 180 days after last use"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesiones de inicio con dirección IP y tipo de dispositivo: hasta que cierres sesión, o 180 días tras el último uso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessions de connexion avec adresse IP et type d'appareil : jusqu'à ta déconnexion, ou 180 jours après la dernière utilisation"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessioni di accesso con indirizzo IP e tipo di dispositivo: finché non esci, o 180 giorni dopo l'ultimo utilizzo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inlogsessies met IP-adres en apparaattype: tot je uitlogt, of 180 dagen na het laatste gebruik"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessões de login com endereço IP e tipo de dispositivo: até você sair, ou 180 dias após o último uso"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IP adresi ve cihaz türüyle oturumlar: çıkış yapana kadar veya son kullanımdan 180 gün sonrasına kadar"
+          }
+        }
+      }
+    },
     "Instellingen": {
       "localizations": {
         "de": {
@@ -15022,6 +15490,110 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inzicht"
+          }
+        }
+      }
+    },
+    "Inzien en meenemen: Instellingen > Gegevens geeft de gegevens op je telefoon. Wissen: Instellingen > Alle gegevens wissen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einsehen und mitnehmen: Einstellungen > Daten gibt die Daten auf deinem Telefon aus. Löschen: Einstellungen > Alle Daten löschen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View and take along: Settings > Data gives the data on your phone. Erase: Settings > Erase all data."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultar y llevarte los datos: Ajustes > Datos da los datos de tu teléfono. Borrar: Ajustes > Borrar todos los datos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consulter et emporter : Réglages > Données donne les données de ton téléphone. Effacer : Réglages > Effacer toutes les données."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vedere e portare con te: Impostazioni > Dati fornisce i dati sul tuo telefono. Cancellare: Impostazioni > Cancella tutti i dati."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inzien en meenemen: Instellingen > Gegevens geeft de gegevens op je telefoon. Wissen: Instellingen > Alle gegevens wissen."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver e levar: Ajustes > Dados fornece os dados do seu celular. Apagar: Ajustes > Apagar todos os dados."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görüntüleme ve taşıma: Ayarlar > Veriler, telefonundaki verileri verir. Silme: Ayarlar > Tüm verileri sil."
+          }
+        }
+      }
+    },
+    "Inzien, wijzigen, wissen en vragen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einsehen, ändern, löschen und fragen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View, change, erase and ask"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultar, cambiar, borrar y preguntar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consulter, modifier, effacer et demander"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vedere, modificare, cancellare e chiedere"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inzien, wijzigen, wissen en vragen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver, alterar, apagar e perguntar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görüntüle, değiştir, sil ve sor"
           }
         }
       }
@@ -16990,6 +17562,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Je parkeerlijst"
+          }
+        }
+      }
+    },
+    "Je rechten en contact": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Rechte und Kontakt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your rights and contact"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus derechos y contacto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes droits et contact"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi diritti e contatti"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je rechten en contact"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus direitos e contato"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haklarının ve iletişim"
           }
         }
       }
@@ -20272,6 +20896,58 @@
         }
       }
     },
+    "Meldingen over misbruik: tot 180 dagen na afhandeling": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldungen über Missbrauch: bis 180 Tage nach Bearbeitung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abuse reports: up to 180 days after handling"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denuncias de abuso: hasta 180 días después de tramitarlas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signalements d'abus : jusqu'à 180 jours après traitement"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segnalazioni di abusi: fino a 180 giorni dopo la gestione"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldingen over misbruik: tot 180 dagen na afhandeling"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denúncias de abuso: até 180 dias após o tratamento"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kötüye kullanım bildirimleri: işlendikten sonra 180 güne kadar"
+          }
+        }
+      }
+    },
     "Meldingen toestaan": {
       "localizations": {
         "de": {
@@ -20528,6 +21204,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Met een uitnodigingscode"
+          }
+        }
+      }
+    },
+    "Met een vriendenaccount: Vrienden > Account > Download mijn gegevens geeft alles wat de server over je heeft. Je wijzigt je gebruikersnaam in Account (hooguit één keer per 30 dagen) en zet delen per cijfer aan of uit. Account verwijderen wist je account en gegevens direct.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Freundeskonto: Freunde > Konto > Meine Daten herunterladen gibt alles aus, was der Server über dich hat. Deinen Benutzernamen änderst du im Konto (höchstens einmal in 30 Tagen) und schaltest das Teilen pro Zahl ein oder aus. Konto löschen entfernt Konto und Daten sofort."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With a friends account: Friends > Account > Download my data gives everything the server has about you. You change your username in Account (at most once per 30 days) and turn sharing on or off per number. Delete account erases your account and data immediately."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con una cuenta de amigos: Amigos > Cuenta > Descargar mis datos da todo lo que el servidor tiene de ti. Cambias tu nombre de usuario en Cuenta (como mucho una vez cada 30 días) y activas o desactivas compartir cada cifra. Eliminar cuenta borra al instante tu cuenta y tus datos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec un compte d'amis : Amis > Compte > Télécharger mes données donne tout ce que le serveur a sur toi. Tu modifies ton nom d'utilisateur dans Compte (au plus une fois par 30 jours) et tu actives ou désactives le partage par chiffre. Supprimer le compte efface immédiatement ton compte et tes données."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con un account amici: Amici > Account > Scarica i miei dati fornisce tutto ciò che il server ha su di te. Cambi il nome utente in Account (al massimo una volta ogni 30 giorni) e attivi o disattivi la condivisione per ogni numero. Elimina account cancella subito account e dati."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met een vriendenaccount: Vrienden > Account > Download mijn gegevens geeft alles wat de server over je heeft. Je wijzigt je gebruikersnaam in Account (hooguit één keer per 30 dagen) en zet delen per cijfer aan of uit. Account verwijderen wist je account en gegevens direct."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com uma conta de amigos: Amigos > Conta > Baixar meus dados fornece tudo o que o servidor tem sobre você. Você altera o nome de usuário em Conta (no máximo uma vez a cada 30 dias) e liga ou desliga o compartilhamento de cada número. Excluir conta apaga na hora sua conta e seus dados."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkadaş hesabıyla: Arkadaşlar > Hesap > Verilerimi indir, sunucunun senin hakkında sahip olduğu her şeyi verir. Kullanıcı adını Hesap'ta değiştirirsin (30 günde en çok bir kez) ve paylaşımı sayı sayı açıp kapatırsın. Hesabı sil, hesabını ve verilerini hemen siler."
           }
         }
       }
@@ -20944,6 +21672,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Başladıktan sonra sana bir hatırlatma gönderip gönderemeyeceğimizi soracağız."
+          }
+        }
+      }
+    },
+    "Na het verwijderen van je account kunnen je gegevens nog maximaal 14 dagen in een back-up staan. Een account kan vanaf 16 jaar; ben je jonger, gebruik Outstudy dan zonder account.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach dem Löschen deines Kontos können deine Daten noch bis zu 14 Tage in einem Backup liegen. Ein Konto gibt es ab 16 Jahren; bist du jünger, nutze Outstudy ohne Konto."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After you delete your account, your data can remain in a backup for up to 14 days. An account requires you to be 16 or older; if you are younger, use Outstudy without an account."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tras eliminar tu cuenta, tus datos pueden permanecer hasta 14 días en una copia de seguridad. Para tener cuenta hay que tener 16 años o más; si eres más joven, usa Outstudy sin cuenta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après la suppression de ton compte, tes données peuvent rester jusqu'à 14 jours dans une sauvegarde. Un compte est possible à partir de 16 ans ; si tu es plus jeune, utilise Outstudy sans compte."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopo l'eliminazione dell'account, i tuoi dati possono restare fino a 14 giorni in un backup. L'account è possibile dai 16 anni; se sei più giovane, usa Outstudy senza account."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na het verwijderen van je account kunnen je gegevens nog maximaal 14 dagen in een back-up staan. Een account kan vanaf 16 jaar; ben je jonger, gebruik Outstudy dan zonder account."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depois de excluir sua conta, seus dados podem ficar até 14 dias em um backup. A conta exige 16 anos ou mais; se você for mais novo, use o Outstudy sem conta."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabını sildikten sonra verilerin en fazla 14 gün yedekte kalabilir. Hesap için 16 yaş veya üzeri olman gerekir; daha gençsen Outstudy'yi hesapsız kullan."
           }
         }
       }
@@ -24215,6 +24995,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Outstudy houdt op deze iPhone bij of en wanneer je de eerste stappen zet, zoals je eerste afgeronde blok. Zonder taken, vakken, apps of namen. Er gaat niets naar internet, tenzij je hieronder zelf iets deelt."
+          }
+        }
+      }
+    },
+    "Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je mailen; het adres staat bij Je rechten en contact.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy wurde von Alessio, Isabelle und Ties als Studienprojekt der Saxion Deventer gemacht. Fragen zum Datenschutz kannst du per E-Mail stellen; die Adresse steht unter Deine Rechte und Kontakt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy was made by Alessio, Isabelle and Ties as a student project at Saxion Deventer. You can email questions about privacy; the address is under Your rights and contact."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy lo hicieron Alessio, Isabelle y Ties como proyecto de estudios de Saxion Deventer. Puedes enviar tus preguntas sobre privacidad por correo; la dirección está en Tus derechos y contacto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy a été créé par Alessio, Isabelle et Ties dans le cadre d'un projet d'études à Saxion Deventer. Tu peux poser tes questions sur la confidentialité par e-mail ; l'adresse se trouve sous Tes droits et contact."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy è stato creato da Alessio, Isabelle e Ties come progetto di studio della Saxion Deventer. Puoi fare domande sulla privacy via e-mail; l'indirizzo è in I tuoi diritti e contatti."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy is gemaakt door Alessio, Isabelle en Ties als studieproject van Saxion Deventer. Vragen over privacy kun je mailen; het adres staat bij Je rechten en contact."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Outstudy foi feito por Alessio, Isabelle e Ties como projeto de estudos da Saxion Deventer. Você pode enviar dúvidas sobre privacidade por e-mail; o endereço está em Seus direitos e contato."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outstudy, Saxion Deventer'de bir öğrenci projesi olarak Alessio, Isabelle ve Ties tarafından yapıldı. Gizlilikle ilgili sorularını e-postayla sorabilirsin; adres Haklarının ve iletişim bölümünde."
           }
         }
       }
@@ -28121,6 +28953,58 @@
         }
       }
     },
+    "Start blok": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Block starten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start block"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar bloque"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancer le bloc"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvia blocco"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start blok"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar bloco"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloğu başlat"
+          }
+        }
+      }
+    },
     "Start een blok, dan telt het mee voor je weekdoel.": {
       "localizations": {
         "de": {
@@ -31398,6 +32282,58 @@
         }
       }
     },
+    "Totalen, focus-XP en streak: tot je delen uitzet of je account verwijdert": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summen, Fokus-XP und Serie: bis du das Teilen ausschaltest oder dein Konto löschst"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totals, focus XP and streak: until you stop sharing or delete your account"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totales, XP de enfoque y racha: hasta que dejes de compartir o elimines tu cuenta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totaux, XP de concentration et série : jusqu'à ce que tu arrêtes de partager ou supprimes ton compte"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totali, XP di concentrazione e serie: finché non smetti di condividere o elimini l'account"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totalen, focus-XP en streak: tot je delen uitzet of je account verwijdert"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totais, XP de foco e sequência: até você parar de compartilhar ou excluir a conta"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplamlar, odak XP'si ve seri: paylaşımı kapatana veya hesabını silene kadar"
+          }
+        }
+      }
+    },
     "Typ de volledige gebruikersnaam. Zoeken op een deel van een naam kan niet, zodat niemand zomaar namen kan verzamelen.": {
       "localizations": {
         "de": {
@@ -32278,6 +33214,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Veeg naar links om een verzoek in te trekken."
+          }
+        }
+      }
+    },
+    "Verantwoordelijk voor de gegevens van vriendenaccounts is Alessio Gulizia, Handelskade 75, Deventer. Gegevens die alleen op je telefoon staan, verwerkt Outstudy niet: daar heb je zelf de controle over.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verantwortlich für die Daten von Freundeskonten ist Alessio Gulizia, Handelskade 75, Deventer. Daten, die nur auf deinem Telefon liegen, verarbeitet Outstudy nicht: Die kontrollierst du selbst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The person responsible for friends-account data is Alessio Gulizia, Handelskade 75, Deventer. Outstudy does not process data that only lives on your phone: you control that yourself."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El responsable de los datos de las cuentas de amigos es Alessio Gulizia, Handelskade 75, Deventer. Outstudy no trata los datos que solo están en tu teléfono: los controlas tú."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le responsable des données des comptes d'amis est Alessio Gulizia, Handelskade 75, Deventer. Outstudy ne traite pas les données qui restent uniquement sur ton téléphone : tu les contrôles toi-même."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il responsabile dei dati degli account amici è Alessio Gulizia, Handelskade 75, Deventer. Outstudy non tratta i dati che restano solo sul tuo telefono: li controlli tu."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verantwoordelijk voor de gegevens van vriendenaccounts is Alessio Gulizia, Handelskade 75, Deventer. Gegevens die alleen op je telefoon staan, verwerkt Outstudy niet: daar heb je zelf de controle over."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O responsável pelos dados das contas de amigos é Alessio Gulizia, Handelskade 75, Deventer. O Outstudy não trata os dados que ficam só no seu celular: você os controla."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkadaş hesaplarının verilerinden sorumlu kişi Alessio Gulizia, Handelskade 75, Deventer'dir. Yalnızca telefonunda kalan verileri Outstudy işlemez: onları sen kontrol edersin."
           }
         }
       }
@@ -33635,6 +34623,58 @@
         }
       }
     },
+    "Voor je vriendenaccount bewaart de server je gebruikersnaam, een onomkeerbare vorm van je wachtwoord, het tijdstip waarop je bevestigde 16 jaar of ouder te zijn met de versie van deze privacytekst die je accepteerde, je tijdzone en je deelinstellingen. Andere gebruikers zien alleen je gebruikersnaam; je vrienden zien ook de totalen die jij deelt. Je account verdwijnt automatisch na 24 maanden zonder gebruik.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für dein Freundeskonto speichert der Server deinen Benutzernamen, eine nicht umkehrbare Form deines Passworts, den Zeitpunkt, zu dem du bestätigt hast, 16 oder älter zu sein, samt der Version dieses Datenschutztextes, die du akzeptiert hast, deine Zeitzone und deine Freigabe-Einstellungen. Andere Nutzer sehen nur deinen Benutzernamen; deine Freunde sehen zusätzlich die Summen, die du teilst. Dein Konto wird nach 24 Monaten ohne Nutzung automatisch entfernt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For your friends account the server keeps your username, a one-way form of your password, the time you confirmed you are 16 or older together with the version of this privacy text you accepted, your time zone and your sharing settings. Other users only see your username; your friends also see the totals you share. Your account is removed automatically after 24 months without use."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para tu cuenta de amigos, el servidor guarda tu nombre de usuario, una forma irreversible de tu contraseña, el momento en que confirmaste tener 16 años o más junto con la versión de este texto de privacidad que aceptaste, tu zona horaria y tus ajustes para compartir. Los demás usuarios solo ven tu nombre de usuario; tus amigos ven además los totales que compartes. Tu cuenta se elimina automáticamente tras 24 meses sin uso."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour ton compte d'amis, le serveur conserve ton nom d'utilisateur, une forme irréversible de ton mot de passe, le moment où tu as confirmé avoir 16 ans ou plus avec la version de ce texte de confidentialité que tu as acceptée, ton fuseau horaire et tes réglages de partage. Les autres utilisateurs ne voient que ton nom d'utilisateur ; tes amis voient aussi les totaux que tu partages. Ton compte est supprimé automatiquement après 24 mois sans utilisation."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per il tuo account amici il server conserva il tuo nome utente, una forma irreversibile della tua password, il momento in cui hai confermato di avere 16 anni o più con la versione di questo testo sulla privacy che hai accettato, il tuo fuso orario e le impostazioni di condivisione. Gli altri utenti vedono solo il tuo nome utente; i tuoi amici vedono anche i totali che condividi. Il tuo account viene rimosso automaticamente dopo 24 mesi senza utilizzo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voor je vriendenaccount bewaart de server je gebruikersnaam, een onomkeerbare vorm van je wachtwoord, het tijdstip waarop je bevestigde 16 jaar of ouder te zijn met de versie van deze privacytekst die je accepteerde, je tijdzone en je deelinstellingen. Andere gebruikers zien alleen je gebruikersnaam; je vrienden zien ook de totalen die jij deelt. Je account verdwijnt automatisch na 24 maanden zonder gebruik."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para a sua conta de amigos, o servidor guarda seu nome de usuário, uma forma irreversível da sua senha, o momento em que você confirmou ter 16 anos ou mais com a versão deste texto de privacidade que você aceitou, seu fuso horário e suas configurações de compartilhamento. Outros usuários veem apenas seu nome de usuário; seus amigos veem também os totais que você compartilha. Sua conta é removida automaticamente após 24 meses sem uso."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkadaş hesabın için sunucu; kullanıcı adını, parolanın geri döndürülemez bir biçimini, 16 yaş veya üzeri olduğunu onayladığın anı ve kabul ettiğin gizlilik metni sürümünü, saat dilimini ve paylaşım ayarlarını saklar. Diğer kullanıcılar yalnızca kullanıcı adını görür; arkadaşların ayrıca paylaştığın toplamları da görür. Hesabın 24 ay kullanılmazsa otomatik olarak silinir."
+          }
+        }
+      }
+    },
     "Voorgesteld voor %@": {
       "localizations": {
         "de": {
@@ -33787,6 +34827,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voorwaarden"
+          }
+        }
+      }
+    },
+    "Vorig blok herhalen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzten Block wiederholen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repeat last block?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Repetir el último bloque?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Répéter le dernier bloc ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripetere l'ultimo blocco?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorig blok herhalen?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repetir o último bloco?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son blok tekrarlansın mı?"
           }
         }
       }
@@ -34155,6 +35247,58 @@
         }
       }
     },
+    "Vrienden en geblokkeerde gebruikers: tot je ze weghaalt. Open vriendverzoeken 30 dagen, uitnodigingscodes 7 dagen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freunde und blockierte Nutzer: bis du sie entfernst. Offene Freundschaftsanfragen 30 Tage, Einladungscodes 7 Tage"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Friends and blocked users: until you remove them. Open friend requests 30 days, invite codes 7 days"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amigos y usuarios bloqueados: hasta que los quites. Solicitudes de amistad abiertas 30 días, códigos de invitación 7 días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amis et utilisateurs bloqués : jusqu'à ce que tu les retires. Demandes d'ami en attente 30 jours, codes d'invitation 7 jours"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amici e utenti bloccati: finché non li rimuovi. Richieste di amicizia aperte 30 giorni, codici di invito 7 giorni"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrienden en geblokkeerde gebruikers: tot je ze weghaalt. Open vriendverzoeken 30 dagen, uitnodigingscodes 7 dagen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amigos e usuários bloqueados: até você removê-los. Pedidos de amizade abertos 30 dias, códigos de convite 7 dias"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkadaşlar ve engellenen kullanıcılar: sen kaldırana kadar. Açık arkadaşlık istekleri 30 gün, davet kodları 7 gün"
+          }
+        }
+      }
+    },
     "Vrienden sinds %@": {
       "localizations": {
         "de": {
@@ -34255,6 +35399,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vrienden toevoegen"
+          }
+        }
+      }
+    },
+    "Vrienden worden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freunde werden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Become friends"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hacerse amigos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devenir amis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diventa amico"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrienden worden"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Virar amigos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkadaş ol"
           }
         }
       }
@@ -35191,6 +36387,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wat"
+          }
+        }
+      }
+    },
+    "Wat de server bewaart, waar en hoe lang": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was der Server speichert, wo und wie lange"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What the server keeps, where and for how long"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué guarda el servidor, dónde y por cuánto tiempo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que le serveur garde, où et combien de temps"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cosa conserva il server, dove e per quanto"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat de server bewaart, waar en hoe lang"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que o servidor guarda, onde e por quanto tempo"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunucunun neyi, nerede ve ne kadar süre sakladığı"
           }
         }
       }
@@ -36439,6 +37687,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wijzig"
+          }
+        }
+      }
+    },
+    "Wil je vrienden worden met de maker van deze uitnodiging? Die persoon ziet dan je gebruikersnaam en de cijfers die je deelt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Möchtest du mit der Person, die diese Einladung erstellt hat, befreundet sein? Sie sieht dann deinen Benutzernamen und die Zahlen, die du teilst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do you want to become friends with whoever made this invitation? They will then see your username and the numbers you share."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Quieres hacerte amigo de quien creó esta invitación? Esa persona verá tu nombre de usuario y las cifras que compartes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veux-tu devenir ami avec la personne qui a créé cette invitation ? Elle verra alors ton nom d'utilisateur et les chiffres que tu partages."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuoi diventare amico della persona che ha creato questo invito? Vedrà il tuo nome utente e i dati che condividi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wil je vrienden worden met de maker van deze uitnodiging? Die persoon ziet dan je gebruikersnaam en de cijfers die je deelt."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quer virar amigo de quem criou este convite? Essa pessoa verá seu nome de usuário e os números que você compartilha."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu daveti oluşturan kişiyle arkadaş olmak ister misin? Kullanıcı adını ve paylaştığın rakamları görebilecek."
           }
         }
       }
@@ -57328,7 +58628,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invite"
+            "value": "Invitation"
           }
         },
         "es": {
