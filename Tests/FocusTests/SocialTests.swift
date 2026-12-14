@@ -482,6 +482,13 @@ final class SocialStoreTests: XCTestCase {
         XCTAssertNotNil(social.notice)
         XCTAssertFalse(social.handle(url: URL(string: "https://example.com/iets")!))
     }
+
+    func testInviteLinkWhenSignedInAsksForConfirmation() async throws {
+        try await registerSam()
+        XCTAssertTrue(social.handle(url: URL(string: "focusblok://invite/K7Q2M9XD")!))
+        XCTAssertEqual(social.inviteToConfirm, "K7Q2M9XD")
+        XCTAssertTrue(social.friends.isEmpty, "een link mag niet zonder bevestiging vrienden maken")
+    }
 }
 
 // MARK: - Supabase-HTTP-laag

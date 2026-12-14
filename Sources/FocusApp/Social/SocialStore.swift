@@ -23,6 +23,8 @@ final class SocialStore: ObservableObject {
     @Published var message: String?
     /// Een uitnodigingscode uit een link die nog verzilverd moet worden (eventueel na inloggen).
     @Published var pendingInviteCode: String?
+    /// Een uitnodigingslink wacht op bevestiging. Een link mag nooit zonder tik van de gebruiker vrienden maken.
+    @Published var inviteToConfirm: String?
     /// Korte bevestiging buiten het vriendenscherm, bijvoorbeeld na het openen van een uitnodigingslink.
     @Published var notice: String?
 
@@ -120,7 +122,7 @@ final class SocialStore: ObservableObject {
         await loadSamen()
         if let code = pendingInviteCode {
             pendingInviteCode = nil
-            try? await redeemInvite(code)
+            inviteToConfirm = code
         }
     }
 
@@ -400,21 +402,28 @@ final class SocialStore: ObservableObject {
     func handle(url: URL) -> Bool {
         guard isEnabled, let code = SocialValidation.inviteCode(from: url) else { return false }
         if isSignedIn {
-            Task {
-                do {
-                    let before = Set(friends.map(\.id))
-                    try await redeemInvite(code)
-                    let name = friends.first { !before.contains($0.id) }?.user.username
-                    notice = name.map { L("Je bent nu vrienden met \($0).") } ?? L("Uitnodiging geaccepteerd.")
-                } catch {
-                    notice = error.localizedDescription
-                }
-            }
+            inviteToConfirm = code
         } else {
             pendingInviteCode = code
             notice = L("Je hebt een uitnodiging gekregen. Ga naar Samen om een account te maken of in te loggen.")
         }
         return true
+    }
+
+    /// De gebruiker bevestigde de uitnodiging uit een link.
+    func confirmInvite() {
+        guard let code = inviteToConfirm else { return }
+        inviteToConfirm = nil
+        Task {
+            do {
+                let before = Set(friends.map(\.id))
+                try await redeemInvite(code)
+                let name = friends.first { !before.contains($0.id) }?.user.username
+                notice = name.map { L("Je bent nu vrienden met \($0).") } ?? L("Uitnodiging geaccepteerd.")
+            } catch {
+                notice = error.localizedDescription
+            }
+        }
     }
 
     // MARK: Fouten

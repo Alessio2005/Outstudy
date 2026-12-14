@@ -9467,6 +9467,58 @@
         }
       }
     },
+    "Een link wil je vorige blok opnieuw starten. Je geblokkeerde apps blijven dicht tot het blok afloopt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Link möchte deinen vorherigen Block erneut starten. Deine gesperrten Apps bleiben bis zum Ende des Blocks gesperrt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A link wants to restart your previous block. Your blocked apps stay closed until the block ends."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un enlace quiere reiniciar tu bloque anterior. Tus apps bloqueadas seguirán cerradas hasta que termine el bloque."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un lien veut relancer ton dernier bloc. Tes apps bloquées restent fermées jusqu'à la fin du bloc."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un link vuole riavviare il tuo ultimo blocco. Le app bloccate restano chiuse fino alla fine del blocco."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een link wil je vorige blok opnieuw starten. Je geblokkeerde apps blijven dicht tot het blok afloopt."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um link quer reiniciar seu bloco anterior. Seus apps bloqueados ficam fechados até o bloco terminar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir bağlantı önceki bloğunu yeniden başlatmak istiyor. Engellenen uygulamaların blok bitene kadar kapalı kalır."
+          }
+        }
+      }
+    },
     "Een streak-freeze heeft je streak gered": {
       "localizations": {
         "de": {
@@ -28121,6 +28173,58 @@
         }
       }
     },
+    "Start blok": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Block starten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start block"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar bloque"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancer le bloc"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvia blocco"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start blok"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar bloco"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloğu başlat"
+          }
+        }
+      }
+    },
     "Start een blok, dan telt het mee voor je weekdoel.": {
       "localizations": {
         "de": {
@@ -33791,6 +33895,58 @@
         }
       }
     },
+    "Vorig blok herhalen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzten Block wiederholen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repeat last block?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Repetir el último bloque?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Répéter le dernier bloc ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripetere l'ultimo blocco?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorig blok herhalen?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repetir o último bloco?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son blok tekrarlansın mı?"
+          }
+        }
+      }
+    },
     "Vragen": {
       "localizations": {
         "de": {
@@ -34255,6 +34411,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vrienden toevoegen"
+          }
+        }
+      }
+    },
+    "Vrienden worden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freunde werden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Become friends"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hacerse amigos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devenir amis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diventa amico"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrienden worden"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Virar amigos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkadaş ol"
           }
         }
       }
@@ -36439,6 +36647,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wijzig"
+          }
+        }
+      }
+    },
+    "Wil je vrienden worden met de maker van deze uitnodiging? Die persoon ziet dan je gebruikersnaam en de cijfers die je deelt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Möchtest du mit der Person, die diese Einladung erstellt hat, befreundet sein? Sie sieht dann deinen Benutzernamen und die Zahlen, die du teilst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do you want to become friends with whoever made this invitation? They will then see your username and the numbers you share."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Quieres hacerte amigo de quien creó esta invitación? Esa persona verá tu nombre de usuario y las cifras que compartes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veux-tu devenir ami avec la personne qui a créé cette invitation ? Elle verra alors ton nom d'utilisateur et les chiffres que tu partages."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuoi diventare amico della persona che ha creato questo invito? Vedrà il tuo nome utente e i dati che condividi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wil je vrienden worden met de maker van deze uitnodiging? Die persoon ziet dan je gebruikersnaam en de cijfers die je deelt."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quer virar amigo de quem criou este convite? Essa pessoa verá seu nome de usuário e os números que você compartilha."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu daveti oluşturan kişiyle arkadaş olmak ister misin? Kullanıcı adını ve paylaştığın rakamları görebilecek."
           }
         }
       }
@@ -57328,7 +57588,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invite"
+            "value": "Invitation"
           }
         },
         "es": {

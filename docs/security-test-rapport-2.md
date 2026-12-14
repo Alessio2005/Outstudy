@@ -15,16 +15,16 @@ waarschuwing (zie B-6). Postgres-logs: geen fouten.
 
 | # | Bevinding | Ernst | Status |
 |---|---|---|---|
-| B-1 | `focusblok://invite/CODE` voegt zonder bevestiging een vriend toe | Middel | Open (UI + vertalingen nodig) |
-| B-2 | `focusblok://repeat` start (ook strikte) blokken vanuit elke link of app | Middel/laag | Open (keuze) |
+| B-1 | `focusblok://invite/CODE` voegt zonder bevestiging een vriend toe | Middel | Opgelost in deze PR (bevestigingsalert) |
+| B-2 | `focusblok://repeat` start (ook strikte) blokken vanuit elke link of app | Middel/laag | Opgelost in deze PR (bevestigingsalert) |
 | B-3 | Een tijdelijke fout bij token verversen (429, netwerkfout) logt de gebruiker uit | Middel (bug) | Opgelost in deze PR |
 | B-4 | Prod-migratielijst loopt achter op de repo (5 migraties niet geregistreerd) | Laag | Open (andere thread) |
 | B-5 | Registratielimieten (globaal 200/uur) zijn te leegtrekken met ±20 IP's | Laag (beschikbaarheid) | Open |
 | B-6 | Leaked-password-bescherming staat uit | Laag | Open (Pro-plan) |
 | B-7 | `register` verraadt anoniem of een gebruikersnaam bezet is | Laag | Open |
-| B-8 | Moderatie-webhook: gebruikersnaam `everyone` of `here` kan een `@`-ping geven | Laag | Open |
+| B-8 | Moderatie-webhook: gebruikersnaam `everyone` of `here` kan een `@`-ping geven | Laag | Migratie in PR, nog niet op productie |
 | B-9 | Geen limiet op wachtwoord-pogingen per account | Laag | Open |
-| B-10 | Groepsnaam laat onzichtbare/bidi-tekens en lookalike-letters door | Laag | Open |
+| B-10 | Groepsnaam laat onzichtbare/bidi-tekens en lookalike-letters door | Laag | Onzichtbare tekens: migratie in PR; lookalikes open |
 
 ## Details
 
@@ -32,7 +32,7 @@ waarschuwing (zie B-6). Postgres-logs: geen fouten.
 ingelogde gebruiker meteen `redeemInvite` aan. Elke webpagina, mail of app kan zo een link naar `focusblok://invite/<code>`
 tonen: wie tikt, wordt vriend van de eigenaar van de code (die ziet dan gedeelde cijfers en kan Samen-uitnodigingen sturen).
 Ook `pendingInviteCode` wordt na inloggen automatisch ingewisseld. Het schema is bovendien niet exclusief: een andere app
-kan `focusblok://` ook claimen. Fix: eerst een bevestiging ("Vrienden worden met @naam?") en bij voorkeur Universal
+kan `focusblok://` ook claimen. Opgelost: een alert vraagt eerst om bevestiging (`inviteToConfirm`, ook na inloggen). Origineel advies: eerst een bevestiging ("Vrienden worden met @naam?") en bij voorkeur Universal
 Links (`https://…/i/CODE` wordt al herkend) in plaats van het eigen schema. Dat vraagt een alert en nieuwe tekst in alle
 7 talen, daarom niet blind meegenomen in deze PR.
 
@@ -65,7 +65,7 @@ lekt niets (S-1), dus dit is nu de enige anonieme route. Laag, want gebruikersna
 `everyone` of `here` kan na een melding een server-brede ping geven. Fix: `allowed_mentions: {parse: []}` meesturen
 (nieuwe migratie, daarom niet meegenomen).
 
-**B-9 Wachtwoordpogingen.** Supabase Auth limiteert per IP, niet per account. Een vaste gebruikersnaam is makkelijk
+**B-9 Wachtwoordpogingen (bewust niet gefixt).** Supabase Auth limiteert per IP, niet per account. Een vaste gebruikersnaam is makkelijk
 te vinden. Tegenmaatregelen: Pro-plan attack protection (captcha) of loginpogingen via een eigen functie tellen.
 
 **B-10 Groepsnamen.** `clean_group_name` weigert alleen `[[:cntrl:]]`; zero-width en RTL-override (U+200B, U+202E) en
