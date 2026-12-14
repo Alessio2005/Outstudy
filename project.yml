@@ -12,7 +12,7 @@ settings:
     # Meertaligheid: Xcode haalt teksten uit de code naar Sources/Shared/Localizable.xcstrings.
     SWIFT_EMIT_LOC_STRINGS: YES
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
-    CURRENT_PROJECT_VERSION: "1"
+    CURRENT_PROJECT_VERSION: "22"
     # iPhone en iPad (1,2). App Store Connect eist bij iPad-ondersteuning ook 13-inch iPad-screenshots.
     TARGETED_DEVICE_FAMILY: "1,2"
 targets:
@@ -44,11 +44,11 @@ targets:
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         UIRequiresFullScreen: true
         ITSAppUsesNonExemptEncryption: false
-        # Apple Health: alleen lezen (slaap en stappen) voor het energiewoord op Vandaag. Outstudy schrijft
+        # Apple Health: alleen lezen (slaap en stappen) voor het energiewoord op Vandaag en de wandelring. Outstudy schrijft
         # nooit naar Apple Health en vraagt nooit schrijftoestemming, maar App Store Connect weigert een
         # upload met de HealthKit-entitlement zonder schrijftekst (NSHealthUpdateUsageDescription).
         # Vertalingen staan in Sources/FocusApp/InfoPlist.xcstrings.
-        NSHealthShareUsageDescription: Outstudy reads your sleep and steps from Apple Health to show your energy for today. This data stays on your iPhone.
+        NSHealthShareUsageDescription: Outstudy reads your sleep and steps from Apple Health to show your energy and your walking ring for today. This data stays on your iPhone.
         NSHealthUpdateUsageDescription: Outstudy never writes anything to Apple Health. iOS requires this text for apps that use Apple Health.
         # Live Activity en Dynamic Island tijdens een studieblok (widgetextensie OutstudyWidget).
         NSSupportsLiveActivities: true

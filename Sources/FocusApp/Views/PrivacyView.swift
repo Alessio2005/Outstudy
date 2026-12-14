@@ -140,7 +140,7 @@ struct PrivacyTopicView: View {
                 .font(.footnote).foregroundStyle(.secondary)
 
         case .health:
-            Text("Koppel je Apple Health, dan leest Outstudy alleen je slaap en stappen om je energie voor vandaag te tonen. Outstudy bewaart deze gegevens niet, schrijft niets naar Apple Health en stuurt ze nooit naar de vriendenserver, naar vrienden of naar iCloud. Ze tellen nooit mee voor XP of de ranglijst.")
+            Text("Koppel je Apple Health, dan leest Outstudy alleen je slaap en stappen om je energie en je wandelring voor vandaag te tonen. Outstudy bewaart deze gegevens niet, schrijft niets naar Apple Health en stuurt ze nooit naar de vriendenserver, naar vrienden of naar iCloud. Ze tellen nooit mee voor XP of de ranglijst.")
             Text("Uitzetten kan in Meer > Energie. Welke gegevens je deelt, wijzig je in Instellingen > Privacy en beveiliging > Gezondheid > Outstudy.")
                 .font(.footnote).foregroundStyle(.secondary)
 

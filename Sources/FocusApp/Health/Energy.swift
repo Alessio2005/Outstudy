@@ -7,6 +7,7 @@ import Foundation
 // - Alles blijft op het toestel. Niets hiervan gaat naar Supabase, vrienden, exports of iCloud,
 //   en niets wordt op schijf bewaard: we lezen op het moment van tonen.
 // - Gezondheid is geen score: energie levert nooit XP, munten, streaks of een plek op de ranglijst op.
+//   Ook de wandelring (stappen richting een dagdoel) is alleen een richtpunt op het toestel, zonder beloning.
 // - Slaap telt alleen binnen 7 tot 9 uur; daarboven of daaronder neutraal. Stappen tellen tot een plafond.
 // - Geen oordeel: korte nachten krijgen een vriendelijk advies, nooit een waarschuwing of melding.
 
@@ -118,6 +119,20 @@ enum EnergyCalculator {
     static let minimumUsefulMinutes = 60
     /// Stappen tellen tot dit plafond mee; meer lopen levert niets extra op.
     static let stepCap = 8_000
+
+    /// Dagdoel van de wandelring. Een vriendelijk richtpunt, geen score en geen beloning.
+    static let walkGoal = 6_000
+
+    /// Voortgang van de wandelring, 0 tot 1. Zonder stappen is dat 0.
+    static func walkProgress(steps: Int?) -> Double {
+        guard let steps, steps > 0 else { return 0 }
+        return min(Double(steps) / Double(walkGoal), 1)
+    }
+
+    static func walkGoalReached(steps: Int?) -> Bool { (steps ?? 0) >= walkGoal }
+
+    /// Stappen die nog nodig zijn voor het dagdoel (0 als het doel gehaald is).
+    static func stepsToWalkGoal(steps: Int?) -> Int { max(walkGoal - max(steps ?? 0, 0), 0) }
 
     /// Afgelopen nacht: gisteren 18:00 tot vandaag 14:00 (lokale tijd).
     static func nightWindow(for date: Date, calendar: Calendar = .current) -> DateInterval {

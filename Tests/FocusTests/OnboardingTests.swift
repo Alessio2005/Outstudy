@@ -140,12 +140,12 @@ final class StudyPrefsTests: XCTestCase {
     }
 }
 
-/// De onboarding in twaalf stappen en wat de antwoorden in de app veranderen.
+/// De onboarding in dertien stappen en wat de antwoorden in de app veranderen.
 final class OnboardingFlowTests: XCTestCase {
-    func testThereAreTwelveSlidesInOrder() {
-        XCTAssertEqual(OnboardingSlide.total, 12)
+    func testThereAreThirteenSlidesInOrder() {
+        XCTAssertEqual(OnboardingSlide.total, 13)
         XCTAssertEqual(OnboardingSlide.welcome.number, 1)
-        XCTAssertEqual(OnboardingSlide.firstBlock.number, 12)
+        XCTAssertEqual(OnboardingSlide.firstBlock.number, 13)
         XCTAssertNil(OnboardingSlide.welcome.previous, "Op de eerste stap kun je niet terug")
         XCTAssertNil(OnboardingSlide.firstBlock.next)
         for slide in OnboardingSlide.allCases.dropFirst() {
@@ -157,6 +157,9 @@ final class OnboardingFlowTests: XCTestCase {
         let questions = OnboardingSlide.allCases.filter(\.isQuestion)
         XCTAssertEqual(questions, [.level, .distraction, .challenge, .moment, .blockLength, .goal, .exams, .company])
         XCTAssertFalse(OnboardingSlide.apps.isQuestion, "Schermtijd is geen vraag")
+        XCTAssertFalse(OnboardingSlide.movement.isQuestion, "De Health-stap is geen vraag")
+        XCTAssertEqual(OnboardingSlide.company.next, .movement)
+        XCTAssertEqual(OnboardingSlide.movement.next, .plan)
     }
 
     func testSkippedAnswersLeaveEverythingAtItsDefault() {

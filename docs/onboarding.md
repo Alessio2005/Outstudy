@@ -1,6 +1,6 @@
 # Onboarding en eerste studieblok
 
-De onboarding heeft **twaalf stappen** en dat blijft zo. Het is een bewuste productkeuze: de vragen
+De onboarding heeft **dertien stappen** (build 22 voegde de optionele Apple Health-stap toe). Het is een bewuste productkeuze: de vragen
 maken de app persoonlijk. Dat de personalisatie de ervaren relevantie of conversie verhoogt, is een
 hypothese en geen bewezen resultaat. Daarom meten we eerst (zie `Funnel.swift`) en veranderen we de
 volgorde of het aantal stappen alleen met echte data en één primaire metric.
@@ -21,12 +21,13 @@ Code: `Domain/OnboardingFlow.swift` (stappen en gevolgen, pure logica met tests)
 | 7 | Weekdoel | Weekdoel van weekritme en seizoen. |
 | 8 | Tentamenhorizon | Vandaag wijst op "Tentamen instellen" als er een aankomt en er nog geen is. |
 | 9 | Alleen of samen | "Alleen" houdt de ranglijst van Vandaag weg. |
-| 10 | Jouw plan | Laat al deze gevolgen zien, inclusief waarom (zie hieronder). |
-| 11 | Schermtijd | Uitleg, toestemming van iOS en apps kiezen. |
-| 12 | Eerste blok | Eén taak, direct starten. |
+| 10 | Beweging | Optioneel Apple Health koppelen: toont je stappen van vandaag in een wandelring (doel 6.000). "Nu niet" kan altijd; zonder toestemming werkt alles. Geen XP of ranglijst. |
+| 11 | Jouw plan | Laat al deze gevolgen zien, inclusief waarom (zie hieronder). |
+| 12 | Schermtijd | Uitleg, toestemming van iOS en apps kiezen. |
+| 13 | Eerste blok | Eén taak, direct starten. |
 
-Alle vragen zijn optioneel ("Sla over"). Geen account, geen betaalmuur en geen Apple Health vóór het
-eerste blok.
+Alle vragen zijn optioneel ("Sla over"). Geen account en geen betaalmuur vóór het eerste blok. Apple Health
+is een eigen stap met uitleg vooraf en "Nu niet".
 
 ## Wat is verbeterd (Fase 2)
 

@@ -11,7 +11,7 @@ struct StudyPrefs: Codable, Equatable {
     var lastBlock: LastBlock?
     /// Tijdstip van het volgende blok dat de gebruiker op het resultaatscherm plande.
     var nextPlanned: Date?
-    // Uitgebreide onboarding (12 stappen). Allemaal optioneel: een overgeslagen vraag blijft nil.
+    // Uitgebreide onboarding (13 stappen). Allemaal optioneel: een overgeslagen vraag blijft nil.
     var level: StudyLevel?
     var challenge: StudyChallenge?
     /// Gewenste standaardduur van een blok, in minuten.

@@ -110,7 +110,7 @@ struct MetricRow: View {
 // MARK: - Knoppen
 
 extension View {
-    /// Grote hoofdknop over de volle breedte (één per scherm): massief indigo, witte tekst.
+    /// Grote hoofdknop over de volle breedte (één per scherm): massief groen, witte tekst.
     func primaryButtonStyle() -> some View {
         buttonStyle(InkButtonStyle())
     }
@@ -122,7 +122,7 @@ extension View {
             .buttonBorderShape(.capsule)
     }
 
-    /// Kleine hoofdknop in een kaart (bijv. "Geef toegang"). Zelfde indigo als de grote hoofdknop.
+    /// Kleine hoofdknop in een kaart (bijv. "Geef toegang"). Zelfde groen als de grote hoofdknop.
     func compactPrimaryButtonStyle() -> some View {
         buttonStyle(InkButtonStyle())
             .font(.subheadline.weight(.semibold))
@@ -362,7 +362,7 @@ func formatMinutes(_ minutes: Int) -> String {
 // MARK: - Keuzekaart
 
 /// Grote keuzekaart voor onboarding en instellingen: symbool, titel, korte uitleg.
-/// Gekozen = indigo rand, zachte indigo vulling en een vinkje (nooit alleen kleur).
+/// Gekozen = groene rand, zachte groene vulling en een vinkje (nooit alleen kleur).
 /// Niet gekozen = neutrale rand. Werkt voor enkele en meervoudige keuze; de aanroeper bepaalt dat.
 struct SelectableCard: View {
     let title: String

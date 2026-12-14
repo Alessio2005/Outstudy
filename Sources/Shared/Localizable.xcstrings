@@ -209,6 +209,58 @@
         }
       }
     },
+    "%@ van %@ stappen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ von %@ Schritten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ of %@ steps"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ de %@ pasos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sur %@ pas"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ di %@ passi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ van %@ stappen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ de %@ passos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / %@ adım"
+          }
+        }
+      }
+    },
     "%@ van je weekdoel van %lld uur": {
       "localizations": {
         "de": {
@@ -4159,6 +4211,58 @@
         }
       }
     },
+    "Apple Health is niet beschikbaar op dit apparaat. Je kunt gewoon doorgaan.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Health ist auf diesem Gerät nicht verfügbar. Du kannst einfach weitermachen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Health isn't available on this device. You can simply continue."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Health no está disponible en este dispositivo. Puedes continuar sin problema."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Santé n'est pas disponible sur cet appareil. Tu peux simplement continuer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Salute non è disponibile su questo dispositivo. Puoi continuare senza problemi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Health is niet beschikbaar op dit apparaat. Je kunt gewoon doorgaan."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Apple Saúde não está disponível neste aparelho. Você pode continuar normalmente."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Sağlık bu cihazda kullanılamıyor. Sorunsuz devam edebilirsin."
+          }
+        }
+      }
+    },
     "Apple is even niet bereikbaar. Probeer het later opnieuw.": {
       "localizations": {
         "de": {
@@ -6027,6 +6131,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Blauw"
+          }
+        }
+      }
+    },
+    "Blijft op je iPhone.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bleibt auf deinem iPhone."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stays on your iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se queda en tu iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reste sur ton iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resta sul tuo iPhone."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blijft op je iPhone."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fica no seu iPhone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone'unda kalır."
           }
         }
       }
@@ -9675,6 +9831,58 @@
         }
       }
     },
+    "Een korte wandeling tussen twee blokken geeft je hoofd rust. Koppel Apple Health en zie hoeveel stappen je vandaag zet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein kurzer Spaziergang zwischen zwei Blöcken gibt deinem Kopf Ruhe. Verbinde Apple Health und sieh, wie viele Schritte du heute gehst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A short walk between two blocks rests your mind. Connect Apple Health and see how many steps you take today."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un paseo corto entre dos bloques le da un respiro a tu mente. Conecta Apple Health y mira cuántos pasos das hoy."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une courte promenade entre deux blocs repose ton esprit. Connecte Apple Santé et vois combien de pas tu fais aujourd'hui."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una breve passeggiata tra due blocchi riposa la mente. Collega Apple Salute e scopri quanti passi fai oggi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een korte wandeling tussen twee blokken geeft je hoofd rust. Koppel Apple Health en zie hoeveel stappen je vandaag zet."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma caminhada curta entre dois blocos descansa a mente. Conecte o Apple Saúde e veja quantos passos você dá hoje."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İki blok arasında kısa bir yürüyüş zihnini dinlendirir. Apple Sağlık'ı bağla ve bugün kaç adım attığını gör."
+          }
+        }
+      }
+    },
     "Een link wil je vorige blok opnieuw starten. Je geblokkeerde apps blijven dicht tot het blok afloopt.": {
       "localizations": {
         "de": {
@@ -10295,6 +10503,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Er staat al een vriendschapsverzoek open."
+          }
+        }
+      }
+    },
+    "Even de benen strekken?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurz die Beine vertreten?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stretch your legs?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Estiramos un poco las piernas?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si on se dégourdissait les jambes ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ti va di sgranchirti le gambe?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Even de benen strekken?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Que tal esticar as pernas?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biraz bacaklarını açalım mı?"
           }
         }
       }
@@ -12524,6 +12784,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geen openstaande verzoeken."
+          }
+        }
+      }
+    },
+    "Geen punten of ranglijst: alleen een wandelring als richtpunt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Punkte oder Rangliste: nur ein Gehring als Richtwert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No points or leaderboard: just a walking ring as a guide."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin puntos ni clasificación: solo un anillo de caminata como guía."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ni points ni classement : juste un anneau de marche comme repère."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niente punti o classifica: solo un anello di camminata come riferimento."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen punten of ranglijst: alleen een wandelring als richtpunt."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem pontos nem ranking: apenas um anel de caminhada como guia."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puan ya da sıralama yok: yalnızca yol gösterici bir yürüyüş halkası."
           }
         }
       }
@@ -18034,6 +18346,58 @@
         }
       }
     },
+    "Je zit vandaag al op %@ stappen. Mooi bewogen!": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du bist heute schon bei %@ Schritten. Schön bewegt!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're already at %@ steps today. Nicely moved!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy ya llevas %@ pasos. ¡Bien movido!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu en es déjà à %@ pas aujourd'hui. Joli mouvement !"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oggi sei già a %@ passi. Ben mosso!"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je zit vandaag al op %@ stappen. Mooi bewogen!"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você já está em %@ passos hoje. Bem movimentado!"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün şimdiden %@ adımdasın. Güzel hareket!"
+          }
+        }
+      }
+    },
     "Jij houdt de regie": {
       "localizations": {
         "de": {
@@ -18290,6 +18654,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jouw code"
+          }
+        }
+      }
+    },
+    "Jouw stappen vandaag": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Schritte heute"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your steps today"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus pasos de hoy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes pas aujourd'hui"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi passi di oggi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jouw stappen vandaag"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus passos de hoje"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugünkü adımların"
           }
         }
       }
@@ -19334,6 +19750,162 @@
         }
       }
     },
+    "Koppel Apple Health": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Health verbinden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect Apple Health"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectar Apple Health"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecter Apple Santé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collega Apple Salute"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koppel Apple Health"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectar o Apple Saúde"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Sağlık'ı bağla"
+          }
+        }
+      }
+    },
+    "Koppel Apple Health om ze hier te zien. Daarna toont Outstudy na elk blok een wandelpauze.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinde Apple Health, um sie hier zu sehen. Danach schlägt Outstudy nach jedem Block eine Gehpause vor."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect Apple Health to see them here. After each block, Outstudy then suggests a walking break."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecta Apple Health para verlos aquí. Después, Outstudy te sugerirá una pausa para caminar tras cada bloque."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecte Apple Santé pour les voir ici. Ensuite, Outstudy te propose une pause marche après chaque bloc."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collega Apple Salute per vederli qui. Poi Outstudy ti propone una pausa a piedi dopo ogni blocco."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koppel Apple Health om ze hier te zien. Daarna toont Outstudy na elk blok een wandelpauze."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecte o Apple Saúde para vê-los aqui. Depois, o Outstudy sugere uma pausa para caminhar após cada bloco."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burada görmek için Apple Sağlık'ı bağla. Ardından Outstudy her bloktan sonra bir yürüyüş molası önerir."
+          }
+        }
+      }
+    },
+    "Koppel je Apple Health, dan leest Outstudy alleen je slaap en stappen om je energie en je wandelring voor vandaag te tonen. Outstudy bewaart deze gegevens niet, schrijft niets naar Apple Health en stuurt ze nooit naar de vriendenserver, naar vrienden of naar iCloud. Ze tellen nooit mee voor XP of de ranglijst.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du Apple Health verbindest, liest Outstudy nur deinen Schlaf und deine Schritte, um deine Energie und deinen Gehring für heute zu zeigen. Outstudy speichert diese Daten nicht, schreibt nichts in Apple Health und sendet sie nie an den Freundesserver, an Freunde oder an iCloud. Sie zählen nie für XP oder die Rangliste."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you connect Apple Health, Outstudy reads only your sleep and steps to show your energy and your walking ring for today. Outstudy doesn't store this data, doesn't write anything to Apple Health, and never sends it to the friends server, to friends or to iCloud. It never counts towards XP or the leaderboard."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si conectas Apple Health, Outstudy lee solo tu sueño y tus pasos para mostrar tu energía y tu anillo de caminata de hoy. Outstudy no guarda estos datos, no escribe nada en Apple Health y nunca los envía al servidor de amigos, a amigos ni a iCloud. Nunca cuentan para XP ni para la clasificación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si tu connectes Apple Santé, Outstudy lit uniquement ton sommeil et tes pas pour afficher ton énergie et ton anneau de marche du jour. Outstudy ne conserve pas ces données, n'écrit rien dans Apple Santé et ne les envoie jamais au serveur d'amis, à des amis ni à iCloud. Elles ne comptent jamais pour l'XP ni le classement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se colleghi Apple Salute, Outstudy legge solo il tuo sonno e i tuoi passi per mostrare la tua energia e il tuo anello di camminata di oggi. Outstudy non conserva questi dati, non scrive nulla in Apple Salute e non li invia mai al server degli amici, agli amici o a iCloud. Non contano mai per XP o classifica."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koppel je Apple Health, dan leest Outstudy alleen je slaap en stappen om je energie en je wandelring voor vandaag te tonen. Outstudy bewaart deze gegevens niet, schrijft niets naar Apple Health en stuurt ze nooit naar de vriendenserver, naar vrienden of naar iCloud. Ze tellen nooit mee voor XP of de ranglijst."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se você conectar o Apple Saúde, o Outstudy lê apenas seu sono e seus passos para mostrar sua energia e seu anel de caminhada de hoje. O Outstudy não guarda esses dados, não grava nada no Apple Saúde e nunca os envia ao servidor de amigos, a amigos ou ao iCloud. Eles nunca contam para XP nem para o ranking."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Sağlık'ı bağlarsan Outstudy, bugünkü enerjini ve yürüyüş halkanı göstermek için yalnızca uykunu ve adımlarını okur. Outstudy bu verileri saklamaz, Apple Sağlık'a hiçbir şey yazmaz ve bunları arkadaş sunucusuna, arkadaşlara veya iCloud'a asla göndermez. XP'ye veya sıralamaya asla sayılmazlar."
+          }
+        }
+      }
+    },
     "Kort gezegd": {
       "localizations": {
         "de": {
@@ -19486,6 +20058,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Later"
+          }
+        }
+      }
+    },
+    "Leest alleen je stappen en slaap, en schrijft niets.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liest nur deine Schritte und deinen Schlaf und schreibt nichts."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reads only your steps and sleep, and writes nothing."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo lee tus pasos y tu sueño, y no escribe nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lit uniquement tes pas et ton sommeil, et n'écrit rien."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legge solo i tuoi passi e il tuo sonno e non scrive nulla."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leest alleen je stappen en slaap, en schrijft niets."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lê apenas seus passos e seu sono, e não grava nada."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca adımlarını ve uykunu okur, hiçbir şey yazmaz."
           }
         }
       }
@@ -22404,6 +23028,58 @@
         }
       }
     },
+    "Nog %@ stappen tot je wandeldoel. Tien minuten wandelen is zo'n 1.000 stappen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch %@ Schritte bis zu deinem Gehziel. Zehn Minuten Gehen sind etwa 1.000 Schritte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ steps to go for your walking goal. Ten minutes of walking is about 1,000 steps."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltan %@ pasos para tu objetivo de caminata. Diez minutos caminando son unos 1.000 pasos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encore %@ pas pour ton objectif de marche. Dix minutes de marche font environ 1 000 pas."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mancano %@ passi al tuo obiettivo di camminata. Dieci minuti a piedi sono circa 1.000 passi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog %@ stappen tot je wandeldoel. Tien minuten wandelen is zo'n 1.000 stappen."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltam %@ passos para sua meta de caminhada. Dez minutos caminhando são cerca de 1.000 passos."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürüyüş hedefine %@ adım kaldı. On dakikalık yürüyüş yaklaşık 1.000 adımdır."
+          }
+        }
+      }
+    },
     "Nog %@ tot %@": {
       "localizations": {
         "de": {
@@ -22912,6 +23588,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nog geen blokken"
+          }
+        }
+      }
+    },
+    "Nog geen stappen gezien. Misschien deel je ze niet, of heb je er vandaag nog geen gezet. Dat is prima: je kunt het later wijzigen in Meer.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Schritte gesehen. Vielleicht teilst du sie nicht oder hast heute noch keine gemacht. Das ist in Ordnung: Du kannst es später unter Mehr ändern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No steps seen yet. Maybe you don't share them, or you haven't taken any today. That's fine: you can change it later in More."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no se ven pasos. Quizá no los compartes o todavía no has dado ninguno hoy. No pasa nada: puedes cambiarlo más tarde en Más."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun pas pour l'instant. Peut-être que tu ne les partages pas, ou que tu n'en as pas encore fait aujourd'hui. Pas de souci : tu pourras le modifier plus tard dans Plus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun passo rilevato. Forse non li condividi o oggi non ne hai ancora fatti. Va bene così: puoi cambiarlo più tardi in Altro."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog geen stappen gezien. Misschien deel je ze niet, of heb je er vandaag nog geen gezet. Dat is prima: je kunt het later wijzigen in Meer."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum passo visto ainda. Talvez você não os compartilhe ou ainda não tenha dado nenhum hoje. Tudo bem: você pode mudar isso depois em Mais."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz adım görünmüyor. Belki paylaşmıyorsun ya da bugün henüz adım atmadın. Sorun değil: bunu sonra Daha Fazla bölümünden değiştirebilirsin."
           }
         }
       }
@@ -23432,6 +24160,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nu geblokkeerd"
+          }
+        }
+      }
+    },
+    "Nu niet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt nicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not now"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora no"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas maintenant"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non ora"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu niet"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agora não"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi değil"
           }
         }
       }
@@ -28589,6 +29369,58 @@
         }
       }
     },
+    "stappen vandaag": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schritte heute"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "steps today"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pasos hoy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pas aujourd'hui"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "passi oggi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stappen vandaag"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "passos hoje"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bugün adım"
+          }
+        }
+      }
+    },
     "Start": {
       "localizations": {
         "de": {
@@ -29886,6 +30718,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Studeren"
+          }
+        }
+      }
+    },
+    "Studeren met beweging": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lernen mit Bewegung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studying with movement"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estudiar en movimiento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étudier en bougeant"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studiare con movimento"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studeren met beweging"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estudar com movimento"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hareketle çalışmak"
           }
         }
       }
@@ -35763,6 +36647,110 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wachtwoord wijzigen"
+          }
+        }
+      }
+    },
+    "Wandeldoel gehaald": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gehziel erreicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walking goal reached"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objetivo de caminata cumplido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objectif de marche atteint"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obiettivo di camminata raggiunto"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wandeldoel gehaald"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meta de caminhada atingida"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürüyüş hedefine ulaşıldı"
+          }
+        }
+      }
+    },
+    "Wandelpauze": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gehpause"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walking break"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa para caminar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause marche"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa a piedi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wandelpauze"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa para caminhar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürüyüş molası"
           }
         }
       }

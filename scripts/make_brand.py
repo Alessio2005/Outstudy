@@ -21,8 +21,8 @@ BOOK = [  # (x, y) per pagina
     [(500, 478), (356, 416), (356, 566), (500, 630)],
     [(524, 478), (668, 416), (668, 566), (524, 630)],
 ]
-NAVY, INDIGO, MINT, OFFWHITE = "#19233A", "#4F46E5", "#50BFA2", "#F7F6F2"
-INDIGO_LIGHT = "#8B8AF5"
+NAVY, INDIGO, MINT, OFFWHITE = "#12281C", "#15803D", "#65A30D", "#F5F7F1"
+INDIGO_LIGHT = "#5BD68B"
 
 def hexrgb(h):
     h = h.lstrip("#"); return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
@@ -60,11 +60,11 @@ def gradient(top, bot, n):
 def icon(variant):
     n = S * SS
     if variant == "light":
-        img = gradient(hexrgb("#6A63F2"), hexrgb("#3A32C2"), n)
-        draw_mark(img, (255, 255, 255, 255), (255, 255, 255, 255), hexrgb(MINT) + (255,), size=n)
+        img = gradient(hexrgb("#22A152"), hexrgb("#0D5E2D"), n)
+        draw_mark(img, (255, 255, 255, 255), (255, 255, 255, 255), hexrgb("#BEF264") + (255,), size=n)
     elif variant == "dark":
-        img = gradient(hexrgb("#19233A"), hexrgb("#0C1220"), n)
-        draw_mark(img, hexrgb(INDIGO_LIGHT) + (255,), hexrgb("#F4F3EE") + (255,), hexrgb("#5FD0B2") + (255,), size=n)
+        img = gradient(hexrgb("#15271C"), hexrgb("#08120C"), n)
+        draw_mark(img, hexrgb(INDIGO_LIGHT) + (255,), hexrgb("#F2F7F0") + (255,), hexrgb("#A3E635") + (255,), size=n)
     else:  # tinted: grijstinten op zwart, iOS kleurt het
         img = Image.new("RGBA", (n, n), (0, 0, 0, 255))
         draw_mark(img, (255, 255, 255, 255), (255, 255, 255, 255), (190, 190, 190, 255), size=n)
@@ -108,16 +108,16 @@ if __name__ == "__main__":
     for v in ("light", "dark", "tinted"):
         icon(v).save(os.path.join(ICONSET, f'AppIcon-1024{"" if v == "light" else "-" + v}.png'))
     white = (255, 255, 255, 255); navy = hexrgb(NAVY) + (255,); indigo = hexrgb(INDIGO) + (255,)
-    mint = hexrgb(MINT) + (255,); indl = hexrgb(INDIGO_LIGHT) + (255,); off = hexrgb("#F4F3EE") + (255,)
+    mint = hexrgb(MINT) + (255,); indl = hexrgb(INDIGO_LIGHT) + (255,); off = hexrgb("#F2F7F0") + (255,)
     mark_png(f"{BRAND}/mark-light.png", indigo, navy, mint)
-    mark_png(f"{BRAND}/mark-dark.png", indl, off, hexrgb("#5FD0B2") + (255,))
+    mark_png(f"{BRAND}/mark-dark.png", indl, off, hexrgb("#A3E635") + (255,))
     mark_png(f"{BRAND}/mark-mono-black.png", (0, 0, 0, 255), (0, 0, 0, 255), (0, 0, 0, 255))
     mark_png(f"{BRAND}/mark-mono-white.png", white, white, white)
     logo_png(f"{BRAND}/logo-light.png", indigo, navy, mint, navy)
-    logo_png(f"{BRAND}/logo-dark.png", indl, off, hexrgb("#5FD0B2") + (255,), off)
+    logo_png(f"{BRAND}/logo-dark.png", indl, off, hexrgb("#A3E635") + (255,), off)
     logo_png(f"{BRAND}/logo-compact-light.png", indigo, navy, mint, navy, compact=True)
-    logo_png(f"{BRAND}/logo-compact-dark.png", indl, off, hexrgb("#5FD0B2") + (255,), off, compact=True)
+    logo_png(f"{BRAND}/logo-compact-dark.png", indl, off, hexrgb("#A3E635") + (255,), off, compact=True)
     open(f"{BRAND}/mark-light.svg", "w").write(svg_mark(INDIGO, NAVY, MINT))
-    open(f"{BRAND}/mark-dark.svg", "w").write(svg_mark(INDIGO_LIGHT, "#F4F3EE", "#5FD0B2"))
-    open(f"{BRAND}/app-icon.svg", "w").write(svg_mark("#FFFFFF", "#FFFFFF", MINT, bg=INDIGO))
+    open(f"{BRAND}/mark-dark.svg", "w").write(svg_mark(INDIGO_LIGHT, "#F2F7F0", "#A3E635"))
+    open(f"{BRAND}/app-icon.svg", "w").write(svg_mark("#FFFFFF", "#FFFFFF", "#BEF264", bg=INDIGO))
     print("ok")
