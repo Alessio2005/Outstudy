@@ -1,0 +1,456 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Views/HomeView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Goedenacht",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 49
+        }
+      },
+      {
+        "comment": "",
+        "key": "Goedemorgen",
+        "location": {
+          "startingColumn": 63,
+          "startingLine": 49
+        }
+      },
+      {
+        "comment": "",
+        "key": "Goedemiddag",
+        "location": {
+          "startingColumn": 94,
+          "startingLine": 49
+        }
+      },
+      {
+        "comment": "",
+        "key": "Goedenavond",
+        "location": {
+          "startingColumn": 113,
+          "startingLine": 49
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vandaag",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 167
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tentamen op komst",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 99
+        }
+      },
+      {
+        "comment": "",
+        "key": "Zet je tentamen in je plan. Dan zie je het terug op Vandaag.",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 100
+        }
+      },
+      {
+        "comment": "",
+        "key": "Naar Plannen",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 101
+        }
+      },
+      {
+        "comment": "",
+        "key": "Zo werkt het",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 132
+        }
+      },
+      {
+        "comment": "",
+        "key": "Toetsweek",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 78
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog %lld dagen in dit seizoen. Rust telt ook mee.",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 79
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld min",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 121
+        }
+      },
+      {
+        "comment": "",
+        "key": "Pauzetegoed",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 123
+        }
+      },
+      {
+        "comment": "",
+        "key": "Eén taak",
+        "location": {
+          "startingColumn": 75,
+          "startingLine": 134
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kies één concrete taak voor dit blok.",
+        "location": {
+          "startingColumn": 48,
+          "startingLine": 135
+        }
+      },
+      {
+        "comment": "",
+        "key": "Afleiding op slot",
+        "location": {
+          "startingColumn": 70,
+          "startingLine": 136
+        }
+      },
+      {
+        "comment": "",
+        "key": "Gekozen apps gaan op slot tot het blok klaar is.",
+        "location": {
+          "startingColumn": 48,
+          "startingLine": 137
+        }
+      },
+      {
+        "comment": "",
+        "key": "Parkeerlijst",
+        "location": {
+          "startingColumn": 70,
+          "startingLine": 138
+        }
+      },
+      {
+        "comment": "",
+        "key": "Schiet je iets te binnen? Parkeer het en ga door.",
+        "location": {
+          "startingColumn": 48,
+          "startingLine": 139
+        }
+      },
+      {
+        "comment": "",
+        "key": "Weekritme",
+        "location": {
+          "startingColumn": 74,
+          "startingLine": 140
+        }
+      },
+      {
+        "comment": "",
+        "key": "Elke gefocuste minuut telt voor je weekdoel en seizoen. Rustdagen tellen mee.",
+        "location": {
+          "startingColumn": 48,
+          "startingLine": 141
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kies een taak en zet je afleiding op slot",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 162
+        }
+      },
+      {
+        "comment": "",
+        "key": "Start studieblok",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 159
+        }
+      },
+      {
+        "comment": "",
+        "key": "Schermtijd staat uit voor Outstudy",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 195
+        }
+      },
+      {
+        "comment": "",
+        "key": "iOS heeft de toestemming niet gegeven of ingetrokken. Zet Schermtijd voor Outstudy aan in Instellingen, of ga nu verder zonder: dan start er nog geen studieblok.",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 196
+        }
+      },
+      {
+        "comment": "",
+        "key": "Open Instellingen",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 197
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sta blokkeren toe",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 199
+        }
+      },
+      {
+        "comment": "",
+        "key": "Outstudy zet apps op slot met Schermtijd van iOS. Zonder jouw toestemming kan er geen studieblok starten.",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 200
+        }
+      },
+      {
+        "comment": "",
+        "key": "Toestemming geven",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 201
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kies wat op slot gaat",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 203
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je blokkeerlijst is nog leeg. Kies de apps en websites die je afleiden; zonder lijst kan een blok niet starten.",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 204
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kies apps",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 205
+        }
+      },
+      {
+        "comment": "",
+        "key": "Begin met één klein blok",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 207
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kies één taak en start. %lld minuten is genoeg: je apps gaan op slot tot het blok klaar is.",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 208
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je vaste studietijd loopt nu",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 210
+        }
+      },
+      {
+        "comment": "",
+        "key": "Start een blok, dan telt het mee voor je weekdoel.",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 211
+        }
+      },
+      {
+        "comment": "",
+        "key": "Weekdoel gehaald",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 213
+        }
+      },
+      {
+        "comment": "",
+        "key": "Een extra blok is bonus. Rust mag ook: rustdagen tellen mee.",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 214
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ga verder waar je bleef",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 216
+        }
+      },
+      {
+        "comment": "",
+        "key": "Herhaal laatste blok",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 218
+        }
+      },
+      {
+        "comment": "",
+        "key": "Klaar voor een nieuw blok?",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 220
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kies één taak en start. Je apps gaan op slot tot het blok klaar is.",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 221
+        }
+      },
+      {
+        "comment": "",
+        "key": "Begin met hetzelfde blok als de vorige keer.",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 217
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deze week",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 298
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ van %@ weekdoel, %lld procent. Vandaag %@.",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 299
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deze week",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 281
+        }
+      },
+      {
+        "comment": "",
+        "key": "van %@ weekdoel",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 288
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vandaag %@",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 290
+        }
+      },
+      {
+        "comment": "",
+        "key": "Opent Plannen",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 356
+        }
+      },
+      {
+        "comment": "",
+        "key": "Volgende blok",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 317
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nu",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 331
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog niets gepland",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 324
+        }
+      },
+      {
+        "comment": "",
+        "key": "Zet vaste studietijden in je week.",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 325
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nu, tot %@",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 362
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vandaag, %@ – %@",
+        "location": {
+          "startingColumn": 54,
+          "startingLine": 364
+        }
+      },
+      {
+        "comment": "",
+        "key": "Morgen, %@ – %@",
+        "location": {
+          "startingColumn": 57,
+          "startingLine": 365
+        }
+      }
+    ]
+  },
+  "version": 1
+}

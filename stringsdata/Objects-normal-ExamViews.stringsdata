@@ -1,0 +1,464 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Plus/ExamViews.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Voorbij",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 9
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vandaag",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 10
+        }
+      },
+      {
+        "comment": "",
+        "key": "Morgen",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 11
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog %lld dagen",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 12
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tentamens en doelen",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 95
+        }
+      },
+      {
+        "comment": "",
+        "key": "Voorbij",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 85
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tentamenmodus hoort bij Plus",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 33
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tentamens toevoegen is gratis. Met Plus kies je zelf je uren-doel, stel je doelen per vak in en zie je je plan op Vandaag. Wat je al hebt, blijft bewaard.",
+        "location": {
+          "startingColumn": 46,
+          "startingLine": 34
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog geen tentamens gepland.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 43
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verwijder",
+        "location": {
+          "startingColumn": 89,
+          "startingLine": 51
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tentamen toevoegen",
+        "location": {
+          "startingColumn": 54,
+          "startingLine": 54
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tentamens",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 57
+        }
+      },
+      {
+        "comment": "",
+        "key": "Blokken met hetzelfde vak tellen mee vanaf de dag dat je het tentamen toevoegt. Outstudy verdeelt wat nog moet gelijk over de dagen tot het tentamen.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 59
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog geen doelen per vak.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 64
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verwijder",
+        "location": {
+          "startingColumn": 89,
+          "startingLine": 72
+        }
+      },
+      {
+        "comment": "",
+        "key": "Doel per vak toevoegen",
+        "location": {
+          "startingColumn": 54,
+          "startingLine": 75
+        }
+      },
+      {
+        "comment": "",
+        "key": "Doelen per week",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 78
+        }
+      },
+      {
+        "comment": "",
+        "key": "Een doel per vak helpt je tijd eerlijk te verdelen. De week begint op de eerste dag van de week in je regio.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 80
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verwijder",
+        "location": {
+          "startingColumn": 97,
+          "startingLine": 89
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ gestudeerd",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 142
+        }
+      },
+      {
+        "comment": "",
+        "key": "Doel gehaald",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 143
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vandaag klaar",
+        "location": {
+          "startingColumn": 48,
+          "startingLine": 144
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vandaag nog %@",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 145
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tik om te wijzigen",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 176
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ van %@",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 161
+        }
+      },
+      {
+        "comment": "",
+        "key": "Achter op schema",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 165
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ van %@ deze week",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 196
+        }
+      },
+      {
+        "comment": "",
+        "key": "Doel gehaald",
+        "location": {
+          "startingColumn": 85,
+          "startingLine": 190
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bekijk Plus",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 219
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bijv. Statistiek",
+        "location": {
+          "startingColumn": 19,
+          "startingLine": 240
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nieuw tentamen",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 312
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tentamen",
+        "location": {
+          "startingColumn": 62,
+          "startingLine": 312
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vak",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 275
+        }
+      },
+      {
+        "comment": "",
+        "key": "Datum",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 279
+        }
+      },
+      {
+        "comment": "",
+        "key": "Doel: %lld uur studeren",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 282
+        }
+      },
+      {
+        "comment": "",
+        "key": "Een eigen uren-doel kiezen hoort bij Plus.",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 293
+        }
+      },
+      {
+        "comment": "",
+        "key": "Doel: %lld uur studeren",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 289
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tentamen",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 299
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tip: reken op 10 tot 20 uur voor een gewoon tentamen.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 301
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verwijder tentamen",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 305
+        }
+      },
+      {
+        "comment": "",
+        "key": "Annuleer",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 316
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bewaar",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 319
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nieuw doel",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 362
+        }
+      },
+      {
+        "comment": "",
+        "key": "Doel",
+        "location": {
+          "startingColumn": 58,
+          "startingLine": 362
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vak",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 343
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ per week",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 348
+        }
+      },
+      {
+        "comment": "",
+        "key": "Doel",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 351
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verwijder doel",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 355
+        }
+      },
+      {
+        "comment": "",
+        "key": "Annuleer",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 366
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bewaar",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 369
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tentamens",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 402
+        }
+      },
+      {
+        "comment": "",
+        "key": "Alle tentamens en doelen",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 407
+        }
+      },
+      {
+        "comment": "",
+        "key": "Alles",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 405
+        }
+      },
+      {
+        "comment": "",
+        "key": "Start blok voor %@",
+        "location": {
+          "startingColumn": 55,
+          "startingLine": 428
+        }
+      },
+      {
+        "comment": "",
+        "key": "vandaag nog %@",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 417
+        }
+      },
+      {
+        "comment": "",
+        "key": "vandaag klaar",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 418
+        }
+      },
+      {
+        "comment": "",
+        "key": "Start",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 424
+        }
+      }
+    ]
+  },
+  "version": 1
+}

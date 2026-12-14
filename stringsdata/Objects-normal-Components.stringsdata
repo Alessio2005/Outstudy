@@ -1,0 +1,104 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Views/Components.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "%lld",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 269
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ (jij)",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 276
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ (jij)",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 295
+        }
+      },
+      {
+        "comment": "",
+        "key": "Plaats %lld",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 296
+        }
+      },
+      {
+        "comment": "",
+        "key": "Level %lld",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 339
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld procent naar het volgende level",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 340
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 335
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld u",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 354
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld u %lld m",
+        "location": {
+          "startingColumn": 13,
+          "startingLine": 357
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld min",
+        "location": {
+          "startingColumn": 13,
+          "startingLine": 358
+        }
+      },
+      {
+        "comment": "",
+        "key": "Meer uitleg: %@",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 446
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 448
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,696 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Social/SamenView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Samen",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 31
+        }
+      },
+      {
+        "comment": "",
+        "key": "Samen",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 63
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vriend toevoegen",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 36
+        }
+      },
+      {
+        "comment": "",
+        "key": "Account",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 41
+        }
+      },
+      {
+        "comment": "",
+        "key": "OK",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 67
+        }
+      },
+      {
+        "comment": "",
+        "key": "Demo met voorbeeldvrienden. Er gaat niets over internet.",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 77
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nu aan het studeren",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 90
+        }
+      },
+      {
+        "comment": "",
+        "key": "Uitnodigingen",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 103
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je deelt je focustijd niet, dus jouw minuten tellen nog niet mee. Aanpassen kan bij Account > Wat je deelt.",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 126
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verborgen: %lld, omdat een van jullie de ander blokkeerde.",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 128
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nieuw groepje",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 135
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vrienden en ranglijst",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 143
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je groepje ziet alleen je gebruikersnaam, je focusminuten van deze week en, als je dat aanzet, tot wanneer je blok loopt. Nooit je apps, schermtijd, taken of gezondheidsgegevens.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 147
+        }
+      },
+      {
+        "comment": "",
+        "key": "Samen deze week %@ van %@",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 192
+        }
+      },
+      {
+        "comment": "",
+        "key": "Samen deze week",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 183
+        }
+      },
+      {
+        "comment": "",
+        "key": "van %@",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 186
+        }
+      },
+      {
+        "comment": "",
+        "key": "deelt geen focustijd",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 221
+        }
+      },
+      {
+        "comment": "",
+        "key": "Beheerder",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 212
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ (jij)",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 203
+        }
+      },
+      {
+        "comment": "",
+        "key": "Studeert tot %@",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 206
+        }
+      },
+      {
+        "comment": "",
+        "key": "Van %@ · doel %@",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 263
+        }
+      },
+      {
+        "comment": "",
+        "key": "Studeer samen",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 285
+        }
+      },
+      {
+        "comment": "",
+        "key": "Een groepje van max. 4",
+        "location": {
+          "startingColumn": 62,
+          "startingLine": 286
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nodig vrienden uit met wie je echt studeert.",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 287
+        }
+      },
+      {
+        "comment": "",
+        "key": "Eén doel per week",
+        "location": {
+          "startingColumn": 67,
+          "startingLine": 288
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bijvoorbeeld samen 40 uur. Iedere minuut telt mee, niemand staat onderaan.",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 289
+        }
+      },
+      {
+        "comment": "",
+        "key": "Zie wie er nu studeert",
+        "location": {
+          "startingColumn": 65,
+          "startingLine": 290
+        }
+      },
+      {
+        "comment": "",
+        "key": "Alleen als je dat zelf aanzet.",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 291
+        }
+      },
+      {
+        "comment": "",
+        "key": "Groepje maken",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 293
+        }
+      },
+      {
+        "comment": "",
+        "key": "Groepje verlaten?",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 406
+        }
+      },
+      {
+        "comment": "",
+        "key": "Uit het groepje halen?",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 416
+        }
+      },
+      {
+        "comment": "",
+        "key": "Groepje",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 324
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verwijder",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 342
+        }
+      },
+      {
+        "comment": "",
+        "key": "Uitgenodigd",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 352
+        }
+      },
+      {
+        "comment": "",
+        "key": "Intrekken",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 357
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vriend uitnodigen",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 363
+        }
+      },
+      {
+        "comment": "",
+        "key": "Leden",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 367
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld van 4 plekken vrij.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 369
+        }
+      },
+      {
+        "comment": "",
+        "key": "Laat zien wanneer ik studeer",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 377
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je groepje ziet dan tijdens een blok tot hoe laat je studeert. Niet wat je studeert of welke apps op slot zijn.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 380
+        }
+      },
+      {
+        "comment": "",
+        "key": "Naam en doel aanpassen",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 386
+        }
+      },
+      {
+        "comment": "",
+        "key": "Groepsnaam rapporteren",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 390
+        }
+      },
+      {
+        "comment": "",
+        "key": "Groepje verlaten",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 394
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verlaat %@",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 407
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je minuten tellen niet meer mee. Ben jij de beheerder, dan neemt het langst zittende lid het over.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 414
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verwijder %@",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 419
+        }
+      },
+      {
+        "comment": "",
+        "key": "Groepsnaam: %@",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 426
+        }
+      },
+      {
+        "comment": "",
+        "key": "Uit groepje halen",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 438
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dit groepje bestaat niet meer.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 462
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nieuw groepje",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 523
+        }
+      },
+      {
+        "comment": "",
+        "key": "Groepje aanpassen",
+        "location": {
+          "startingColumn": 70,
+          "startingLine": 523
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bijvoorbeeld Bieb-crew",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 488
+        }
+      },
+      {
+        "comment": "",
+        "key": "Naam",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 496
+        }
+      },
+      {
+        "comment": "",
+        "key": "Iedereen in het groepje ziet deze naam.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 498
+        }
+      },
+      {
+        "comment": "",
+        "key": "Samen %lld uur per week",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 503
+        }
+      },
+      {
+        "comment": "",
+        "key": "Groepsdoel",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 506
+        }
+      },
+      {
+        "comment": "",
+        "key": "Met 4 personen is 40 uur ongeveer 10 uur per persoon. De week loopt van maandag tot en met zondag.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 508
+        }
+      },
+      {
+        "comment": "",
+        "key": "Laat zien wanneer ik studeer",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 513
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je groepje ziet dan tijdens een blok tot hoe laat je studeert. Niet wat je studeert of welke apps op slot zijn.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 515
+        }
+      },
+      {
+        "comment": "",
+        "key": "Annuleer",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 527
+        }
+      },
+      {
+        "comment": "",
+        "key": "Maak",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 530
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bewaar",
+        "location": {
+          "startingColumn": 59,
+          "startingLine": 530
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vriend uitnodigen",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 620
+        }
+      },
+      {
+        "comment": "",
+        "key": "Al je vrienden zitten al in dit groepje, of je hebt nog geen vrienden.",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 586
+        }
+      },
+      {
+        "comment": "",
+        "key": "Uitgenodigd",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 595
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nodig uit",
+        "location": {
+          "startingColumn": 46,
+          "startingLine": 597
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je vriend moet de uitnodiging zelf accepteren. %lld van 4 plekken vrij.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 605
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nieuwe vriend toevoegen",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 610
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog niet bevriend? Stuur je uitnodigingslink. Daarna kun je ze hier uitnodigen.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 613
+        }
+      },
+      {
+        "comment": "",
+        "key": "Klaar",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 624
+        }
+      },
+      {
+        "comment": "",
+        "key": "Uitnodiging",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 706
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ nodigt je uit om samen te studeren.",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 668
+        }
+      },
+      {
+        "comment": "",
+        "key": "Doel: samen %@ per week · %lld van 4 leden",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 671
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deel mijn focusminuten",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 679
+        }
+      },
+      {
+        "comment": "",
+        "key": "Laat zien wanneer ik studeer",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 681
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wat je groepje ziet",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 683
+        }
+      },
+      {
+        "comment": "",
+        "key": "Altijd je gebruikersnaam. Focusminuten tellen mee voor het groepsdoel; zonder delen staat er \"deelt geen focustijd\". Nooit je apps, schermtijd, taken of gezondheidsgegevens. Aanpassen of weggaan kan altijd.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 685
+        }
+      },
+      {
+        "comment": "",
+        "key": "Doe mee",
+        "location": {
+          "startingColumn": 46,
+          "startingLine": 694
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sla over",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 702
+        }
+      },
+      {
+        "comment": "",
+        "key": "Later",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 710
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sluit",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 768
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nodig een vriend uit",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 755
+        }
+      },
+      {
+        "comment": "",
+        "key": "Al 3 blokken. Samen gaat het makkelijker",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 789
+        }
+      },
+      {
+        "comment": "",
+        "key": "Volgend seizoen samen?",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 790
+        }
+      },
+      {
+        "comment": "",
+        "key": "Studeer met een vriend in een groepje en werk aan één doel per week.",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 796
+        }
+      },
+      {
+        "comment": "",
+        "key": "Begin het nieuwe seizoen met een groepje en een gezamenlijk weekdoel.",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 797
+        }
+      }
+    ]
+  },
+  "version": 1
+}

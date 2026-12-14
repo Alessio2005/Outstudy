@@ -1,0 +1,520 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Views/ActiveSessionView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Studieblok stoppen?",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 27
+        }
+      },
+      {
+        "comment": "",
+        "key": "Blok stoppen",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 28
+        }
+      },
+      {
+        "comment": "",
+        "key": "Doorgaan",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 29
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je gefocuste minuten tellen mee voor XP en je weekdoel. Pauzetegoed krijg je alleen als je het blok afmaakt.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 31
+        }
+      },
+      {
+        "comment": "",
+        "key": "Pauzetegoed",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 124
+        }
+      },
+      {
+        "comment": "",
+        "key": "Parkeerlijst",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 142
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ronde %lld van %lld",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 55
+        }
+      },
+      {
+        "comment": "",
+        "key": "Focus",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 52
+        }
+      },
+      {
+        "comment": "",
+        "key": "Pauze",
+        "location": {
+          "startingColumn": 57,
+          "startingLine": 52
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog %@, klaar om %@",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 75
+        }
+      },
+      {
+        "comment": "",
+        "key": "Klaar om %@",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 70
+        }
+      },
+      {
+        "comment": "",
+        "key": "Op slot: %@",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 95
+        }
+      },
+      {
+        "comment": "",
+        "key": "Strikte modus",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 97
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld keer een geblokkeerde app geprobeerd",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 101
+        }
+      },
+      {
+        "comment": "",
+        "key": "Timer op het toegangsscherm en in het Dynamic Island",
+        "location": {
+          "startingColumn": 46,
+          "startingLine": 113
+        }
+      },
+      {
+        "comment": "",
+        "key": "Toon op toegangsscherm",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 110
+        }
+      },
+      {
+        "comment": "",
+        "key": "Apps vrij tot %@",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 119
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je hebt %lld minuten. Gebruik het om je apps even vrij te geven.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 125
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld min",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 130
+        }
+      },
+      {
+        "comment": "",
+        "key": "Schiet je iets te binnen? Parkeer het hier en ga door.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 143
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bijv. mail docent over deadline",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 146
+        }
+      },
+      {
+        "comment": "",
+        "key": "Parkeer",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 160
+        }
+      },
+      {
+        "comment": "",
+        "key": "Stop blok",
+        "location": {
+          "startingColumn": 19,
+          "startingLine": 188
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ik stop bewust met mijn studieblok",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 223
+        }
+      },
+      {
+        "comment": "",
+        "key": "Stoppen",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 249
+        }
+      },
+      {
+        "comment": "",
+        "key": "Typ over: \"%@\"",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 233
+        }
+      },
+      {
+        "comment": "",
+        "key": "Weet je het zeker? Wacht even en typ de zin hieronder over.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 231
+        }
+      },
+      {
+        "comment": "",
+        "key": "Blok stoppen",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 239
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog %lld seconden wachten.",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 245
+        }
+      },
+      {
+        "comment": "",
+        "key": "Doorgaan met studeren",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 253
+        }
+      },
+      {
+        "comment": "",
+        "key": "Resultaat",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 454
+        }
+      },
+      {
+        "comment": "",
+        "key": "min gefocust",
+        "location": {
+          "startingColumn": 72,
+          "startingLine": 314
+        }
+      },
+      {
+        "comment": "",
+        "key": "poging",
+        "location": {
+          "startingColumn": 89,
+          "startingLine": 315
+        }
+      },
+      {
+        "comment": "",
+        "key": "pogingen",
+        "location": {
+          "startingColumn": 103,
+          "startingLine": 315
+        }
+      },
+      {
+        "comment": "",
+        "key": "weekritme",
+        "location": {
+          "startingColumn": 101,
+          "startingLine": 316
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je voortgang",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 320
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nieuw record",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 359
+        }
+      },
+      {
+        "comment": "",
+        "key": "Geparkeerd tijdens dit blok",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 374
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nieuwe prestaties",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 410
+        }
+      },
+      {
+        "comment": "",
+        "key": "Blok afgerond",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 305
+        }
+      },
+      {
+        "comment": "",
+        "key": "Blok gestopt",
+        "location": {
+          "startingColumn": 68,
+          "startingLine": 305
+        }
+      },
+      {
+        "comment": "",
+        "key": "XP",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 321
+        }
+      },
+      {
+        "comment": "",
+        "key": "Boven 6 uur per dag tellen minuten niet meer voor XP. Rust is ook studeren.",
+        "location": {
+          "startingColumn": 61,
+          "startingLine": 322
+        }
+      },
+      {
+        "comment": "",
+        "key": "Weekdoel gehaald",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 325
+        }
+      },
+      {
+        "comment": "",
+        "key": "Pauzetegoed",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 329
+        }
+      },
+      {
+        "comment": "",
+        "key": "+%lld min",
+        "location": {
+          "startingColumn": 66,
+          "startingLine": 329
+        }
+      },
+      {
+        "comment": "",
+        "key": "Level %lld: %@",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 333
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vroeg gestopt. Je gefocuste minuten tellen gewoon mee. Pauzetegoed krijg je alleen voor een afgerond blok.",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 342
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vroeg gestopt na minder dan 10 minuten. Dit blok levert geen XP op; je minuten staan wel in je geschiedenis.",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 344
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dit blok had geen gefocuste minuten. Kies volgende keer gerust een korter blok.",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 345
+        }
+      },
+      {
+        "comment": "",
+        "key": "Afvinken wat je meteen kunt doen. De rest staat bij Meer > Parkeerlijst.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 397
+        }
+      },
+      {
+        "comment": "",
+        "key": "Vinkt deze gedachte af.",
+        "location": {
+          "startingColumn": 53,
+          "startingLine": 395
+        }
+      },
+      {
+        "comment": "",
+        "key": "Volgend blok",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 471
+        }
+      },
+      {
+        "comment": "",
+        "key": "Niet nu",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 437
+        }
+      },
+      {
+        "comment": "",
+        "key": "Plan volgend blok",
+        "location": {
+          "startingColumn": 50,
+          "startingLine": 434
+        }
+      },
+      {
+        "comment": "",
+        "key": "Klaar",
+        "location": {
+          "startingColumn": 50,
+          "startingLine": 444
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je krijgt op dat moment één melding, zonder je taak erin.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 480
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wijzig",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 476
+        }
+      },
+      {
+        "comment": "",
+        "key": "Plan volgend blok",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 526
+        }
+      },
+      {
+        "comment": "",
+        "key": "Wanneer",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 513
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je krijgt op dat moment één melding, zonder je taak erin.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 515
+        }
+      },
+      {
+        "comment": "",
+        "key": "Niet meer plannen",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 519
+        }
+      },
+      {
+        "comment": "",
+        "key": "Annuleer",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 530
+        }
+      },
+      {
+        "comment": "",
+        "key": "Plan",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 533
+        }
+      }
+    ]
+  },
+  "version": 1
+}
