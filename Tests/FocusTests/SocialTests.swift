@@ -695,6 +695,23 @@ final class SupabaseSocialAPITests: XCTestCase {
         XCTAssertNil(tokens.load(), "tokens moeten weg na een ingetrokken sessie")
     }
 
+    func testRateLimitedRefreshKeepsSession() async throws {
+        try tokens.save(StoredSession(accessToken: "OUD", refreshToken: "R1", me: me))
+        StubURLProtocol.handler = { request in
+            if request.url!.path == "/auth/v1/token" {
+                return (429, ["Retry-After": "60"], self.json(#"{"code":429,"error_code":"over_request_rate_limit","msg":"Too many requests"}"#))
+            }
+            return (401, [:], self.json(#"{"code":"PGRST303","message":"JWT expired"}"#))
+        }
+        do {
+            _ = try await api.friends()
+            XCTFail("verwacht rateLimited")
+        } catch {
+            XCTAssertEqual(error as? SocialError, .rateLimited(retryAfter: 60))
+        }
+        XCTAssertEqual(tokens.load()?.refreshToken, "R1", "een tijdelijke fout mag niemand uitloggen")
+    }
+
     func testOfflineKeepsSession() async throws {
         try tokens.save(StoredSession(accessToken: "A", refreshToken: "R", me: me))
         StubURLProtocol.handler = { _ in throw URLError(.notConnectedToInternet) }
