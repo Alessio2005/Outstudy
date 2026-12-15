@@ -289,12 +289,12 @@ Alleen als de app zelf eigen encryptie gaat doen (bijv. end-to-end met een eigen
 
 ### M-2 Ondersteunings-URL · 🟡
 [support.md](support.md) staat klaar (FAQ, contact, account verwijderen, melden). Wordt na publicatie
-`https://alessio2005.github.io/focus-ios/support` (dezelfde URL als in de app, `AppLinks.swift`).
+`https://alessio2005.github.io/Outstudy/support` (dezelfde URL als in de app, `AppLinks.swift`).
 **Alessio.** Akkoord geven om `docs/` via GitHub Pages te publiceren (repo is publiek; Settings > Pages > Branch `main`,
 map `/docs`), daarna de URL invullen bij *App Information > Support URL*. Werkt de URL niet, dan wordt de app afgekeurd (2.1).
 
 ### M-3 Privacybeleid-URL · 🟡
-Idem: `https://alessio2005.github.io/focus-ios/privacy`.
+Idem: `https://alessio2005.github.io/Outstudy/privacy`.
 
 ### M-4 Screenshots
 - Alleen iPhone: upload de **6,9-inch** set (1320 × 2868 of 1290 × 2796 px, staand, PNG/JPEG zonder transparantie),

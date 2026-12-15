@@ -33,7 +33,7 @@ iOS-code van PR 7 (`Sources/FocusApp/Social/`). Apple-definities:
 
 **Tracking:** nee. Geen SDK's van derden die tracken, geen advertenties, geen koppeling met data van anderen.
 
-**Privacy Policy URL:** `https://alessio2005.github.io/focus-ios/privacy` (pas na Alessio's akkoord publiceren, met de
+**Privacy Policy URL:** `https://alessio2005.github.io/Outstudy/privacy` (pas na Alessio's akkoord publiceren, met de
 tekst van [privacyverklaring-account.md](privacyverklaring-account.md)). Verandert de appnaam of het domein, dan ook
 `AppLinks.swift` en deze URL aanpassen.
 
