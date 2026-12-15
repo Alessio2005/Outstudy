@@ -29,7 +29,7 @@ enum Theme {
     /// - donkergroen #12281C op off-white #F5F7F1 en op wit: 14,5:1 en 15,6:1
     /// - wit op smaragd #15803D: 5,0:1 (hoofdknop licht); smaragd op off-white 4,7:1
     /// - donker: #0B1A12 op #5BD68B (hoofdknop donker) 9,8:1; #F2F7F0 op #15271C 14,4:1
-    /// - limoen-tekst licht #4D7C0F op wit 5,0:1 en op off-white 4,6:1; limoen donker #A3E635 op #15271C 10,4:1
+    /// - limoen-tekst licht #477010 op wit 5,8:1, op off-white 5,4:1 en op mintSoft 5,2:1; limoen donker #A3E635 op #15271C 10,4:1
     /// - secundaire tekst licht #55665B op off-white 5,7:1; donker #A5B8AC op #15271C 7,5:1
     enum Colors {
         /// Rauwe merkkleuren, voor logo, illustratie en achtergronden. Gebruik voor UI de rollen hieronder.
@@ -62,7 +62,7 @@ enum Theme {
         /// Limoen als vlak, ring of symbool (niet voor kleine tekst op wit).
         static let mint = Color.dynamic(light: 0x65A30D, dark: 0xA3E635)
         /// Limoen voor tekst: donkerder in licht, zodat er 4,5:1 contrast is.
-        static let mintText = Color.dynamic(light: 0x4D7C0F, dark: 0xA3E635)
+        static let mintText = Color.dynamic(light: 0x477010, dark: 0xA3E635)
         /// Zachte limoentint voor een kaart met goed nieuws (met symbool en tekst erbij).
         static let mintSoft = Color.dynamic(light: 0xECF5D9, dark: 0x24361A)
 
