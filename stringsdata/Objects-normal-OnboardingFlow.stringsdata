@@ -1,0 +1,200 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Domain/OnboardingFlow.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "MBO",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 40
+        }
+      },
+      {
+        "comment": "",
+        "key": "HBO",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 41
+        }
+      },
+      {
+        "comment": "",
+        "key": "Universiteit",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 42
+        }
+      },
+      {
+        "comment": "",
+        "key": "Anders",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 43
+        }
+      },
+      {
+        "comment": "",
+        "key": "Beginnen",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 64
+        }
+      },
+      {
+        "comment": "",
+        "key": "Gefocust blijven",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 65
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je studie plannen",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 66
+        }
+      },
+      {
+        "comment": "",
+        "key": "Druk van tentamens",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 67
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je eerste blok is kort: 15 minuten. Beginnen is het moeilijkst, en een klein begin telt al.",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 82
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je apps gaan op slot en alles wat je te binnen schiet zet je op de parkeerlijst. Zo blijf je zitten.",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 83
+        }
+      },
+      {
+        "comment": "",
+        "key": "Plan je volgende blok meteen na elk blok. Dan hoef je niet meer te kiezen wanneer.",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 84
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kleine blokken met rust ertussen. Een gemiste dag kost niets.",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 85
+        }
+      },
+      {
+        "comment": "",
+        "key": "Binnen 2 weken",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 100
+        }
+      },
+      {
+        "comment": "",
+        "key": "Over 2 tot 6 weken",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 101
+        }
+      },
+      {
+        "comment": "",
+        "key": "Later",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 102
+        }
+      },
+      {
+        "comment": "",
+        "key": "Geen tentamens",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 103
+        }
+      },
+      {
+        "comment": "",
+        "key": "Alleen",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 117
+        }
+      },
+      {
+        "comment": "",
+        "key": "Met vrienden",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 118
+        }
+      },
+      {
+        "comment": "",
+        "key": "Voorgesteld voor %@",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 158
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kort, omdat beginnen het lastigst is",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 164
+        }
+      },
+      {
+        "comment": "",
+        "key": "Niet op Vandaag",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 170
+        }
+      },
+      {
+        "comment": "",
+        "key": "Op Vandaag",
+        "location": {
+          "startingColumn": 104,
+          "startingLine": 170
+        }
+      },
+      {
+        "comment": "",
+        "key": "Stel het in via Plannen",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 176
+        }
+      },
+      {
+        "comment": "",
+        "key": "Nog niet nodig",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 177
+        }
+      }
+    ]
+  },
+  "version": 1
+}

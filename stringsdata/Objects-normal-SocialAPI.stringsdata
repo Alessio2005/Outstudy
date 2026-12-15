@@ -1,0 +1,240 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/FocusApp/Social/SocialAPI.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Gebruikersnaam of wachtwoord klopt niet.",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 111
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je bent uitgelogd. Log opnieuw in om je vrienden te zien.",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 112
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deze gebruikersnaam is al bezet.",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 114
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je kunt je gebruikersnaam maar één keer per 30 dagen wijzigen.",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 115
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dit account is geblokkeerd door de beheerder.",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 116
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kies eerst een gebruikersnaam.",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 117
+        }
+      },
+      {
+        "comment": "",
+        "key": "Inloggen met Apple of Google staat nog niet aan. Probeer het later opnieuw.",
+        "location": {
+          "startingColumn": 48,
+          "startingLine": 118
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deze gebruikersnaam is niet toegestaan. Kies een andere.",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 119
+        }
+      },
+      {
+        "comment": "",
+        "key": "Kies eerst een gebruikersnaam.",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 120
+        }
+      },
+      {
+        "comment": "",
+        "key": "Een account kan vanaf 16 jaar. Jonger? Dan gebruik je Outstudy gewoon zonder account.",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 121
+        }
+      },
+      {
+        "comment": "",
+        "key": "Jullie zijn al vrienden.",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 122
+        }
+      },
+      {
+        "comment": "",
+        "key": "Er staat al een vriendschapsverzoek open.",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 123
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je hebt het maximum van 200 vrienden bereikt.",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 124
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je hebt al 50 verzoeken openstaan. Wacht tot er een paar beantwoord zijn.",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 125
+        }
+      },
+      {
+        "comment": "",
+        "key": "Een groepje heeft maximaal 4 plekken.",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 126
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je zit al in 3 groepjes. Verlaat er eerst een.",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 127
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deze vriend zit al in het groepje of is al uitgenodigd.",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 128
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deze groepsnaam is niet toegestaan. Kies een andere.",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 129
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dat is te veel tekst in één keer.",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 130
+        }
+      },
+      {
+        "comment": "",
+        "key": "Je cijfers konden niet worden bijgewerkt.",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 131
+        }
+      },
+      {
+        "comment": "",
+        "key": "Apple is even niet bereikbaar. Probeer het later opnieuw.",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 132
+        }
+      },
+      {
+        "comment": "",
+        "key": "Niet gevonden. Controleer de gebruikersnaam of code.",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 133
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dat kan niet.",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 134
+        }
+      },
+      {
+        "comment": "",
+        "key": "Even te veel pogingen. Probeer het over %lld minuten opnieuw.",
+        "location": {
+          "startingColumn": 52,
+          "startingLine": 136
+        }
+      },
+      {
+        "comment": "",
+        "key": "Even te veel pogingen. Probeer het later opnieuw.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 137
+        }
+      },
+      {
+        "comment": "",
+        "key": "Geen verbinding met internet. De rest van Outstudy werkt gewoon.",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 138
+        }
+      },
+      {
+        "comment": "",
+        "key": "De vriendenserver doet het even niet. Probeer het later opnieuw.",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 139
+        }
+      },
+      {
+        "comment": "",
+        "key": "Er ging iets mis met de verbinding. Probeer het opnieuw.",
+        "location": {
+          "startingColumn": 44,
+          "startingLine": 140
+        }
+      },
+      {
+        "comment": "",
+        "key": "Controleer wat je hebt ingevuld.",
+        "location": {
+          "startingColumn": 63,
+          "startingLine": 113
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,24 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/WidgetShared/RepeatLastBlockIntent.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Herhaal laatste blok",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 12
+        }
+      },
+      {
+        "comment": "",
+        "key": "Start hetzelfde studieblok als de vorige keer, met dezelfde apps op slot.",
+        "location": {
+          "startingColumn": 48,
+          "startingLine": 13
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,24 @@
+{
+  "source": "/Users/runner/work/Outstudy/Outstudy/Sources/OutstudyWidget/Views/WeekRing.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "%@ van %@ deze week",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 46
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deze week op %lld van de 7 dagen gestudeerd",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 49
+        }
+      }
+    ]
+  },
+  "version": 1
+}
