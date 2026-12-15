@@ -143,11 +143,10 @@ jobs:
               n=$((n + 1))
             done
           }
-          for lang in nl en de pseudo; do mkdir -p "shots/$lang"; done
+          for lang in nl en de fr es it pt-BR tr pseudo; do mkdir -p "shots/$lang"; done
           shoot nl light ""
           shoot nl dark ""
-          shoot en light ""
-          shoot de light ""
+          for lang in en de fr es it pt-BR tr; do shoot "$lang" light ""; done
           shoot pseudo light "-NSDoubleLocalizedStrings YES"
           ls -laR shots
 
@@ -220,19 +219,21 @@ jobs:
           set -e
           APP=build/Build/Products/Debug-iphonesimulator/Focus.app
           xcrun simctl install "$SIM_ID" "$APP"
-          mkdir -p shots/ipad-13
-          xcrun simctl ui "$SIM_ID" appearance light
-          n=1
-          for screen in home start active plan progress insights more; do
-            xcrun simctl terminate "$SIM_ID" nl.focusapp.focus 2>/dev/null || true
-            xcrun simctl launch "$SIM_ID" nl.focusapp.focus -demoScreen "$screen" \
-              -AppleLanguages "(nl)" -AppleLocale nl_NL -appLanguage nl
-            sleep 6
-            xcrun simctl io "$SIM_ID" screenshot "shots/ipad-13/$(printf %02d $n)_${screen}.png"
-            n=$((n + 1))
+          for lang in nl en de fr es it pt-BR tr; do
+            mkdir -p "shots/ipad-13/$lang"
+            xcrun simctl ui "$SIM_ID" appearance light
+            n=1
+            for screen in home start active plan progress insights more; do
+              xcrun simctl terminate "$SIM_ID" nl.focusapp.focus 2>/dev/null || true
+              xcrun simctl launch "$SIM_ID" nl.focusapp.focus -demoScreen "$screen" \
+                -AppleLanguages "(nl)" -AppleLocale nl_NL -appLanguage "$lang"
+              sleep 6
+              xcrun simctl io "$SIM_ID" screenshot "shots/ipad-13/$lang/$(printf %02d $n)_${screen}.png"
+              n=$((n + 1))
+            done
           done
           # App Store Connect eist voor 13-inch iPad precies 2064x2752 (staand).
-          for f in shots/ipad-13/*.png; do
+          for f in shots/ipad-13/*/*.png; do
             size=$(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/ {printf "%s ", $2}')
             echo "$f: $size"
             [ "$size" = "2064 2752 " ] || { echo "Verkeerde afmeting: $size"; exit 1; }
@@ -242,7 +243,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ipad-13-screenshots
-          path: shots/ipad-13/*.png
+          path: shots/ipad-13
 
       - name: Publish screenshots to branch
         env:
