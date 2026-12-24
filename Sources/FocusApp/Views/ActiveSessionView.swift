@@ -274,7 +274,6 @@ struct ResultView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var energy: EnergyStore
     /// Eén keer per resultaatscherm bepaald, zodat de kaart niet verdwijnt als de teller ophoogt.
-    @State private var offerHealth: Bool?
     @ScaledMetric(relativeTo: .largeTitle) private var iconSize: CGFloat = 56
     @State private var showPlanner = false
     let result: SessionResult
@@ -363,10 +362,9 @@ struct ResultView: View {
                     }
                 }
 
-                // Na een afgerond blok, in context: Apple Health koppelen (strategie sectie 11, onboarding stap 5).
-                if offerHealth == true {
-                    HealthConnectCard()
-                } else if result.completed {
+                // Geen aanbod hier om Apple Health te koppelen: een uitlegkaart die je kunt negeren vóór de
+                // systeemvraag haalt de App Store-richtlijn 5.1.1(iv) niet. Koppelen kan in onboarding en Meer > Energie.
+                if result.completed {
                     WalkBreakCard()
                 }
 
@@ -453,11 +451,6 @@ struct ResultView: View {
             .onAppear { showInviteCard = SamenInviteMoment.shouldShowAfterBlock(completedCount: store.completedCount) }
             .navigationTitle(L("Resultaat"))
             .navigationBarTitleDisplayMode(.inline)
-            .onAppear {
-                if offerHealth == nil {
-                    offerHealth = energy.takeConnectionOffer(blockCompleted: result.completed)
-                }
-            }
             .sheet(isPresented: $showPlanner) {
                 PlanNextBlockView(initial: plannedNext ?? store.prefs.suggestedNextBlock(after: Date()))
                     .presentationDetents([.medium, .large])

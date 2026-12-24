@@ -143,7 +143,7 @@ struct AuthorizationBanner: View {
             Label("Schermtijd-toegang nodig", systemImage: "lock.shield").font(.headline)
             Text("Outstudy heeft toestemming nodig om apps te kiezen en te blokkeren.")
                 .font(.subheadline).foregroundStyle(.secondary)
-            Button("Toestemming geven") {
+            Button("Ga door") {
                 Task { await screenTime.requestAuthorization() }
             }
             .compactPrimaryButtonStyle()

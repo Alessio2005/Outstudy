@@ -171,15 +171,17 @@ struct OnboardingView: View {
                     .frame(minHeight: Theme.Size.minTapTarget)
             case .movement:
                 if energy.provider.isAvailable && energy.access == .notConnected {
+                    // Eén knop zonder overslaan: na de uitleg komt altijd de systeemvraag van iOS
+                    // (App Store-richtlijn 5.1.1(iv)). Daarna ga je door, ook als je niets deelt.
                     Button {
-                        Task { await energy.connect() }
+                        Task {
+                            await energy.connect()
+                            advance()
+                        }
                     } label: {
-                        PrimaryButtonLabel(L("Koppel Apple Health"), systemImage: "figure.walk")
+                        PrimaryButtonLabel(L("Ga door"))
                     }
                     .primaryButtonStyle()
-                    Button("Nu niet", action: advance)
-                        .font(.subheadline)
-                        .frame(minHeight: Theme.Size.minTapTarget)
                 } else {
                     Button(action: advance) { PrimaryButtonLabel(L("Ga door")) }
                         .primaryButtonStyle()
@@ -198,7 +200,7 @@ struct OnboardingView: View {
                     Button {
                         Task { await screenTime.requestAuthorization() }
                     } label: {
-                        PrimaryButtonLabel(L("Geef toegang tot Schermtijd"), systemImage: "hourglass")
+                        PrimaryButtonLabel(L("Ga door"))
                     }
                     .primaryButtonStyle()
                 } else if !list.hasSelection {
@@ -210,9 +212,12 @@ struct OnboardingView: View {
                     Button { go(to: .firstBlock) } label: { PrimaryButtonLabel(L("Ga door")) }
                         .primaryButtonStyle()
                 }
-                Button("Later") { finish(startBlock: false) }
-                    .font(.subheadline)
-                    .frame(minHeight: Theme.Size.minTapTarget)
+                // Geen "Later" vóór de systeemvraag (richtlijn 5.1.1(iv)); pas erna, als iOS al gevraagd heeft.
+                if screenTime.authorizationStatus != .notDetermined || screenTime.lastError != nil {
+                    Button("Later") { finish(startBlock: false) }
+                        .font(.subheadline)
+                        .frame(minHeight: Theme.Size.minTapTarget)
+                }
             case .firstBlock:
                 Button { finish(startBlock: true) } label: {
                     PrimaryButtonLabel(L("Start \(firstBlockMinutes) minuten"), systemImage: "play.fill")

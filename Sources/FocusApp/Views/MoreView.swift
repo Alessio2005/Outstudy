@@ -157,9 +157,9 @@ struct SettingsView: View {
             Section("Rechten") {
                 LabeledContent("Schermtijd", value: statusText)
                 if !screenTime.isAuthorized {
-                    Button("Toestemming vragen") { Task { await screenTime.requestAuthorization() } }
+                    Button("Schermtijd instellen") { Task { await screenTime.requestAuthorization() } }
                 }
-                Button("Meldingen toestaan") { AppStore.requestNotificationPermission() }
+                Button("Meldingen instellen") { AppStore.requestNotificationPermission() }
             }
 
             Section {
