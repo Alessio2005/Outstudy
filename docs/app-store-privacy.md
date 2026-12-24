@@ -33,5 +33,5 @@ Verplaatst en bijgewerkt voor de Supabase-versie: zie [privacy/app-privacy-label
 Kort: **User ID, Contacts, Product Interaction, Other User Content**; Email Address niet zolang er geen e-mail is.
 Ook niet met "Doorgaan met Apple/Google": we vragen geen e-mailadres of naam en bewaren alleen de vaste aanbieder-ID
 (valt onder User ID; zie [social-login.md](social-login.md)).
-Privacybeleid-URL `https://alessio2005.github.io/focus-ios/privacy` met de tekst uit
+Privacybeleid-URL `https://alessio2005.github.io/Outstudy/privacy` met de tekst uit
 [privacy/privacyverklaring-account.md](privacy/privacyverklaring-account.md).
