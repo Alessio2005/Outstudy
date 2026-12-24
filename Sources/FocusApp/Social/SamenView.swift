@@ -219,7 +219,7 @@ struct MemberRow: View {
                     .foregroundStyle(.secondary)
             } else {
                 Text("deelt geen focustijd")
-                    .font(.footnote).foregroundStyle(.tertiary)
+                    .font(.footnote).foregroundStyle(.secondary)
             }
         }
         .frame(minHeight: Theme.Size.minTapTarget)
@@ -349,7 +349,7 @@ struct GroupDetailView: View {
                         AvatarView(name: member.user.username, size: Theme.Size.avatarSmall)
                         Text(member.user.username).foregroundStyle(.secondary)
                         Spacer()
-                        Text("Uitgenodigd").font(.footnote).foregroundStyle(.tertiary)
+                        Text("Uitgenodigd").font(.footnote).foregroundStyle(.secondary)
                     }
                     .frame(minHeight: Theme.Size.minTapTarget)
                     .swipeActions {
