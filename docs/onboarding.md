@@ -21,13 +21,13 @@ Code: `Domain/OnboardingFlow.swift` (stappen en gevolgen, pure logica met tests)
 | 7 | Weekdoel | Weekdoel van weekritme en seizoen. |
 | 8 | Tentamenhorizon | Vandaag wijst op "Tentamen instellen" als er een aankomt en er nog geen is. |
 | 9 | Alleen of samen | "Alleen" houdt de ranglijst van Vandaag weg. |
-| 10 | Beweging | Optioneel Apple Health koppelen: toont je stappen van vandaag in een wandelring (doel 6.000). "Nu niet" kan altijd; zonder toestemming werkt alles. Geen XP of ranglijst. |
+| 10 | Beweging | Optioneel Apple Health koppelen: toont je stappen van vandaag in een wandelring (doel 6.000). Eén knop "Ga door" die altijd naar de iOS-vraag leidt (geen "Nu niet", richtlijn 5.1.1(iv)); zonder toestemming werkt alles. Geen XP of ranglijst. |
 | 11 | Jouw plan | Laat al deze gevolgen zien, inclusief waarom (zie hieronder). |
 | 12 | Schermtijd | Uitleg, toestemming van iOS en apps kiezen. |
 | 13 | Eerste blok | Eén taak, direct starten. |
 
 Alle vragen zijn optioneel ("Sla over"). Geen account en geen betaalmuur vóór het eerste blok. Apple Health
-is een eigen stap met uitleg vooraf en "Nu niet".
+is een eigen stap met uitleg vooraf en één knop "Ga door" naar de systeemvraag.
 
 ## Wat is verbeterd (Fase 2)
 

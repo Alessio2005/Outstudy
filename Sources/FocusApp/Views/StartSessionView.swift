@@ -223,7 +223,7 @@ struct StartSessionView: View {
                             .foregroundStyle(.primary)
                         Text("Zonder deze toestemming kan iOS geen apps op slot zetten. Een studieblok start pas als Outstudy echt kan blokkeren.")
                             .font(.footnote).foregroundStyle(.secondary)
-                        Button("Toestemming geven") { Task { await screenTime.requestAuthorization() } }
+                        Button("Ga door") { Task { await screenTime.requestAuthorization() } }
                         if let error = screenTime.lastError {
                             Text(error).font(.footnote).foregroundStyle(Theme.Colors.critical)
                         }
